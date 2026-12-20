@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Prometheon Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a lightweight note-taking application with automatic persistence across sessions. Users create, read, update, and delete notes; all changes survive application restart.\n\n## Minimal Stack\n- **Runtime**: Node.js or Python (CLI-first) OR browser-based (HTML/JS + localStorage/IndexedDB)\n- **Persistence**: JSON file (file-based) or SQLite (structured, queryable)\n- **UI**: Terminal UI (Ink/Blessed) or simple web interface (vanilla JS + CSS)\n- **No external dependencies** beyond runtime essentials\n\n## Primary Data Model\n```\nNote {\n  id: UUID or timestamp\n  title: string (required, max 200 chars)\n  content: string (required, max 10000 chars)\n  createdAt: ISO timestamp\n  updatedAt: ISO timestamp\n  tags: string[] (optional, for filtering)\n}\n\nStorage: Array<Note> serialized to JSON or SQLite table\n```\n\n## Required User Flows\n1. **Create**: Input title + content → auto-save to disk\n2. **List**: Display all notes with metadata (date, preview)\n3. **Read**: Open note, display full content\n4. **Update**: Edit title/content → persist changes\n5. **Delete**: Remove note with confirmation\n6. **Search/Filter**: Find by title or tag (optional v1)\n\n## Minimal Implementation Sequence\n1. Define Note schema + file/DB abstraction layer\n2. Implement CRUD operations (create, read, update, delete)\n3. Build CLI or web UI with basic navigation\n4. Add persistence layer (JSON file or SQLite)\n5. Integrate auto-save on every mutation\n6. Add error handling (corrupt files, disk full)\n7. Test session persistence (restart app, verify data)\n\n## Validation Criteria\n- ✓ Notes persist after application exit and restart\n- ✓ All CRUD operations work without data loss\n- ✓ Concurrent edits don't corrupt storage\n- ✓ UI responsive and intuitive (< 2 clicks per action)\n- ✓ Graceful handling of missing/corrupted storage files\n- ✓ No external API dependencies",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

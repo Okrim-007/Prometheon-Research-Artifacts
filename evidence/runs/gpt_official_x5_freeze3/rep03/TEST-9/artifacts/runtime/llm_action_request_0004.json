@@ -1,0 +1,136 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src/cli.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "os",
+                  "datetime",
+                  "sqlite3"
+                ],
+                "exports": [
+                  "ingest_documents",
+                  "Document"
+                ],
+                "path": "src/document_ingestion.py",
+                "purpose": "Handles reading, parsing, and storing local text documents including metadata and content."
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "hashlib"
+                ],
+                "exports": [
+                  "generate_content_vector",
+                  "store_index_entry",
+                  "Index"
+                ],
+                "path": "src/indexing.py",
+                "purpose": "Generates content vectors for documents and manages storing and retrieving index entries linked to documents."
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "indexing",
+                  "document_ingestion"
+                ],
+                "exports": [
+                  "process_query",
+                  "Query"
+                ],
+                "path": "src/query_processing.py",
+                "purpose": "Processes user queries, searches indexed documents, retrieves relevant content, and generates answers."
+              },
+              {
+                "dependencies": [
+                  "query_processing"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface for user interaction to input questions and display answers."
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "Document",
+                  "Index",
+                  "Query"
+                ],
+                "path": "src/models.py",
+                "purpose": "Defines data entity classes for Document, Index, and Query with their fields."
+              },
+              {
+                "dependencies": [
+                  "os",
+                  "sqlite3",
+                  "models"
+                ],
+                "exports": [
+                  "save_document",
+                  "load_documents",
+                  "save_index",
+                  "load_index",
+                  "save_query",
+                  "load_queries"
+                ],
+                "path": "src/storage.py",
+                "purpose": "Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes."
+              }
+            ],
+            "notes": [
+              "The design follows a modular layered architecture with clear separation of concerns.",
+              "Persistence uses local file system for document content and SQLite for metadata and indexes.",
+              "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+              "No modification of Track A components or legacy work items is allowed.",
+              "The CLI module serves as the single user interface entrypoint."
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"os\",\"datetime\",\"sqlite3\"],\"exports\":[\"ingest_documents\",\"Document\"],\"path\":\"src/document_ingestion.py\",\"purpose\":\"Handles reading, parsing, and storing local text documents including metadata and content.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"generate_content_vector\",\"store_index_entry\",\"Index\"],\"path\":\"src/indexing.py\",\"purpose\":\"Generates content vectors for documents and manages storing and retrieving index entries linked to documents.\"},{\"dependencies\":[\"sqlite3\",\"indexing\",\"document_ingestion\"],\"exports\":[\"process_query\",\"Query\"],\"path\":\"src/query_processing.py\",\"purpose\":\"Processes user queries, searches indexed documents, retrieves relevant content, and generates answers.\"},{\"dependencies\":[\"query_processing\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction to input questions and display answers.\"},{\"dependencies\":[],\"exports\":[\"Document\",\"Index\",\"Query\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data entity classes for Document, Index, and Query with their fields.\"},{\"dependencies\":[\"os\",\"sqlite3\",\"models\"],\"exports\":[\"save_document\",\"load_documents\",\"save_index\",\"load_index\",\"save_query\",\"load_queries\"],\"path\":\"src/storage.py\",\"purpose\":\"Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes.\"}],\"notes\":[\"The design follows a modular layered architecture with clear separation of concerns.\",\"Persistence uses local file system for document content and SQLite for metadata and indexes.\",\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is allowed.\",\"The CLI module serves as the single user interface entrypoint.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"os\",\"datetime\",\"sqlite3\"],\"exports\":[\"ingest_documents\",\"Document\"],\"path\":\"src/document_ingestion.py\",\"purpose\":\"Handles reading, parsing, and storing local text documents including metadata and content.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"generate_content_vector\",\"store_index_entry\",\"Index\"],\"path\":\"src/indexing.py\",\"purpose\":\"Generates content vectors for documents and manages storing and retrieving index entries linked to documents.\"},{\"dependencies\":[\"sqlite3\",\"indexing\",\"document_ingestion\"],\"exports\":[\"process_query\",\"Query\"],\"path\":\"src/query_processing.py\",\"purpose\":\"Processes user queries, searches indexed documents, retrieves relevant content, and generates answers.\"},{\"dependencies\":[\"query_processing\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction to input questions and display answers.\"},{\"dependencies\":[],\"exports\":[\"Document\",\"Index\",\"Query\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data entity classes for Document, Index, and Query with their fields.\"},{\"dependencies\":[\"os\",\"sqlite3\",\"models\"],\"exports\":[\"save_document\",\"load_documents\",\"save_index\",\"load_index\",\"save_query\",\"load_queries\"],\"path\":\"src/storage.py\",\"purpose\":\"Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes.\"}],\"notes\":[\"The design follows a modular layered architecture with clear separation of concerns.\",\"Persistence uses local file system for document content and SQLite for metadata and indexes.\",\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is allowed.\",\"The CLI module serves as the single user interface entrypoint.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"os\",\"datetime\",\"sqlite3\"],\"exports\":[\"ingest_documents\",\"Document\"],\"path\":\"src/document_ingestion.py\",\"purpose\":\"Handles reading, parsing, and storing local text documents including metadata and content.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"generate_content_vector\",\"store_index_entry\",\"Index\"],\"path\":\"src/indexing.py\",\"purpose\":\"Generates content vectors for documents and manages storing and retrieving index entries linked to documents.\"},{\"dependencies\":[\"sqlite3\",\"indexing\",\"document_ingestion\"],\"exports\":[\"process_query\",\"Query\"],\"path\":\"src/query_processing.py\",\"purpose\":\"Processes user queries, searches indexed documents, retrieves relevant content, and generates answers.\"},{\"dependencies\":[\"query_processing\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction to input questions and display answers.\"},{\"dependencies\":[],\"exports\":[\"Document\",\"Index\",\"Query\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data entity classes for Document, Index, and Query with their fields.\"},{\"dependencies\":[\"os\",\"sqlite3\",\"models\"],\"exports\":[\"save_document\",\"load_documents\",\"save_index\",\"load_index\",\"save_query\",\"load_queries\"],\"path\":\"src/storage.py\",\"purpose\":\"Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes.\"}],\"notes\":[\"The design follows a modular layered architecture with clear separation of concerns.\",\"Persistence uses local file system for document content and SQLite for metadata and indexes.\",\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is allowed.\",\"The CLI module serves as the single user interface entrypoint.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"os\",\"datetime\",\"sqlite3\"],\"exports\":[\"ingest_documents\",\"Document\"],\"path\":\"src/document_ingestion.py\",\"purpose\":\"Handles reading, parsing, and storing local text documents including metadata and content.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"generate_content_vector\",\"store_index_entry\",\"Index\"],\"path\":\"src/indexing.py\",\"purpose\":\"Generates content vectors for documents and manages storing and retrieving index entries linked to documents.\"},{\"dependencies\":[\"sqlite3\",\"indexing\",\"document_ingestion\"],\"exports\":[\"process_query\",\"Query\"],\"path\":\"src/query_processing.py\",\"purpose\":\"Processes user queries, searches indexed documents, retrieves relevant content, and generates answers.\"},{\"dependencies\":[\"query_processing\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction to input questions and display answers.\"},{\"dependencies\":[],\"exports\":[\"Document\",\"Index\",\"Query\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data entity classes for Document, Index, and Query with their fields.\"},{\"dependencies\":[\"os\",\"sqlite3\",\"models\"],\"exports\":[\"save_document\",\"load_documents\",\"save_index\",\"load_index\",\"save_query\",\"load_queries\"],\"path\":\"src/storage.py\",\"purpose\":\"Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes.\"}],\"notes\":[\"The design follows a modular layered architecture with clear separation of concerns.\",\"Persistence uses local file system for document content and SQLite for metadata and indexes.\",\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is allowed.\",\"The CLI module serves as the single user interface entrypoint.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

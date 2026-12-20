@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Manage SQLite3 database connection, schema initialization, and persistence operations for puzzles and solutions",
+      "exports": [
+        "init_database",
+        "save_puzzle",
+        "save_solution",
+        "load_puzzle",
+        "load_solution"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate Sudoku puzzle constraints: digits 1-9, unique per row, column, and 3x3 box",
+      "exports": [
+        "validate_puzzle_input",
+        "validate_solution_completeness",
+        "is_valid_placement"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implement backtracking constraint satisfaction algorithm to solve Sudoku puzzles",
+      "exports": [
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/validator.py"
+      ]
+    },
+    {
+      "path": "src/display.py",
+      "purpose": "Format and display Sudoku grids in terminal with visual separators for 3x3 boxes",
+      "exports": [
+        "display_grid",
+        "format_grid_string"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/input_handler.py",
+      "purpose": "Accept and parse user input for 9x9 Sudoku grids from terminal, converting to internal representation",
+      "exports": [
+        "read_puzzle_from_terminal",
+        "parse_grid_string"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint orchestrating puzzle input, solving, persistence, and display workflows",
+      "exports": [],
+      "dependencies": [
+        "src/database.py",
+        "src/validator.py",
+        "src/solver.py",
+        "src/display.py",
+        "src/input_handler.py",
+        "time"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-module procedural style with clear separation of concerns",
+    "All modules use Python 3.11 standard library only",
+    "SQLite3 database file stored locally in application directory",
+    "Grid representation: 9x9 list of lists with integers 0-9 (0 = empty)",
+    "Backtracking solver modifies grid in-place and returns boolean success",
+    "Computation time tracked in milliseconds for performance metrics",
+    "CLI provides menu for solve new puzzle, load existing puzzle, and exit",
+    "Database schema auto-initialized on first run"
+  ],
+  "usage": {
+    "input_tokens": 1321,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 765,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

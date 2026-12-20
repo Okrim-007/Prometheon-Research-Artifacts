@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_solver.py",
+      "purpose": "Core Sudoku solving logic including grid representation, constraint validation, backtracking algorithm, and constraint propagation",
+      "exports": [
+        "SudokuGrid",
+        "SudokuSolver",
+        "validate_grid",
+        "solve_puzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/io_handler.py",
+      "purpose": "File-based input/output operations for loading puzzles from text files and writing solutions to stdout or files",
+      "exports": [
+        "load_puzzle_from_file",
+        "load_puzzle_from_string",
+        "write_solution_to_stdout",
+        "write_solution_to_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface entry point that parses arguments, coordinates puzzle loading, solving, and output operations",
+      "exports": [
+        "main",
+        "parse_arguments"
+      ],
+      "dependencies": [
+        "src/sudoku_solver.py",
+        "src/io_handler.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "Single-module CLI architecture split into three focused modules for separation of concerns",
+    "sudoku_solver.py contains all constraint satisfaction and backtracking logic",
+    "io_handler.py manages file-based persistence and command-line output",
+    "cli.py serves as the orchestration layer and user-facing entry point",
+    "All modules use Python 3.11 standard library only",
+    "No external dependencies required",
+    "Designed for single-user local execution on Windows"
+  ],
+  "usage": {
+    "input_tokens": 1343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 494,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

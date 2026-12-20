@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A simple note-taking application that allows users to create, view, and persist notes across application runs using local file-based storage.",
+  "architecture": {
+    "style": "single_file_application",
+    "runtime": "python_3.11",
+    "ui_surface": "terminal_cli",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "Note",
+      "fields": [
+        "id",
+        "title",
+        "content",
+        "created_at",
+        "updated_at"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "create_note",
+      "steps": [
+        "prompt_user_for_title",
+        "prompt_user_for_content",
+        "save_note_to_database",
+        "confirm_creation"
+      ]
+    },
+    {
+      "name": "list_notes",
+      "steps": [
+        "query_all_notes_from_database",
+        "display_notes_list"
+      ]
+    },
+    {
+      "name": "view_note",
+      "steps": [
+        "prompt_user_for_note_id",
+        "query_note_by_id",
+        "display_note_details"
+      ]
+    },
+    {
+      "name": "initialize_application",
+      "steps": [
+        "create_database_if_not_exists",
+        "create_notes_table_if_not_exists"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Python 3.11 standard library only",
+    "Must use sqlite3 for persistence",
+    "Must work on Windows single-user environment",
+    "Must preserve notes between application runs",
+    "Must be a single executable Python file",
+    "No external dependencies beyond standard library",
+    "Deterministic behavior required",
+    "Governed by WI-METHOD-0041"
+  ],
+  "usage": {
+    "input_tokens": 1312,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 473,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

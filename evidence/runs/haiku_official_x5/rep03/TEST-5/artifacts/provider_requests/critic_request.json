@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver – Builder Summary\n\n## Core Objective\nProvide fast, reliable Sudoku puzzle solving with visual feedback. Accept user input or puzzle images, solve using constraint propagation + backtracking, display solution with step-by-step explanation option.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver logic, fast execution)\n- **Frontend**: React or Vue (grid UI, real-time updates)\n- **Persistence**: SQLite (puzzle history, user sessions)\n- **Optional**: OCR library (image→puzzle conversion)\n\n## Primary Data Model\n```\nPuzzle {\n  id, created_at, difficulty\n  grid: 9x9 int array (0=empty)\n  solution: 9x9 int array\n  solver_steps: [step objects]\n}\n\nStep {\n  cell_position, value, technique, reasoning\n}\n```\n\n## Required User Flows\n1. **Input**: Manual grid entry OR paste string OR upload image\n2. **Solve**: Trigger solver, display solution instantly\n3. **Explain**: Show step-by-step logic (optional)\n4. **History**: View/reload past puzzles\n5. **Validate**: Check puzzle legality before solving\n\n## Minimal Implementation Sequence\n1. Core solver engine (constraint propagation + backtracking)\n2. 9x9 grid UI component with input validation\n3. Puzzle input parser (string/manual/grid formats)\n4. Solution display with highlighting\n5. SQLite persistence layer\n6. Step-by-step explanation generator\n7. OCR integration (if image support required)\n\n## Validation Criteria\n- Solves valid puzzles in <100ms\n- Rejects invalid puzzles (duplicates, unsolvable)\n- Grid UI prevents invalid entries (1-9 only, no duplicates per row/col/box)\n- Solution correctness verified against input\n- Handles edge cases: empty grids, multiple solutions detection\n- Puzzle history persists across sessions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

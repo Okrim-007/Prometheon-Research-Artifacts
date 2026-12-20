@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight, local-document-based QA application that ingests user-provided text files and answers natural language questions by extracting relevant information from these documents.\n\nLikely Minimal Stack:\n- Backend: Python with FastAPI for API serving\n- NLP: Hugging Face Transformers (e.g., a lightweight QA model like DistilBERT or a retriever-reader pipeline)\n- Document processing: Text extraction/parsing libraries (e.g., PyPDF2, python-docx) if needed\n- Persistence: Local file storage for documents; lightweight vector database or in-memory FAISS index for embeddings\n- Frontend: Minimal React or plain HTML/JS for question input and answer display\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, embeddings}\n- Query: {id, question_text, timestamp}\n- Answer: {query_id, answer_text, source_document_id, confidence_score}\n\nRequired User Flows:\n1. Document Upload: User uploads one or multiple text documents.\n2. Document Processing: System extracts text and generates embeddings for retrieval.\n3. Question Input: User submits a natural language question.\n4. Answer Retrieval: System retrieves relevant document segments and generates an answer.\n5. Answer Display: User views the answer with optional source reference.\n6. Optional: Document management (list, remove).\n\nMinimal Implementation Sequence:\n1. Setup backend API with document upload endpoint and text extraction.\n2. Integrate embedding generation and build a simple vector index.\n3. Implement question input endpoint that retrieves relevant text chunks.\n4. Integrate a lightweight QA model to generate answers from retrieved text.\n5. Build a minimal frontend for document upload, question input, and answer display.\n6. Add basic error handling and logging.\n\nLikely Validation Criteria:\n- Successful ingestion and parsing of various text document formats.\n- Accurate retrieval of relevant document passages for given questions.\n- Correct, concise, and contextually appropriate answers generated.\n- Responsive UI with clear upload, query, and answer flows.\n- Stability under multiple document uploads and queries.\n- Minimal latency acceptable for local processing.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

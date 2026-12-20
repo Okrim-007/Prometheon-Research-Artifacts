@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.",
+  "architecture": {
+    "style": "modular layered architecture",
+    "runtime": "Python 3.11",
+    "ui_surface": "command-line interface (CLI)",
+    "persistence": "local file system storage for documents and SQLite for indexing"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "title",
+        "content",
+        "filepath",
+        "ingested_timestamp"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "id",
+        "document_id",
+        "indexed_content",
+        "index_timestamp"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "response_text",
+        "query_timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Document Ingestion Flow",
+      "steps": [
+        "User provides local text documents",
+        "System reads and parses documents",
+        "Documents are stored in local file system and metadata saved",
+        "Documents are indexed and stored in SQLite"
+      ]
+    },
+    {
+      "name": "Question Answering Flow",
+      "steps": [
+        "User inputs a question via CLI",
+        "System queries the index for relevant document content",
+        "System generates an answer based on indexed content",
+        "Answer is returned and displayed to the user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1140,
+    "completion_tokens": 434,
+    "total_tokens": 1574,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

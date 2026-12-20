@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_scanner.py",
+      "purpose": "Scan a specified folder for text files and read their content into TextFile entities.",
+      "exports": [
+        "scan_folder_for_text_files"
+      ],
+      "dependencies": [
+        "os",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embeddings for text segments and queries using a local embedding model.",
+      "exports": [
+        "generate_text_segment_embeddings",
+        "generate_query_embedding"
+      ],
+      "dependencies": [
+        "typing"
+      ]
+    },
+    {
+      "path": "src/sqlite_index.py",
+      "purpose": "Manage SQLite database for storing and retrieving embeddings and metadata.",
+      "exports": [
+        "store_embedding",
+        "search_nearest_embeddings",
+        "initialize_database"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Coordinate the indexing flow: scanning files, generating embeddings, and storing them in the SQLite index.",
+      "exports": [
+        "run_indexing_flow"
+      ],
+      "dependencies": [
+        "file_scanner",
+        "embedding_generator",
+        "sqlite_index"
+      ]
+    },
+    {
+      "path": "src/query_handler.py",
+      "purpose": "Handle user queries by generating query embeddings, searching the index, retrieving relevant text, and generating answers.",
+      "exports": [
+        "run_query_answering_flow"
+      ],
+      "dependencies": [
+        "embedding_generator",
+        "sqlite_index"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command line interface for user interaction to trigger indexing and query answering flows.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "indexer",
+        "query_handler",
+        "argparse",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for text files and SQLite for embedding index storage.",
+    "All modules use deterministic logic to comply with governance constraints.",
+    "The CLI module is the single entrypoint for user interaction."
+  ],
+  "usage": {
+    "prompt_tokens": 1012,
+    "completion_tokens": 472,
+    "total_tokens": 1484,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

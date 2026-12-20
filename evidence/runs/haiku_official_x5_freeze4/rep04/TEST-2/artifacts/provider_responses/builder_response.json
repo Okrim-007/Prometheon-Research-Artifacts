@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary – Task Manager (66ea8526fc95)\n\n## Core Objective\nMinimal task persistence and retrieval system. Users create, store, and view tasks with optional completion state tracking.\n\n## Minimal Stack\n- **Backend**: Single-file Node.js (Express) or Python (Flask/FastAPI)\n- **Persistence**: SQLite (file-based, zero setup) or JSON file\n- **Frontend**: HTML/CSS/vanilla JS or lightweight template (EJS/Jinja2)\n- **Deployment**: Local or single container\n\n## Primary Data Model\n```\nTask {\n  id: UUID/auto-increment\n  title: string (required, max 255 chars)\n  description: string (optional)\n  completed: boolean (default: false)\n  created_at: timestamp\n}\n```\n\n## Required User Flows\n1. **Add Task**: Form input → validation → persist → confirmation\n2. **List Tasks**: Fetch all → render with completion toggle → display count\n3. **Mark Complete**: Click toggle → update state → refresh view\n4. **Delete Task** (optional): Remove from store → refresh\n\n## Minimal Implementation Sequence\n1. Define schema + persistence layer (SQLite init or JSON file handler)\n2. Build API endpoints: POST /tasks, GET /tasks, PATCH /tasks/:id\n3. Create single-page HTML form + task list display\n4. Wire form submission to API\n5. Implement list refresh and completion toggle\n6. Add input validation (non-empty title, length limits)\n7. Test add/list/complete flows end-to-end\n\n## Validation Criteria\n- ✓ Task persists across app restart\n- ✓ Add task with title only (minimum required)\n- ✓ List displays all tasks in creation order\n- ✓ Toggle completion state without page reload\n- ✓ No duplicate IDs\n- ✓ Form rejects empty/whitespace-only titles\n- ✓ UI responsive on mobile viewport\n\n**Estimated scope**: 200–400 LOC, 2–4 hour build.",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 483,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "rep": 4,
+  "test_id": "TEST-8",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "paper_status": "PASS",
+  "fail_reason": null,
+  "file_count": 16,
+  "request_id": "b95f40fb6285",
+  "pipeline": {
+    "pipeline_exit": 0,
+    "execution_proof_valid": true,
+    "execution_proof_exit_code": 0,
+    "execution_proof_timeout": false,
+    "execution_proof_liveness_kind": null,
+    "execution_proof_deferred": false,
+    "execution_proof_environment": null,
+    "execution_retry_count": 0,
+    "max_execution_retries": 2,
+    "module_design_retry_count": 0,
+    "max_module_design_retries": 2,
+    "critique_severity": "ok",
+    "recovery_exhausted": false,
+    "dispatch_cycles": 5
+  },
+  "usage": {
+    "usd": 0.046258,
+    "per_model": {
+      "claude-haiku-4-5": {
+        "input_tokens": 6448,
+        "output_tokens": 7570,
+        "calls": 5,
+        "usd": 0.044298000000000004
+      },
+      "gpt-4.1-mini": {
+        "input_tokens": 3917,
+        "output_tokens": 246,
+        "calls": 2,
+        "usd": 0.0019604
+      }
+    }
+  },
+  "seconds": 72.6,
+  "paper_evidence": {
+    "test_id": "TEST-8",
+    "status": "PASS",
+    "request_id": "b95f40fb6285",
+    "artifact_dir": "PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285",
+    "generated_app_path": "PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285",
+    "validation": {
+      "artifacts_path_exists": true,
+      "app_path_exists": true,
+      "artifacts_path": "PRIVATE_REPO_ROOT\\_artifacts\\prometheon\\b95f40fb6285",
+      "file_count": 16,
+      "files_min_required": 2
+    },
+    "execution": {
+      "prometheon_stdout": "Autonomous planning completed.\nrequest_id: b95f40fb6285\nartifact_dir: PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285\n",
+      "prometheon_stderr": "",
+      "prometheon_exit_code": 0,
+      "app": {
+        "executed": true,
+        "exit_code": 0,
+        "stdout": "Starting puzzle solver...\nInitial state: PuzzleState(left=frozenset({'goat', 'cabbage', 'wolf'}), right=frozenset(), boat=left)\nGoal state: PuzzleState(left=frozenset(), right=frozenset({'goat', 'cabbage', 'wolf'}), boat=right)\n\nSolution found with 3 moves!\nSolution valid: True\n\n============================================================\nWOLF, GOAT, AND CABBAGE PUZZLE SOLVER\n============================================================\n\nINITIAL STATE:\n  Left: ['cabbage', 'goat', 'wolf'] | Right: [] | Boat: left\n\nSOLUTION MOVES:\n  1. Move: goat,cabbage\n  2. Move: goat\n  3. Move: goat,wolf\n\nFINAL STATE:\n  Left: [] | Right: ['cabbage', 'goat', 'wolf'] | Boat: right\n\nSTATISTICS:\n  Total moves: 3\n  States visited: 0\n  Solution hash: aea451b9c69b85144755ae85f3cdce5e\n\n============================================================",
+        "stderr": "",
+        "timeout": false
+      }
+    }
+  },
+  "calls": [
+    {
+      "call": "deliberation_builder",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 168,
+      "output_tokens": 471
+    },
+    {
+      "call": "deliberation_critic",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 559,
+      "output_tokens": 191
+    },
+    {
+      "call": "llm_action_result_0000",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1290,
+      "output_tokens": 445
+    },
+    {
+      "call": "llm_action_result_0001",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1348,
+      "output_tokens": 929
+    },
+    {
+      "call": "llm_action_result_0002",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1779,
+      "output_tokens": 808
+    },
+    {
+      "call": "llm_action_result_0003",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 3358,
+      "output_tokens": 55
+    },
+    {
+      "call": "llm_action_result_0004",
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1863,
+      "output_tokens": 4917
+    }
+  ]
+}

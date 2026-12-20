@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local document question-answering application that indexes text documents and provides natural language query capabilities against the indexed content. The system will support document ingestion, text extraction, semantic search, and answer generation based on retrieved document passages.",
+  "architecture": {
+    "style": "modular_cli_with_persistence",
+    "runtime": "python_3.11",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filepath",
+        "filename",
+        "content",
+        "indexed_at",
+        "file_hash"
+      ]
+    },
+    {
+      "name": "DocumentChunk",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_index",
+        "text",
+        "embedding_vector"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "timestamp",
+        "result_summary"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_documents",
+      "steps": [
+        "Accept directory path or file path as input",
+        "Read and extract text content from documents",
+        "Compute file hash to detect duplicates",
+        "Split content into manageable chunks",
+        "Store document metadata and chunks in database",
+        "Confirm indexing completion"
+      ]
+    },
+    {
+      "name": "query_documents",
+      "steps": [
+        "Accept natural language question from user",
+        "Search indexed document chunks for relevant passages",
+        "Rank results by relevance score",
+        "Retrieve top matching chunks",
+        "Format and present answer with source references",
+        "Log query for history"
+      ]
+    },
+    {
+      "name": "list_documents",
+      "steps": [
+        "Query database for all indexed documents",
+        "Display document list with metadata",
+        "Show indexing status and timestamps"
+      ]
+    },
+    {
+      "name": "remove_document",
+      "steps": [
+        "Accept document identifier",
+        "Remove document and associated chunks from database",
+        "Confirm removal"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must run locally on Windows without external services",
+    "Must use Python 3.11 standard library where possible",
+    "Must use sqlite3 for all persistence",
+    "Must support common text formats (txt, md, pdf if library available)",
+    "Must provide deterministic and reproducible behavior",
+    "Must handle single-user local execution model",
+    "Must not require internet connectivity for core functionality",
+    "Must preserve methodology v1 governance (WI-METHOD-0041)",
+    "Must generate minimal but functional code",
+    "Must not modify Track A or legacy WI structures"
+  ],
+  "usage": {
+    "input_tokens": 1324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 716,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

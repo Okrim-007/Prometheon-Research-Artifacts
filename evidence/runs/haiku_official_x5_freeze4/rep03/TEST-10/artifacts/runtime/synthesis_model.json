@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.",
+  "architecture": {
+    "style": "modular_pipeline",
+    "runtime": "Python 3.11 standard library with local embedding inference",
+    "ui_surface": "command_line_interface with interactive query loop",
+    "persistence": "sqlite3 database for indexed documents and embeddings"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filename",
+        "filepath",
+        "content",
+        "indexed_at"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_text",
+        "embedding_vector",
+        "chunk_index"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "id",
+        "folder_path",
+        "document_count",
+        "created_at",
+        "last_updated"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "query_embedding",
+        "results",
+        "timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_folder",
+      "steps": [
+        "scan target folder for text files",
+        "read each file content",
+        "chunk content into semantic units",
+        "generate embeddings for each chunk using local model",
+        "store documents and embeddings in sqlite database",
+        "create index metadata record"
+      ]
+    },
+    {
+      "name": "answer_question",
+      "steps": [
+        "accept user query input",
+        "generate embedding for query using same local model",
+        "compute similarity scores against indexed embeddings",
+        "retrieve top-k most relevant chunks",
+        "synthesize answer from relevant chunks",
+        "return answer with source references"
+      ]
+    },
+    {
+      "name": "interactive_session",
+      "steps": [
+        "initialize index from database or create new",
+        "enter query loop",
+        "prompt user for question",
+        "execute answer_question flow",
+        "display results",
+        "repeat until exit command"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No external API calls; all embeddings generated locally",
+    "Single-user local execution on Windows",
+    "Deterministic artifact generation required",
+    "sqlite3 persistence layer mandatory",
+    "Python 3.11 standard library preferred",
+    "Minimal functional implementation without external ML frameworks",
+    "Text file format support required (.txt, .md, .log minimum)"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 694,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

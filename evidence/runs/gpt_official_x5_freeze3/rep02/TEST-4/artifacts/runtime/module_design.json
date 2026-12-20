@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/ui.py",
+      "purpose": "Handles the web user interface, including rendering the HTML form and displaying submitted text.",
+      "exports": [
+        "render_form",
+        "render_display"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/server.py",
+      "purpose": "Implements the HTTP server that processes user input, interacts with the UI module, and manages request handling.",
+      "exports": [
+        "run_server"
+      ],
+      "dependencies": [
+        "src.ui"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src.server.run_server"
+  ],
+  "notes": [
+    "The design separates UI rendering and server logic to maintain clear boundaries.",
+    "Persistence is stateless and in-memory only, so no database module is included.",
+    "The server module depends on the UI module to generate HTML responses."
+  ],
+  "usage": {
+    "prompt_tokens": 1010,
+    "completion_tokens": 207,
+    "total_tokens": 1217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

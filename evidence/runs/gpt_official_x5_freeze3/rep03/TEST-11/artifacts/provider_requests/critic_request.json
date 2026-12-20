@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "Core Objective:\nDevelop a secure, user-friendly application to encrypt and decrypt files using AES-256 symmetric encryption, ensuring confidentiality and integrity of file contents.\n\nLikely Minimal Stack:\n- Language: Python or Go for cross-platform CLI or lightweight GUI\n- Crypto Library: PyCryptodome (Python) or Go’s crypto/aes package\n- Persistence: File system for input/output files; no database needed\n- UI Surface: Command-line interface (CLI) with clear flags/options; optional minimal GUI (e.g., Tkinter or Electron) for enhanced usability\n\nPrimary Data Model:\n- Input File: arbitrary binary file to encrypt/decrypt\n- Output File: encrypted or decrypted binary file\n- Encryption Key: 256-bit symmetric key derived from user password via PBKDF2 or Argon2\n- Initialization Vector (IV): securely generated per encryption session, stored with ciphertext\n- Metadata: minimal header in encrypted file containing IV and possibly version info\n\nRequired User Flows:\n1. Encrypt File:\n   - User provides input file path and password\n   - System derives key, generates IV, encrypts file, writes output file\n2. Decrypt File:\n   - User provides encrypted file path and password\n   - System extracts IV, derives key, decrypts file, writes output file\n3. Error Handling:\n   - Invalid password or corrupted file detection with clear messages\n4. Optional:\n   - Password strength validation\n   - Overwrite confirmation for output files\n\nMinimal Implementation Sequence:\n1. Setup project and select crypto library\n2. Implement key derivation from password with salt and iteration count\n3. Implement AES-256 encryption with secure IV generation and file output format\n4. Implement AES-256 decryption with input parsing and integrity checks\n5. Build CLI interface with commands/options for encrypt/decrypt\n6. Add error handling and user feedback\n7. Test with various file types and sizes\n8. Optional: add minimal GUI wrapper\n\nLikely Validation Criteria:\n- Correctness: decrypted file matches original byte-for-byte\n- Security: key derivation uses strong parameters; IV is unique per encryption\n- Usability: CLI commands are intuitive and provide helpful feedback\n- Robustness: handles incorrect passwords, corrupted files gracefully\n- Performance: encrypt/decrypt large files efficiently without excessive memory use",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

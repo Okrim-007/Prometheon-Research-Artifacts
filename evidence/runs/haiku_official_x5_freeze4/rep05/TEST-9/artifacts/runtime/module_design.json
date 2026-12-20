@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and connection pooling for sqlite3 persistence layer",
+      "exports": [
+        "init_database",
+        "get_connection",
+        "close_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/document_store.py",
+      "purpose": "Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication",
+      "exports": [
+        "ingest_document",
+        "list_documents",
+        "delete_document",
+        "get_document_by_id"
+      ],
+      "dependencies": [
+        "src/database",
+        "hashlib",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/chunking.py",
+      "purpose": "Deterministic document chunking with fixed segment size and hash computation",
+      "exports": [
+        "chunk_text",
+        "compute_chunk_hash"
+      ],
+      "dependencies": [
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/similarity.py",
+      "purpose": "Text similarity matching using standard library only, token-based relevance scoring",
+      "exports": [
+        "tokenize",
+        "compute_similarity_score",
+        "rank_chunks_by_relevance"
+      ],
+      "dependencies": [
+        "re",
+        "collections"
+      ]
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Query processing, chunk retrieval, context construction, and answer generation",
+      "exports": [
+        "process_query",
+        "retrieve_top_k_chunks",
+        "construct_context",
+        "generate_answer"
+      ],
+      "dependencies": [
+        "src/database",
+        "src/similarity",
+        "src/chunking"
+      ]
+    },
+    {
+      "path": "src/query_history.py",
+      "purpose": "Query and result persistence, history retrieval, and source document tracking",
+      "exports": [
+        "store_query_result",
+        "get_query_history",
+        "get_query_by_id"
+      ],
+      "dependencies": [
+        "src/database"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction, menu navigation, and I/O handling",
+      "exports": [
+        "run_cli",
+        "display_menu",
+        "get_user_input"
+      ],
+      "dependencies": [
+        "src/document_store",
+        "src/query_engine",
+        "src/query_history",
+        "src/database"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and lifecycle management",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/cli",
+        "src/database"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)",
+    "All text similarity matching uses standard library only (re, collections) without external ML dependencies",
+    "Deterministic chunking with fixed segment size ensures reproducible document indexing",
+    "Hash-based deduplication prevents duplicate document ingestion",
+    "Query results include source document references via QueryResult entity linking",
+    "Single-user local execution on Windows with sqlite3 as sole persistence mechanism",
+    "No external API dependencies; all processing is local and deterministic"
+  ],
+  "usage": {
+    "input_tokens": 1911,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 999,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

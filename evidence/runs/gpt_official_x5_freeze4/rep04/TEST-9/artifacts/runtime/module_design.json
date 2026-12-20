@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_manager.py",
+      "purpose": "Manage loading, parsing, and persistence of local text documents including metadata extraction and storage.",
+      "exports": [
+        "DocumentManager"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Generate content vectors or indexes from documents and store them in the SQLite database for efficient retrieval.",
+      "exports": [
+        "Indexer"
+      ],
+      "dependencies": [
+        "src/document_manager.py"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Process user queries by vectorizing input, searching indexed documents, ranking results, and generating answers.",
+      "exports": [
+        "QueryProcessor"
+      ],
+      "dependencies": [
+        "src/indexer.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Provide SQLite database access layer for storing and retrieving documents, indexes, and query logs.",
+      "exports": [
+        "PersistenceLayer"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Command-line interface for accepting user questions and displaying answers.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "src/query_processor.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for documents and SQLite for indexing and caching.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+    "No legacy components are modified; all new functionality is encapsulated in new modules."
+  ],
+  "usage": {
+    "prompt_tokens": 1108,
+    "completion_tokens": 376,
+    "total_tokens": 1484,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

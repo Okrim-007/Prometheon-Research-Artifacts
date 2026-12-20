@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate against compliance rules, generate audit-trail reports with error tracking and processing timestamps for regulatory submission.\n\n## Minimal Stack\n- **Backend**: Python (pandas for CSV parsing, dataclass for models)\n- **Persistence**: SQLite (audit log + transaction cache)\n- **UI**: CLI with optional web dashboard (Flask + Jinja2)\n- **Output**: PDF/CSV reports via reportlab or simple CSV export\n\n## Primary Data Model\n```\nTransaction: id, date, amount, account, type, status\nAuditLog: transaction_id, action, timestamp, validator, result, error_msg\nValidationRule: rule_id, field, condition, severity (error/warning)\nProcessingSession: session_id, file_name, start_time, end_time, record_count, error_count\n```\n\n## Required User Flows\n1. **Upload & Parse**: CSV ingestion → row-by-row validation → DB persistence\n2. **Validate**: Apply compliance rules (amount limits, date ranges, account format, duplicate detection)\n3. **Report Generation**: Audit trail (all actions timestamped), error summary, pass/fail counts\n4. **Export**: PDF or CSV with full lineage (which rule failed, when, why)\n\n## Minimal Implementation Sequence\n1. Define transaction + audit schema; create SQLite DB\n2. Build CSV parser with row-level error capture\n3. Implement 3-5 core validation rules (amount bounds, date validity, account format)\n4. Create audit logger (timestamp every validation step)\n5. Build report generator (summary + detailed error table)\n6. CLI interface for file upload → report output\n7. Optional: Flask dashboard for batch processing history\n\n## Validation Criteria\n- **Structural**: CSV format, required columns present\n- **Data Type**: numeric amounts, valid dates (ISO 8601), account IDs alphanumeric\n- **Business Rules**: transaction amount within limits, date not future, no duplicate records\n- **Audit**: every validation decision logged with timestamp, user/system identifier, pass/fail reason\n- **Report Completeness**: 100% record traceability, error rate calculation, processing duration\n\n**Deployment Target**: Standalone CLI tool; optional containerization for batch scheduling.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

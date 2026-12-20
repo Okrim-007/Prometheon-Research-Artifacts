@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Note entity with fields and data validation logic.",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handle persistence of Note entities using SQLite database with CRUD operations.",
+      "exports": [
+        "save_note",
+        "get_all_notes",
+        "initialize_database"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implement business logic for creating and retrieving notes, including validation and timestamping.",
+      "exports": [
+        "create_note",
+        "retrieve_notes"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide a command-line interface for user interaction to create and view notes.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business_logic.py",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and persistence.",
+    "Persistence uses SQLite for local file-based storage to ensure data is saved across runs.",
+    "The CLI module is the single entry point for user interaction.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 950,
+    "completion_tokens": 343,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

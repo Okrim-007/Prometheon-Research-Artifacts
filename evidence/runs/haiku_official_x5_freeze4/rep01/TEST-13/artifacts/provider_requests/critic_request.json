@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate against compliance rules, generate audit-trail reports with error tracking and processing metadata for regulatory review.\n\n## Minimal Stack\n- **Runtime**: Python 3.11+\n- **CSV Processing**: pandas (bulk load, transform)\n- **Validation Engine**: pydantic (schema enforcement, error collection)\n- **Reporting**: jinja2 templates + HTML/PDF output\n- **Persistence**: SQLite (audit log, validation results)\n- **CLI**: argparse or click (file input, report output path)\n\n## Primary Data Model\n```\nTransaction (id, date, amount, account, type, description)\nValidationResult (transaction_id, rule_id, status, error_msg, timestamp)\nAuditLog (file_hash, record_count, valid_count, error_count, processed_at)\n```\n\n## Required User Flows\n1. **Upload & Parse**: Select CSV → validate structure → load records\n2. **Validate**: Run compliance rules per record → collect errors → flag anomalies\n3. **Generate Report**: Compile audit trail, error summary, processing stats → export HTML/PDF\n4. **Review**: View validation errors by type, drill into failed records\n\n## Minimal Implementation Sequence\n1. CSV schema parser + pydantic models (transaction validation)\n2. Compliance rule engine (amount thresholds, date ranges, account patterns)\n3. SQLite audit/result storage with transaction logging\n4. Report generator (summary stats, error tables, audit trail)\n5. CLI wrapper (file input, output path, format selection)\n6. HTML template for report rendering\n\n## Validation Criteria\n- All records processed with timestamp capture\n- Validation errors logged with rule ID and record reference\n- Audit trail immutable (insert-only SQLite)\n- Report includes file hash, record counts, error breakdown\n- Processing time < 5s for 10k records\n- Zero data loss on partial failures (rollback capability)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

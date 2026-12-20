@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nPersistent task management system enabling users to create and view tasks through a simple interface.\n\n## Minimal Stack\n- **Backend**: Node.js with Express (lightweight REST API)\n- **Storage**: SQLite (zero-config, file-based persistence)\n- **Frontend**: Vanilla HTML/CSS/JavaScript (no framework overhead)\n- **Alternative**: Single-file Python Flask + SQLite for even simpler deployment\n\n## Primary Data Model\n**Task Entity:**\n- id (integer, primary key, auto-increment)\n- description (text, required, max 500 chars)\n- created_at (timestamp, auto-generated)\n- status (enum: pending/complete, default: pending)\n\nSingle table schema sufficient for MVP.\n\n## Required User Flows\n1. **Add Task**: Input field + submit button → validate non-empty → persist → refresh list\n2. **List Tasks**: Page load → fetch all tasks → render chronologically (newest first)\n3. **Error Handling**: Display validation failures, connection errors\n\n## Minimal Implementation Sequence\n1. Initialize SQLite database with tasks table schema\n2. Build REST API: POST /tasks (create), GET /tasks (retrieve all)\n3. Create single HTML page with task input form and display container\n4. Implement JavaScript fetch calls for API interaction\n5. Add basic CSS for readable layout\n6. Implement input validation (client + server side)\n7. Add timestamp display formatting\n\n## Validation Criteria\n- Successfully persist tasks across application restarts\n- Display all stored tasks on page load\n- Reject empty task submissions with user feedback\n- Handle minimum 100 tasks without performance degradation\n- API returns proper HTTP status codes (200, 201, 400)\n- Tasks display with human-readable timestamps\n- Application runs on single command without external dependencies\n\n**Deployment**: Single directory with database file, server script, and static assets. Port 3000 default.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "fc997e04080a",
+  "statement": "Create a program that prints the first 10 prime numbers.",
+  "builder_summary": "# Builder Summary: Prime Number Generator\n\n## Core Objective\nCommand-line utility that computes and outputs the first 10 prime numbers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29) to stdout.\n\n## Minimal Stack\n- **Runtime**: Python 3.8+ (ubiquitous, batteries-included) or Node.js 16+\n- **Dependencies**: None (stdlib only)\n- **Deployment**: Single executable script\n\n## Primary Data Model\n- **State**: Integer counter (candidate number), integer accumulator (primes found)\n- **Algorithm**: Trial division with optimization (check divisibility up to √n)\n- **Storage**: In-memory list/array collecting discovered primes\n- **Output**: Newline-delimited integers or comma-separated sequence\n\n## Required User Flows\n**Single flow**: Execute script → receive printed output\n- No input parameters required (hardcoded count: 10)\n- No interactive prompts\n- Exit code 0 on success\n\n## Minimal Implementation Sequence\n\n**M1 - Core Algorithm** (30 min)\n- Implement isPrime(n) helper using trial division\n- Main loop: iterate candidates starting at 2, test primality, collect until count=10\n\n**M2 - Output Formatting** (10 min)\n- Print collected primes to stdout (one per line or space-separated)\n\n**M3 - Validation** (10 min)\n- Verify output matches expected sequence\n- Edge case: ensure algorithm starts correctly at 2\n\n## Validation Criteria\n- **Correctness**: Output exactly matches [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n- **Performance**: Completes in <100ms (trivial for n=10)\n- **Usability**: Zero-config execution (`python primes.py` or `node primes.js`)\n- **Code quality**: <30 lines, self-documenting variable names\n\n**Total effort**: ~1 hour including testing",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, connection management, and schema definition for expenses and categories",
+      "exports": [
+        "init_database",
+        "get_connection",
+        "create_tables"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and validation for Expense, Category, and Summary entities with type checking and range validation",
+      "exports": [
+        "Expense",
+        "Category",
+        "Summary",
+        "validate_expense",
+        "validate_category"
+      ],
+      "dependencies": [
+        "datetime",
+        "decimal"
+      ]
+    },
+    {
+      "path": "src/repository.py",
+      "purpose": "Data access layer for CRUD operations on expenses and categories with query filtering and aggregation",
+      "exports": [
+        "ExpenseRepository",
+        "CategoryRepository"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "src.models",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/service.py",
+      "purpose": "Business logic layer implementing record expense, list expenses, and view summary workflows",
+      "exports": [
+        "ExpenseService",
+        "SummaryService"
+      ],
+      "dependencies": [
+        "src.repository",
+        "src.models",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/formatter.py",
+      "purpose": "Output formatting for tabular display of expenses and summaries with aligned columns",
+      "exports": [
+        "format_expense_table",
+        "format_summary_table",
+        "format_message"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface with user input handling, menu navigation, and integration of service layer",
+      "exports": [
+        "run_cli",
+        "main"
+      ],
+      "dependencies": [
+        "src.service",
+        "src.formatter",
+        "src.database",
+        "datetime",
+        "decimal"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization and version metadata",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py::main"
+  ],
+  "notes": [
+    "Single-user local application with SQLite3 database stored in user's local directory",
+    "All modules use Python 3.11 standard library only; no external dependencies",
+    "Database schema created on first run with automatic initialization",
+    "Windows-compatible file paths using pathlib.Path",
+    "Decimal type used for monetary amounts to avoid floating-point precision issues",
+    "ISO 8601 format for dates and timestamps throughout",
+    "Repository pattern isolates data access from business logic",
+    "Service layer implements the three main workflows: record, list, and summarize",
+    "CLI module provides interactive menu-driven interface with input validation"
+  ],
+  "usage": {
+    "input_tokens": 1427,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 833,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_deliberation",
+  "request_id": "518cf0e573f1",
+  "provider_config": {
+    "builder": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "critic": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    }
+  },
+  "builder": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "builder",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "# Prometheon Builder Summary – Document QA System\n\n## Core Objective\nBuild a local-first question-answering system that ingests text documents and retrieves contextually relevant answers without external API dependencies.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for document processing and query handling\n- **Embedding/Retrieval**: Local embedding model (sentence-transformers) + vector store (FAISS or Chroma)\n- **LLM**: Local inference engine (Ollama, llama.cpp, or similar) for answer generation\n- **Frontend**: Single-page app (React/Vue) or CLI interface\n- **Persistence**: SQLite for metadata; vector DB for embeddings\n\n## Primary Data Model\n- **Documents**: id, filename, content, upload_timestamp, chunk_id\n- **Embeddings**: chunk_id, vector, source_doc_id\n- **Queries**: id, question, retrieved_chunks, answer, timestamp\n\n## Required User Flows\n1. **Document Upload**: Accept .txt/.pdf files → chunk → embed → persist\n2. **Query Submission**: User question → embed → semantic search → LLM context assembly → answer generation\n3. **Result Display**: Show answer + source citations (document name, chunk reference)\n4. **Document Management**: List, delete, re-index documents\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (chunking, embedding, storage)\n2. Vector similarity search endpoint\n3. LLM integration for answer synthesis\n4. Basic web UI or CLI for interaction\n5. Citation/provenance tracking\n6. Error handling and edge cases\n\n## Validation Criteria\n- Answers grounded in uploaded documents (no hallucination outside corpus)\n- Sub-second query latency for <100MB document sets\n- Accurate source attribution\n- Graceful handling of out-of-domain questions\n- Reproducible results across identical queries",
+    "metadata": {
+      "role": "builder",
+      "model": "claude-haiku-4-5",
+      "usage": {
+        "input_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 432,
+        "service_tier": "standard",
+        "inference_geo": "not_available"
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "builder",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+          "timeout_sec": 120
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+      "timeout_sec": 120
+    }
+  },
+  "researcher": {
+    "status": "succeeded",
+    "summary": "2 knowledge sources retrieved",
+    "sources_count": 2
+  },
+  "critic": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "critic",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "The proposed direction is acceptable and aligns well with the problem statement, emphasizing a fully local, document-grounded QA system with a clear tech stack and data model. Top implementation risks include: (1) ensuring efficient chunking and embedding to maintain sub-second query latency, especially with PDF parsing complexities; (2) reliable local LLM integration that avoids hallucinations and supports provenance tracking; (3) seamless synchronization between vector DB and metadata in SQLite to prevent data inconsistency; (4) robust error handling for diverse document formats and out-of-domain queries. Missing constraints include explicit document size limits, expected query load, and hardware resource assumptions for local LLM inference. Also, no mention of security/privacy considerations for uploaded documents. Minimum corrections before execution: define document size and query throughput constraints, clarify hardware/environment assumptions for local LLM and embedding models, and explicitly specify PDF parsing approach and error recovery strategies. Adding these will reduce ambiguity and implementation risk.",
+    "metadata": {
+      "role": "critic",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 189,
+        "total_tokens": 722,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "critic",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+          "timeout_sec": 60
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  },
+  "decision": {
+    "status": "ready",
+    "next_action": "autonomy_plan"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle where a farmer must transport wolf, goat, and cabbage across a river without leaving incompatible pairs alone. Delegate reasoning to an external LLM system to find valid solution paths.\n\n## Minimal Stack\n- **Backend**: Python with FastAPI for API endpoints\n- **Reasoning**: OpenAI/Anthropic API for constraint-based puzzle solving\n- **Frontend**: Simple HTML/JS or React SPA\n- **State Management**: In-memory (no persistence needed for MVP)\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set[wolf, goat, cabbage, farmer],\n  right_bank: Set[],\n  move_history: List[Move]\n}\n\nMove: {\n  actor: farmer,\n  passengers: List[entity],\n  from: bank,\n  to: bank\n}\n\nConstraints: wolf+goat unsafe, goat+cabbage unsafe\n```\n\n## Required User Flows\n1. **Start puzzle**: Initialize state, display banks\n2. **Request solution**: Trigger LLM reasoning with state + constraints\n3. **View solution**: Display step-by-step move sequence\n4. **Validate solution**: Verify no constraint violations occur\n\n## Implementation Sequence\n1. Create state representation and validation logic (constraint checker)\n2. Build prompt template encoding puzzle rules, current state, goal state\n3. Implement LLM integration endpoint that returns move sequence\n4. Add solution parser/validator to verify LLM output correctness\n5. Create minimal UI showing initial state, solution button, animated step display\n6. Add error handling for invalid LLM responses\n\n## Validation Criteria\n- Solution moves all entities to right bank\n- No invalid states occur (wolf+goat or goat+cabbage alone)\n- Farmer present in every move\n- Maximum one passenger per trip\n- LLM successfully generates valid 7-move solution\n- UI clearly displays each state transition",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

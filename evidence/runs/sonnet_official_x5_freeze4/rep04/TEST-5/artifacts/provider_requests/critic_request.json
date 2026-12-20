@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver - Builder Summary\n\n## Core Objective\nBuild an application that accepts incomplete 9x9 Sudoku grids and computes valid solutions using constraint satisfaction and backtracking algorithms.\n\n## Minimal Stack\n- **Backend**: Python 3.x (constraint solving logic)\n- **Frontend**: HTML/CSS/JavaScript (grid input/display)\n- **Server**: Flask (lightweight API)\n- **Storage**: None required (stateless solving)\n\n## Primary Data Model\n- **Grid representation**: 9x9 integer array (0 for empty cells, 1-9 for filled)\n- **Cell state**: Position (row, col), value, locked/editable flag\n- **Constraint sets**: Row, column, and 3x3 box membership tracking\n\n## Required User Flows\n1. **Input puzzle**: Click cells to enter numbers 1-9, clear with delete/0\n2. **Solve puzzle**: Trigger solver, display solution with visual distinction between given and solved cells\n3. **Validate input**: Check puzzle has unique solution before solving\n4. **Reset**: Clear board to start new puzzle\n5. **Error handling**: Display message for invalid/unsolvable puzzles\n\n## Minimal Implementation Sequence\n1. Core solver algorithm (backtracking with constraint propagation)\n2. Grid validation logic (check row/column/box uniqueness)\n3. Static HTML grid interface with cell input handlers\n4. Flask endpoint accepting grid JSON, returning solution\n5. Frontend-backend integration with fetch API\n6. Visual styling for locked vs solved cells\n7. Input validation and error messaging\n\n## Validation Criteria\n- Solves easy puzzles (<30 clues) in <100ms\n- Solves hard puzzles (17-25 clues) in <2s\n- Correctly identifies unsolvable puzzles\n- Validates uniqueness of solution\n- Handles all valid 9x9 inputs without crashes\n- UI clearly distinguishes given vs computed values\n- Returns accurate solutions matching standard Sudoku rules",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

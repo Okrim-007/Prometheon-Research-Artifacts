@@ -1,0 +1,70 @@
+// ============================================================
+// Prometheon -- Pre-Execution Governance Gate (WI-METHOD-0103)
+// File: prometheon_gate.ergo
+// ErgoAI 3.0 (F-logic + HiLog)
+//
+// Checks the frames planned for a run against the WI corpus before the
+// first LLM call. The planned frames and the error classes the runtime can
+// raise are facts written by governance_gate.py for each run:
+//   planned_frame(?Pos, ?Action, ?OutputKind)   execution order 1, 2, ...
+//   frame_input(?Pos, ?InputKind)
+//   raises_error(?Class)
+// The action contracts (declares_action, declares_input) and the recovery
+// coverage (handles_error) are facts of the corpus (prometheon_wi_full.ergo).
+// ============================================================
+
+#include prometheon_wi_full.ergo.
+#include prometheon_governance_rules.ergo.
+#include prometheon_gate_facts.ergo.
+
+// a corpus without contracts is checked, not rejected as undefined
+declares_action(none, none, none) :- \false.
+declares_input(none, none, none) :- \false.
+
+// ---- G1 contract: a Work Item declares the action with the same output
+// kind and exactly the same input kinds
+
+extra_input(?P, ?WI) :-
+    planned_frame(?P, ?A, ?O), declares_action(?WI, ?A, ?O),
+    frame_input(?P, ?I), \naf declares_input(?WI, ?A, ?I).
+missing_input(?P, ?WI) :-
+    planned_frame(?P, ?A, ?O), declares_action(?WI, ?A, ?O),
+    declares_input(?WI, ?A, ?I), \naf frame_input(?P, ?I).
+contract_matches(?P, ?WI) :-
+    planned_frame(?P, ?A, ?O), declares_action(?WI, ?A, ?O),
+    \naf extra_input(?P, ?WI), \naf missing_input(?P, ?WI).
+has_contract(?P) :- contract_matches(?P, ?_).
+
+g1_contract(?P, ?A) :- planned_frame(?P, ?A, ?_), \naf has_contract(?P).
+
+// ---- G2 data flow: every input is the work plan or the output of an
+// earlier frame
+
+available(?P, work_plan) :- planned_frame(?P, ?_, ?_).
+available(?P, ?K) :- planned_frame(?P, ?_, ?_), planned_frame(?Q, ?_, ?K), ?Q < ?P.
+
+g2_dataflow(?P, ?A, ?I) :- planned_frame(?P, ?A, ?_), frame_input(?P, ?I), \naf available(?P, ?I).
+
+// ---- G3 authority: a Work Item that declares the contract is complete
+
+authorized_frame(?P) :- contract_matches(?P, ?WI), wi_complete(?WI).
+
+g3_authority(?P, ?A, ?WI) :- contract_matches(?P, ?WI), planned_frame(?P, ?A, ?_), \naf authorized_frame(?P).
+
+// ---- G4 recovery coverage: every error class the run can raise is handled
+// by a complete Work Item
+
+covered(?C) :- ?WI : WorkItem[handles_error -> ?C], wi_complete(?WI).
+
+g4_recovery(?C) :- raises_error(?C), \naf covered(?C).
+
+// ---- report (machine-readable lines: KIND|...; three fields after the kind)
+?- ?N = count{?P | planned_frame(?P, ?_, ?_)}, ?E = count{?C | raises_error(?C)},
+   fmt_write('CHECKED|%S|%S|%S\n', args(?N, ?E, '-'))@\io.
+?- g1_contract(?P, ?A), fmt_write('VIOLATION|G1|%S|%S\n', args(?A, 'no Work Item declares this action with these input and output kinds'))@\io, \false.
+?- g2_dataflow(?P, ?A, ?I), fmt_write('VIOLATION|G2|%S|%S\n', args(?A, ?I))@\io, \false.
+?- g3_authority(?P, ?A, ?WI), fmt_write('VIOLATION|G3|%S|%S\n', args(?A, ?WI))@\io, \false.
+?- g4_recovery(?C), fmt_write('VIOLATION|G4|%S|%S\n', args(?C, 'no complete Work Item handles this error class'))@\io, \false.
+?- contract_matches(?P, ?WI), planned_frame(?P, ?A, ?_), fmt_write('GOVERNED|%S|%S|%S\n', args(?P, ?A, ?WI))@\io, \false.
+?- covered(?C), raises_error(?C), ?WI : WorkItem[handles_error -> ?C], wi_complete(?WI), fmt_write('COVERED|%S|%S|%S\n', args(?C, ?WI, '-'))@\io, \false.
+?- write('DONE|-|-|-')@\io, nl@\io.

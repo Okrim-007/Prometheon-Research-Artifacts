@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and command-line interface handler. Displays menu, accepts user input, and dispatches to appropriate flow handlers.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/task_manager.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/task_manager.py",
+      "purpose": "Business logic for task operations. Implements add_task and list_tasks flows including validation, formatting, and coordination with database layer.",
+      "exports": [
+        "add_task",
+        "list_tasks"
+      ],
+      "dependencies": [
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 persistence layer. Handles database initialization, connection management, table creation, and all SQL operations for Task entity.",
+      "exports": [
+        "initialize_database",
+        "insert_task",
+        "get_all_tasks"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-user local Windows application using Python 3.11 standard library only",
+    "Database file will be created in application directory on first run",
+    "All modules use sqlite3 from standard library for persistence",
+    "Command-line interface provides menu-driven interaction",
+    "Task entity has fields: id (INTEGER PRIMARY KEY), title (TEXT NOT NULL), created_at (TEXT NOT NULL)",
+    "Timestamps generated using datetime.datetime.now().isoformat()",
+    "Empty task list handled gracefully with informative message",
+    "Input validation ensures task title is non-empty before database insertion",
+    "Deterministic execution with no external dependencies"
+  ],
+  "usage": {
+    "input_tokens": 1349,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 462,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

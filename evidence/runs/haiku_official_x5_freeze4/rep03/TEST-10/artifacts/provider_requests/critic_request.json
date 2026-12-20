@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Prometheon Builder Summary: Local Text Indexing & QA System\n\n## Core Objective\nBuild a lightweight CLI/web tool that ingests a folder of text files, generates local embeddings, stores them persistently, and answers natural language questions by retrieving and ranking relevant document chunks.\n\n## Minimal Stack\n- **Embedding**: Ollama (local LLM) or sentence-transformers (Python)\n- **Storage**: SQLite + vector extension (sqlite-vec) or simple JSON + numpy\n- **Backend**: Python (FastAPI for optional web) or Node.js\n- **Frontend**: CLI primary; optional minimal web UI (HTML + fetch)\n- **Indexing**: Chunking via sliding window (512 tokens, 128 overlap)\n\n## Primary Data Model\n- **Documents table**: id, filename, full_text, indexed_at\n- **Chunks table**: id, doc_id, chunk_text, start_pos, embedding_vector\n- **Queries**: question → embedding → cosine similarity search → top-k chunks → LLM synthesis\n\n## Required User Flows\n1. **Index**: Scan folder → chunk files → generate embeddings → persist to DB\n2. **Query**: Accept question → embed query → retrieve top-5 chunks → synthesize answer\n3. **Reindex**: Detect new/modified files → update DB incrementally\n4. **Status**: Show indexed file count, embedding model, last update time\n\n## Minimal Implementation Sequence\n1. File scanner + chunker (regex/token-based split)\n2. Embedding model integration (local inference)\n3. SQLite schema + vector storage layer\n4. Similarity search + retrieval pipeline\n5. Answer synthesis (optional: local LLM or simple concatenation)\n6. CLI interface (argparse: index, query, status)\n7. Optional: FastAPI wrapper for web access\n\n## Validation Criteria\n- Indexes 100+ text files in <2 min\n- Query latency <1s (embedding + search)\n- Retrieves contextually relevant chunks (manual spot-check)\n- Handles incremental updates without full reindex\n- Embedding model runs on CPU without OOM\n- Persistent state survives restarts",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate a program that encrypts and decrypts files using AES-256 encryption.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "```json\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import os\\nimport sys\\nimport hashlib\\nimport secrets\\nfrom pathlib import Path\\nfrom cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes\\nfrom cryptography.hazmat.backends import default_backend\\nfrom cryptography.hazmat.primitives import padding\\n\\n\\ndef derive_key(password: str, salt: bytes) -> bytes:\\n    \\\"\\\"\\\"Derive a 256-bit key from password using PBKDF2.\\\"\\\"\\\"\\n    return hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000, dklen=32)\\n\\n\\ndef encrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    \\\"\\\"\\\"Encrypt a file using AES-256-CBC.\\\"\\\"\\\"\\n    salt = secrets.token_bytes(16)\\n    iv = secrets.token_bytes(16)\\n    key = derive_key(password, salt)\\n    \\n    with open(input_path, 'rb') as f:\\n        plaintext = f.read()\\n    \\n    padder = padding.PKCS7(128).padder()\\n    padded_data = padder.update(plaintext) + padder.finalize()\\n    \\n    cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())\\n    encryptor = cipher.encryptor()\\n    ciphertext = encryptor.update(padded_data) + encryptor.finalize()\\n    \\n    with open(output_path, 'wb') as f:\\n        f.write(salt)\\n        f.write(iv)\\n        f.write(ciphertext)\\n    \\n    print(f\\\"File encrypted successfully: {output_path}\\\")\\n\\n\\ndef decrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    \\\"\\\"\\\"Decrypt a file using AES-256-CBC.\\\"\\\"\\\"\\n    with open(input_path, 'rb') as f:\\n        salt = f.read(16)\\n        iv = f.read(16)\\n        ciphertext = f.read()\\n    \\n    key = derive_key(password, salt)\\n    \\n    cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())\\n    decryptor = cipher.decryptor()\\n    padded_plaintext = decryptor.update(ciphertext) + decryptor.finalize()\\n    \\n    unpadder = padding.PKCS7(128).unpadder()\\n    plaintext = unpadder.update(padded_plaintext) + unpadder.finalize()\\n    \\n    with open(output_path, 'wb') as f:\\n        f.write(plaintext)\\n    \\n    print(f\\\"File decrypted successfully: {output_path}\\\")\\n\\n\\ndef main():\\n    if len(sys.argv) < 5:\\n        print(\\\"Usage:\\\")\\n        print(\\\"  Encrypt: python main.py encrypt <input_file> <output_file> <password>\\\")\\n        print(\\\"  Decrypt: python main.py decrypt <input_file> <output_file> <password>\\\")\\n        sys.exit(1)\\n    \\n    operation = sys.argv[1].lower()\\n    input_file = sys.argv[2]\\n    output_file = sys.argv[3]\\n    password = sys.argv[4]\\n    \\n    if not os.path.exists(input_file):\\n        print(f\\\"Error: Input file '{input_file}' does not exist.\\\")\\n        sys.exit(1)\\n    \\n    try:\\n        if operation == 'encrypt':\\n            encrypt_file(input_file, output_file, password)\\n        elif operation == 'decrypt':\\n            decrypt_file(input_file, output_file, password)\\n        else:\\n            print(f\\\"Error: Unknown operation '{operation}'. Use 'encrypt' or 'decrypt'.\\\")\\n            sys.exit(1)\\n    except Exception as e:\\n        print(f\\\"Error: {e}\\\")\\n        sys.exit(1)\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    },\n    {\n      \"path\": \"requirements.txt\",\n      \"content\": \"cryptography==41.0.7\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"pip install -r requirements.txt && python src/main.py encrypt test.txt test.txt.enc mypassword\",\n  \"notes\": [\n    \"Install cryptography library: pip install -r requirements.txt\",\n    \"Encrypt: python src/main.py encrypt <input_file> <output_file> <password>\",\n    \"Decrypt: python src/main.py decrypt <input_file> <output_file> <password>\",\n    \"Uses AES-256-CBC with PBKDF2 key derivation (100000 iterations)\",\n    \"Salt and IV are stored at the beginning of encrypted file\"\n  ]\n}\n```",
+  "usage": {
+    "input_tokens": 323,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1350,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  },
+  "files": [
+    "src/main.py",
+    "requirements.txt"
+  ]
+}

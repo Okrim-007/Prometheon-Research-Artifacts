@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "Core Objective:\nDevelop a local text file indexing and question-answering tool that processes a folder of text files, generates embeddings for their content, and enables semantic search-based Q&A without external API calls.\n\nLikely Minimal Stack:\n- Language: Python (for rich NLP and embedding libraries)\n- Embedding: Open-source embedding model (e.g., SentenceTransformers)\n- Vector Store: FAISS or similar lightweight local vector database\n- UI: Minimal CLI or lightweight web UI (Flask or Streamlit)\n- Persistence: Local file system for raw texts; serialized vector index on disk (FAISS index file)\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, embedding_vector}\n- Index: Vector store mapping embedding vectors to document ids and text chunks\n- Query: User question text converted to embedding vector for similarity search\n\nRequired User Flows:\n1. Indexing Flow: User specifies folder → system reads text files → splits into chunks → generates embeddings → builds and persists vector index.\n2. Query Flow: User inputs question → system embeds query → searches vector index → retrieves top relevant text chunks → generates or extracts answer → displays to user.\n3. Re-indexing Flow: User triggers re-index to update with new/changed files.\n\nMinimal Implementation Sequence:\n1. Folder reading and text extraction with chunking logic.\n2. Integration of local embedding model to vectorize text chunks.\n3. Build and persist FAISS index with embeddings.\n4. Implement query embedding and similarity search.\n5. Simple answer extraction or direct text snippet return.\n6. Basic CLI or minimal web UI for indexing and querying.\n7. Add re-indexing and error handling.\n\nLikely Validation Criteria:\n- Correctness: Queries return relevant text snippets from indexed files.\n- Performance: Indexing completes within reasonable time for ~100 files; query latency under 1 second.\n- Persistence: Index and embeddings persist across sessions.\n- Usability: User can index folder and query without errors.\n- Resource usage: Runs fully locally without external API calls.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

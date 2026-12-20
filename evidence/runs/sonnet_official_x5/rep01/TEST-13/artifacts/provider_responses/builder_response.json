@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI-based CSV transaction processor that validates financial records, maintains audit trails, and outputs structured compliance reports with timestamps and error tracking.\n\n## Minimal Stack\n- **Runtime**: Python 3.9+ (csv, datetime, dataclasses stdlib)\n- **Validation**: pandas for data integrity checks\n- **Persistence**: SQLite for audit trail storage\n- **Output**: JSON/CSV report generation\n- **Logging**: structured logging with transaction IDs\n\n## Primary Data Model\n**Transaction**: id, date, amount, account_from, account_to, type, status\n**AuditEntry**: transaction_id, timestamp, action, user/system, previous_state, new_state\n**ValidationError**: transaction_id, field, error_type, message, severity\n**ProcessingReport**: batch_id, start_time, end_time, total_records, valid_count, error_count, errors[]\n\n## Required User Flows\n1. **Ingest**: Load CSV → parse → assign batch_id\n2. **Validate**: Check schema, data types, business rules (amount>0, valid dates, account formats)\n3. **Audit**: Log each validation step with timestamp\n4. **Report**: Generate compliance output with error details and processing metadata\n5. **Query**: Retrieve audit trail for specific transactions\n\n## Minimal Implementation Sequence\n1. CSV parser with schema validation (column presence, types)\n2. Transaction validator (business rules, range checks)\n3. SQLite audit logger (insert on each state change)\n4. Error collector with severity classification\n5. Report generator (aggregate stats + detailed errors)\n6. CLI interface (input path, output path, validation rules config)\n\n## Validation Criteria\n- Processes 10k+ records in <5 seconds\n- Catches: missing fields, invalid dates, negative amounts, duplicate IDs\n- Audit trail includes: ISO timestamps, before/after states\n- Report contains: batch summary, per-record errors, processing duration\n- Idempotent re-runs with same batch_id",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 474,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for the application",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/commands.py",
+        "argparse",
+        "sys"
+      ]
+    },
+    {
+      "path": "src/commands.py",
+      "purpose": "Command handlers for index, query, and list operations",
+      "exports": [
+        "index_command",
+        "query_command",
+        "list_command"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/retriever.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and connection handling",
+      "exports": [
+        "init_db",
+        "get_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Document reading, chunking, and storage in database",
+      "exports": [
+        "index_documents",
+        "index_file",
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "pathlib",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/retriever.py",
+      "purpose": "Keyword-based search and answer generation from indexed chunks",
+      "exports": [
+        "search_chunks",
+        "generate_answer",
+        "extract_keywords"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "datetime",
+        "re"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data classes representing Document, DocumentChunk, and Query entities",
+      "exports": [
+        "Document",
+        "DocumentChunk",
+        "Query"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database file will be created at ./data/docqa.db by default",
+    "Chunking strategy uses fixed character count with overlap",
+    "Keyword extraction uses simple tokenization and stopword filtering",
+    "Answer generation uses template-based approach with retrieved context",
+    "All modules use only Python 3.11 standard library except sqlite3",
+    "CLI supports three commands: index, query, list",
+    "Single-user design with no authentication or multi-tenancy"
+  ],
+  "usage": {
+    "input_tokens": 1331,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 614,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

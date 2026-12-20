@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "16de9d7c9b73",
+  "statement": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+  "builder_summary": "# Prometheon Builder Summary – Request 16de9d7c9b73\n\n## Core Objective\nDeliver a zero-dependency web server using Python stdlib that serves static HTML and processes basic GET parameters without external frameworks.\n\n## Minimal Stack\n- **Runtime**: Python 3.8+\n- **Server**: http.server (HTTPServer + BaseHTTPRequestHandler)\n- **Templating**: string.format() or f-strings\n- **Persistence**: None (stateless) or optional file-based cache\n- **UI Surface**: Single HTML page with query parameter echo/display\n\n## Primary Data Model\n- Request object: method, path, query params (parsed from URL)\n- Response object: status code, headers, body\n- No database; optional in-memory dict for session state\n\n## Required User Flows\n1. **GET /**: Serve index.html with form\n2. **GET /?key=value**: Parse query string, render response with echoed params\n3. **GET /health**: Return 200 OK for monitoring\n4. **Error handling**: 404 for unknown paths, 400 for malformed queries\n\n## Minimal Implementation Sequence\n1. Create HTTPRequestHandler subclass; override do_GET()\n2. Parse URL and query string using urllib.parse\n3. Build response HTML with injected param values\n4. Instantiate HTTPServer on localhost:8000\n5. Add graceful shutdown (signal handling)\n6. Test with curl and browser\n\n## Validation Criteria\n- Server starts without external dependencies\n- GET requests return 200 with correct Content-Type\n- Query parameters correctly parsed and displayed\n- Malformed input doesn't crash server\n- Shutdown via Ctrl+C works cleanly\n- Page renders in standard browser\n\n**Estimated LOC**: 80–120 lines",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

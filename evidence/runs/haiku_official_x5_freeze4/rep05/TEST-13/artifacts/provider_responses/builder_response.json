@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate against compliance rules, generate audit-trail reports with error logs and processing metadata for regulatory review.\n\n## Minimal Stack\n- **Backend**: Python (pandas for CSV parsing, dataclass for models)\n- **Persistence**: SQLite (transaction log, audit trail, validation errors)\n- **UI**: CLI with optional HTML report export\n- **Validation**: Custom rule engine (amount ranges, account formats, duplicate detection)\n\n## Primary Data Model\n```\nTransaction: id, date, account, amount, description, status\nAuditLog: transaction_id, action, timestamp, validator, result\nValidationError: transaction_id, field, rule_violated, severity, message\nProcessingRun: run_id, file_name, start_time, end_time, record_count, error_count\n```\n\n## Required User Flows\n1. **Upload & Parse**: Load CSV → validate schema → store raw records\n2. **Validate**: Run compliance rules → log each check → flag failures\n3. **Generate Report**: Aggregate errors, audit trail, processing stats → export PDF/HTML\n4. **Review**: Query audit logs by transaction/date range, drill into error details\n\n## Minimal Implementation Sequence\n1. Define transaction and audit models; create SQLite schema\n2. Build CSV parser with schema validation\n3. Implement rule engine (amount bounds, format checks, duplicates)\n4. Create audit logger (timestamp every validation step)\n5. Build report generator (summary stats, error table, audit trail)\n6. Add CLI interface (file upload, run validation, export report)\n7. Optional: HTML template for formatted output\n\n## Validation Criteria\n- All records processed with timestamp logged\n- Every validation rule applied; failures captured with rule name\n- Audit trail shows validator, timestamp, result for each transaction\n- Report includes: total records, pass/fail counts, error breakdown by type\n- No data loss; all inputs traceable to output\n- Duplicate detection across runs",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 459,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

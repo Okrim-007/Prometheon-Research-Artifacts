@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "# Prometheon Builder Summary: Multi-User JWT Auth System\n\n## Core Objective\nImplement a stateless JWT authentication layer with refresh token rotation and blacklist enforcement, supporting concurrent multi-user sessions with revocation capability.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI (stateless token generation)\n- **Persistence**: PostgreSQL (users, refresh tokens, blacklist) + Redis (token blacklist cache for sub-second revocation)\n- **Auth Library**: jsonwebtoken (Node) or PyJWT (Python)\n- **UI Surface**: REST API endpoints only (no UI in bootstrap); client handles token storage\n\n## Primary Data Model\n```\nusers: id, email, password_hash, created_at\nrefresh_tokens: id, user_id, token_hash, expires_at, revoked_at, rotation_count\ntoken_blacklist: token_jti, expires_at, reason\n```\n\n## Required User Flows\n1. **Register/Login**: Hash password → issue access token (15m) + refresh token (7d)\n2. **Refresh**: Validate refresh token → rotate (invalidate old, issue new) → return new access + refresh pair\n3. **Logout**: Add access token JTI to blacklist; mark refresh token revoked\n4. **Token Validation**: Check JTI in Redis blacklist; reject if present or expired\n\n## Minimal Implementation Sequence\n1. User model + password hashing (bcrypt)\n2. JWT generation (access + refresh with JTI claim)\n3. Refresh token rotation logic (hash storage, expiry tracking)\n4. Blacklist middleware (Redis cache + DB fallback)\n5. Logout endpoint (atomic blacklist + revocation)\n6. Integration tests (token lifecycle, rotation, revocation)\n\n## Validation Criteria\n- Access tokens rejected within 100ms of blacklist addition\n- Refresh token rotation produces unique tokens; old token immediately invalid\n- Concurrent requests with same refresh token return consistent new pair (idempotency)\n- Expired tokens rejected before DB query\n- No plaintext tokens in logs or responses (only JTI)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

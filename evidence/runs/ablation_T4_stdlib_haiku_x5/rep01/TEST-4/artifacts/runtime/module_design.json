@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.",
+      "exports": [
+        "start_server",
+        "HTTPServer"
+      ],
+      "dependencies": [
+        "http.server",
+        "socketserver",
+        "src.handler"
+      ]
+    },
+    {
+      "path": "src/handler.py",
+      "purpose": "HTTP request handler. Processes incoming GET requests, parses request metadata, and delegates to response generation.",
+      "exports": [
+        "RequestHandler"
+      ],
+      "dependencies": [
+        "http.server",
+        "src.response"
+      ]
+    },
+    {
+      "path": "src/response.py",
+      "purpose": "HTML response generation. Constructs valid HTML5 documents, manages content-type headers, and encodes response bodies.",
+      "exports": [
+        "generate_html_response"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point. Orchestrates server startup and graceful shutdown.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.server"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-file execution via main.py; modular structure supports separation of concerns",
+    "No external dependencies; uses only Python 3.11 standard library (http.server, socketserver)",
+    "Server binds to localhost:8000 by default",
+    "Handler processes GET requests only; returns HTML5 documents with UTF-8 encoding",
+    "Response module generates minimal but valid HTML markup",
+    "Deterministic artifact generation; WI-METHOD-0041 governance preserved"
+  ],
+  "usage": {
+    "input_tokens": 1635,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 522,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight, local-document-based QA application that ingests user-provided text files and answers natural language questions by extracting relevant information from these documents.\n\nLikely Minimal Stack:\n- Backend: Python with FastAPI or Flask for API serving\n- NLP: Hugging Face Transformers (e.g., a lightweight QA model like DistilBERT or a retrieval-augmented model)\n- Document processing: text parsing libraries (e.g., PyMuPDF for PDFs, plain text handling)\n- Vector store: FAISS or simple in-memory embedding index for document retrieval\n- Embedding model: SentenceTransformers or similar for semantic search\n- Frontend: Minimal React or plain HTML/JS for question input and answer display\n- Persistence: Local filesystem for documents, optional lightweight DB (SQLite) for metadata and embeddings cache\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, embeddings}\n- Query: {text, timestamp}\n- Answer: {query_id, document_id, answer_text, confidence_score}\n\nRequired User Flows:\n1. Document Upload: User uploads one or multiple text documents (PDF, TXT).\n2. Document Processing: System extracts text, generates embeddings, and indexes.\n3. Question Input: User submits a natural language question.\n4. Answer Retrieval: System retrieves relevant document segments and generates an answer.\n5. Answer Display: User views answer with source document reference.\n6. Optional: Document management (list, delete).\n\nMinimal Implementation Sequence:\n1. Setup backend API with document upload and text extraction.\n2. Integrate embedding generation and build local vector index.\n3. Implement question input endpoint and retrieval logic.\n4. Integrate QA model to generate answers from retrieved text.\n5. Build minimal frontend for upload, question input, and answer display.\n6. Add persistence for documents and embeddings.\n7. Test end-to-end with sample documents and questions.\n\nLikely Validation Criteria:\n- Correctness: Answers are relevant and accurate based on document content.\n- Performance: Reasonable response time (<5 seconds) for question answering.\n- Robustness: Handles multiple document formats and large text inputs.\n- Usability: Intuitive upload and question interface.\n- Persistence: Documents and embeddings persist across sessions without reprocessing.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Prometheon Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a lightweight note-taking application with automatic persistence across sessions. Users create, read, update, and delete notes; all changes persist to disk without explicit save actions.\n\n## Minimal Stack\n- **Runtime**: Node.js or Python (CLI-first) OR browser-based (HTML/JS with localStorage or IndexedDB)\n- **Persistence**: JSON file (simple) or SQLite (structured queries)\n- **UI**: Terminal UI (Ink/blessed) for CLI; vanilla HTML/CSS/JS for web\n- **No external dependencies** beyond runtime essentials\n\n## Primary Data Model\n```\nNote {\n  id: UUID or timestamp\n  title: string\n  content: string\n  createdAt: ISO timestamp\n  updatedAt: ISO timestamp\n  tags: string[] (optional)\n}\n\nStorage: Array<Note> serialized to JSON or SQLite table\n```\n\n## Required User Flows\n1. **Create**: Input title + content → auto-save to disk\n2. **List**: Display all notes with metadata (date, preview)\n3. **Read**: Open note, display full content\n4. **Update**: Edit title/content → auto-persist changes\n5. **Delete**: Remove note with confirmation → persist state\n6. **Search/Filter**: Find by title or tag (optional MVP)\n\n## Minimal Implementation Sequence\n1. Define Note schema and storage interface\n2. Implement file I/O (read/write JSON or SQLite)\n3. Build CRUD operations with auto-save hooks\n4. Create CLI or web UI shell\n5. Add list/search rendering\n6. Integrate edit flow with persistence\n7. Test session recovery (restart app, verify data intact)\n\n## Validation Criteria\n- ✓ Notes persist after application exit and restart\n- ✓ Create/update/delete operations complete without manual save\n- ✓ No data loss on unexpected termination (atomic writes or transactions)\n- ✓ UI responsive; list renders in <500ms for 100+ notes\n- ✓ Unique IDs prevent collisions\n- ✓ Timestamps accurate for sorting/filtering",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

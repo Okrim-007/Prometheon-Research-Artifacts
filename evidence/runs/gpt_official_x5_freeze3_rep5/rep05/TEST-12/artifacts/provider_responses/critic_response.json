@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and covers key components for a secure multi-user JWT authentication system with refresh token rotation and blacklisting. Top risks include: improper refresh token rotation leading to replay attacks, inefficient blacklist storage causing performance bottlenecks (especially if using a DB without TTL or indexing), and potential token revocation gaps if access tokens are not properly tracked or blacklisted on logout. Missing constraints include explicit token expiration times, secure cookie flags (HttpOnly, Secure, SameSite) for refresh tokens if stored client-side, and handling of concurrent refresh requests to prevent race conditions. Assumptions on HTTPS enforcement and rate limiting are unstated but critical. Minimum corrections before execution: explicitly define token lifetimes and secure cookie usage, clarify blacklist storage strategy with TTL or eviction policies, and specify concurrency controls for refresh token rotation to prevent token reuse. Adding these will reduce security and scalability risks.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 607,
+      "completion_tokens": 177,
+      "total_tokens": 784,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

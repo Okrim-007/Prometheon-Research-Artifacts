@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "HTTP client for fetching data from REST API endpoints using urllib from standard library",
+      "exports": [
+        "ApiClient"
+      ],
+      "dependencies": [
+        "urllib.request",
+        "urllib.error",
+        "json"
+      ]
+    },
+    {
+      "path": "src/data_display.py",
+      "purpose": "Formatter and display handler for presenting JSON data in readable console format",
+      "exports": [
+        "DataDisplay"
+      ],
+      "dependencies": [
+        "json"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point orchestrating API fetch and display workflow with error handling",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.api_client",
+        "src.data_display",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-module CLI architecture using Python 3.11 standard library only",
+    "No external dependencies required - uses urllib.request for HTTP operations",
+    "ApiClient encapsulates HTTP GET operations with configurable timeout and headers",
+    "DataDisplay handles JSON formatting and console output",
+    "Main module coordinates fetch_and_display flow with comprehensive error handling",
+    "Error handling covers network failures and JSON parsing errors with user-friendly messages",
+    "Designed for single-user local execution on Windows",
+    "No persistence layer required per synthesis model architecture"
+  ],
+  "usage": {
+    "input_tokens": 1165,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 394,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

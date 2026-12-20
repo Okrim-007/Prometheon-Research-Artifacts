@@ -1,0 +1,231 @@
+{
+  "action": {
+    "action_id": "18c373fd2004b142b6d701363d70b09102f76fbf943a6f5925d7b695627ed5dd",
+    "expected_output_kind": "critique",
+    "frame_id": "a8284065b0b327915f219a541383109636ed154b4bf97be9af0fe2465b940936",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "_critique_retry_exhausted": true,
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Application starts and listens on a local port without external dependencies",
+              "Serves valid HTML content in response to GET requests",
+              "Uses only Python standard library modules",
+              "Code is minimal, readable, and functional",
+              "Application terminates cleanly on interrupt",
+              "Artifact output matches analysis_summary.json schema"
+            ],
+            "assumptions": [
+              "Python 3.11+ is available in the execution environment",
+              "HTTP server implementation via http.server standard library module is acceptable",
+              "Simple HTML response without dynamic templating is sufficient",
+              "GET request handling is the primary requirement; POST/other methods not required",
+              "No database or persistent state management needed",
+              "No authentication or security hardening beyond basic HTTP protocol compliance required"
+            ],
+            "constraints": [
+              "Must use only Python standard library (no external dependencies)",
+              "Methodology v1 governance preserved",
+              "No Track A modification allowed",
+              "No legacy WI mutation allowed",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Single-user local design on Windows",
+              "Minimal but functional implementation"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Synthesize implementation code using http.server and socketserver modules",
+              "Generate minimal HTML response template",
+              "Create executable Python module with request handler",
+              "Verify artifact determinism and schema compliance",
+              "Prepare for downstream execution and verification stages"
+            ],
+            "objective": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "http.server",
+                  "socketserver",
+                  "handler"
+                ],
+                "exports": [
+                  "start_server",
+                  "HTTPServer"
+                ],
+                "path": "src/server.py",
+                "purpose": "HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop."
+              },
+              {
+                "dependencies": [
+                  "http.server",
+                  "response"
+                ],
+                "exports": [
+                  "SimpleHTTPRequestHandler"
+                ],
+                "path": "src/handler.py",
+                "purpose": "HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send appropriate HTTP responses, and serve HTML content."
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "HTMLResponse",
+                  "get_html_body"
+                ],
+                "path": "src/response.py",
+                "purpose": "HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body content."
+              },
+              {
+                "dependencies": [
+                  "server",
+                  "signal",
+                  "sys"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown."
+              }
+            ],
+            "notes": [
+              "Single-file execution possible by importing all modules into main.py",
+              "No external dependencies; uses only Python 3.11 standard library",
+              "Modular design separates concerns: server lifecycle, request handling, response generation, and application entry point",
+              "HTTPServer binds to localhost:8000 as specified",
+              "All modules support deterministic, reproducible behavior",
+              "Graceful shutdown via SIGINT/KeyboardInterrupt handled in main module"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.",
+            "architecture": {
+              "persistence": "none",
+              "runtime": "Python 3.11 standard library (http.server, socketserver)",
+              "style": "monolithic_http_server",
+              "ui_surface": "HTTP GET endpoint serving static HTML"
+            },
+            "constraints": [
+              "Use only Python 3.11 standard library modules",
+              "No external dependencies or third-party packages",
+              "Single-file implementation",
+              "Listen on localhost:8000",
+              "Serve valid HTML5 markup",
+              "Handle GET requests only",
+              "Deterministic and reproducible behavior",
+              "Governing WI: WI-METHOD-0041",
+              "Methodology v1 governance preserved"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "do_GET() - handles GET requests",
+                  "send_response(code) - sends HTTP status",
+                  "send_header(keyword, value) - sends response headers",
+                  "end_headers() - terminates header section",
+                  "wfile - response body writer"
+                ],
+                "name": "HTTPRequestHandler"
+              },
+              {
+                "fields": [
+                  "host - bind address",
+                  "port - listen port",
+                  "serve_forever() - main event loop"
+                ],
+                "name": "HTTPServer"
+              },
+              {
+                "fields": [
+                  "status_code - HTTP status (200)",
+                  "content_type - text/html",
+                  "body - HTML markup string"
+                ],
+                "name": "HTMLResponse"
+              }
+            ],
+            "flows": [
+              {
+                "name": "server_startup",
+                "steps": [
+                  "Create HTTPServer instance on localhost:8000",
+                  "Bind to address and port",
+                  "Enter serve_forever() loop"
+                ]
+              },
+              {
+                "name": "handle_get_request",
+                "steps": [
+                  "Client sends GET request to /",
+                  "HTTPRequestHandler.do_GET() invoked",
+                  "Send HTTP 200 response code",
+                  "Send Content-Type: text/html header",
+                  "Send HTML body",
+                  "Close connection"
+                ]
+              },
+              {
+                "name": "shutdown",
+                "steps": [
+                  "Receive SIGINT or keyboard interrupt",
+                  "Exit serve_forever() loop",
+                  "Close server socket"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application starts and listens on a local port without external dependencies\",\"Serves valid HTML content in response to GET requests\",\"Uses only Python standard library modules\",\"Code is minimal, readable, and functional\",\"Application terminates cleanly on interrupt\",\"Artifact output matches analysis_summary.json schema\"],\"assumptions\":[\"Python 3.11+ is available in the execution environment\",\"HTTP server implementation via http.server standard library module is acceptable\",\"Simple HTML response without dynamic templating is sufficient\",\"GET request handling is the primary requirement; POST/other methods not required\",\"No database or persistent state management needed\",\"No authentication or security hardening beyond basic HTTP protocol compliance required\"],\"constraints\":[\"Must use only Python standard library (no external dependencies)\",\"Methodology v1 governance preserved\",\"No Track A modification allowed\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation code using http.server and socketserver modules\",\"Generate minimal HTML response template\",\"Create executable Python module with request handler\",\"Verify artifact determinism and schema compliance\",\"Prepare for downstream execution and verification stages\"],\"objective\":\"Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"http.server\",\"socketserver\",\"handler\"],\"exports\":[\"start_server\",\"HTTPServer\"],\"path\":\"src/server.py\",\"purpose\":\"HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.\"},{\"dependencies\":[\"http.server\",\"response\"],\"exports\":[\"SimpleHTTPRequestHandler\"],\"path\":\"src/handler.py\",\"purpose\":\"HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send appropriate HTTP responses, and serve HTML content.\"},{\"dependencies\":[],\"exports\":[\"HTMLResponse\",\"get_html_body\"],\"path\":\"src/response.py\",\"purpose\":\"HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body content.\"},{\"dependencies\":[\"server\",\"signal\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown.\"}],\"notes\":[\"Single-file execution possible by importing all modules into main.py\",\"No external dependencies; uses only Python 3.11 standard library\",\"Modular design separates concerns: server lifecycle, request handling, response generation, and application entry point\",\"HTTPServer binds to localhost:8000 as specified\",\"All modules support deterministic, reproducible behavior\",\"Graceful shutdown via SIGINT/KeyboardInterrupt handled in main module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11 standard library (http.server, socketserver)\",\"style\":\"monolithic_http_server\",\"ui_surface\":\"HTTP GET endpoint serving static HTML\"},\"constraints\":[\"Use only Python 3.11 standard library modules\",\"No external dependencies or third-party packages\",\"Single-file implementation\",\"Listen on localhost:8000\",\"Serve valid HTML5 markup\",\"Handle GET requests only\",\"Deterministic and reproducible behavior\",\"Governing WI: WI-METHOD-0041\",\"Methodology v1 governance preserved\"],\"entities\":[{\"fields\":[\"do_GET() - handles GET requests\",\"send_response(code) - sends HTTP status\",\"send_header(keyword, value) - sends response headers\",\"end_headers() - terminates header section\",\"wfile - response body writer\"],\"name\":\"HTTPRequestHandler\"},{\"fields\":[\"host - bind address\",\"port - listen port\",\"serve_forever() - main event loop\"],\"name\":\"HTTPServer\"},{\"fields\":[\"status_code - HTTP status (200)\",\"content_type - text/html\",\"body - HTML markup string\"],\"name\":\"HTMLResponse\"}],\"flows\":[{\"name\":\"server_startup\",\"steps\":[\"Create HTTPServer instance on localhost:8000\",\"Bind to address and port\",\"Enter serve_forever() loop\"]},{\"name\":\"handle_get_request\",\"steps\":[\"Client sends GET request to /\",\"HTTPRequestHandler.do_GET() invoked\",\"Send HTTP 200 response code\",\"Send Content-Type: text/html header\",\"Send HTML body\",\"Close connection\"]},{\"name\":\"shutdown\",\"steps\":[\"Receive SIGINT or keyboard interrupt\",\"Exit serve_forever() loop\",\"Close server socket\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"_critique_retry_exhausted\":true,\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application starts and listens on a local port without external dependencies\",\"Serves valid HTML content in response to GET requests\",\"Uses only Python standard library modules\",\"Code is minimal, readable, and functional\",\"Application terminates cleanly on interrupt\",\"Artifact output matches analysis_summary.json schema\"],\"assumptions\":[\"Python 3.11+ is available in the execution environment\",\"HTTP server implementation via http.server standard library module is acceptable\",\"Simple HTML response without dynamic templating is sufficient\",\"GET request handling is the primary requirement; POST/other methods not required\",\"No database or persistent state management needed\",\"No authentication or security hardening beyond basic HTTP protocol compliance required\"],\"constraints\":[\"Must use only Python standard library (no external dependencies)\",\"Methodology v1 governance preserved\",\"No Track A modification allowed\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation code using http.server and socketserver modules\",\"Generate minimal HTML response template\",\"Create executable Python module with request handler\",\"Verify artifact determinism and schema compliance\",\"Prepare for downstream execution and verification stages\"],\"objective\":\"Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"http.server\",\"socketserver\",\"handler\"],\"exports\":[\"start_server\",\"HTTPServer\"],\"path\":\"src/server.py\",\"purpose\":\"HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.\"},{\"dependencies\":[\"http.server\",\"response\"],\"exports\":[\"SimpleHTTPRequestHandler\"],\"path\":\"src/handler.py\",\"purpose\":\"HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send appropriate HTTP responses, and serve HTML content.\"},{\"dependencies\":[],\"exports\":[\"HTMLResponse\",\"get_html_body\"],\"path\":\"src/response.py\",\"purpose\":\"HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body content.\"},{\"dependencies\":[\"server\",\"signal\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown.\"}],\"notes\":[\"Single-file execution possible by importing all modules into main.py\",\"No external dependencies; uses only Python 3.11 standard library\",\"Modular design separates concerns: server lifecycle, request handling, response generation, and application entry point\",\"HTTPServer binds to localhost:8000 as specified\",\"All modules support deterministic, reproducible behavior\",\"Graceful shutdown via SIGINT/KeyboardInterrupt handled in main module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11 standard library (http.server, socketserver)\",\"style\":\"monolithic_http_server\",\"ui_surface\":\"HTTP GET endpoint serving static HTML\"},\"constraints\":[\"Use only Python 3.11 standard library modules\",\"No external dependencies or third-party packages\",\"Single-file implementation\",\"Listen on localhost:8000\",\"Serve valid HTML5 markup\",\"Handle GET requests only\",\"Deterministic and reproducible behavior\",\"Governing WI: WI-METHOD-0041\",\"Methodology v1 governance preserved\"],\"entities\":[{\"fields\":[\"do_GET() - handles GET requests\",\"send_response(code) - sends HTTP status\",\"send_header(keyword, value) - sends response headers\",\"end_headers() - terminates header section\",\"wfile - response body writer\"],\"name\":\"HTTPRequestHandler\"},{\"fields\":[\"host - bind address\",\"port - listen port\",\"serve_forever() - main event loop\"],\"name\":\"HTTPServer\"},{\"fields\":[\"status_code - HTTP status (200)\",\"content_type - text/html\",\"body - HTML markup string\"],\"name\":\"HTMLResponse\"}],\"flows\":[{\"name\":\"server_startup\",\"steps\":[\"Create HTTPServer instance on localhost:8000\",\"Bind to address and port\",\"Enter serve_forever() loop\"]},{\"name\":\"handle_get_request\",\"steps\":[\"Client sends GET request to /\",\"HTTPRequestHandler.do_GET() invoked\",\"Send HTTP 200 response code\",\"Send Content-Type: text/html header\",\"Send HTML body\",\"Close connection\"]},{\"name\":\"shutdown\",\"steps\":[\"Receive SIGINT or keyboard interrupt\",\"Exit serve_forever() loop\",\"Close server socket\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application starts and listens on a local port without external dependencies\",\"Serves valid HTML content in response to GET requests\",\"Uses only Python standard library modules\",\"Code is minimal, readable, and functional\",\"Application terminates cleanly on interrupt\",\"Artifact output matches analysis_summary.json schema\"],\"assumptions\":[\"Python 3.11+ is available in the execution environment\",\"HTTP server implementation via http.server standard library module is acceptable\",\"Simple HTML response without dynamic templating is sufficient\",\"GET request handling is the primary requirement; POST/other methods not required\",\"No database or persistent state management needed\",\"No authentication or security hardening beyond basic HTTP protocol compliance required\"],\"constraints\":[\"Must use only Python standard library (no external dependencies)\",\"Methodology v1 governance preserved\",\"No Track A modification allowed\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation code using http.server and socketserver modules\",\"Generate minimal HTML response template\",\"Create executable Python module with request handler\",\"Verify artifact determinism and schema compliance\",\"Prepare for downstream execution and verification stages\"],\"objective\":\"Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"http.server\",\"socketserver\",\"handler\"],\"exports\":[\"start_server\",\"HTTPServer\"],\"path\":\"src/server.py\",\"purpose\":\"HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.\"},{\"dependencies\":[\"http.server\",\"response\"],\"exports\":[\"SimpleHTTPRequestHandler\"],\"path\":\"src/handler.py\",\"purpose\":\"HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send appropriate HTTP responses, and serve HTML content.\"},{\"dependencies\":[],\"exports\":[\"HTMLResponse\",\"get_html_body\"],\"path\":\"src/response.py\",\"purpose\":\"HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body content.\"},{\"dependencies\":[\"server\",\"signal\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown.\"}],\"notes\":[\"Single-file execution possible by importing all modules into main.py\",\"No external dependencies; uses only Python 3.11 standard library\",\"Modular design separates concerns: server lifecycle, request handling, response generation, and application entry point\",\"HTTPServer binds to localhost:8000 as specified\",\"All modules support deterministic, reproducible behavior\",\"Graceful shutdown via SIGINT/KeyboardInterrupt handled in main module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11 standard library (http.server, socketserver)\",\"style\":\"monolithic_http_server\",\"ui_surface\":\"HTTP GET endpoint serving static HTML\"},\"constraints\":[\"Use only Python 3.11 standard library modules\",\"No external dependencies or third-party packages\",\"Single-file implementation\",\"Listen on localhost:8000\",\"Serve valid HTML5 markup\",\"Handle GET requests only\",\"Deterministic and reproducible behavior\",\"Governing WI: WI-METHOD-0041\",\"Methodology v1 governance preserved\"],\"entities\":[{\"fields\":[\"do_GET() - handles GET requests\",\"send_response(code) - sends HTTP status\",\"send_header(keyword, value) - sends response headers\",\"end_headers() - terminates header section\",\"wfile - response body writer\"],\"name\":\"HTTPRequestHandler\"},{\"fields\":[\"host - bind address\",\"port - listen port\",\"serve_forever() - main event loop\"],\"name\":\"HTTPServer\"},{\"fields\":[\"status_code - HTTP status (200)\",\"content_type - text/html\",\"body - HTML markup string\"],\"name\":\"HTMLResponse\"}],\"flows\":[{\"name\":\"server_startup\",\"steps\":[\"Create HTTPServer instance on localhost:8000\",\"Bind to address and port\",\"Enter serve_forever() loop\"]},{\"name\":\"handle_get_request\",\"steps\":[\"Client sends GET request to /\",\"HTTPRequestHandler.do_GET() invoked\",\"Send HTTP 200 response code\",\"Send Content-Type: text/html header\",\"Send HTML body\",\"Close connection\"]},{\"name\":\"shutdown\",\"steps\":[\"Receive SIGINT or keyboard interrupt\",\"Exit serve_forever() loop\",\"Close server socket\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"_critique_retry_exhausted\":true,\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application starts and listens on a local port without external dependencies\",\"Serves valid HTML content in response to GET requests\",\"Uses only Python standard library modules\",\"Code is minimal, readable, and functional\",\"Application terminates cleanly on interrupt\",\"Artifact output matches analysis_summary.json schema\"],\"assumptions\":[\"Python 3.11+ is available in the execution environment\",\"HTTP server implementation via http.server standard library module is acceptable\",\"Simple HTML response without dynamic templating is sufficient\",\"GET request handling is the primary requirement; POST/other methods not required\",\"No database or persistent state management needed\",\"No authentication or security hardening beyond basic HTTP protocol compliance required\"],\"constraints\":[\"Must use only Python standard library (no external dependencies)\",\"Methodology v1 governance preserved\",\"No Track A modification allowed\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation code using http.server and socketserver modules\",\"Generate minimal HTML response template\",\"Create executable Python module with request handler\",\"Verify artifact determinism and schema compliance\",\"Prepare for downstream execution and verification stages\"],\"objective\":\"Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"http.server\",\"socketserver\",\"handler\"],\"exports\":[\"start_server\",\"HTTPServer\"],\"path\":\"src/server.py\",\"purpose\":\"HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.\"},{\"dependencies\":[\"http.server\",\"response\"],\"exports\":[\"SimpleHTTPRequestHandler\"],\"path\":\"src/handler.py\",\"purpose\":\"HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send appropriate HTTP responses, and serve HTML content.\"},{\"dependencies\":[],\"exports\":[\"HTMLResponse\",\"get_html_body\"],\"path\":\"src/response.py\",\"purpose\":\"HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body content.\"},{\"dependencies\":[\"server\",\"signal\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown.\"}],\"notes\":[\"Single-file execution possible by importing all modules into main.py\",\"No external dependencies; uses only Python 3.11 standard library\",\"Modular design separates concerns: server lifecycle, request handling, response generation, and application entry point\",\"HTTPServer binds to localhost:8000 as specified\",\"All modules support deterministic, reproducible behavior\",\"Graceful shutdown via SIGINT/KeyboardInterrupt handled in main module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11 standard library (http.server, socketserver)\",\"style\":\"monolithic_http_server\",\"ui_surface\":\"HTTP GET endpoint serving static HTML\"},\"constraints\":[\"Use only Python 3.11 standard library modules\",\"No external dependencies or third-party packages\",\"Single-file implementation\",\"Listen on localhost:8000\",\"Serve valid HTML5 markup\",\"Handle GET requests only\",\"Deterministic and reproducible behavior\",\"Governing WI: WI-METHOD-0041\",\"Methodology v1 governance preserved\"],\"entities\":[{\"fields\":[\"do_GET() - handles GET requests\",\"send_response(code) - sends HTTP status\",\"send_header(keyword, value) - sends response headers\",\"end_headers() - terminates header section\",\"wfile - response body writer\"],\"name\":\"HTTPRequestHandler\"},{\"fields\":[\"host - bind address\",\"port - listen port\",\"serve_forever() - main event loop\"],\"name\":\"HTTPServer\"},{\"fields\":[\"status_code - HTTP status (200)\",\"content_type - text/html\",\"body - HTML markup string\"],\"name\":\"HTMLResponse\"}],\"flows\":[{\"name\":\"server_startup\",\"steps\":[\"Create HTTPServer instance on localhost:8000\",\"Bind to address and port\",\"Enter serve_forever() loop\"]},{\"name\":\"handle_get_request\",\"steps\":[\"Client sends GET request to /\",\"HTTPRequestHandler.do_GET() invoked\",\"Send HTTP 200 response code\",\"Send Content-Type: text/html header\",\"Send HTML body\",\"Close connection\"]},{\"name\":\"shutdown\",\"steps\":[\"Receive SIGINT or keyboard interrupt\",\"Exit serve_forever() loop\",\"Close server socket\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

@@ -1,0 +1,124 @@
+// ============================================================
+// Prometheon WI-METHOD Corpus — Full Governance Validation
+// File: prometheon_governance_full.ergo
+// ErgoAI 3.0 (F-logic + HiLog)
+// Batch execution — loaded by run_governance_full.bat
+// ============================================================
+
+#include prometheon_wi_full.ergo.
+
+
+// HiLog governance rules (shared with the rule tests, WI-METHOD-0096)
+#include prometheon_governance_rules.ergo.
+
+// meta-level analysis of the rule base (WI-METHOD-0100)
+#include prometheon_meta.ergo.
+
+// declared exceptions: the two general protocols are legitimate roots of the corpus
+exempt(linked_to_corpus, wi_method_0003).
+exempt(linked_to_corpus, wi_method_0004).
+
+// ============================================================
+// QUERIES — automatski se izvršavaju pri loadanju
+// ============================================================
+
+?- nl@\io,
+   write('============================================================')@\io, nl@\io,
+   write('  Prometheon WI-METHOD Corpus — Governance Validation')@\io,   nl@\io,
+   ?Total = countdistinct{?W | ?W : MethodologyWI},
+   write('  ErgoAI 3.0  |  ')@\io, write(?Total)@\io, write(' WI-METHOD instances')@\io, nl@\io,
+   write('============================================================')@\io, nl@\io.
+
+// ── Q1: wi_complete ───────────────────────────────────────────────────────
+?- nl@\io,
+   write('--- Q1: wi_complete (DONE + has_verify) ---')@\io, nl@\io,
+   ?Count = countdistinct{?WI | wi_complete(?WI)},
+   ?Total = countdistinct{?W | ?W : MethodologyWI},
+   write('  Total wi_complete: ')@\io, write(?Count)@\io, write('/')@\io, write(?Total)@\io, nl@\io.
+
+?- wi_complete(?WI),
+   write('  ok: ')@\io, write(?WI)@\io, nl@\io.
+
+// ── Q2: role_count ────────────────────────────────────────────────────────
+?- nl@\io,
+   write('--- Q2: role_count ---')@\io, nl@\io.
+
+?- role_count(?Role, ?Count),
+   write('  ')@\io, write(?Role)@\io,
+   write(': ')@\io, write(?Count)@\io, nl@\io.
+
+// ── Q3-Q5: role views (one HiLog view, parameterized by the role) ───────
+view_role(governance).  view_role(integration).  view_role(verification).
+
+?- view_role(?Role),
+   nl@\io, write('--- role view: wi_with_role(')@\io, write(?Role)@\io, write(') ---')@\io, nl@\io,
+   \false.
+?- view_role(?Role), wi_with_role(?Role)(?WI),
+   write('  ')@\io, write(?Role)@\io, write(': ')@\io, write(?WI)@\io, nl@\io, \false.
+
+// ── Q6: deep_chain ───────────────────────────────────────────────────────
+?- nl@\io,
+   write('--- Q6: deep_chain (transitive deps >= 10) ---')@\io, nl@\io.
+
+?- ?WI : WorkItem[status -> done],
+   deep_chain(?WI, ?Depth),
+   write('  depth=')@\io, write(?Depth)@\io,
+   write('  ')@\io, write(?WI)@\io, nl@\io.
+
+?- \naf ((?WI : WorkItem[status -> done]), deep_chain(?WI, ?_)),
+   write('  No WI with deep chain >= 10.')@\io, nl@\io.
+
+// ── Q7: orphan_wi ────────────────────────────────────────────────────────
+?- nl@\io,
+   write('--- Q7: orphan WIs (no deps, no produces) ---')@\io, nl@\io.
+
+?- orphan_wi(?WI),
+   write('  orphan: ')@\io, write(?WI)@\io, nl@\io.
+
+?- \naf orphan_wi(?_),
+   write('  No orphan WIs.')@\io, nl@\io.
+
+// ── Q8: chain_gap ────────────────────────────────────────────────────────
+?- nl@\io,
+   write('--- Q8: chain_gap (dependency on a WI without declared product) ---')@\io, nl@\io.
+
+?- ?N = countdistinct{?D | gap_target(?D)},
+   write('  WIs depended on without declared product: ')@\io, write(?N)@\io, nl@\io.
+
+?- chain_gap(?WI, ?Dep),
+   write('  gap: ')@\io, write(?WI)@\io,
+   write(' depends on ')@\io, write(?Dep)@\io, nl@\io.
+
+?- \naf chain_gap(?_, ?_),
+   write('  No chain gaps detected.')@\io, nl@\io.
+
+// ── Q9: invariants as data (HiLog: one rule checks every registered invariant) ──
+?- nl@\io,
+   write('--- Q9: invariants (violates(Invariant, WI)) ---')@\io, nl@\io.
+
+?- invariant(?Inv, ?_, ?P),
+   ?N = countdistinct{?X | violates(?Inv, ?X)},
+   write('  ')@\io, write(?Inv)@\io, write(' (')@\io, write(?P)@\io, write('): ')@\io,
+   write(?N)@\io, write(' violation(s)')@\io, nl@\io, \false.
+
+?- violates(?Inv, ?X),
+   write('  violation: ')@\io, write(?Inv)@\io, write(' ')@\io, write(?X)@\io, nl@\io, \false.
+
+// ── Q10: meta level -- every derived predicate in use is defined by a rule ──
+?- nl@\io,
+   write('--- Q10: meta level (rule introspection) ---')@\io, nl@\io,
+   ?U = countdistinct{?K | undefined_in_use(?K, ?_)},
+   ?T = countdistinct{?K | in_use(?K, ?_, ?_)},
+   write('  derived predicates in use: ')@\io, write(?T)@\io,
+   write(', without a defining rule: ')@\io, write(?U)@\io, nl@\io.
+
+?- undefined_in_use(?K, ?N),
+   write('  undefined: ')@\io, write(?K)@\io, write('/')@\io, write(?N)@\io, nl@\io, \false.
+
+// ── Summary ───────────────────────────────────────────────────────────────
+?- nl@\io,
+   write('============================================================')@\io, nl@\io,
+   write('  Governance validation complete.')@\io,                         nl@\io,
+   write('============================================================')@\io, nl@\io.
+
+?- halt.

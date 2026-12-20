@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight task management app enabling users to add new tasks and view the existing task list.\n\nLikely Minimal Stack:\n- Frontend: React or Vue for a responsive UI\n- Backend: Node.js with Express or Python Flask for API endpoints\n- Persistence: Lightweight database such as SQLite or JSON file storage for simplicity\n- Optional: In-memory storage for prototyping\n\nPrimary Data Model:\nTask {\n  id: unique identifier (UUID or incremental integer)\n  description: string (non-empty)\n  createdAt: timestamp\n  completed: boolean (optional, default false)\n}\n\nRequired User Flows:\n1. Add Task: User inputs a task description and submits; system validates and saves the task.\n2. List Tasks: User views a list of all stored tasks, ordered by creation date.\n3. (Optional) Mark Task Complete: User toggles task completion status.\n\nMinimal Implementation Sequence:\n1. Setup project structure with chosen stack.\n2. Implement data model and persistence layer.\n3. Develop API endpoints: POST /tasks (add), GET /tasks (list).\n4. Build frontend UI with a form to add tasks and a list view to display tasks.\n5. Integrate frontend with backend API.\n6. Add basic validation on task input (non-empty).\n7. Test end-to-end flows.\n8. (Optional) Add task completion toggle.\n\nLikely Validation Criteria:\n- Task descriptions cannot be empty or whitespace-only.\n- Tasks are persisted and retrievable after app restarts.\n- Adding a task updates the list immediately.\n- UI is responsive and user-friendly on desktop and mobile.\n- API returns appropriate status codes and error messages on invalid input.\n- Minimal latency on add/list operations.\n\nThis plan ensures a focused, scalable foundation for a simple task app with clear extension points.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

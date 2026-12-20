@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Defines the Note entity data structure and related domain logic.",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles all interactions with the SQLite database for storing and retrieving notes.",
+      "exports": [
+        "NoteRepository"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/services.py",
+      "purpose": "Implements business logic for creating, retrieving, updating, and deleting notes.",
+      "exports": [
+        "NoteService"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user interaction to manage notes.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/services.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture: CLI (UI) -> Services (Business Logic) -> Persistence (Data Access) -> Models (Domain Entities).",
+    "Persistence uses SQLite for local file-based storage ensuring data persistence across runs.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance and WI-METHOD-0041 constraints.",
+    "No Track A components or legacy work items are modified or mutated."
+  ],
+  "usage": {
+    "prompt_tokens": 1036,
+    "completion_tokens": 339,
+    "total_tokens": 1375,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

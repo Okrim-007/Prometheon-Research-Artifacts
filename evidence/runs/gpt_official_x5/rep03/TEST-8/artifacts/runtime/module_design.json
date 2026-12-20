@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/puzzle_state.py",
+      "purpose": "Defines the PuzzleState entity representing the current state of the puzzle including items on each bank and boat position.",
+      "exports": [
+        "PuzzleState"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/move.py",
+      "purpose": "Defines the Move entity representing a move of an item from one bank to another.",
+      "exports": [
+        "Move"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/reasoning_models.py",
+      "purpose": "Defines ReasoningRequest and ReasoningResponse entities for communication with the external reasoning system.",
+      "exports": [
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": [
+        "puzzle_state.PuzzleState",
+        "move.Move"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Handles interaction with the external reasoning system, sending ReasoningRequest and receiving ReasoningResponse.",
+      "exports": [
+        "send_reasoning_request"
+      ],
+      "dependencies": [
+        "reasoning_models.ReasoningRequest",
+        "reasoning_models.ReasoningResponse"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manages in-memory state management and optional local file-based logging of puzzle states and moves.",
+      "exports": [
+        "save_state",
+        "load_state",
+        "log_move"
+      ],
+      "dependencies": [
+        "puzzle_state.PuzzleState",
+        "move.Move"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provides the command-line interface for user interaction, presenting moves and receiving user input.",
+      "exports": [
+        "display_state",
+        "prompt_move_selection",
+        "display_solution"
+      ],
+      "dependencies": [
+        "puzzle_state.PuzzleState",
+        "move.Move"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Coordinates the puzzle solving flow: initializes state, interacts with reasoning client, updates state, and manages UI loop until puzzle completion.",
+      "exports": [],
+      "dependencies": [
+        "puzzle_state.PuzzleState",
+        "move.Move",
+        "reasoning_client.send_reasoning_request",
+        "persistence.save_state",
+        "persistence.load_state",
+        "persistence.log_move",
+        "ui.display_state",
+        "ui.prompt_move_selection",
+        "ui.display_solution"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The design enforces separation of concerns between state representation, reasoning integration, persistence, and UI.",
+    "All state is managed in-memory with optional logging to local files for traceability.",
+    "The external reasoning system is abstracted behind reasoning_client module.",
+    "The UI is a simple command-line interface suitable for Windows local execution.",
+    "The design complies with WI-METHOD-0041 governance and preserves legacy components as required."
+  ],
+  "usage": {
+    "prompt_tokens": 1166,
+    "completion_tokens": 636,
+    "total_tokens": 1802,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

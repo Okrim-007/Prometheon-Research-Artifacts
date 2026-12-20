@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data entity classes representing core domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.",
+      "exports": [
+        "TransactionRecord",
+        "ComplianceReport",
+        "AuditTrailEntry"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load and parse CSV files into TransactionRecord instances.",
+      "exports": [
+        "load_transactions_from_csv"
+      ],
+      "dependencies": [
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate TransactionRecord instances, annotate validation errors, and add processing timestamps.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": [
+        "src.entities",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Create and manage audit trail entries for processed transactions.",
+      "exports": [
+        "log_audit_entry"
+      ],
+      "dependencies": [
+        "src.entities",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/report_generator.py",
+      "purpose": "Aggregate processed data and generate ComplianceReport instances summarizing results.",
+      "exports": [
+        "generate_compliance_report"
+      ],
+      "dependencies": [
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/output.py",
+      "purpose": "Output ComplianceReport data to file in a deterministic format.",
+      "exports": [
+        "write_report_to_file"
+      ],
+      "dependencies": [
+        "src.entities",
+        "json"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command line interface to orchestrate CSV processing and compliance report generation.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.csv_loader",
+        "src.validator",
+        "src.audit",
+        "src.report_generator",
+        "src.output",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src.cli.main"
+  ],
+  "notes": [
+    "All modules are designed for deterministic batch processing on local file system.",
+    "No mutation of legacy work items or Track A components is performed.",
+    "Compliance report includes audit trail, validation errors, and processing timestamps as required.",
+    "The CLI module serves as the single entrypoint for the application."
+  ],
+  "usage": {
+    "prompt_tokens": 1078,
+    "completion_tokens": 500,
+    "total_tokens": 1578,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

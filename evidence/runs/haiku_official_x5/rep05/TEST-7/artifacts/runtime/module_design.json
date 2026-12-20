@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and persistence layer for APISource, FetchedData, and DisplayCache entities",
+      "exports": [
+        "init_database",
+        "get_api_sources",
+        "insert_api_source",
+        "insert_fetched_data",
+        "insert_display_cache",
+        "get_latest_display_cache",
+        "update_api_source_last_fetched"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/http_client.py",
+      "purpose": "HTTP request handling with timeout and error handling for API data retrieval",
+      "exports": [
+        "fetch_api_data",
+        "validate_url"
+      ],
+      "dependencies": [
+        "urllib.request",
+        "urllib.error",
+        "json",
+        "time"
+      ]
+    },
+    {
+      "path": "src/data_processor.py",
+      "purpose": "Response validation, parsing, and formatting of API payloads for display",
+      "exports": [
+        "validate_response",
+        "parse_json_response",
+        "format_for_display"
+      ],
+      "dependencies": [
+        "json",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/display.py",
+      "purpose": "CLI output rendering and human-readable display formatting",
+      "exports": [
+        "render_display",
+        "print_api_sources",
+        "print_fetched_data"
+      ],
+      "dependencies": [
+        "sys"
+      ]
+    },
+    {
+      "path": "src/workflow.py",
+      "purpose": "Orchestration of fetch_and_display, configure_api_source, and retrieve_cached_display flows",
+      "exports": [
+        "fetch_and_display",
+        "configure_api_source",
+        "retrieve_cached_display"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.http_client",
+        "src.data_processor",
+        "src.display",
+        "time"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration constants and application settings",
+      "exports": [
+        "DB_PATH",
+        "HTTP_TIMEOUT_SECONDS",
+        "CACHE_TTL_SECONDS",
+        "DEFAULT_FETCH_INTERVAL_SECONDS"
+      ],
+      "dependencies": [
+        "pathlib"
+      ]
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point and CLI command dispatcher",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "sys",
+        "src.workflow",
+        "src.database",
+        "src.config"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "Layered architecture: CLI → Workflow → Database/HTTP/Display",
+    "All HTTP requests enforce timeout and error handling per constraints",
+    "Database schema is idempotent and initialized on first run",
+    "Display cache implements TTL-based invalidation",
+    "Single-user local execution model with sqlite3 persistence",
+    "No external dependencies beyond Python 3.11 standard library",
+    "All API responses validated before persistence",
+    "Deterministic and reproducible execution flow"
+  ],
+  "usage": {
+    "input_tokens": 1485,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 921,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

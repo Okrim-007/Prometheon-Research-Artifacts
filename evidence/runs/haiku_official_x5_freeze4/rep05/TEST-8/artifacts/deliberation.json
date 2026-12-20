@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_deliberation",
+  "request_id": "b95f40fb6285",
+  "provider_config": {
+    "builder": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "critic": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    }
+  },
+  "builder": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "builder",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that uses an external reasoning system (LLM or constraint solver) to find valid state transitions for the classic river-crossing puzzle, where a farmer must transport wolf, goat, and cabbage across a river without leaving incompatible pairs unattended.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) + external reasoning API (OpenAI/Claude or local constraint solver like Z3)\n- **Frontend**: React or vanilla JS + Canvas/SVG for state visualization\n- **Persistence**: SQLite for game sessions, move history\n- **Reasoning Layer**: LLM API calls or deterministic constraint solver\n\n## Primary Data Model\n```\nState: {boat_side: 'left'|'right', left: Set[Entity], right: Set[Entity]}\nMove: {from_side, to_side, cargo: Entity[]}\nSession: {id, initial_state, moves[], current_state, solved: bool, timestamp}\nConstraint: {incompatible_pairs: [(wolf,goat), (goat,cabbage)], boat_capacity: 2}\n```\n\n## Required User Flows\n1. **Initialize**: Display puzzle rules, current state (visual representation)\n2. **Request Hint**: Send current state to reasoning system, receive next valid move\n3. **Execute Move**: Validate move against constraints, update state, check win condition\n4. **Undo/Replay**: Navigate move history\n5. **Auto-Solve**: Request full solution sequence from reasoning system\n\n## Minimal Implementation Sequence\n1. Define state model and constraint validation logic\n2. Build reasoning API wrapper (prompt engineering or constraint DSL)\n3. Implement state transition engine with conflict detection\n4. Create REST endpoints: `/state`, `/hint`, `/move`, `/solve`\n5. Build minimal UI: state display + move buttons + hint/solve triggers\n6. Add session persistence and move history replay\n\n## Validation Criteria\n- All moves respect incompatibility constraints (wolf+goat, goat+cabbage never alone)\n- Boat capacity enforced (max 2 entities including farmer)\n- Reasoning system produces valid move sequences\n- Win state detected (all entities on right side)\n- Session recovery from database\n- Hint/solve responses complete within 2s",
+    "metadata": {
+      "role": "builder",
+      "model": "claude-haiku-4-5",
+      "usage": {
+        "input_tokens": 168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 539,
+        "service_tier": "standard",
+        "inference_geo": "not_available"
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "builder",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+          "timeout_sec": 120
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+      "timeout_sec": 120
+    }
+  },
+  "researcher": {
+    "status": "succeeded",
+    "summary": "2 knowledge sources retrieved",
+    "sources_count": 2
+  },
+  "critic": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "critic",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "The builder direction is acceptable and well-structured, covering core components from state modeling to UI and persistence. Top risks include reliance on external reasoning APIs for timely (≤2s) and valid move generation, which may vary in response quality and latency; potential complexity in encoding puzzle constraints accurately in prompts or constraint solvers; and ensuring consistent state synchronization between backend and frontend, especially with undo/replay features. Missing assumptions include explicit handling of the farmer as an entity (since boat capacity includes farmer), and clarity on how simultaneous moves or invalid user inputs are managed. Also, no mention of concurrency or multi-session isolation, which could affect session persistence integrity. Minimum corrections: explicitly define the farmer as an entity in the data model and constraints; clarify input validation and error handling for user moves; specify timeout and fallback strategies for reasoning API calls; and confirm concurrency handling for session data. Addressing these will reduce integration and runtime risks before execution.",
+    "metadata": {
+      "role": "critic",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 623,
+        "completion_tokens": 187,
+        "total_tokens": 810,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "critic",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+          "timeout_sec": 60
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  },
+  "decision": {
+    "status": "ready",
+    "next_action": "autonomy_plan"
+  }
+}

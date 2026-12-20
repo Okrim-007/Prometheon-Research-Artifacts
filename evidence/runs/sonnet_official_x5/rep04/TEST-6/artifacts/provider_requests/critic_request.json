@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Builder Summary: Expense Tracker Application\n\n## Core Objective\nBuild a functional expense tracking system enabling users to record transactions, categorize spending, and view aggregated summaries by category and time period.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (REST API)\n- **Database**: SQLite (zero-config, file-based persistence)\n- **Frontend**: React with basic state management\n- **Styling**: Tailwind CSS or plain CSS\n- **Deployment**: Single containerized service or static host + serverless functions\n\n## Primary Data Model\n**Expenses Table**: id, amount (decimal), category (string), description (text), date (ISO timestamp), created_at\n**Categories**: Predefined set (Food, Transport, Housing, Entertainment, Utilities, Other) or user-defined table if extensibility needed\n\n## Required User Flows\n1. **Add Expense**: Form with amount, category dropdown, optional description, date picker (defaults today)\n2. **View Expenses**: Paginated list showing recent transactions, sortable by date/amount\n3. **Summary Dashboard**: Total spent, breakdown by category (pie/bar chart or simple percentages), filter by date range (week/month/year)\n4. **Edit/Delete**: Modify or remove existing entries\n\n## Minimal Implementation Sequence\n1. Initialize SQLite schema, seed categories\n2. Build REST endpoints: POST /expenses, GET /expenses, GET /expenses/:id, PUT /expenses/:id, DELETE /expenses/:id, GET /summary\n3. Create React components: ExpenseForm, ExpenseList, SummaryView\n4. Implement date range filtering and category aggregation logic\n5. Add basic input validation (positive amounts, required fields)\n6. Deploy with environment-based config\n\n## Validation Criteria\n- Successfully create, read, update, delete expenses\n- Summary calculations accurate across date ranges\n- UI responsive on mobile/desktop\n- Data persists across sessions\n- Form validation prevents invalid entries",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

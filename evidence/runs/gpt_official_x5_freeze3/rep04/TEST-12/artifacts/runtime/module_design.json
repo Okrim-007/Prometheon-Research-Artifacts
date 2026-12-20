@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api.py",
+      "purpose": "Defines RESTful API endpoints for user authentication, token refresh, and token blacklisting management.",
+      "exports": [
+        "login_endpoint",
+        "refresh_token_endpoint",
+        "logout_endpoint"
+      ],
+      "dependencies": [
+        "src.auth",
+        "src.persistence",
+        "fastapi"
+      ]
+    },
+    {
+      "path": "src/auth.py",
+      "purpose": "Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting enforcement.",
+      "exports": [
+        "authenticate_user",
+        "issue_access_token",
+        "issue_refresh_token",
+        "validate_access_token",
+        "rotate_refresh_token",
+        "blacklist_token"
+      ],
+      "dependencies": [
+        "src.persistence",
+        "jwt",
+        "datetime",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles all database interactions for users, access tokens, refresh tokens, and blacklisted tokens using a relational database.",
+      "exports": [
+        "get_user_by_username",
+        "store_refresh_token",
+        "revoke_refresh_token",
+        "is_token_blacklisted",
+        "add_token_to_blacklist"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "dataclasses"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Defines data models for User, AccessToken, RefreshToken, and BlacklistedToken entities.",
+      "exports": [
+        "User",
+        "AccessToken",
+        "RefreshToken",
+        "BlacklistedToken"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/api.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating API, authentication logic, and persistence.",
+    "Authentication tokens comply with JWT standards using the 'jwt' library.",
+    "Refresh token rotation is enforced by revoking old tokens upon issuing new ones.",
+    "Token blacklisting is checked on every token validation to prevent unauthorized access.",
+    "The persistence layer uses SQLite for local relational data storage.",
+    "The API module depends on FastAPI for asynchronous RESTful endpoints."
+  ],
+  "usage": {
+    "prompt_tokens": 1350,
+    "completion_tokens": 460,
+    "total_tokens": 1810,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

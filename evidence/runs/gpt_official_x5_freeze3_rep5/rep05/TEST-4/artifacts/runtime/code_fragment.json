@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/server.py",
+      "content": "import http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f'Serving at http://localhost:{PORT}')\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print('\\nServer stopped by user')\n            httpd.server_close()\n\n\nif __name__ == '__main__':\n    run_server()\n"
+    },
+    {
+      "path": "src/static/index.html",
+      "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display</title>\n    <script src=\"app.js\" defer></script>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 2rem;\n            background-color: #f9f9f9;\n        }\n        #inputField {\n            width: 100%;\n            font-size: 1.2rem;\n            padding: 0.5rem;\n            box-sizing: border-box;\n        }\n        #displayArea {\n            margin-top: 1rem;\n            padding: 1rem;\n            background-color: #fff;\n            border: 1px solid #ccc;\n            min-height: 2rem;\n            font-size: 1.2rem;\n            white-space: pre-wrap;\n            word-wrap: break-word;\n        }\n    </style>\n</head>\n<body>\n    <input type=\"text\" id=\"inputField\" placeholder=\"Type here...\" autocomplete=\"off\" />\n    <div id=\"displayArea\"></div>\n</body>\n</html>\n"
+    },
+    {
+      "path": "src/static/app.js",
+      "content": "window.addEventListener('DOMContentLoaded', () => {\n    const inputField = document.getElementById('inputField');\n    const displayArea = document.getElementById('displayArea');\n\n    inputField.addEventListener('input', () => {\n        displayArea.textContent = inputField.value;\n    });\n});\n"
+    }
+  ],
+  "entrypoint": "src/server.py",
+  "run_command": "python src/server.py",
+  "notes": [
+    "The server serves static files from src/static directory on localhost:8000.",
+    "index.html contains an input field and a display area for real-time text updates.",
+    "app.js updates the display area dynamically as the user types.",
+    "No backend processing of user input is performed; all dynamic behavior is client-side.",
+    "The implementation uses only Python 3.11 standard libraries and is suitable for Windows."
+  ],
+  "text": "# File: src/server.py\nimport http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f'Serving at http://localhost:{PORT}')\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print('\\nServer stopped by user')\n            httpd.server_close()\n\n\nif __name__ == '__main__':\n    run_server()\n\n# File: src/static/index.html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display</title>\n    <script src=\"app.js\" defer></script>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 2rem;\n            background-color: #f9f9f9;\n        }\n        #inputField {\n            width: 100%;\n            font-size: 1.2rem;\n            padding: 0.5rem;\n            box-sizing: border-box;\n        }\n        #displayArea {\n            margin-top: 1rem;\n            padding: 1rem;\n            background-color: #fff;\n            border: 1px solid #ccc;\n            min-height: 2rem;\n            font-size: 1.2rem;\n            white-space: pre-wrap;\n            word-wrap: break-word;\n        }\n    </style>\n</head>\n<body>\n    <input type=\"text\" id=\"inputField\" placeholder=\"Type here...\" autocomplete=\"off\" />\n    <div id=\"displayArea\"></div>\n</body>\n</html>\n\n# File: src/static/app.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    const inputField = document.getElementById('inputField');\n    const displayArea = document.getElementById('displayArea');\n\n    inputField.addEventListener('input', () => {\n        displayArea.textContent = inputField.value;\n    });\n});",
+  "usage": {
+    "prompt_tokens": 931,
+    "completion_tokens": 769,
+    "total_tokens": 1700,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary – API Data Display Application\n\n## Core Objective\nBuild a lightweight application that retrieves structured data from a remote API endpoint and presents it to users with minimal latency and clear information hierarchy.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for reactive UI updates\n- **Backend**: Node.js/Express or Python/FastAPI as optional proxy layer (if CORS/auth required)\n- **Persistence**: Browser localStorage for caching; optional lightweight DB (SQLite/PostgreSQL) if historical tracking needed\n- **API Client**: Fetch API or Axios for HTTP requests\n- **Styling**: Tailwind CSS or utility-first framework for rapid UI\n\n## Primary Data Model\n- **Entity**: Generic API response object with fields: id, title, description, timestamp, status\n- **State**: Current data array, loading flag, error message, last-fetch timestamp\n- **Cache**: Keyed by endpoint URL + query params; TTL-based invalidation (5–15 min default)\n\n## Required User Flows\n1. **Initial Load**: Fetch data on mount, display spinner, render list/table\n2. **Refresh**: Manual button to re-fetch with cache bypass\n3. **Error Handling**: Display user-friendly error message with retry option\n4. **Search/Filter**: Client-side filtering on fetched dataset (optional v1)\n\n## Minimal Implementation Sequence\n1. **Phase 1**: API integration layer + fetch hook/composable\n2. **Phase 2**: List/table component with loading/error states\n3. **Phase 3**: Caching logic + refresh mechanism\n4. **Phase 4**: Error boundary + retry UI\n5. **Phase 5**: Polish + accessibility (ARIA labels, keyboard nav)\n\n## Validation Criteria\n- Data renders within 2s of mount (cached) or 5s (cold fetch)\n- Network errors caught and displayed without crash\n- Refresh clears cache and fetches fresh data\n- Responsive layout on mobile/desktop\n- No console errors; accessibility audit pass (WCAG 2.1 AA minimum)",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 476,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

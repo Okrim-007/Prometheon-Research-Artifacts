@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle reading and writing of files from and to the local file system, abstracting file content operations.",
+      "exports": [
+        "read_file",
+        "write_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_key.py",
+      "purpose": "Manage AES-256 encryption key generation, storage, and retrieval in a secure and deterministic manner.",
+      "exports": [
+        "EncryptionKey",
+        "generate_key"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/aes_cipher.py",
+      "purpose": "Provide AES-256 CBC mode encryption and decryption functionality using keys and IVs.",
+      "exports": [
+        "AES256Cipher"
+      ],
+      "dependencies": [
+        "encryption_key"
+      ]
+    },
+    {
+      "path": "src/crypto_service.py",
+      "purpose": "Coordinate encryption and decryption flows by integrating file I/O, key management, and AES cipher operations.",
+      "exports": [
+        "encrypt_file",
+        "decrypt_file"
+      ],
+      "dependencies": [
+        "file_io",
+        "encryption_key",
+        "aes_cipher"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to trigger file encryption and decryption operations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "crypto_service"
+      ]
+    }
+  ],
+  "entrypoints": [],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "All file operations are local with no database usage.",
+    "The encryption uses AES-256 in CBC mode with deterministic key and IV handling.",
+    "The CLI module is the single entrypoint for user interaction.",
+    "The design respects constraints including deterministic outputs and governance WI-METHOD-0041."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable, outlining a clear, modular approach with appropriate technologies (pandas, pydantic, SQLite) and a solid data model. The focus on audit trails, validation, and reporting aligns well with the compliance requirements.\n\nTop risks include: \n1) Performance bottlenecks processing 10K+ rows within 5 seconds using pandas and SQLite without explicit optimization strategies.\n2) Ensuring idempotency and consistent SHA-256 checksums, especially if timestamps or non-deterministic fields vary.\n3) Handling complex validation rules and error severity classification robustly.\n4) Potential concurrency or file locking issues if multiple runs occur simultaneously.\n\nMissing constraints/assumptions:\n- No explicit mention of supported currencies or transaction types, which affects validation.\n- User/system identity source for audit logs is unspecified.\n- Error handling strategy for malformed CSV or partial failures is unclear.\n- Expected report formats beyond JSON (HTML mentioned but not detailed).\n- Timezone handling for timestamps is not addressed.\n\nMinimum corrections before execution:\n- Define fixed sets for currencies and transaction types for validation.\n- Specify user/system ID sourcing for audit logs.\n- Clarify error handling and partial processing behavior.\n- Confirm deterministic fields included in checksum calculation to guarantee idempotency.\n- Outline performance optimization plans or benchmarks to meet timing criteria.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 595,
+      "completion_tokens": 264,
+      "total_tokens": 859,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

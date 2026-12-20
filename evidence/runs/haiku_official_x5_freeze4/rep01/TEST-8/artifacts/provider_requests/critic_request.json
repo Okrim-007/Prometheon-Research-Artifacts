@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system finds valid move sequence to goal state while respecting constraints (wolf eats goat alone, goat eats cabbage alone).\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) + external reasoning API (Claude/GPT or local constraint solver)\n- **Frontend**: React SPA or vanilla JS + HTML5\n- **Persistence**: SQLite for session history; no auth required\n- **Reasoning**: Claude API (via tool_use) or open-source solver (python-constraint)\n\n## Primary Data Model\n```\nState: {boat_side, wolf_pos, goat_pos, cabbage_pos, moves_log}\nMove: {actor, direction, timestamp}\nSession: {id, initial_state, solution_path, reasoning_trace}\n```\n\n## Required User Flows\n1. **Setup**: Select puzzle variant (classic or custom positions)\n2. **Solve**: Submit to reasoning engine; display step-by-step solution\n3. **Replay**: Animate solution or step through manually\n4. **Explain**: Show reasoning for each move (constraint satisfaction)\n5. **History**: View past solutions\n\n## Minimal Implementation Sequence\n1. Define state representation and move validation logic\n2. Integrate external reasoning API (prompt engineering for LLM or constraint DSL)\n3. Build API endpoints: `/solve`, `/validate-move`, `/explain`\n4. Create UI: state visualizer (SVG/canvas), move list, explanation panel\n5. Add session persistence and replay mechanism\n6. Test with multiple puzzle variants\n\n## Validation Criteria\n- Solver finds optimal or valid solution within 5s\n- All moves respect constraints (no illegal states reached)\n- Reasoning explanation matches move sequence\n- UI correctly visualizes all intermediate states\n- Handles edge cases (already solved, unsolvable variants)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

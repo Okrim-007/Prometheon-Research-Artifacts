@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "Core Objective:\nDevelop an application that solves the classic wolf-goat-cabbage river crossing puzzle by leveraging an external reasoning engine to compute valid move sequences, presenting solutions interactively to users.\n\nLikely Minimal Stack:\n- Frontend: React or Vue for a responsive UI.\n- Backend: Node.js/Express or Python Flask for API orchestration.\n- External Reasoning System: Integration with a logic programming solver (e.g., Prolog engine, Answer Set Programming solver like Clingo) or a constraint solver API.\n- Persistence: Minimal or none; optionally lightweight JSON storage for user sessions or solution caching.\n- Communication: REST or WebSocket API between frontend, backend, and reasoning engine.\n\nPrimary Data Model:\n- State representation: current positions of wolf, goat, cabbage, and farmer (left/right bank).\n- Move sequence: ordered list of valid transitions between states.\n- Puzzle constraints encoded in the reasoning system (no goat alone with wolf, no cabbage alone with goat without farmer).\n- User session data (optional): current progress, selected solution.\n\nRequired User Flows:\n1. User launches app and views puzzle description.\n2. User requests solution generation.\n3. Backend queries external reasoning system with puzzle constraints.\n4. Reasoning system returns valid move sequences.\n5. User browses through solution steps interactively.\n6. Optional: User attempts manual moves with real-time validation against constraints.\n\nMinimal Implementation Sequence:\n1. Define puzzle constraints and state encoding for the reasoning system.\n2. Implement backend API to query and retrieve solutions from the external solver.\n3. Build frontend UI to display puzzle state and solution steps.\n4. Integrate frontend with backend API for solution retrieval.\n5. Add interactive navigation through solution steps.\n6. (Optional) Implement manual move validation and user-driven puzzle play.\n7. Test end-to-end correctness and UI responsiveness.\n\nLikely Validation Criteria:\n- Correctness: Returned solutions must satisfy puzzle constraints and lead to successful crossing.\n- Completeness: All valid minimal-length solutions are retrievable.\n- Responsiveness: Solution generation and UI navigation occur with minimal latency.\n- Usability: Clear visualization of puzzle state and moves.\n- Robustness: Handles invalid user inputs gracefully if manual play is supported.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that allows a user to input text and see it displayed on a web page.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"from http.server import BaseHTTPRequestHandler, HTTPServer\\nimport urllib.parse\\n\\nclass SimpleTextDisplayHandler(BaseHTTPRequestHandler):\\n    def do_GET(self):\\n        self.send_response(200)\\n        self.send_header('Content-type', 'text/html; charset=utf-8')\\n        self.end_headers()\\n        html = (\\\"<html><head><title>Text Input</title></head><body>\\\"\\n                \\\"<h1>Enter text to display</h1>\\\"\\n                \\\"<form method='POST'>\\\"\\n                \\\"<textarea name='usertext' rows='10' cols='50'></textarea><br>\\\"\\n                \\\"<input type='submit' value='Submit'>\\\"\\n                \\\"</form>\\\"\\n                \\\"</body></html>\\\")\\n        self.wfile.write(html.encode('utf-8'))\\n\\n    def do_POST(self):\\n        content_length = int(self.headers.get('Content-Length', 0))\\n        post_data = self.rfile.read(content_length)\\n        params = urllib.parse.parse_qs(post_data.decode('utf-8'))\\n        usertext = params.get('usertext', [''])[0]\\n\\n        self.send_response(200)\\n        self.send_header('Content-type', 'text/html; charset=utf-8')\\n        self.end_headers()\\n\\n        safe_text = (usertext.replace('&', '&amp;')\\n                             .replace('<', '&lt;')\\n                             .replace('>', '&gt;')\\n                             .replace('\\\"', '&quot;')\\n                             .replace(\\\"'\\\", '&#39;'))\\n\\n        html = (\\\"<html><head><title>Text Display</title></head><body>\\\"\\n                \\\"<h1>Your submitted text:</h1>\\\"\\n                f\\\"<pre>{safe_text}</pre>\\\"\\n                \\\"<a href='/'>Back</a>\\\"\\n                \\\"</body></html>\\\")\\n        self.wfile.write(html.encode('utf-8'))\\n\\n\\ndef run(server_class=HTTPServer, handler_class=SimpleTextDisplayHandler):\\n    server_address = ('', 8000)\\n    httpd = server_class(server_address, handler_class)\\n    print('Starting server at http://localhost:8000')\\n    httpd.serve_forever()\\n\\n\\nif __name__ == '__main__':\\n    run()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"Simple HTTP server on localhost:8000\",\n    \"GET shows a form to input text\",\n    \"POST displays the submitted text safely escaped\",\n    \"No external dependencies, uses Python 3.11 standard library\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 280,
+    "completion_tokens": 654,
+    "total_tokens": 934,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

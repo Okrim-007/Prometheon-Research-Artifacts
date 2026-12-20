@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities/task.py",
+      "purpose": "Defines the Task entity with fields id, description, and created_at, encapsulating task data.",
+      "exports": [
+        "Task"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence/storage.py",
+      "purpose": "Handles persistence of Task entities using local file-based or in-memory storage.",
+      "exports": [
+        "TaskStorage"
+      ],
+      "dependencies": [
+        "src/entities/task.py"
+      ]
+    },
+    {
+      "path": "src/business/task_manager.py",
+      "purpose": "Implements business logic for adding and listing tasks, including validation and task creation.",
+      "exports": [
+        "TaskManager"
+      ],
+      "dependencies": [
+        "src/entities/task.py",
+        "src/persistence/storage.py"
+      ]
+    },
+    {
+      "path": "src/ui/cli.py",
+      "purpose": "Provides a command-line interface for user interaction to add tasks and list stored tasks.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business/task_manager.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and persistence.",
+    "Persistence supports local file-based or in-memory storage as per architecture constraints.",
+    "All modules are designed for deterministic execution and comply with WI-METHOD-0041 governance.",
+    "The CLI module serves as the single entry point for the application."
+  ],
+  "usage": {
+    "prompt_tokens": 992,
+    "completion_tokens": 341,
+    "total_tokens": 1333,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

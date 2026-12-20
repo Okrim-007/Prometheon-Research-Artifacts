@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define data models for PuzzleState, Move, and Solution entities using dataclasses",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "Solution"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Handle SQLite persistence for puzzle states, moves, and solution history",
+      "exports": [
+        "DatabaseManager",
+        "init_database",
+        "persist_move",
+        "persist_solution",
+        "get_solution_history"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)",
+      "exports": [
+        "validate_state",
+        "is_win_state",
+        "check_constraints"
+      ],
+      "dependencies": [
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/move_generator.py",
+      "purpose": "Generate all valid moves from a given puzzle state considering boat capacity and position",
+      "exports": [
+        "generate_valid_moves",
+        "apply_move"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.validator"
+      ]
+    },
+    {
+      "path": "src/reasoner_client.py",
+      "purpose": "Interface with external LLM-based reasoning system via HTTP to get move recommendations",
+      "exports": [
+        "ReasonerClient",
+        "query_reasoner",
+        "format_state_prompt",
+        "parse_reasoner_response"
+      ],
+      "dependencies": [
+        "requests",
+        "json",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence",
+      "exports": [
+        "PuzzleSolver",
+        "solve_puzzle"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.validator",
+        "src.move_generator",
+        "src.reasoner_client",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface entry point for running the puzzle solver with configuration options",
+      "exports": [
+        "main",
+        "parse_arguments",
+        "display_solution"
+      ],
+      "dependencies": [
+        "argparse",
+        "src.solver",
+        "src.database",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration management for reasoner API endpoint, database path, and solver parameters",
+      "exports": [
+        "Config",
+        "load_config",
+        "DEFAULT_CONFIG"
+      ],
+      "dependencies": [
+        "os",
+        "pathlib"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "Database schema will include tables: puzzle_states, moves, solutions",
+    "ReasonerClient expects JSON API with state/moves input and move recommendation output",
+    "Solver implements max iteration limit (default 50) to prevent infinite loops",
+    "All timestamps use UTC datetime for consistency",
+    "Configuration supports environment variable overrides for API endpoint",
+    "Move history maintains full audit trail for reproducibility",
+    "Validator enforces both constraint rules and boat capacity limits",
+    "Initial state: wolf, goat, cabbage on left bank; boat on left bank",
+    "Win condition: all items on right bank with no constraint violations"
+  ],
+  "usage": {
+    "input_tokens": 1527,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 865,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

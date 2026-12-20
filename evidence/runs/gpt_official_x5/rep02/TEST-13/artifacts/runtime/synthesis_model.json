@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A program that processes CSV files containing financial transactions and generates a compliance report including audit trail, data validation errors, and processing timestamps for each record.",
+  "architecture": {
+    "style": "modular batch processing",
+    "runtime": "Python 3.11",
+    "ui_surface": "command line interface",
+    "persistence": "local file system for CSV input and report output"
+  },
+  "entities": [
+    {
+      "name": "TransactionRecord",
+      "fields": [
+        "transaction_id",
+        "date",
+        "amount",
+        "description",
+        "account",
+        "validation_errors",
+        "processing_timestamp"
+      ]
+    },
+    {
+      "name": "AuditTrailEntry",
+      "fields": [
+        "record_id",
+        "action",
+        "timestamp",
+        "details"
+      ]
+    },
+    {
+      "name": "ComplianceReport",
+      "fields": [
+        "report_id",
+        "generated_timestamp",
+        "total_records",
+        "valid_records",
+        "invalid_records",
+        "validation_error_summary",
+        "audit_trail"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "CSV Processing and Compliance Reporting",
+      "steps": [
+        "Load CSV file containing financial transactions",
+        "Parse each CSV row into TransactionRecord entity",
+        "Validate each TransactionRecord and record validation errors",
+        "Add processing timestamp to each TransactionRecord",
+        "Log processing actions in AuditTrailEntry",
+        "Aggregate validation results and generate ComplianceReport",
+        "Output ComplianceReport to file"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance",
+    "No modification of Track A",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item WI-METHOD-0041 must be respected"
+  ],
+  "usage": {
+    "prompt_tokens": 1256,
+    "completion_tokens": 426,
+    "total_tokens": 1682,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

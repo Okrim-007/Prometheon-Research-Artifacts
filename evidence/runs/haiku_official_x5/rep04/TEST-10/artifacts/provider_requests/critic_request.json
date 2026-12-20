@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Prometheon Builder Summary: Local Text Indexing & QA System\n\n## Core Objective\nBuild a lightweight, offline-capable system that ingests a folder of text files, generates local embeddings, stores them persistently, and retrieves relevant documents to answer user queries without external API dependencies.\n\n## Minimal Stack\n- **Embedding model**: sentence-transformers (all-MiniLM-L6-v2 or similar; ~80MB, runs CPU)\n- **Vector storage**: SQLite + JSON blobs or Chroma (embedded mode)\n- **LLM inference**: ollama or llama.cpp for local generation (optional; can use retrieval-only)\n- **CLI/UI**: Python Click for CLI; optional Streamlit for web interface\n- **Runtime**: Python 3.10+, pip dependencies only\n\n## Primary Data Model\n- **Document**: {id, filename, chunk_text, chunk_index, embedding_vector, metadata}\n- **Query**: {text, embedding_vector, top_k results}\n- **Index state**: {last_scan_time, file_hashes, model_version} for incremental updates\n\n## Required User Flows\n1. **Index folder**: Scan directory → chunk files (sliding window or sentence-split) → generate embeddings → persist to DB\n2. **Query**: Accept user question → embed query → cosine similarity search → return ranked results\n3. **Incremental update**: Detect new/modified files → re-embed only changed content\n4. **View index status**: List indexed files, embedding count, storage size\n\n## Minimal Implementation Sequence\n1. File ingestion + chunking (plain text split by sentences/paragraphs)\n2. Embedding generation + SQLite persistence\n3. Similarity search endpoint (cosine distance)\n4. CLI interface (index, query, status commands)\n5. Optional: Streamlit UI wrapper\n6. Optional: LLM-based answer synthesis from retrieved chunks\n\n## Validation Criteria\n- Index 100+ text files without memory overflow\n- Query latency <500ms for top-5 results\n- Embedding consistency across runs (deterministic model)\n- Graceful handling of missing/corrupted files\n- Incremental indexing skips unchanged files\n- Retrieved chunks are semantically relevant to query (manual spot-check)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

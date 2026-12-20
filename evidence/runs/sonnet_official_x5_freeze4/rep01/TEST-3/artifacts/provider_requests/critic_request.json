@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a note-taking application with durable local storage that persists data across application restarts. Users create, view, edit, and delete text notes.\n\n## Likely Minimal Stack\n- **Frontend**: Vanilla HTML/CSS/JavaScript or React for reactive UI\n- **Storage**: LocalStorage (browser) or SQLite (desktop/mobile)\n- **Desktop Option**: Electron with file-based JSON or SQLite\n- **Mobile Option**: React Native with AsyncStorage or SQLite\n- **Backend-less**: Client-side only for MVP; optional Node.js + file system for desktop\n\n## Primary Data Model\n```\nNote {\n  id: string (UUID/timestamp)\n  title: string\n  content: string (markdown/plain text)\n  createdAt: timestamp\n  updatedAt: timestamp\n}\n```\n\n## Required User Flows\n1. **Create**: New note button → input form → save → persist to storage\n2. **Read**: Display note list on launch → click note → view full content\n3. **Update**: Edit button → modify title/content → save → update storage\n4. **Delete**: Delete button → confirmation → remove from storage\n5. **Persistence**: Auto-load notes from storage on app initialization\n\n## Minimal Implementation Sequence\n1. Setup basic HTML structure with note list and detail views\n2. Implement storage adapter (LocalStorage wrapper with JSON serialization)\n3. Build note creation form with ID generation\n4. Render note list from storage on page load\n5. Add view/edit toggle for individual notes\n6. Implement update functionality with timestamp tracking\n7. Add delete with storage sync\n8. Basic CSS for usable interface\n\n## Likely Validation Criteria\n- Notes survive page refresh/app restart\n- CRUD operations complete without data loss\n- No duplicate IDs generated\n- Storage quota handling (graceful degradation)\n- Empty state messaging when no notes exist\n- Timestamps accurately reflect create/edit times",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

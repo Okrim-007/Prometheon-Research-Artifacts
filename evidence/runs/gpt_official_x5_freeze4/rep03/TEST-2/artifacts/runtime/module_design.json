@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Task entity with fields and data validation logic.",
+      "exports": [
+        "Task"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handle SQLite database connection, schema creation, and CRUD operations for Task entities.",
+      "exports": [
+        "init_db",
+        "add_task",
+        "list_tasks"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implement business rules for adding and listing tasks, including input validation and entity creation.",
+      "exports": [
+        "add_new_task",
+        "get_all_tasks"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide a command-line interface for user interaction to add tasks and list existing tasks.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business_logic.py",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and persistence.",
+    "All modules use only Python 3.11 standard library and sqlite3 for deterministic local storage.",
+    "The CLI module is the single entrypoint for user interaction.",
+    "The Task entity includes id, description, and created_at fields as per specification.",
+    "Persistence module ensures database schema is created on initialization."
+  ],
+  "usage": {
+    "prompt_tokens": 944,
+    "completion_tokens": 363,
+    "total_tokens": 1307,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

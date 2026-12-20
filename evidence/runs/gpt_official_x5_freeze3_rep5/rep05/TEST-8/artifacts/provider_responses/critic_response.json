@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and well-structured for solving the wolf-goat-cabbage puzzle via an external reasoning system with interactive UI. Top risks include: 1) integration complexity between backend and external reasoning engine (Prolog/SMT), especially in parsing and interpreting solutions; 2) ensuring the reasoning system correctly encodes all puzzle constraints to avoid invalid or incomplete solutions; 3) potential latency impacting UI responsiveness; 4) handling user manual moves and validation without introducing inconsistent states. Missing constraints/assumptions: explicit definition of the external reasoning system interface (API/subprocess protocol), expected input/output formats, and fallback/error recovery strategies if reasoning fails or returns no solution. Also, assumptions on user concurrency and session management are vague. Minimum corrections before execution: clearly specify the external reasoning system interface and data exchange format; define error handling and timeout policies for reasoning queries; explicitly document puzzle rules and constraints encoded externally; clarify session management scope and persistence needs to avoid state inconsistencies. Addressing these will reduce integration risks and improve robustness.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 564,
+      "completion_tokens": 211,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

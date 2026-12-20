@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Local Document Q&A System - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests text files from a directory, generates embeddings locally, stores them with metadata, and answers natural language questions by retrieving semantically similar chunks.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model for local embeddings)\n- chromadb or FAISS for vector storage\n- langchain or direct OpenAI API for answer synthesis\n- click for CLI interface\n\n## Primary Data Model\n```\nDocument: {id, filepath, content, timestamp}\nChunk: {id, doc_id, text, start_pos, end_pos}\nEmbedding: {chunk_id, vector[384], metadata}\n```\nChunk size: 500 tokens with 50-token overlap for context preservation.\n\n## Required User Flows\n1. **Index**: `./qa index ./documents` - recursively scan folder, chunk files, generate embeddings, persist to vector DB\n2. **Query**: `./qa ask \"question text\"` - embed query, retrieve top-k chunks (k=5), synthesize answer with source citations\n3. **List**: `./qa list` - show indexed documents with stats\n4. **Clear**: `./qa clear` - reset index\n\n## Implementation Sequence\n1. File ingestion module: walk directory, read .txt/.md files, basic text cleaning\n2. Chunking logic: fixed-size with overlap, preserve sentence boundaries\n3. Embedding generation: batch process chunks through sentence-transformer\n4. Vector DB integration: ChromaDB collection with metadata filtering\n5. Retrieval pipeline: cosine similarity search, rank by relevance score\n6. Answer synthesis: concatenate top chunks as context, simple template or LLM call\n7. CLI commands with progress indicators\n\n## Validation Criteria\n- Index 100 documents in <60 seconds\n- Query response in <3 seconds\n- Retrieve relevant chunks for factual questions (manual spot-check)\n- Handle 10MB+ text corpus\n- Graceful error handling for corrupted files",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/api_client.py",
+      "content": "import urllib.request\nimport urllib.error\nimport json\n\n\nclass ApiClient:\n    \"\"\"Handles HTTP communication with REST API endpoints using urllib.\"\"\"\n    \n    def __init__(self, timeout=10):\n        self.timeout = timeout\n        self.headers = {\n            'User-Agent': 'Python-ApiClient/1.0',\n            'Accept': 'application/json'\n        }\n    \n    def get(self, url):\n        \"\"\"Perform HTTP GET request and return parsed JSON response.\n        \n        Args:\n            url: The URL to fetch\n            \n        Returns:\n            Parsed JSON data as dict or list\n            \n        Raises:\n            urllib.error.URLError: Network or connection errors\n            urllib.error.HTTPError: HTTP protocol errors\n            json.JSONDecodeError: Invalid JSON response\n        \"\"\"\n        request = urllib.request.Request(url, headers=self.headers)\n        \n        with urllib.request.urlopen(request, timeout=self.timeout) as response:\n            data = response.read().decode('utf-8')\n            return json.loads(data)\n"
+    },
+    {
+      "path": "src/data_display.py",
+      "content": "import json\n\n\nclass DataDisplay:\n    \"\"\"Formats and displays JSON data in readable console format.\"\"\"\n    \n    @staticmethod\n    def print_json(data, indent=2):\n        \"\"\"Print JSON data with pretty formatting.\n        \n        Args:\n            data: JSON-serializable data (dict, list, etc.)\n            indent: Number of spaces for indentation\n        \"\"\"\n        formatted = json.dumps(data, indent=indent, ensure_ascii=False)\n        print(formatted)\n    \n    @staticmethod\n    def print_summary(data):\n        \"\"\"Print a summary of the data structure.\n        \n        Args:\n            data: JSON data to summarize\n        \"\"\"\n        if isinstance(data, dict):\n            print(f\"Dictionary with {len(data)} keys: {list(data.keys())}\")\n        elif isinstance(data, list):\n            print(f\"List with {len(data)} items\")\n            if data and isinstance(data[0], dict):\n                print(f\"First item keys: {list(data[0].keys())}\")\n        else:\n            print(f\"Data type: {type(data).__name__}\")\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "import sys\nfrom src.api_client import ApiClient\nfrom src.data_display import DataDisplay\nimport urllib.error\nimport json\n\n\ndef fetch_and_display(url):\n    \"\"\"Fetch data from API and display it.\n    \n    Args:\n        url: The API endpoint URL\n        \n    Returns:\n        0 on success, 1 on error\n    \"\"\"\n    client = ApiClient(timeout=15)\n    display = DataDisplay()\n    \n    try:\n        print(f\"Fetching data from: {url}\")\n        print(\"-\" * 60)\n        \n        data = client.get(url)\n        \n        print(\"\\nData Summary:\")\n        display.print_summary(data)\n        \n        print(\"\\nFull Response:\")\n        display.print_json(data)\n        \n        return 0\n        \n    except urllib.error.HTTPError as e:\n        print(f\"HTTP Error {e.code}: {e.reason}\", file=sys.stderr)\n        return 1\n    except urllib.error.URLError as e:\n        print(f\"Network Error: {e.reason}\", file=sys.stderr)\n        return 1\n    except json.JSONDecodeError as e:\n        print(f\"JSON Parse Error: {e.msg} at line {e.lineno}\", file=sys.stderr)\n        return 1\n    except Exception as e:\n        print(f\"Unexpected Error: {type(e).__name__}: {e}\", file=sys.stderr)\n        return 1\n\n\ndef main():\n    \"\"\"Application entry point.\"\"\"\n    if len(sys.argv) < 2:\n        print(\"Usage: python -m src.main <API_URL>\")\n        print(\"Example: python -m src.main https://jsonplaceholder.typicode.com/posts/1\")\n        return 1\n    \n    url = sys.argv[1]\n    return fetch_and_display(url)\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+    },
+    {
+      "path": "src/__init__.py",
+      "content": ""
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python -m src.main <API_URL>",
+  "notes": [
+    "Uses only Python 3.11 standard library (urllib, json, sys)",
+    "Run with: python -m src.main https://jsonplaceholder.typicode.com/posts/1",
+    "ApiClient handles HTTP GET with configurable timeout and headers",
+    "DataDisplay provides formatted JSON output and data summaries",
+    "Comprehensive error handling for network, HTTP, and JSON errors",
+    "No external dependencies required",
+    "Designed for single-user local execution on Windows"
+  ],
+  "text": "# File: src/api_client.py\nimport urllib.request\nimport urllib.error\nimport json\n\n\nclass ApiClient:\n    \"\"\"Handles HTTP communication with REST API endpoints using urllib.\"\"\"\n    \n    def __init__(self, timeout=10):\n        self.timeout = timeout\n        self.headers = {\n            'User-Agent': 'Python-ApiClient/1.0',\n            'Accept': 'application/json'\n        }\n    \n    def get(self, url):\n        \"\"\"Perform HTTP GET request and return parsed JSON response.\n        \n        Args:\n            url: The URL to fetch\n            \n        Returns:\n            Parsed JSON data as dict or list\n            \n        Raises:\n            urllib.error.URLError: Network or connection errors\n            urllib.error.HTTPError: HTTP protocol errors\n            json.JSONDecodeError: Invalid JSON response\n        \"\"\"\n        request = urllib.request.Request(url, headers=self.headers)\n        \n        with urllib.request.urlopen(request, timeout=self.timeout) as response:\n            data = response.read().decode('utf-8')\n            return json.loads(data)\n\n# File: src/data_display.py\nimport json\n\n\nclass DataDisplay:\n    \"\"\"Formats and displays JSON data in readable console format.\"\"\"\n    \n    @staticmethod\n    def print_json(data, indent=2):\n        \"\"\"Print JSON data with pretty formatting.\n        \n        Args:\n            data: JSON-serializable data (dict, list, etc.)\n            indent: Number of spaces for indentation\n        \"\"\"\n        formatted = json.dumps(data, indent=indent, ensure_ascii=False)\n        print(formatted)\n    \n    @staticmethod\n    def print_summary(data):\n        \"\"\"Print a summary of the data structure.\n        \n        Args:\n            data: JSON data to summarize\n        \"\"\"\n        if isinstance(data, dict):\n            print(f\"Dictionary with {len(data)} keys: {list(data.keys())}\")\n        elif isinstance(data, list):\n            print(f\"List with {len(data)} items\")\n            if data and isinstance(data[0], dict):\n                print(f\"First item keys: {list(data[0].keys())}\")\n        else:\n            print(f\"Data type: {type(data).__name__}\")\n\n# File: src/main.py\nimport sys\nfrom src.api_client import ApiClient\nfrom src.data_display import DataDisplay\nimport urllib.error\nimport json\n\n\ndef fetch_and_display(url):\n    \"\"\"Fetch data from API and display it.\n    \n    Args:\n        url: The API endpoint URL\n        \n    Returns:\n        0 on success, 1 on error\n    \"\"\"\n    client = ApiClient(timeout=15)\n    display = DataDisplay()\n    \n    try:\n        print(f\"Fetching data from: {url}\")\n        print(\"-\" * 60)\n        \n        data = client.get(url)\n        \n        print(\"\\nData Summary:\")\n        display.print_summary(data)\n        \n        print(\"\\nFull Response:\")\n        display.print_json(data)\n        \n        return 0\n        \n    except urllib.error.HTTPError as e:\n        print(f\"HTTP Error {e.code}: {e.reason}\", file=sys.stderr)\n        return 1\n    except urllib.error.URLError as e:\n        print(f\"Network Error: {e.reason}\", file=sys.stderr)\n        return 1\n    except json.JSONDecodeError as e:\n        print(f\"JSON Parse Error: {e.msg} at line {e.lineno}\", file=sys.stderr)\n        return 1\n    except Exception as e:\n        print(f\"Unexpected Error: {type(e).__name__}: {e}\", file=sys.stderr)\n        return 1\n\n\ndef main():\n    \"\"\"Application entry point.\"\"\"\n    if len(sys.argv) < 2:\n        print(\"Usage: python -m src.main <API_URL>\")\n        print(\"Example: python -m src.main https://jsonplaceholder.typicode.com/posts/1\")\n        return 1\n    \n    url = sys.argv[1]\n    return fetch_and_display(url)\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n\n# File: src/__init__.py",
+  "usage": {
+    "input_tokens": 1178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1462,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

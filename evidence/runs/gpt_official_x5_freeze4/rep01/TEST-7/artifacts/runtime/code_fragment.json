@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/api_client.py",
+      "content": "import requests\n\n\ndef fetch_api_data(url: str) -> dict:\n    \"\"\"Fetch data from the given REST API URL and return the parsed JSON response.\"\"\"\n    response = requests.get(url, timeout=10)\n    response.raise_for_status()\n    return response.json()\n"
+    },
+    {
+      "path": "src/database.py",
+      "content": "import sqlite3\nfrom datetime import datetime\nfrom typing import Optional, Dict, Any\n\nDB_PATH = 'api_cache.db'\n\n\ndef init_db() -> None:\n    \"\"\"Initialize the SQLite database and create tables if they do not exist.\"\"\"\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS api_data (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                url TEXT UNIQUE NOT NULL,\n                data TEXT NOT NULL,\n                fetched_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef store_api_data(url: str, data: dict) -> None:\n    \"\"\"Store API data in the database with the current timestamp.\"\"\"\n    import json\n    fetched_at = datetime.utcnow().isoformat() + 'Z'\n    data_json = json.dumps(data)\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            INSERT INTO api_data (url, data, fetched_at)\n            VALUES (?, ?, ?)\n            ON CONFLICT(url) DO UPDATE SET\n                data=excluded.data,\n                fetched_at=excluded.fetched_at\n        ''', (url, data_json, fetched_at))\n        conn.commit()\n\n\ndef retrieve_api_data(url: str) -> Optional[Dict[str, Any]]:\n    \"\"\"Retrieve cached API data for the given URL, or None if not found.\"\"\"\n    import json\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('SELECT data FROM api_data WHERE url = ?', (url,))\n        row = cursor.fetchone()\n        if row is None:\n            return None\n        data_json = row[0]\n        return json.loads(data_json)\n"
+    },
+    {
+      "path": "src/ui.py",
+      "content": "from typing import Any\n\n\ndef display_data(data: Any) -> None:\n    \"\"\"Display the given data to the user via command-line.\"\"\"\n    import json\n    print(json.dumps(data, indent=2, ensure_ascii=False))\n"
+    },
+    {
+      "path": "src/app.py",
+      "content": "from api_client import fetch_api_data\nfrom database import init_db, store_api_data, retrieve_api_data\nfrom ui import display_data\n\nAPI_URL = 'https://jsonplaceholder.typicode.com/todos/1'\n\n\ndef main() -> None:\n    init_db()\n    cached_data = retrieve_api_data(API_URL)\n    if cached_data is not None:\n        display_data(cached_data)\n    else:\n        try:\n            data = fetch_api_data(API_URL)\n            store_api_data(API_URL, data)\n            display_data(data)\n        except Exception as e:\n            print(f'Error fetching API data: {e}')\n\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/app.py",
+  "run_command": "python src/app.py",
+  "notes": [
+    "The application fetches data from a REST API and caches it locally in SQLite.",
+    "If cached data exists, it is displayed immediately without network calls.",
+    "The UI module prints JSON data prettily to the console.",
+    "The database module uses UPSERT to update cached data on repeated fetches.",
+    "The API client uses requests with error handling and timeout."
+  ],
+  "text": "# File: src/api_client.py\nimport requests\n\n\ndef fetch_api_data(url: str) -> dict:\n    \"\"\"Fetch data from the given REST API URL and return the parsed JSON response.\"\"\"\n    response = requests.get(url, timeout=10)\n    response.raise_for_status()\n    return response.json()\n\n# File: src/database.py\nimport sqlite3\nfrom datetime import datetime\nfrom typing import Optional, Dict, Any\n\nDB_PATH = 'api_cache.db'\n\n\ndef init_db() -> None:\n    \"\"\"Initialize the SQLite database and create tables if they do not exist.\"\"\"\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS api_data (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                url TEXT UNIQUE NOT NULL,\n                data TEXT NOT NULL,\n                fetched_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef store_api_data(url: str, data: dict) -> None:\n    \"\"\"Store API data in the database with the current timestamp.\"\"\"\n    import json\n    fetched_at = datetime.utcnow().isoformat() + 'Z'\n    data_json = json.dumps(data)\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            INSERT INTO api_data (url, data, fetched_at)\n            VALUES (?, ?, ?)\n            ON CONFLICT(url) DO UPDATE SET\n                data=excluded.data,\n                fetched_at=excluded.fetched_at\n        ''', (url, data_json, fetched_at))\n        conn.commit()\n\n\ndef retrieve_api_data(url: str) -> Optional[Dict[str, Any]]:\n    \"\"\"Retrieve cached API data for the given URL, or None if not found.\"\"\"\n    import json\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('SELECT data FROM api_data WHERE url = ?', (url,))\n        row = cursor.fetchone()\n        if row is None:\n            return None\n        data_json = row[0]\n        return json.loads(data_json)\n\n# File: src/ui.py\nfrom typing import Any\n\n\ndef display_data(data: Any) -> None:\n    \"\"\"Display the given data to the user via command-line.\"\"\"\n    import json\n    print(json.dumps(data, indent=2, ensure_ascii=False))\n\n# File: src/app.py\nfrom api_client import fetch_api_data\nfrom database import init_db, store_api_data, retrieve_api_data\nfrom ui import display_data\n\nAPI_URL = 'https://jsonplaceholder.typicode.com/todos/1'\n\n\ndef main() -> None:\n    init_db()\n    cached_data = retrieve_api_data(API_URL)\n    if cached_data is not None:\n        display_data(cached_data)\n    else:\n        try:\n            data = fetch_api_data(API_URL)\n            store_api_data(API_URL, data)\n            display_data(data)\n        except Exception as e:\n            print(f'Error fetching API data: {e}')\n\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 1085,
+    "completion_tokens": 912,
+    "total_tokens": 1997,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

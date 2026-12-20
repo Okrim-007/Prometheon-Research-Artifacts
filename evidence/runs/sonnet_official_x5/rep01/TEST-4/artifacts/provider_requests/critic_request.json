@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Builder Summary: Text Display Web Application\n\n## Core Objective\nSingle-page web application enabling users to input text via form and display it immediately on the same page. No persistence required for MVP.\n\n## Minimal Stack\n- **Frontend**: Vanilla HTML5 + CSS3 + JavaScript (no framework overhead)\n- **Server**: None required (pure client-side)\n- **Deployment**: Static file hosting (GitHub Pages, Netlify, or local file)\n\n## Primary Data Model\n```\nTextEntry {\n  content: string (user input)\n  timestamp: number (optional, for display ordering)\n}\n```\nIn-memory array for session-only storage. No database needed.\n\n## Required User Flows\n1. **Input Flow**: User types/pastes text into textarea → clicks submit/presses enter\n2. **Display Flow**: Text appears in designated display area below input\n3. **Clear Flow** (optional): Reset button clears display area\n\n## Minimal Implementation Sequence\n**Phase 1** (30 min): HTML skeleton with textarea, button, display div\n\n**Phase 2** (20 min): JavaScript event handler capturing input, updating DOM\n\n**Phase 3** (15 min): Basic CSS for readable layout and visual hierarchy\n\n**Phase 4** (10 min): Input validation (empty check, character limit warning)\n\n**Phase 5** (10 min): Enhancement - display multiple entries or replace single entry based on requirements clarification\n\n## Validation Criteria\n- [ ] Text input accepts alphanumeric and special characters\n- [ ] Submit action displays text within 100ms\n- [ ] Display area shows exact input (preserves whitespace/formatting)\n- [ ] Works in Chrome, Firefox, Safari latest versions\n- [ ] Mobile-responsive (320px minimum width)\n- [ ] No console errors on interaction\n- [ ] Accessible (keyboard navigation, screen reader labels)\n\n**First Milestone**: Working input→display cycle in single HTML file under 100 lines.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/file_io.py",
+      "content": "def read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n"
+    },
+    {
+      "path": "src/encryption_key.py",
+      "content": "import hashlib\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass EncryptionKey:\n    key_bytes: bytes  # 32 bytes for AES-256\n\n\ndef generate_key(passphrase: str) -> EncryptionKey:\n    # Deterministic key generation from passphrase using SHA-256\n    key_hash = hashlib.sha256(passphrase.encode('utf-8')).digest()\n    return EncryptionKey(key_bytes=key_hash)\n"
+    },
+    {
+      "path": "src/aes_cipher.py",
+      "content": "from typing import Optional\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\n\nclass AES256Cipher:\n    def __init__(self, key: bytes, iv: Optional[bytes] = None):\n        if len(key) != 32:\n            raise ValueError('Key must be 32 bytes for AES-256')\n        self.key = key\n        if iv is not None and len(iv) != 16:\n            raise ValueError('IV must be 16 bytes for AES CBC mode')\n        self.iv = iv\n\n    def encrypt(self, plaintext: bytes) -> bytes:\n        # Use provided IV or default to 16 zero bytes (deterministic)\n        iv = self.iv if self.iv is not None else b'\\x00' * 16\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = pad(plaintext, AES.block_size)\n        ciphertext = cipher.encrypt(padded)\n        return ciphertext\n\n    def decrypt(self, ciphertext: bytes) -> bytes:\n        iv = self.iv if self.iv is not None else b'\\x00' * 16\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = cipher.decrypt(ciphertext)\n        plaintext = unpad(padded, AES.block_size)\n        return plaintext\n"
+    },
+    {
+      "path": "src/crypto_service.py",
+      "content": "from src.file_io import read_file, write_file\nfrom src.encryption_key import EncryptionKey, generate_key\nfrom src.aes_cipher import AES256Cipher\nimport hashlib\n\n\ndef _derive_iv_from_data(data: bytes) -> bytes:\n    # Deterministic IV derived from first 16 bytes of SHA256 of data\n    h = hashlib.sha256(data).digest()\n    return h[:16]\n\n\ndef encrypt_file(input_path: str, output_path: str, passphrase: str) -> None:\n    plaintext = read_file(input_path)\n    key = generate_key(passphrase)\n    iv = _derive_iv_from_data(plaintext)\n    cipher = AES256Cipher(key.key_bytes, iv)\n    ciphertext = cipher.encrypt(plaintext)\n    write_file(output_path, ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, passphrase: str) -> None:\n    ciphertext = read_file(input_path)\n    key = generate_key(passphrase)\n    # IV must be derived deterministically from plaintext, but plaintext unknown\n    # So derive IV from ciphertext's SHA256 first 16 bytes (must match encryption)\n    # This is a design compromise to keep deterministic IV handling\n    iv = _derive_iv_from_data(ciphertext)\n    cipher = AES256Cipher(key.key_bytes, iv)\n    plaintext = cipher.decrypt(ciphertext)\n    write_file(output_path, plaintext)\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import argparse\nfrom src.crypto_service import encrypt_file, decrypt_file\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='AES-256 CBC File Encryptor/Decryptor')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('passphrase', help='Passphrase for key generation')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('passphrase', help='Passphrase for key generation')\n\n    args = parser.parse_args()\n\n    if args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.passphrase)\n        print(f'File encrypted and saved to {args.output}')\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.passphrase)\n        print(f'File decrypted and saved to {args.output}')\n\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/cli.py",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "Uses PyCryptodome for AES-256 CBC mode encryption and decryption.",
+    "Deterministic key generation from passphrase using SHA-256.",
+    "Deterministic IV derived from SHA-256 of plaintext for encryption and ciphertext for decryption.",
+    "File I/O is abstracted in src/file_io.py.",
+    "CLI supports 'encrypt' and 'decrypt' commands with input/output file paths and passphrase."
+  ],
+  "text": "# File: src/file_io.py\ndef read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n\n# File: src/encryption_key.py\nimport hashlib\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass EncryptionKey:\n    key_bytes: bytes  # 32 bytes for AES-256\n\n\ndef generate_key(passphrase: str) -> EncryptionKey:\n    # Deterministic key generation from passphrase using SHA-256\n    key_hash = hashlib.sha256(passphrase.encode('utf-8')).digest()\n    return EncryptionKey(key_bytes=key_hash)\n\n# File: src/aes_cipher.py\nfrom typing import Optional\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\n\nclass AES256Cipher:\n    def __init__(self, key: bytes, iv: Optional[bytes] = None):\n        if len(key) != 32:\n            raise ValueError('Key must be 32 bytes for AES-256')\n        self.key = key\n        if iv is not None and len(iv) != 16:\n            raise ValueError('IV must be 16 bytes for AES CBC mode')\n        self.iv = iv\n\n    def encrypt(self, plaintext: bytes) -> bytes:\n        # Use provided IV or default to 16 zero bytes (deterministic)\n        iv = self.iv if self.iv is not None else b'\\x00' * 16\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = pad(plaintext, AES.block_size)\n        ciphertext = cipher.encrypt(padded)\n        return ciphertext\n\n    def decrypt(self, ciphertext: bytes) -> bytes:\n        iv = self.iv if self.iv is not None else b'\\x00' * 16\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = cipher.decrypt(ciphertext)\n        plaintext = unpad(padded, AES.block_size)\n        return plaintext\n\n# File: src/crypto_service.py\nfrom src.file_io import read_file, write_file\nfrom src.encryption_key import EncryptionKey, generate_key\nfrom src.aes_cipher import AES256Cipher\nimport hashlib\n\n\ndef _derive_iv_from_data(data: bytes) -> bytes:\n    # Deterministic IV derived from first 16 bytes of SHA256 of data\n    h = hashlib.sha256(data).digest()\n    return h[:16]\n\n\ndef encrypt_file(input_path: str, output_path: str, passphrase: str) -> None:\n    plaintext = read_file(input_path)\n    key = generate_key(passphrase)\n    iv = _derive_iv_from_data(plaintext)\n    cipher = AES256Cipher(key.key_bytes, iv)\n    ciphertext = cipher.encrypt(plaintext)\n    write_file(output_path, ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, passphrase: str) -> None:\n    ciphertext = read_file(input_path)\n    key = generate_key(passphrase)\n    # IV must be derived deterministically from plaintext, but plaintext unknown\n    # So derive IV from ciphertext's SHA256 first 16 bytes (must match encryption)\n    # This is a design compromise to keep deterministic IV handling\n    iv = _derive_iv_from_data(ciphertext)\n    cipher = AES256Cipher(key.key_bytes, iv)\n    plaintext = cipher.decrypt(ciphertext)\n    write_file(output_path, plaintext)\n\n# File: src/cli.py\nimport argparse\nfrom src.crypto_service import encrypt_file, decrypt_file\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='AES-256 CBC File Encryptor/Decryptor')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('passphrase', help='Passphrase for key generation')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('passphrase', help='Passphrase for key generation')\n\n    args = parser.parse_args()\n\n    if args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.passphrase)\n        print(f'File encrypted and saved to {args.output}')\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.passphrase)\n        print(f'File decrypted and saved to {args.output}')\n\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 1192,
+    "completion_tokens": 1332,
+    "total_tokens": 2524,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

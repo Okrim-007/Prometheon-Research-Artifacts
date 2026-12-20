@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and well-structured for solving the wolf-goat-cabbage puzzle via an external LLM. It correctly prioritizes state validation, prompt engineering, and solution verification, with a clear data model and user flows.\n\nTop risks include: (1) Reliance on LLM to produce strictly valid, parseable move sequences—LLMs may hallucinate or omit steps; (2) Potential ambiguity in prompt instructions leading to inconsistent or incomplete solutions; (3) Insufficient error handling for malformed or partial LLM responses; (4) Token budget constraints may limit prompt detail or response completeness, risking solution correctness.\n\nMissing constraints/assumptions: The plan does not explicitly address timeout or retry logic for LLM calls, nor does it clarify how to handle multiple valid solutions or partial solutions. It assumes the LLM can reliably encode and decode state transitions within token limits. Also, the move model allows null entity moves but lacks clarity on their meaning or handling.\n\nMinimum corrections before execution: (1) Define explicit fallback or retry strategies for invalid or incomplete LLM outputs; (2) Clarify handling of null moves and ambiguous states; (3) Include assumptions about solution uniqueness or multiple valid paths; (4) Ensure prompt templates enforce strict output formatting to ease parsing and validation. Addressing these will reduce integration and correctness risks.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 580,
+      "completion_tokens": 271,
+      "total_tokens": 851,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

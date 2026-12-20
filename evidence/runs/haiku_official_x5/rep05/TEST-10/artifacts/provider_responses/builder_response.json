@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Local Text Indexing & QA System\n\n## Core Objective\nBuild a lightweight CLI/web tool that ingests a folder of text files, generates local embeddings, stores them persistently, and answers natural language questions by retrieving and ranking relevant document chunks.\n\n## Minimal Stack\n- **Embedding**: Ollama (local, no API keys) or sentence-transformers (Python)\n- **Storage**: SQLite + vector extension (sqlite-vec) or simple JSON + numpy for embeddings\n- **Backend**: Python (FastAPI for optional web) or Node.js\n- **Frontend**: CLI primary; optional lightweight web UI (HTML + fetch)\n- **Chunking**: Simple regex/sentence splitter; no complex NLP\n\n## Primary Data Model\n```\nFile → Chunks (512 tokens, 50% overlap)\nChunk → Embedding (384-768 dims) + metadata (file, offset, text)\nQuery → Embedding → Cosine similarity search → Top-K chunks → LLM synthesis (optional)\n```\nStorage: SQLite table (chunk_id, file_path, text, embedding_blob, created_at)\n\n## Required User Flows\n1. **Index**: Scan folder → chunk files → embed → store in DB\n2. **Query**: Accept question → embed → search DB → return ranked results + optional summary\n3. **Manage**: List indexed files, delete/refresh index, show stats\n\n## Minimal Implementation Sequence\n1. File scanner + chunker (regex-based)\n2. Embedding model loader (Ollama or transformers)\n3. SQLite schema + insert logic\n4. Vector search (cosine similarity via raw SQL or numpy)\n5. CLI interface (argparse)\n6. Optional: FastAPI wrapper for web access\n7. Optional: Simple HTML frontend\n\n## Validation Criteria\n- Index 100+ files in <2 min\n- Query response <1 sec (top-5 chunks)\n- Embedding consistency (same text = same vector)\n- Graceful handling of missing/corrupted files\n- Persistent storage survives restart\n- Relevance: top-1 result contains answer 80%+ of test queries",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 499,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

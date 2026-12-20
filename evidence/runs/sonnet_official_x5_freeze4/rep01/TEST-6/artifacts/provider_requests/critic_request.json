@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Builder Summary: Expense Tracker Application\n\n## Core Objective\nBuild a functional expense tracking system enabling users to record transactions, categorize spending, and view aggregated summaries by category and time period.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (REST API)\n- **Database**: SQLite (zero-config, file-based persistence)\n- **Frontend**: React with basic state management\n- **Styling**: Tailwind CSS or plain CSS\n- **Deployment**: Single containerized service\n\n## Primary Data Model\n```\nExpense {\n  id: uuid\n  amount: decimal\n  category: string (enum: food, transport, utilities, entertainment, other)\n  description: string\n  date: timestamp\n  created_at: timestamp\n}\n```\n\n## Required User Flows\n1. **Add Expense**: Form with amount, category dropdown, description, date picker\n2. **View Expenses**: Paginated list with filters (date range, category)\n3. **View Summary**: Dashboard showing total by category, monthly trends, top spending categories\n4. **Edit/Delete**: Modify or remove existing entries\n\n## Minimal Implementation Sequence\n1. Initialize SQLite schema with expenses table\n2. Build REST endpoints: POST /expenses, GET /expenses, GET /expenses/:id, PUT /expenses/:id, DELETE /expenses/:id, GET /summary\n3. Create expense form component with validation\n4. Build expense list with basic filtering\n5. Implement summary dashboard with aggregation queries\n6. Add date range picker and category filters\n7. Wire edit/delete actions\n\n## Validation Criteria\n- Successfully create expense with all fields\n- Retrieve expenses filtered by date/category\n- Summary accurately totals amounts by category\n- Edit updates persist correctly\n- Delete removes entry from database\n- UI handles empty states and basic errors\n- Response times under 200ms for typical queries\n\nTotal implementation: 8-12 hours for MVP.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

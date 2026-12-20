@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application to track personal expenses and provide simple summary reports to users.",
+  "architecture": {
+    "style": "Layered architecture with clear separation of UI, business logic, and data persistence layers",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface (CLI) for user interaction",
+    "persistence": "SQLite local database for storing expense records"
+  },
+  "entities": [
+    {
+      "name": "Expense",
+      "fields": [
+        "id",
+        "date",
+        "category",
+        "amount",
+        "description"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Add Expense",
+      "steps": [
+        "User inputs expense details (date, category, amount, description)",
+        "Validate input data",
+        "Persist expense record to database",
+        "Confirm success to user"
+      ]
+    },
+    {
+      "name": "View Summary",
+      "steps": [
+        "User requests summary",
+        "Retrieve expense data from database",
+        "Calculate total expenses and category-wise breakdown",
+        "Display summary report to user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modifications to Track A",
+    "No mutations to legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1126,
+    "completion_tokens": 347,
+    "total_tokens": 1473,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

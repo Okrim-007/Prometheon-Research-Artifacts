@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight, persistent note-taking application that allows users to create, view, edit, and delete notes, ensuring data is retained across application restarts.\n\nLikely Minimal Stack:\n- Frontend/UI: React or Vue for a responsive single-page interface\n- Persistence: Local file storage (JSON or SQLite) for desktop apps; or browser localStorage/IndexedDB for web apps\n- Backend: Optional minimal Node.js/Express server if cross-device sync or multi-user support is needed; otherwise, client-only\n- Build tools: Webpack or Vite for frontend bundling\n\nPrimary Data Model:\nNote {\n  id: string (UUID or timestamp-based unique identifier)\n  title: string\n  content: string\n  createdAt: datetime\n  updatedAt: datetime\n}\n\nRequired User Flows:\n1. Create Note: User inputs title and content, saves note\n2. View Notes List: Display all saved notes with titles and timestamps\n3. Edit Note: Select a note, modify title/content, save changes\n4. Delete Note: Remove a note from storage with confirmation\n5. Persistence: Notes remain accessible after app/browser restart\n\nMinimal Implementation Sequence:\n1. Scaffold UI with note list and editor components\n2. Implement in-memory note management with create, read, update, delete (CRUD) operations\n3. Integrate persistence layer (localStorage/IndexedDB or file system) to save and load notes on app start/exit\n4. Add UI controls for note creation, editing, and deletion with state synchronization\n5. Test persistence across sessions and basic validation (e.g., non-empty title)\n6. Polish UI/UX and error handling (e.g., confirm delete)\n\nLikely Validation Criteria:\n- Notes persist correctly between application runs\n- CRUD operations function without data loss or corruption\n- UI updates reflect underlying data changes immediately\n- User cannot create notes with empty titles\n- Deletion requires explicit user confirmation\n- Application handles empty state gracefully (no notes scenario)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

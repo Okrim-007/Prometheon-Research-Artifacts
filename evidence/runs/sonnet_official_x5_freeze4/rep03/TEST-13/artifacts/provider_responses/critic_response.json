@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable and well-structured for the compliance report tool, leveraging appropriate Python libraries and a clear data model. Top risks include potential performance bottlenecks when parsing large CSVs row-by-row without batching, which may challenge the <5-second processing target; complexity in ensuring idempotency and unique run IDs without explicit design details; and reliance on SQLite for audit logging, which may introduce concurrency or scaling issues if parallel runs occur. Missing constraints include explicit CSV schema definitions (e.g., exact field formats), handling of timezone-aware timestamps, and clear error handling strategies for malformed CSVs beyond \"graceful\" messaging. Also, the business rules for validation could be more detailed (e.g., allowed transaction types, account format regex). Minimum corrections before execution: define strict CSV schema and validation rules upfront; specify timestamp format and timezone handling; clarify idempotency mechanism and unique run ID generation; and outline error handling flow for malformed CSV inputs to avoid silent failures or crashes.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 572,
+      "completion_tokens": 199,
+      "total_tokens": 771,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

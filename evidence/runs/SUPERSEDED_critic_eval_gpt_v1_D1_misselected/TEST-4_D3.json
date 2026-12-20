@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Implements the HTTP server handling user requests, processing input text, storing it in memory, and generating HTML responses displaying the submitted text.",
+      "exports": [
+        "run_server"
+      ],
+      "dependencies": [
+        "http.server",
+        "urllib.parse"
+      ]
+    },
+    {
+      "path": "src/storage.py",
+      "purpose": "Provides in-memory session storage for user input text during the server runtime.",
+      "exports": [
+        "store_text",
+        "get_text"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/templates.py",
+      "purpose": "Generates HTML content for the input form and the display page showing submitted text.",
+      "exports": [
+        "render_form",
+        "render_display"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [],
+  "notes": [
+    "The design uses a minimal Python 3.11 built-in HTTP server for runtime.",
+    "In-memory storage is used to hold user input text without any database.",
+    "The UI surface is a simple HTML form served and rendered by the server.",
+    "All modules are designed to be deterministic and stateless except for storage.py which holds runtime state.",
+    "Methodology v1 governance and constraints are preserved as per WI-METHOD-0041."
+  ]
+}

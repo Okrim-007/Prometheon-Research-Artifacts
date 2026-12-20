@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_manager.py",
+      "purpose": "Manage loading, storage, and indexing of local text documents using the file system and SQLite for efficient querying.",
+      "exports": [
+        "DocumentManager"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "os",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Parse, validate, and process user queries, perform searches on indexed documents, and generate answers deterministically.",
+      "exports": [
+        "QueryProcessor"
+      ],
+      "dependencies": [
+        "document_manager",
+        "typing",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide a command-line interface for user input of questions and display of answers.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "query_processor",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Define data entity classes for Document, Query, and Answer with their respective fields.",
+      "exports": [
+        "Document",
+        "Query",
+        "Answer"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Handle creation and updating of SQLite indexes for document content to support efficient querying.",
+      "exports": [
+        "Indexer"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "typing"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for documents and SQLite for indexing and caching.",
+    "All components are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+    "No modification of Track A components or legacy work items is allowed."
+  ],
+  "usage": {
+    "prompt_tokens": 1068,
+    "completion_tokens": 404,
+    "total_tokens": 1472,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Expense entity data model with fields and validation logic.",
+      "exports": [
+        "Expense"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Handle SQLite database connection, schema creation, and persistence operations for expenses.",
+      "exports": [
+        "init_db",
+        "add_expense",
+        "query_expenses"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/services.py",
+      "purpose": "Implement business logic for adding expenses and generating summary reports.",
+      "exports": [
+        "add_expense_service",
+        "get_expense_summary"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide command-line interface for user interaction to add expenses and view summaries.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/services.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating data model, persistence, business logic, and UI.",
+    "SQLite is used as local storage with deterministic operations.",
+    "The CLI module is the single entrypoint for user interaction.",
+    "All modules are designed to be minimal and focused on their responsibilities."
+  ],
+  "usage": {
+    "prompt_tokens": 930,
+    "completion_tokens": 329,
+    "total_tokens": 1259,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

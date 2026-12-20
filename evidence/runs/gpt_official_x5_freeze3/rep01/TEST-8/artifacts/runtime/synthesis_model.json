@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that solves the wolf goat cabbage puzzle by leveraging an external reasoning system to determine valid moves and sequences to safely transport all items across the river.",
+  "architecture": {
+    "style": "Modular layered architecture with separation of concerns",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface for user interaction",
+    "persistence": "In-memory state management; no persistent storage required"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_items: list of strings",
+        "right_bank_items: list of strings",
+        "boat_position: string (either 'left' or 'right')"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "item: string (item to move or 'none' for empty boat)",
+        "from_bank: string",
+        "to_bank: string"
+      ]
+    },
+    {
+      "name": "Solution",
+      "fields": [
+        "moves: list of Move",
+        "steps_count: integer"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Puzzle Solving Flow",
+      "steps": [
+        "Initialize PuzzleState with all items on the left bank and boat on the left",
+        "Send current PuzzleState to external reasoning system to request next valid move",
+        "Receive Move from external reasoning system",
+        "Validate Move against puzzle constraints locally",
+        "Apply Move to PuzzleState to update state",
+        "Repeat until PuzzleState indicates all items are safely on the right bank",
+        "Compile all Moves into a Solution object",
+        "Present Solution steps to the user via CLI"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 469,
+    "total_tokens": 1615,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

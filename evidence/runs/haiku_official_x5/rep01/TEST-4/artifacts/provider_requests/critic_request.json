@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Builder Summary: Text Display Web Application\n\n## Core Objective\nEnable users to input arbitrary text via form and render it persistently on a web page with minimal latency and infrastructure.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/Flask (stateless, single-instance)\n- **Database**: SQLite or PostgreSQL (single table, no complex joins)\n- **Frontend**: HTML5 + vanilla JS (no framework overhead)\n- **Deployment**: Single VPS or serverless function + object storage\n\n## Primary Data Model\n```\ntexts table:\n  id (UUID/auto-increment)\n  content (TEXT, max 10MB)\n  created_at (timestamp)\n  updated_at (timestamp)\n```\nNo auth, no versioning, no soft deletes in MVP.\n\n## Required User Flows\n1. **Input Flow**: Form submission → validation → store → redirect to view\n2. **Display Flow**: GET request → fetch latest/all texts → render HTML\n3. **Optional**: Delete single entry (soft or hard)\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Static HTML form + in-memory array (browser localStorage fallback)\n2. **Phase 2**: Add backend API endpoint (POST /texts, GET /texts)\n3. **Phase 3**: Integrate persistent database\n4. **Phase 4**: Add basic styling and pagination if needed\n5. **Phase 5**: Deploy and monitor\n\n## Validation Criteria\n- Form rejects empty/whitespace-only input\n- Text renders without XSS vulnerability (HTML escape)\n- Page loads in <500ms\n- Survives browser refresh (persistence confirmed)\n- Mobile-responsive layout\n- No external CDN dependencies (optional: inline critical CSS)\n\n**Estimated MVP**: 4–6 hours; production-ready: 12 hours.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.",
+  "architecture": {
+    "style": "layered_deterministic",
+    "runtime": "Python 3.11 standard library",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3_local_single_user"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_contents",
+        "right_bank_contents",
+        "boat_location",
+        "move_sequence",
+        "state_hash"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "move_id",
+        "from_bank",
+        "to_bank",
+        "cargo_item",
+        "timestamp",
+        "valid_flag"
+      ]
+    },
+    {
+      "name": "SolutionPath",
+      "fields": [
+        "path_id",
+        "move_sequence",
+        "total_moves",
+        "is_valid",
+        "discovered_at"
+      ]
+    },
+    {
+      "name": "ConstraintRule",
+      "fields": [
+        "rule_id",
+        "rule_type",
+        "description",
+        "enforcement_level"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "initialize_puzzle",
+      "steps": [
+        "Load initial state: wolf, goat, cabbage on left bank; boat on left bank",
+        "Define goal state: all items on right bank; boat on right bank",
+        "Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone",
+        "Initialize state database"
+      ]
+    },
+    {
+      "name": "solve_puzzle",
+      "steps": [
+        "Generate all possible moves from current state",
+        "Filter moves against constraint rules",
+        "Evaluate each valid move for state validity",
+        "Track visited states to prevent cycles",
+        "Apply breadth-first search to find shortest solution path",
+        "Return solution sequence or report unsolvable"
+      ]
+    },
+    {
+      "name": "validate_solution",
+      "steps": [
+        "Replay move sequence from initial state",
+        "Verify each move respects all constraints",
+        "Confirm final state matches goal state",
+        "Record solution validity and move count"
+      ]
+    },
+    {
+      "name": "present_results",
+      "steps": [
+        "Display initial state",
+        "Output each move in sequence with state transitions",
+        "Show final state",
+        "Report total moves and solution validity"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation permitted",
+    "All artifacts must be deterministic and reproducible",
+    "Wolf and goat cannot be left alone on same bank without boat",
+    "Goat and cabbage cannot be left alone on same bank without boat",
+    "Boat can carry at most one item plus the ferryman",
+    "Boat must be present to transport items across river",
+    "Solution must reach goal state: all items on right bank with boat",
+    "Application must use external reasoning system for state exploration",
+    "Single-user local execution on Windows platform",
+    "Persistent state storage via sqlite3"
+  ],
+  "usage": {
+    "input_tokens": 1348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 929,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle loading and saving file contents to and from the local file system.",
+      "exports": [
+        "load_file",
+        "save_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/crypto_config.py",
+      "purpose": "Define and manage cipher configuration including algorithm, mode, and initialization vector (IV).",
+      "exports": [
+        "CipherConfig"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_key.py",
+      "purpose": "Manage encryption key generation, validation, and representation for AES-256.",
+      "exports": [
+        "EncryptionKey",
+        "generate_key"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/crypto_engine.py",
+      "purpose": "Perform AES-256 encryption and decryption operations using provided keys and cipher configurations.",
+      "exports": [
+        "encrypt_data",
+        "decrypt_data"
+      ],
+      "dependencies": [
+        "crypto_config",
+        "encryption_key"
+      ]
+    },
+    {
+      "path": "src/file_data.py",
+      "purpose": "Define the FileData entity representing file path and content bytes for processing.",
+      "exports": [
+        "FileData"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to encrypt and decrypt files.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_io",
+        "encryption_key",
+        "crypto_engine",
+        "file_data",
+        "crypto_config"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "All modules adhere to deterministic behavior and preserve WI-METHOD-0041 governance.",
+    "No modification of Track A components or legacy work items is performed.",
+    "Local file system is used for persistence of input and output files.",
+    "AES-256 encryption with IV is used for secure file encryption and decryption.",
+    "The CLI module serves as the user interface entrypoint."
+  ],
+  "usage": {
+    "prompt_tokens": 1050,
+    "completion_tokens": 455,
+    "total_tokens": 1505,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for index, query, and manage operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "argparse",
+        "pathlib",
+        "src.indexer",
+        "src.query_engine",
+        "src.index_manager"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database initialization, schema management, and connection handling",
+      "exports": [
+        "get_connection",
+        "init_database",
+        "close_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/document_loader.py",
+      "purpose": "File reading, text extraction, and hash computation for supported document formats",
+      "exports": [
+        "load_document",
+        "compute_file_hash",
+        "extract_text"
+      ],
+      "dependencies": [
+        "pathlib",
+        "hashlib",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/chunker.py",
+      "purpose": "Split document text into manageable chunks with configurable size and overlap",
+      "exports": [
+        "chunk_text"
+      ],
+      "dependencies": [
+        "typing"
+      ]
+    },
+    {
+      "path": "src/embedder.py",
+      "purpose": "Generate TF-IDF or bag-of-words embeddings for text chunks using standard library",
+      "exports": [
+        "generate_embedding",
+        "compute_similarity"
+      ],
+      "dependencies": [
+        "collections",
+        "math",
+        "typing",
+        "json"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Orchestrate document indexing flow: load, chunk, embed, and persist to database",
+      "exports": [
+        "index_documents",
+        "index_single_document"
+      ],
+      "dependencies": [
+        "pathlib",
+        "typing",
+        "src.database",
+        "src.document_loader",
+        "src.chunker",
+        "src.embedder"
+      ]
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Execute queries: embed query, search chunks, rank results, and synthesize answers",
+      "exports": [
+        "query_documents"
+      ],
+      "dependencies": [
+        "typing",
+        "datetime",
+        "src.database",
+        "src.embedder"
+      ]
+    },
+    {
+      "path": "src/index_manager.py",
+      "purpose": "Manage indexed documents: list, remove, clear, and display statistics",
+      "exports": [
+        "list_documents",
+        "remove_document",
+        "clear_index",
+        "get_statistics"
+      ],
+      "dependencies": [
+        "typing",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Application configuration constants for chunk size, top-k results, database path",
+      "exports": [
+        "CHUNK_SIZE",
+        "CHUNK_OVERLAP",
+        "TOP_K_RESULTS",
+        "DATABASE_PATH"
+      ],
+      "dependencies": [
+        "pathlib"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema includes tables for Document, DocumentChunk, Query, and QueryResult entities",
+    "Embeddings stored as JSON-serialized vectors in TEXT columns for simplicity",
+    "TF-IDF implementation uses collections.Counter and math for term frequency and inverse document frequency",
+    "Similarity computed using cosine similarity between embedding vectors",
+    "CLI supports subcommands: index, query, list, remove, clear, stats",
+    "All file paths handled via pathlib.Path for Windows compatibility",
+    "Error handling includes file not found, corrupted documents, and database errors",
+    "Deterministic indexing ensured by sorting file lists and consistent chunking parameters",
+    "No external dependencies beyond Python 3.11 standard library and sqlite3"
+  ],
+  "usage": {
+    "input_tokens": 1717,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 945,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

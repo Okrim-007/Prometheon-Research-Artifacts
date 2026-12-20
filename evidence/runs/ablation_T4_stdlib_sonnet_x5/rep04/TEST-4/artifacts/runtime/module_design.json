@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Main HTTP server implementation using http.server from standard library. Defines custom request handler and server startup logic.",
+      "exports": [
+        "SimpleHTMLHandler",
+        "run_server"
+      ],
+      "dependencies": [
+        "http.server",
+        "socketserver",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/handlers.py",
+      "purpose": "HTTP request routing and HTML response generation. Handles GET requests and constructs HTML pages.",
+      "exports": [
+        "SimpleHTMLHandler"
+      ],
+      "dependencies": [
+        "http.server",
+        "urllib.parse"
+      ]
+    },
+    {
+      "path": "src/pages.py",
+      "purpose": "HTML page generation utilities. Constructs HTML documents with proper structure.",
+      "exports": [
+        "generate_html_page",
+        "create_home_page",
+        "create_error_page"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/__main__.py",
+      "purpose": "Application entry point. Initializes and starts the HTTP server on localhost.",
+      "exports": [],
+      "dependencies": [
+        "src.server"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/__main__.py"
+  ],
+  "notes": [
+    "Single-file server architecture using Python 3.11 standard library only",
+    "No external dependencies required",
+    "Server runs on localhost with configurable port (default 8000)",
+    "Handles only GET requests as per constraints",
+    "HTML generation is deterministic with no external state",
+    "SimpleHTMLHandler extends http.server.BaseHTTPRequestHandler",
+    "All modules use only standard library imports",
+    "Windows-compatible path handling via pathlib",
+    "No persistence layer required per architecture specification",
+    "Run via: python -m src"
+  ],
+  "usage": {
+    "input_tokens": 1183,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 485,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

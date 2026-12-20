@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Expense Tracker – Builder Summary\n\n## Core Objective\nLightweight expense logging and categorized summary dashboard enabling users to record daily spending, view totals by category/period, and identify spending patterns without complexity.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) + local state management\n- **Backend**: Node.js/Express or Python/Flask (stateless REST API)\n- **Database**: PostgreSQL or SQLite (single-table normalized schema)\n- **Deployment**: Docker container + cloud VM or serverless function\n\n## Primary Data Model\n**Expenses table**: id, user_id, amount (decimal), category (enum: food, transport, utilities, entertainment, other), date, description, created_at, updated_at\n**Users table**: id, email, password_hash, created_at (optional for MVP)\n\n## Required User Flows\n1. **Log expense**: Form input (amount, category, date, optional note) → POST → persist → confirmation\n2. **View dashboard**: Fetch expenses for current month → aggregate by category → display bar/pie chart + total\n3. **Filter/drill**: Date range picker → refetch filtered data → update summary\n4. **Edit/delete**: Inline or modal form → PATCH/DELETE → refresh list\n\n## Minimal Implementation Sequence\n1. **Week 1**: Schema design, API CRUD endpoints (POST/GET/PATCH/DELETE), basic auth\n2. **Week 2**: React form component, expense list view, category selector\n3. **Week 3**: Summary dashboard with Chart.js/Recharts, date filtering\n4. **Week 4**: Validation, error handling, styling, deployment\n\n## Validation Criteria\n- Expense persists and retrieves correctly\n- Category aggregation matches manual calculation\n- Date filters exclude out-of-range entries\n- Form rejects negative amounts and missing required fields\n- UI responsive on mobile (375px+)\n- API response time <200ms for 1000 records",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

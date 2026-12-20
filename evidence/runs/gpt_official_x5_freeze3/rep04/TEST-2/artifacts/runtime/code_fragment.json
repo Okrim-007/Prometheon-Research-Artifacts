@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/models.py",
+      "content": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass Task:\n    id: int\n    title: str\n    description: Optional[str] = None\n"
+    },
+    {
+      "path": "src/persistence.py",
+      "content": "from typing import List, Optional\nfrom src.models import Task\n\nclass TaskRepository:\n    def __init__(self):\n        self._tasks: List[Task] = []\n        self._next_id = 1\n\n    def add_task(self, title: str, description: Optional[str] = None) -> Task:\n        task = Task(id=self._next_id, title=title, description=description)\n        self._tasks.append(task)\n        self._next_id += 1\n        return task\n\n    def list_tasks(self) -> List[Task]:\n        return list(self._tasks)\n"
+    },
+    {
+      "path": "src/business_logic.py",
+      "content": "from typing import List\nfrom src.models import Task\nfrom src.persistence import TaskRepository\n\nclass TaskManager:\n    def __init__(self, repository: TaskRepository):\n        self._repository = repository\n\n    def add_task(self, title: str, description: str | None = None) -> Task:\n        return self._repository.add_task(title, description)\n\n    def list_tasks(self) -> List[Task]:\n        return self._repository.list_tasks()\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import sys\nfrom src.persistence import TaskRepository\nfrom src.business_logic import TaskManager\n\n\ndef main() -> None:\n    repository = TaskRepository()\n    manager = TaskManager(repository)\n\n    if len(sys.argv) < 2:\n        print(\"Usage: cli.py add <title> [description] | list\")\n        return\n\n    command = sys.argv[1].lower()\n\n    if command == \"add\":\n        if len(sys.argv) < 3:\n            print(\"Error: 'add' command requires at least a title argument.\")\n            return\n        title = sys.argv[2]\n        description = sys.argv[3] if len(sys.argv) > 3 else None\n        task = manager.add_task(title, description)\n        print(f\"Added task: {task.id} - {task.title}\")\n\n    elif command == \"list\":\n        tasks = manager.list_tasks()\n        if not tasks:\n            print(\"No tasks found.\")\n            return\n        for task in tasks:\n            desc = f\": {task.description}\" if task.description else \"\"\n            print(f\"{task.id}. {task.title}{desc}\")\n\n    else:\n        print(f\"Unknown command: {command}\")\n        print(\"Usage: cli.py add <title> [description] | list\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/cli.py",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "The CLI module is the application entrypoint and calls main() when executed.",
+    "The TaskRepository uses in-memory list storage with auto-incrementing IDs.",
+    "The TaskManager provides business logic to add and list tasks.",
+    "The Task entity is a dataclass with id, title, and optional description."
+  ],
+  "text": "# File: src/models.py\nfrom dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass Task:\n    id: int\n    title: str\n    description: Optional[str] = None\n\n# File: src/persistence.py\nfrom typing import List, Optional\nfrom src.models import Task\n\nclass TaskRepository:\n    def __init__(self):\n        self._tasks: List[Task] = []\n        self._next_id = 1\n\n    def add_task(self, title: str, description: Optional[str] = None) -> Task:\n        task = Task(id=self._next_id, title=title, description=description)\n        self._tasks.append(task)\n        self._next_id += 1\n        return task\n\n    def list_tasks(self) -> List[Task]:\n        return list(self._tasks)\n\n# File: src/business_logic.py\nfrom typing import List\nfrom src.models import Task\nfrom src.persistence import TaskRepository\n\nclass TaskManager:\n    def __init__(self, repository: TaskRepository):\n        self._repository = repository\n\n    def add_task(self, title: str, description: str | None = None) -> Task:\n        return self._repository.add_task(title, description)\n\n    def list_tasks(self) -> List[Task]:\n        return self._repository.list_tasks()\n\n# File: src/cli.py\nimport sys\nfrom src.persistence import TaskRepository\nfrom src.business_logic import TaskManager\n\n\ndef main() -> None:\n    repository = TaskRepository()\n    manager = TaskManager(repository)\n\n    if len(sys.argv) < 2:\n        print(\"Usage: cli.py add <title> [description] | list\")\n        return\n\n    command = sys.argv[1].lower()\n\n    if command == \"add\":\n        if len(sys.argv) < 3:\n            print(\"Error: 'add' command requires at least a title argument.\")\n            return\n        title = sys.argv[2]\n        description = sys.argv[3] if len(sys.argv) > 3 else None\n        task = manager.add_task(title, description)\n        print(f\"Added task: {task.id} - {task.title}\")\n\n    elif command == \"list\":\n        tasks = manager.list_tasks()\n        if not tasks:\n            print(\"No tasks found.\")\n            return\n        for task in tasks:\n            desc = f\": {task.description}\" if task.description else \"\"\n            print(f\"{task.id}. {task.title}{desc}\")\n\n    else:\n        print(f\"Unknown command: {command}\")\n        print(\"Usage: cli.py add <title> [description] | list\")\n\n\nif __name__ == \"__main__\":\n    main()",
+  "usage": {
+    "prompt_tokens": 1079,
+    "completion_tokens": 808,
+    "total_tokens": 1887,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

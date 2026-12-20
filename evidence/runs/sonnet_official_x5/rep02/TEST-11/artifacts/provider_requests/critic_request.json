@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# File Encryption Tool - Builder Summary\n\n## Core Objective\nCommand-line utility for AES-256-GCM file encryption/decryption with password-based key derivation, supporting arbitrary file types with integrity verification.\n\n## Minimal Stack\n- Python 3.9+ (cryptography library for AES-256-GCM)\n- PBKDF2-HMAC-SHA256 for key derivation\n- argparse for CLI interface\n- No external dependencies beyond cryptography package\n\n## Primary Data Model\n**Encrypted File Structure:**\n- Salt (16 bytes) - for key derivation\n- Nonce/IV (12 bytes) - for GCM mode\n- Authentication tag (16 bytes) - GCM integrity check\n- Ciphertext (variable) - encrypted file content\n\n**Runtime Objects:**\n- FileEncryptor class: handles encryption operations\n- FileDecryptor class: handles decryption operations\n- Shared key derivation function (100k iterations minimum)\n\n## Required User Flows\n1. **Encrypt**: `encrypt --input file.txt --output file.enc --password`\n2. **Decrypt**: `decrypt --input file.enc --output file.txt --password`\n3. **Error handling**: wrong password, corrupted file, missing file\n4. **Optional**: password confirmation, stdin password input for security\n\n## Minimal Implementation Sequence\n1. Key derivation function with salt generation\n2. Encryption function: generate salt/nonce, encrypt, prepend metadata\n3. Decryption function: extract metadata, derive key, decrypt with verification\n4. CLI argument parser with encrypt/decrypt subcommands\n5. File I/O handlers with error management\n6. Integration testing with various file types/sizes\n\n## Validation Criteria\n- Encrypt then decrypt produces identical file (byte-perfect)\n- Wrong password fails with clear error\n- Tampered ciphertext fails authentication\n- Handles files 0 bytes to 100MB+\n- Salt/nonce uniqueness per encryption\n- No plaintext leakage in encrypted output",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

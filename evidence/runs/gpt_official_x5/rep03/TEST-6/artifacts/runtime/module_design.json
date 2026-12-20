@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/data_access.py",
+      "purpose": "Handle all interactions with the SQLite database, including CRUD operations for Expense records.",
+      "exports": [
+        "ExpenseRepository"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Expense entity data structure and related validation logic.",
+      "exports": [
+        "Expense",
+        "validate_expense_data"
+      ],
+      "dependencies": [
+        "datetime",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implement business rules for adding expenses and generating summary reports.",
+      "exports": [
+        "add_expense",
+        "get_expense_summary"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.data_access",
+        "typing",
+        "collections"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide a command-line interface for user interaction to add expenses and view summaries.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.business_logic",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and data persistence.",
+    "SQLite is used as a local database accessed via the data_access module.",
+    "The CLI module serves as the user interface surface.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 950,
+    "completion_tokens": 343,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

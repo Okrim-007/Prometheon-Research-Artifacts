@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Prometheon Builder Summary: Local Text Indexing & QA System\n\n## Core Objective\nBuild a lightweight CLI/web tool that ingests a folder of text files, generates local embeddings, stores them persistently, and answers natural language questions by retrieving and ranking relevant document chunks.\n\n## Minimal Stack\n- **Embedding**: Ollama (local, no API keys) or sentence-transformers (Python)\n- **Storage**: SQLite + vector extension (sqlite-vec) or simple JSON + numpy for embeddings\n- **Backend**: Python (FastAPI for optional web UI, or pure CLI)\n- **Frontend**: Optional Streamlit for quick UI, or stdin/stdout CLI\n- **Retrieval**: Cosine similarity search on stored embeddings\n\n## Primary Data Model\n- **Documents table**: id, filename, chunk_id, text_content, created_at\n- **Embeddings table**: id, document_id, chunk_id, embedding_vector (1536-dim typical), metadata\n- **Queries**: ad-hoc, no persistence needed initially\n\nChunk strategy: Fixed-size (512 tokens) with 50-token overlap to preserve context.\n\n## Required User Flows\n1. **Index**: Scan folder → chunk files → generate embeddings → store in DB\n2. **Query**: Accept question → embed query → retrieve top-K similar chunks → synthesize answer (LLM optional)\n3. **Manage**: List indexed files, delete/re-index, view chunk stats\n\n## Minimal Implementation Sequence\n1. File ingestion + chunking (text splitting)\n2. Local embedding generation (Ollama or sentence-transformers)\n3. SQLite schema + vector storage\n4. Similarity search function\n5. CLI interface (argparse)\n6. Optional: Streamlit wrapper or FastAPI endpoint\n7. Optional: LLM-based answer synthesis (Ollama)\n\n## Validation Criteria\n- Index 100+ files in <2 min\n- Query latency <500ms (top-5 retrieval)\n- Embedding quality: manual spot-check relevance of top-3 results\n- No external API dependencies\n- Reproducible results across re-runs",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

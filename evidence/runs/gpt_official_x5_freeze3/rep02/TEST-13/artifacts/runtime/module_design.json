@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load and parse CSV files containing financial transactions into TransactionRecord entities.",
+      "exports": [
+        "load_transactions"
+      ],
+      "dependencies": [
+        "csv",
+        "datetime",
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/validation.py",
+      "purpose": "Validate TransactionRecord entities and record validation errors.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": [
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Log processing actions into AuditTrailEntry entities and optionally persist audit trail to SQLite.",
+      "exports": [
+        "log_audit_entry",
+        "AuditTrailStorage"
+      ],
+      "dependencies": [
+        "datetime",
+        "sqlite3",
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/report.py",
+      "purpose": "Aggregate validation errors and audit trail entries to generate ComplianceReport and output it to file.",
+      "exports": [
+        "generate_compliance_report",
+        "write_report_to_file"
+      ],
+      "dependencies": [
+        "datetime",
+        "json",
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data classes for TransactionRecord, AuditTrailEntry, and ComplianceReport entities.",
+      "exports": [
+        "TransactionRecord",
+        "AuditTrailEntry",
+        "ComplianceReport"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for batch processing of CSV files and generating compliance reports.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "argparse",
+        "src.csv_loader",
+        "src.validation",
+        "src.audit",
+        "src.report"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Entities module centralizes data structure definitions for consistency.",
+    "Audit trail storage is optional and implemented with SQLite for persistence.",
+    "All modules use deterministic processing to comply with governance constraints.",
+    "The CLI module orchestrates the full CSV processing and report generation flow."
+  ],
+  "usage": {
+    "prompt_tokens": 1116,
+    "completion_tokens": 484,
+    "total_tokens": 1600,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

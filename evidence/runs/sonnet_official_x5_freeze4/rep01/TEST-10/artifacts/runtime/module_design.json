@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for index and query operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/query_engine.py",
+        "src/database.py",
+        "src/embeddings.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database initialization, schema management, and data access layer",
+      "exports": [
+        "Database",
+        "init_database",
+        "store_document",
+        "store_chunk",
+        "store_query",
+        "get_all_chunks",
+        "get_document_by_id"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/embeddings.py",
+      "purpose": "Local embedding generation using sentence-transformers or fallback to simple TF-IDF",
+      "exports": [
+        "EmbeddingModel",
+        "generate_embedding",
+        "cosine_similarity"
+      ],
+      "dependencies": [
+        "numpy"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Folder scanning, text file reading, content chunking, and indexing orchestration",
+      "exports": [
+        "Indexer",
+        "index_folder",
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py",
+        "pathlib",
+        "os"
+      ]
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Question embedding, similarity search, and result ranking",
+      "exports": [
+        "QueryEngine",
+        "answer_question",
+        "search_similar_chunks"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration constants for chunk size, top-k results, database path, and model settings",
+      "exports": [
+        "CHUNK_SIZE",
+        "CHUNK_OVERLAP",
+        "TOP_K_RESULTS",
+        "DB_PATH",
+        "EMBEDDING_DIM"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema includes tables: documents, chunks, queries",
+    "Embeddings module will attempt sentence-transformers first, fallback to numpy-based TF-IDF if unavailable",
+    "Chunking strategy uses fixed-size overlapping windows",
+    "Similarity search uses cosine similarity between query and chunk embeddings",
+    "All file I/O assumes UTF-8 encoding",
+    "Database path defaults to ./data/index.db",
+    "CLI supports two commands: index <folder_path> and query <question_text>",
+    "Embedding dimension determined by model choice, stored in config",
+    "All timestamps use ISO 8601 format",
+    "Error handling includes file access errors, encoding errors, and database errors"
+  ],
+  "usage": {
+    "input_tokens": 1427,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 752,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

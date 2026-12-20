@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and well-structured for the wolf-goat-cabbage puzzle solver leveraging an external LLM for reasoning. Top risks include: 1) Reliance on LLM output correctness and parseability, which may cause inconsistent or invalid solutions; 2) Ensuring the prompt template fully encodes puzzle constraints to avoid invalid moves; 3) Handling asynchronous LLM latency and errors gracefully in the user flow; 4) Validating state transitions rigorously to prevent illegal states in interactive mode. Missing constraints include explicit assumptions about the LLM model capabilities and response format, and no fallback or verification mechanism if LLM output is invalid. Also, the move representation lacks clarity on whether the farmer must always be present on moves, which is critical. Minimum corrections before execution: explicitly define and enforce the farmer’s presence in moves, specify expected LLM response schema and error handling strategy, and add a robust verification layer to validate LLM-generated solutions before display or acceptance.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 553,
+      "completion_tokens": 198,
+      "total_tokens": 751,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

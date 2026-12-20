@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system returns optimal or valid solution sequence with explanation.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for state management and API\n- **Reasoning Layer**: Claude API (or local LLM) for move validation and planning\n- **Frontend**: React SPA or HTML+JS for state visualization\n- **Persistence**: SQLite for session history; no complex DB needed\n- **Deployment**: Docker container, single-process\n\n## Primary Data Model\n```\nState: (left_bank, right_bank, boat_position)\n  - Each bank: set of {wolf, goat, cabbage, farmer}\n  - Boat: {left|right}\nMove: (actor, destination)\nSession: (id, initial_state, moves[], timestamp)\n```\n\n## Required User Flows\n1. **Initialize**: Select puzzle variant (classic or custom) → display initial state\n2. **Solve**: Request solution → external reasoner generates move sequence\n3. **Step**: Manual move input → validate legality → update state\n4. **Visualize**: ASCII or SVG rendering of current state\n5. **History**: Review move log with explanations\n\n## Minimal Implementation Sequence\n1. **Phase 1**: State representation + legality validator (no external reasoning)\n2. **Phase 2**: Integrate reasoning API for solution generation\n3. **Phase 3**: Web UI with state display and move controls\n4. **Phase 4**: Session persistence and move history\n5. **Phase 5**: Explanation layer (reasoning engine annotates each move)\n\n## Validation Criteria\n- All moves respect constraints (farmer required to cross, no predator+prey alone)\n- Solution reaches goal state (all on right bank)\n- Reasoning engine produces valid move sequences\n- UI correctly reflects state after each move\n- Session recovery from database",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

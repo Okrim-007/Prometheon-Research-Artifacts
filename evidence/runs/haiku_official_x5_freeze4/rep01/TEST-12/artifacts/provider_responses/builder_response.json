@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Multi-User JWT Auth System\n\n## Core Objective\nImplement a stateless JWT authentication system with refresh token rotation, blacklisting, and secure session management for multi-user applications. Enable token revocation without database queries on every request.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI\n- **Auth**: JWT (HS256/RS256), bcrypt for password hashing\n- **Persistence**: PostgreSQL (user credentials, refresh tokens, blacklist) + Redis (token blacklist cache for sub-second revocation)\n- **Frontend**: SPA with localStorage/secure cookie storage for tokens\n- **Security**: HTTPS only, CORS, rate limiting on auth endpoints\n\n## Primary Data Model\n- **users**: id, email, password_hash, created_at, updated_at\n- **refresh_tokens**: id, user_id, token_hash, expires_at, revoked_at, rotation_count\n- **token_blacklist**: token_jti, expires_at, blacklisted_at (Redis TTL-based)\n\n## Required User Flows\n1. **Register**: Email validation → password hash → user creation\n2. **Login**: Credentials verify → issue access token (15min) + refresh token (7d)\n3. **Access Protected Routes**: Validate JWT signature + check blacklist\n4. **Refresh**: Validate refresh token → rotate (revoke old, issue new pair)\n5. **Logout**: Add access token JTI to blacklist, revoke refresh token\n6. **Token Revocation**: Admin/user action → immediate blacklist entry\n\n## Minimal Implementation Sequence\n1. User model + bcrypt password hashing\n2. JWT generation/validation middleware\n3. Login/register endpoints with token issuance\n4. Refresh token rotation logic with database tracking\n5. Redis-backed blacklist with TTL expiration\n6. Protected route middleware (signature + blacklist check)\n7. Logout endpoint (blacklist + revoke)\n8. Rate limiting on auth endpoints\n9. Integration tests for token lifecycle\n\n## Validation Criteria\n- Access tokens rejected if JTI in blacklist (sub-100ms Redis lookup)\n- Refresh tokens cannot be reused after rotation\n- Expired tokens automatically purged from Redis/DB\n- Concurrent refresh requests handled (prevent race conditions)\n- Logout immediately invalidates all tokens\n- Password reset invalidates all active refresh tokens\n- No token leakage in logs/errors",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 564,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

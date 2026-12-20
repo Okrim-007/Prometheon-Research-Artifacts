@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a note-taking application with durable local storage that persists data across application restarts. Users create, view, edit, and delete text notes that survive process termination.\n\n## Likely Minimal Stack\n- **Runtime**: Node.js or Python (lightweight, file I/O native)\n- **Storage**: JSON flat file or SQLite (zero-config persistence)\n- **UI**: Terminal-based CLI or minimal web interface (Express/Flask + vanilla JS)\n- **No external dependencies** for MVP beyond standard library + web framework\n\n## Primary Data Model\n```\nNote {\n  id: string (UUID/timestamp)\n  title: string\n  content: string\n  created: timestamp\n  modified: timestamp\n}\n```\nStorage: Single JSON file (`notes.json`) or SQLite table with indexed id field.\n\n## Required User Flows\n1. **Create**: Input title + content → generate ID → persist → confirm\n2. **List**: Display all notes (ID, title, preview, date)\n3. **View**: Select note by ID → display full content\n4. **Edit**: Select note → modify title/content → update timestamp → persist\n5. **Delete**: Select note → confirm → remove → persist\n\n## Minimal Implementation Sequence\n1. Storage layer: Read/write JSON file with atomic operations, error handling\n2. Data operations: CRUD functions with validation (create, read, update, delete)\n3. CLI interface: Command parser routing to data operations\n4. Persistence verification: Load existing notes on startup\n5. Input validation: Handle empty content, missing files, corrupted data\n\n## Validation Criteria\n- Notes survive application restart (load test)\n- CRUD operations complete without data loss\n- Concurrent access doesn't corrupt storage\n- Graceful handling of missing/invalid storage file\n- User receives confirmation for destructive operations\n\n**First milestone**: Create + list + persist working end-to-end.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

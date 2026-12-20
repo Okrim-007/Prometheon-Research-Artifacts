@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "Handles communication with the online REST API to fetch data.",
+      "exports": [
+        "fetch_api_data"
+      ],
+      "dependencies": [
+        "requests"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Manages local SQLite database operations for caching API data.",
+      "exports": [
+        "init_db",
+        "store_api_data",
+        "retrieve_api_data"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/gui.py",
+      "purpose": "Implements the desktop GUI using Tkinter to display data to the user and handle user interactions.",
+      "exports": [
+        "run_gui"
+      ],
+      "dependencies": [
+        "tkinter",
+        "database",
+        "api_client"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point that initializes components and starts the GUI.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "gui",
+        "database"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The application follows a client-server style with REST API consumption.",
+    "Local SQLite database is used for caching to improve performance and offline access.",
+    "Tkinter is used for the desktop GUI to keep dependencies minimal and native to Python.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance.",
+    "No modification of Track A components or legacy work items is required."
+  ],
+  "usage": {
+    "prompt_tokens": 858,
+    "completion_tokens": 341,
+    "total_tokens": 1199,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

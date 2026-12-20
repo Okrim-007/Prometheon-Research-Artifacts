@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "Core Objective:\nBuild a question-answering application that ingests local text documents and provides accurate, context-aware answers based on their content.\n\nLikely Minimal Stack:\n- Backend: Python with FastAPI for API endpoints\n- Text processing: LangChain or similar for document ingestion and retrieval\n- Embeddings: OpenAI or local embedding model for semantic search\n- Vector store: FAISS or Pinecone (local or cloud) for efficient similarity search\n- Frontend: React or minimal web UI for question input and answer display\n- Persistence: Local filesystem for raw documents; vector store for embeddings\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, metadata}\n- Embedding Vector: {document_id, vector}\n- Query: {text}\n- Answer: {text, source_document_id, confidence_score}\n\nRequired User Flows:\n1. Document Upload: User adds local text documents to the system.\n2. Document Processing: System ingests and indexes documents into vector store.\n3. Question Input: User submits a question via UI.\n4. Answer Retrieval: System performs semantic search and returns best answer with source reference.\n5. Feedback (optional): User can mark answer helpfulness for iterative improvement.\n\nMinimal Implementation Sequence:\n1. Setup backend API with document upload and question-answer endpoints.\n2. Implement document ingestion pipeline: parse text, generate embeddings, store vectors.\n3. Integrate vector search for retrieving relevant document chunks.\n4. Build simple frontend UI for uploading docs and submitting questions.\n5. Connect frontend to backend for end-to-end Q&A interaction.\n6. Add basic answer source attribution and confidence display.\n7. Validate with sample documents and test question sets.\n\nLikely Validation Criteria:\n- Correctness: Answers accurately reflect document content.\n- Responsiveness: Query response time under 3 seconds.\n- Coverage: Handles multiple document formats (txt, pdf optional).\n- Usability: Intuitive UI for upload and question submission.\n- Robustness: Graceful handling of empty or irrelevant queries.\n- Scalability: Efficient retrieval with growing document corpus.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

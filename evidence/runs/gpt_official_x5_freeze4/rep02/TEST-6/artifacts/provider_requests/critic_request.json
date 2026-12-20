@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight expense tracking application enabling users to log expenses and view straightforward summary reports to monitor spending habits.\n\nLikely Minimal Stack:\n- Frontend: React or Vue.js for responsive UI\n- Backend: Node.js with Express or Python Flask for API\n- Database: SQLite or lightweight NoSQL (e.g., lowdb) for local persistence\n- Optional: Electron or React Native for desktop/mobile deployment\n\nPrimary Data Model:\n- Expense: { id, amount (decimal), category (string), date (ISO8601), description (string, optional) }\n- User (optional for multi-user): { id, username, passwordHash }\n\nRequired User Flows:\n1. Add Expense: Input amount, category (predefined or custom), date (default today), optional description.\n2. View Expenses: List expenses with sorting/filtering by date, category.\n3. Summary View: Display total expenses over selectable periods (daily, weekly, monthly), category-wise breakdown.\n4. Edit/Delete Expense: Modify or remove existing entries.\n5. (Optional) User Authentication: Sign up, login, logout for multi-user support.\n\nMinimal Implementation Sequence:\n1. Setup project scaffolding with chosen frontend and backend frameworks.\n2. Design and implement Expense data model and persistence layer.\n3. Build Add Expense form with validation (amount > 0, valid date).\n4. Implement Expense listing with basic filters.\n5. Develop Summary view showing total and category breakdown.\n6. Add Edit/Delete functionality for expenses.\n7. (Optional) Integrate user authentication.\n8. Test core flows and validations.\n9. Deploy as web app or package for desktop/mobile.\n\nLikely Validation Criteria:\n- Expense entries require positive numeric amount and valid date.\n- Categories must be non-empty strings; support predefined list with option to add custom.\n- Summary calculations accurately reflect filtered data.\n- UI updates reflect data changes immediately.\n- Data persists reliably across sessions.\n- (If multi-user) Authentication prevents unauthorized access.\n- Application is responsive and usable on target devices.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

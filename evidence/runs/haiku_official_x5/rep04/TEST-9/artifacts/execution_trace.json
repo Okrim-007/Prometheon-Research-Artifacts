@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_execution_trace",
+  "request_id": "518cf0e573f1",
+  "steps": [
+    {
+      "step_name": "request_submit",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T23:13:11Z",
+      "finished_at": "2026-10-08T23:13:11Z",
+      "notes": null
+    },
+    {
+      "step_name": "builder",
+      "role": "builder",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T23:13:11Z",
+      "finished_at": "2026-10-08T23:13:17Z",
+      "notes": "# Prometheon Builder Summary: Document Q&A Application\n\n## Core Objective\nEnable users to upload local text documents and query them via natural language, receiving contextually accurate answers with source attribution.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI) for API + LLM integration\n- **Embedding/Search**: Local vector DB (Chroma or FAISS) for semantic retrieval\n- **LLM**: Local model (Ollama/LLaMA) or API-based (OpenAI) with fallback\n- **Frontend**: React SPA with file upload + chat interface\n- **Persistence**: SQLite for metadata; vector store for embeddings\n\n## Primary Data Model\n- **Document**: id, filename, upload_timestamp, raw_text, chunk_count\n- **Chunk**: id, doc_id, text, embedding_vector, position\n- **Query**: id, user_query, retrieved_chunks[], llm_response, timestamp\n\n## Required User Flows\n1. **Upload**: Select local files → parse text → chunk → embed → store\n2. **Query**: Enter question → semantic search chunks → LLM synthesis → return answer + sources\n3. **History**: View past queries and responses\n4. **Manage**: Delete documents, clear history\n\n## Minimal Implementation Sequence\n1. Backend: FastAPI skeleton + document ingestion endpoint\n2. Vector embedding pipeline + local storage\n3. Retrieval + LLM prompt chain\n4. Frontend: Upload form + query interface\n5. Source attribution + response formatting\n6. Error handling + rate limiting\n\n## Validation Criteria\n- Documents ingest without data loss\n- Semantic search retrieves relevant chunks (top-3 accuracy >70%)\n- LLM responses cite source documents\n- Sub-2s query latency for <50MB corpus\n- Handle 10+ concurrent queries\n- Graceful degradation on LLM unavailability"
+    },
+    {
+      "step_name": "researcher",
+      "role": "researcher",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T23:13:17Z",
+      "finished_at": "2026-10-08T23:13:17Z",
+      "notes": "2 knowledge sources retrieved"
+    },
+    {
+      "step_name": "critic",
+      "role": "critic",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T23:13:17Z",
+      "finished_at": "2026-10-08T23:13:20Z",
+      "notes": "The builder direction is generally acceptable and well-structured for a local document Q&A app with semantic search and LLM integration. Top risks include: 1) potential performance bottlenecks in embedding and retrieval for larger corpora or concurrent queries, risking the sub-2s latency and 10+ concurrency goals; 2) complexity in chunking strategy affecting retrieval accuracy and source attribution quality; 3) fallback logic for LLM unavailability may cause inconsistent UX if not robustly designed; 4) frontend-backend synchronization, especially for managing deletes and history, could introduce data consistency issues.\n\nMissing constraints include: explicit document size limits per upload, chunk size and overlap parameters, security/privacy considerations for local files, and detailed LLM prompt engineering guidelines to ensure accurate source citation. Also, no mention of testing or monitoring strategies to validate semantic search accuracy or concurrency handling.\n\nMinimum corrections before execution: define chunking parameters and document size limits; clarify fallback behavior and error handling for LLM/API failures; specify security/privacy assumptions for local document handling; and outline testing plans for retrieval accuracy and concurrency. Addressing these will reduce implementation ambiguity and risk."
+    },
+    {
+      "step_name": "autonomy_plan",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-08T23:13:20Z",
+      "finished_at": "2026-10-08T23:14:21Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-08T23:14:21Z",
+      "finished_at": "2026-10-08T23:14:21Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-08T23:14:21Z",
+      "finished_at": "2026-10-08T23:14:45Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "skipped",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-08T23:14:45Z",
+      "finished_at": "2026-10-08T23:14:45Z",
+      "notes": "code_fragment detected — skipping execute_work_plan"
+    },
+    {
+      "step_name": "decision_policy",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T23:15:05Z",
+      "finished_at": "2026-10-08T23:15:05Z",
+      "notes": "continue"
+    }
+  ]
+}

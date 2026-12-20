@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver Application – Builder Summary\n\n## Core Objective\nProvide fast, reliable Sudoku puzzle solving with visual feedback. Accept user input or puzzle images, validate constraints, solve via backtracking, and display step-by-step or instant solutions.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver logic, fast backtracking)\n- **Frontend**: React or vanilla JS (grid UI, real-time updates)\n- **Persistence**: SQLite (puzzle history, user saves)\n- **Optional**: OCR library (image-to-grid parsing) for future scope\n\n## Primary Data Model\n- **Puzzle**: 9×9 grid (81 cells), each cell: value (1–9 or empty), locked (user-given), candidate set\n- **Solution**: solved grid + solve metadata (steps, time, algorithm used)\n- **Session**: puzzle ID, user input state, solve history\n\n## Required User Flows\n1. **Input**: Manual grid entry or paste string (81 chars) or image upload\n2. **Validate**: Check for duplicates, format errors before solving\n3. **Solve**: Trigger solver, display result or step-by-step progression\n4. **Save/Load**: Store puzzle state, retrieve prior attempts\n5. **Reset**: Clear user entries, restore original puzzle\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Core solver (backtracking algorithm, constraint validation)\n2. **Phase 2**: Web UI (9×9 grid input, solve button, result display)\n3. **Phase 3**: Persistence (SQLite schema, save/load endpoints)\n4. **Phase 4**: Polish (step-by-step UI, difficulty detection, error messaging)\n\n## Validation Criteria\n- Solver completes valid puzzles in <500ms\n- Rejects invalid input (duplicates, non-1–9 values, unsolvable grids)\n- UI renders grid accurately, reflects solver output\n- Save/load preserves puzzle state without corruption\n- Handles edge cases: empty grids, already-solved puzzles, multiple solutions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

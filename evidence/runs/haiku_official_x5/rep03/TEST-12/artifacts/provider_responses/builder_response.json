@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Multi-User JWT Auth System\n\n## Core Objective\nImplement a stateless JWT authentication layer with refresh token rotation and revocation capability, supporting concurrent multi-user sessions with secure token lifecycle management.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI (stateless token validation)\n- **Auth**: JWT (HS256/RS256), bcrypt for password hashing\n- **Persistence**: PostgreSQL (users, refresh tokens, blacklist) + Redis (token blacklist cache for sub-second revocation)\n- **Frontend**: React/Vue with token storage (httpOnly cookies preferred, localStorage fallback)\n\n## Primary Data Model\n- **users**: id, email, password_hash, created_at, last_login\n- **refresh_tokens**: id, user_id, token_hash, expires_at, revoked_at, rotation_count\n- **token_blacklist**: token_jti, expires_at, blacklisted_at (Redis TTL-based)\n\n## Required User Flows\n1. **Register/Login**: Hash password → issue access token (15min) + refresh token (7d)\n2. **Token Refresh**: Validate refresh token → rotate (invalidate old, issue new pair) → update DB\n3. **Logout**: Add access token JTI to blacklist, mark refresh token revoked\n4. **Protected Routes**: Validate JWT signature + check blacklist (Redis) + verify expiry\n5. **Session Revocation**: Admin/user revokes all tokens for account\n\n## Minimal Implementation Sequence\n1. User model + bcrypt password hashing\n2. JWT generation/validation utilities (access + refresh token structure)\n3. Login endpoint (credential validation → token pair issuance)\n4. Refresh endpoint (rotation logic + DB update)\n5. Middleware: JWT verification + blacklist check\n6. Logout endpoint (blacklist + revocation)\n7. Protected route examples\n8. Admin revocation endpoint\n\n## Validation Criteria\n- Access tokens rejected after expiry or if JTI in blacklist\n- Refresh token rotation increments counter; old token immediately invalid\n- Concurrent requests don't double-issue tokens (idempotency via token_id)\n- Blacklist entries auto-expire from Redis matching JWT exp claim\n- Password reset invalidates all active refresh tokens\n- No plaintext tokens in logs; JTI logged instead",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 547,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

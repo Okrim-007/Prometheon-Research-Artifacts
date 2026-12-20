@@ -1,0 +1,326 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Application successfully loads and indexes local text documents",
+              "Application accepts user questions and returns relevant answers from indexed documents",
+              "Implementation follows deterministic artifact schema requirements",
+              "Code is functional and executable without external dependencies beyond standard library",
+              "Governance constraints from WI-METHOD-0041 are preserved throughout execution",
+              "All artifacts generated conform to specified JSON schemas"
+            ],
+            "assumptions": [
+              "Local text documents are accessible via filesystem",
+              "Question-answering capability implies document indexing and retrieval",
+              "Application operates in deterministic, bounded execution context",
+              "Source context grounded in WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER",
+              "Minimal viable implementation preferred over feature expansion"
+            ],
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Single-user local design on Windows preferred",
+              "Use standard library and sqlite3 where applicable"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Define document indexing strategy and storage schema",
+              "Implement document loading and parsing from local filesystem",
+              "Design question-answering retrieval mechanism",
+              "Create minimal CLI or interactive interface for user queries",
+              "Implement deterministic artifact generation for all outputs",
+              "Verify compliance with WI-METHOD-0041 governance requirements"
+            ],
+            "objective": "Create an application that answers questions based on a set of local text documents",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "hashlib"
+                ],
+                "exports": [
+                  "init_database",
+                  "get_connection",
+                  "close_connection"
+                ],
+                "path": "src/database.py",
+                "purpose": "Database initialization, schema management, and connection pooling for sqlite3 persistence layer"
+              },
+              {
+                "dependencies": [
+                  "src/database",
+                  "hashlib",
+                  "pathlib"
+                ],
+                "exports": [
+                  "ingest_document",
+                  "list_documents",
+                  "delete_document",
+                  "get_document_by_id"
+                ],
+                "path": "src/document_store.py",
+                "purpose": "Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication"
+              },
+              {
+                "dependencies": [
+                  "hashlib"
+                ],
+                "exports": [
+                  "chunk_text",
+                  "compute_chunk_hash"
+                ],
+                "path": "src/chunking.py",
+                "purpose": "Deterministic document chunking with fixed segment size and hash computation"
+              },
+              {
+                "dependencies": [
+                  "re",
+                  "collections"
+                ],
+                "exports": [
+                  "tokenize",
+                  "compute_similarity_score",
+                  "rank_chunks_by_relevance"
+                ],
+                "path": "src/similarity.py",
+                "purpose": "Text similarity matching using standard library only, token-based relevance scoring"
+              },
+              {
+                "dependencies": [
+                  "src/database",
+                  "src/similarity",
+                  "src/chunking"
+                ],
+                "exports": [
+                  "process_query",
+                  "retrieve_top_k_chunks",
+                  "construct_context",
+                  "generate_answer"
+                ],
+                "path": "src/query_engine.py",
+                "purpose": "Query processing, chunk retrieval, context construction, and answer generation"
+              },
+              {
+                "dependencies": [
+                  "src/database"
+                ],
+                "exports": [
+                  "store_query_result",
+                  "get_query_history",
+                  "get_query_by_id"
+                ],
+                "path": "src/query_history.py",
+                "purpose": "Query and result persistence, history retrieval, and source document tracking"
+              },
+              {
+                "dependencies": [
+                  "src/document_store",
+                  "src/query_engine",
+                  "src/query_history",
+                  "src/database"
+                ],
+                "exports": [
+                  "run_cli",
+                  "display_menu",
+                  "get_user_input"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface for user interaction, menu navigation, and I/O handling"
+              },
+              {
+                "dependencies": [
+                  "src/cli",
+                  "src/database"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point and lifecycle management"
+              }
+            ],
+            "notes": [
+              "Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)",
+              "All text similarity matching uses standard library only (re, collections) without external ML dependencies",
+              "Deterministic chunking with fixed segment size ensures reproducible document indexing",
+              "Hash-based deduplication prevents duplicate document ingestion",
+              "Query results include source document references via QueryResult entity linking",
+              "Single-user local execution on Windows with sqlite3 as sole persistence mechanism",
+              "No external API dependencies; all processing is local and deterministic"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.",
+            "architecture": {
+              "persistence": "sqlite3 local database for documents, embeddings, and query history",
+              "runtime": "Python 3.11 standard library with sqlite3",
+              "style": "layered_monolithic",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No Track A modification allowed",
+              "No legacy WI mutation permitted",
+              "All artifacts must be deterministic and reproducible",
+              "Single-user local execution on Windows",
+              "No external API dependencies required",
+              "Text similarity matching must use standard library only",
+              "Persistent storage via sqlite3 only",
+              "Document chunks must be deterministically sized and indexed",
+              "Query results must include source document references"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "filename",
+                  "content",
+                  "upload_timestamp",
+                  "file_hash"
+                ],
+                "name": "Document"
+              },
+              {
+                "fields": [
+                  "id",
+                  "document_id",
+                  "chunk_index",
+                  "text_content",
+                  "chunk_hash"
+                ],
+                "name": "DocumentChunk"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_text",
+                  "query_timestamp",
+                  "answer_text",
+                  "source_document_ids"
+                ],
+                "name": "Query"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_id",
+                  "document_id",
+                  "relevance_score",
+                  "matched_chunk_text"
+                ],
+                "name": "QueryResult"
+              }
+            ],
+            "flows": [
+              {
+                "name": "document_ingestion",
+                "steps": [
+                  "user_selects_local_text_file",
+                  "application_reads_file_content",
+                  "application_computes_file_hash",
+                  "application_checks_duplicate_by_hash",
+                  "application_chunks_document_into_segments",
+                  "application_stores_document_record_in_database",
+                  "application_stores_chunk_records_in_database",
+                  "application_confirms_ingestion_to_user"
+                ]
+              },
+              {
+                "name": "query_answering",
+                "steps": [
+                  "user_enters_question",
+                  "application_tokenizes_query",
+                  "application_searches_document_chunks_by_text_similarity",
+                  "application_ranks_matching_chunks_by_relevance",
+                  "application_retrieves_top_k_chunks",
+                  "application_constructs_context_from_chunks",
+                  "application_generates_answer_from_context",
+                  "application_stores_query_and_results_in_database",
+                  "application_displays_answer_and_source_references_to_user"
+                ]
+              },
+              {
+                "name": "document_management",
+                "steps": [
+                  "user_requests_document_list",
+                  "application_queries_all_documents_from_database",
+                  "application_displays_document_metadata",
+                  "user_selects_document_to_delete",
+                  "application_removes_document_and_associated_chunks",
+                  "application_confirms_deletion"
+                ]
+              },
+              {
+                "name": "query_history",
+                "steps": [
+                  "user_requests_query_history",
+                  "application_retrieves_all_queries_from_database",
+                  "application_displays_query_text_and_timestamp",
+                  "user_selects_previous_query",
+                  "application_displays_stored_answer_and_sources"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully loads and indexes local text documents\",\"Application accepts user questions and returns relevant answers from indexed documents\",\"Implementation follows deterministic artifact schema requirements\",\"Code is functional and executable without external dependencies beyond standard library\",\"Governance constraints from WI-METHOD-0041 are preserved throughout execution\",\"All artifacts generated conform to specified JSON schemas\"],\"assumptions\":[\"Local text documents are accessible via filesystem\",\"Question-answering capability implies document indexing and retrieval\",\"Application operates in deterministic, bounded execution context\",\"Source context grounded in WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER\",\"Minimal viable implementation preferred over feature expansion\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use standard library and sqlite3 where applicable\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define document indexing strategy and storage schema\",\"Implement document loading and parsing from local filesystem\",\"Design question-answering retrieval mechanism\",\"Create minimal CLI or interactive interface for user queries\",\"Implement deterministic artifact generation for all outputs\",\"Verify compliance with WI-METHOD-0041 governance requirements\"],\"objective\":\"Create an application that answers questions based on a set of local text documents\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"init_database\",\"get_connection\",\"close_connection\"],\"path\":\"src/database.py\",\"purpose\":\"Database initialization, schema management, and connection pooling for sqlite3 persistence layer\"},{\"dependencies\":[\"src/database\",\"hashlib\",\"pathlib\"],\"exports\":[\"ingest_document\",\"list_documents\",\"delete_document\",\"get_document_by_id\"],\"path\":\"src/document_store.py\",\"purpose\":\"Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"chunk_text\",\"compute_chunk_hash\"],\"path\":\"src/chunking.py\",\"purpose\":\"Deterministic document chunking with fixed segment size and hash computation\"},{\"dependencies\":[\"re\",\"collections\"],\"exports\":[\"tokenize\",\"compute_similarity_score\",\"rank_chunks_by_relevance\"],\"path\":\"src/similarity.py\",\"purpose\":\"Text similarity matching using standard library only, token-based relevance scoring\"},{\"dependencies\":[\"src/database\",\"src/similarity\",\"src/chunking\"],\"exports\":[\"process_query\",\"retrieve_top_k_chunks\",\"construct_context\",\"generate_answer\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, context construction, and answer generation\"},{\"dependencies\":[\"src/database\"],\"exports\":[\"store_query_result\",\"get_query_history\",\"get_query_by_id\"],\"path\":\"src/query_history.py\",\"purpose\":\"Query and result persistence, history retrieval, and source document tracking\"},{\"dependencies\":[\"src/document_store\",\"src/query_engine\",\"src/query_history\",\"src/database\"],\"exports\":[\"run_cli\",\"display_menu\",\"get_user_input\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction, menu navigation, and I/O handling\"},{\"dependencies\":[\"src/cli\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and lifecycle management\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)\",\"All text similarity matching uses standard library only (re, collections) without external ML dependencies\",\"Deterministic chunking with fixed segment size ensures reproducible document indexing\",\"Hash-based deduplication prevents duplicate document ingestion\",\"Query results include source document references via QueryResult entity linking\",\"Single-user local execution on Windows with sqlite3 as sole persistence mechanism\",\"No external API dependencies; all processing is local and deterministic\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully loads and indexes local text documents\",\"Application accepts user questions and returns relevant answers from indexed documents\",\"Implementation follows deterministic artifact schema requirements\",\"Code is functional and executable without external dependencies beyond standard library\",\"Governance constraints from WI-METHOD-0041 are preserved throughout execution\",\"All artifacts generated conform to specified JSON schemas\"],\"assumptions\":[\"Local text documents are accessible via filesystem\",\"Question-answering capability implies document indexing and retrieval\",\"Application operates in deterministic, bounded execution context\",\"Source context grounded in WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER\",\"Minimal viable implementation preferred over feature expansion\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use standard library and sqlite3 where applicable\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define document indexing strategy and storage schema\",\"Implement document loading and parsing from local filesystem\",\"Design question-answering retrieval mechanism\",\"Create minimal CLI or interactive interface for user queries\",\"Implement deterministic artifact generation for all outputs\",\"Verify compliance with WI-METHOD-0041 governance requirements\"],\"objective\":\"Create an application that answers questions based on a set of local text documents\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"init_database\",\"get_connection\",\"close_connection\"],\"path\":\"src/database.py\",\"purpose\":\"Database initialization, schema management, and connection pooling for sqlite3 persistence layer\"},{\"dependencies\":[\"src/database\",\"hashlib\",\"pathlib\"],\"exports\":[\"ingest_document\",\"list_documents\",\"delete_document\",\"get_document_by_id\"],\"path\":\"src/document_store.py\",\"purpose\":\"Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"chunk_text\",\"compute_chunk_hash\"],\"path\":\"src/chunking.py\",\"purpose\":\"Deterministic document chunking with fixed segment size and hash computation\"},{\"dependencies\":[\"re\",\"collections\"],\"exports\":[\"tokenize\",\"compute_similarity_score\",\"rank_chunks_by_relevance\"],\"path\":\"src/similarity.py\",\"purpose\":\"Text similarity matching using standard library only, token-based relevance scoring\"},{\"dependencies\":[\"src/database\",\"src/similarity\",\"src/chunking\"],\"exports\":[\"process_query\",\"retrieve_top_k_chunks\",\"construct_context\",\"generate_answer\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, context construction, and answer generation\"},{\"dependencies\":[\"src/database\"],\"exports\":[\"store_query_result\",\"get_query_history\",\"get_query_by_id\"],\"path\":\"src/query_history.py\",\"purpose\":\"Query and result persistence, history retrieval, and source document tracking\"},{\"dependencies\":[\"src/document_store\",\"src/query_engine\",\"src/query_history\",\"src/database\"],\"exports\":[\"run_cli\",\"display_menu\",\"get_user_input\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction, menu navigation, and I/O handling\"},{\"dependencies\":[\"src/cli\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and lifecycle management\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)\",\"All text similarity matching uses standard library only (re, collections) without external ML dependencies\",\"Deterministic chunking with fixed segment size ensures reproducible document indexing\",\"Hash-based deduplication prevents duplicate document ingestion\",\"Query results include source document references via QueryResult entity linking\",\"Single-user local execution on Windows with sqlite3 as sole persistence mechanism\",\"No external API dependencies; all processing is local and deterministic\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully loads and indexes local text documents\",\"Application accepts user questions and returns relevant answers from indexed documents\",\"Implementation follows deterministic artifact schema requirements\",\"Code is functional and executable without external dependencies beyond standard library\",\"Governance constraints from WI-METHOD-0041 are preserved throughout execution\",\"All artifacts generated conform to specified JSON schemas\"],\"assumptions\":[\"Local text documents are accessible via filesystem\",\"Question-answering capability implies document indexing and retrieval\",\"Application operates in deterministic, bounded execution context\",\"Source context grounded in WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER\",\"Minimal viable implementation preferred over feature expansion\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use standard library and sqlite3 where applicable\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define document indexing strategy and storage schema\",\"Implement document loading and parsing from local filesystem\",\"Design question-answering retrieval mechanism\",\"Create minimal CLI or interactive interface for user queries\",\"Implement deterministic artifact generation for all outputs\",\"Verify compliance with WI-METHOD-0041 governance requirements\"],\"objective\":\"Create an application that answers questions based on a set of local text documents\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"init_database\",\"get_connection\",\"close_connection\"],\"path\":\"src/database.py\",\"purpose\":\"Database initialization, schema management, and connection pooling for sqlite3 persistence layer\"},{\"dependencies\":[\"src/database\",\"hashlib\",\"pathlib\"],\"exports\":[\"ingest_document\",\"list_documents\",\"delete_document\",\"get_document_by_id\"],\"path\":\"src/document_store.py\",\"purpose\":\"Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"chunk_text\",\"compute_chunk_hash\"],\"path\":\"src/chunking.py\",\"purpose\":\"Deterministic document chunking with fixed segment size and hash computation\"},{\"dependencies\":[\"re\",\"collections\"],\"exports\":[\"tokenize\",\"compute_similarity_score\",\"rank_chunks_by_relevance\"],\"path\":\"src/similarity.py\",\"purpose\":\"Text similarity matching using standard library only, token-based relevance scoring\"},{\"dependencies\":[\"src/database\",\"src/similarity\",\"src/chunking\"],\"exports\":[\"process_query\",\"retrieve_top_k_chunks\",\"construct_context\",\"generate_answer\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, context construction, and answer generation\"},{\"dependencies\":[\"src/database\"],\"exports\":[\"store_query_result\",\"get_query_history\",\"get_query_by_id\"],\"path\":\"src/query_history.py\",\"purpose\":\"Query and result persistence, history retrieval, and source document tracking\"},{\"dependencies\":[\"src/document_store\",\"src/query_engine\",\"src/query_history\",\"src/database\"],\"exports\":[\"run_cli\",\"display_menu\",\"get_user_input\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction, menu navigation, and I/O handling\"},{\"dependencies\":[\"src/cli\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and lifecycle management\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)\",\"All text similarity matching uses standard library only (re, collections) without external ML dependencies\",\"Deterministic chunking with fixed segment size ensures reproducible document indexing\",\"Hash-based deduplication prevents duplicate document ingestion\",\"Query results include source document references via QueryResult entity linking\",\"Single-user local execution on Windows with sqlite3 as sole persistence mechanism\",\"No external API dependencies; all processing is local and deterministic\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully loads and indexes local text documents\",\"Application accepts user questions and returns relevant answers from indexed documents\",\"Implementation follows deterministic artifact schema requirements\",\"Code is functional and executable without external dependencies beyond standard library\",\"Governance constraints from WI-METHOD-0041 are preserved throughout execution\",\"All artifacts generated conform to specified JSON schemas\"],\"assumptions\":[\"Local text documents are accessible via filesystem\",\"Question-answering capability implies document indexing and retrieval\",\"Application operates in deterministic, bounded execution context\",\"Source context grounded in WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER\",\"Minimal viable implementation preferred over feature expansion\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use standard library and sqlite3 where applicable\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define document indexing strategy and storage schema\",\"Implement document loading and parsing from local filesystem\",\"Design question-answering retrieval mechanism\",\"Create minimal CLI or interactive interface for user queries\",\"Implement deterministic artifact generation for all outputs\",\"Verify compliance with WI-METHOD-0041 governance requirements\"],\"objective\":\"Create an application that answers questions based on a set of local text documents\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"init_database\",\"get_connection\",\"close_connection\"],\"path\":\"src/database.py\",\"purpose\":\"Database initialization, schema management, and connection pooling for sqlite3 persistence layer\"},{\"dependencies\":[\"src/database\",\"hashlib\",\"pathlib\"],\"exports\":[\"ingest_document\",\"list_documents\",\"delete_document\",\"get_document_by_id\"],\"path\":\"src/document_store.py\",\"purpose\":\"Document ingestion, storage, retrieval, and deletion operations with hash-based deduplication\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"chunk_text\",\"compute_chunk_hash\"],\"path\":\"src/chunking.py\",\"purpose\":\"Deterministic document chunking with fixed segment size and hash computation\"},{\"dependencies\":[\"re\",\"collections\"],\"exports\":[\"tokenize\",\"compute_similarity_score\",\"rank_chunks_by_relevance\"],\"path\":\"src/similarity.py\",\"purpose\":\"Text similarity matching using standard library only, token-based relevance scoring\"},{\"dependencies\":[\"src/database\",\"src/similarity\",\"src/chunking\"],\"exports\":[\"process_query\",\"retrieve_top_k_chunks\",\"construct_context\",\"generate_answer\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, context construction, and answer generation\"},{\"dependencies\":[\"src/database\"],\"exports\":[\"store_query_result\",\"get_query_history\",\"get_query_by_id\"],\"path\":\"src/query_history.py\",\"purpose\":\"Query and result persistence, history retrieval, and source document tracking\"},{\"dependencies\":[\"src/document_store\",\"src/query_engine\",\"src/query_history\",\"src/database\"],\"exports\":[\"run_cli\",\"display_menu\",\"get_user_input\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction, menu navigation, and I/O handling\"},{\"dependencies\":[\"src/cli\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and lifecycle management\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), domain (document_store, chunking, similarity, query_engine), application (query_history), and presentation (cli)\",\"All text similarity matching uses standard library only (re, collections) without external ML dependencies\",\"Deterministic chunking with fixed segment size ensures reproducible document indexing\",\"Hash-based deduplication prevents duplicate document ingestion\",\"Query results include source document references via QueryResult entity linking\",\"Single-user local execution on Windows with sqlite3 as sole persistence mechanism\",\"No external API dependencies; all processing is local and deterministic\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

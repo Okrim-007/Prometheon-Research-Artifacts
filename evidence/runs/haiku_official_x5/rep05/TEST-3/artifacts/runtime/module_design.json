@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and main control flow loop",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.ui"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, connection management, and schema operations",
+      "exports": [
+        "Database",
+        "init_database",
+        "close_database"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/note.py",
+      "purpose": "Note entity definition and data access operations (CRUD)",
+      "exports": [
+        "Note",
+        "create_note",
+        "list_notes",
+        "get_note",
+        "update_note",
+        "delete_note"
+      ],
+      "dependencies": [
+        "src.database",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Command-line user interface with menu-driven interaction and input/output handling",
+      "exports": [
+        "display_menu",
+        "prompt_title",
+        "prompt_content",
+        "prompt_note_id",
+        "prompt_confirmation",
+        "display_notes",
+        "display_note",
+        "display_message"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-user local application design on Windows with SQLite3 persistence",
+    "All modules use Python 3.11 standard library only",
+    "Database file stored locally in user's application directory",
+    "Menu-driven CLI interface with synchronous blocking I/O",
+    "All timestamps use UTC datetime format",
+    "Note IDs are auto-incrementing integers from SQLite3",
+    "No external dependencies required beyond Python standard library"
+  ],
+  "usage": {
+    "input_tokens": 1621,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 474,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

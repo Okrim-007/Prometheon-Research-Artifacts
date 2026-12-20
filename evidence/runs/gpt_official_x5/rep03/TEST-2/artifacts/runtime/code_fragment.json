@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/models.py",
+      "content": "from dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass(frozen=True)\nclass Task:\n    id: int\n    description: str\n    created_at: datetime\n"
+    },
+    {
+      "path": "src/storage.py",
+      "content": "import sqlite3\nfrom datetime import datetime\nfrom typing import List\nfrom src.models import Task\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef add_task(description: str) -> Task:\n    created_at = datetime.utcnow().isoformat()\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('INSERT INTO tasks (description, created_at) VALUES (?, ?)', (description, created_at))\n        task_id = c.lastrowid\n        conn.commit()\n    return Task(id=task_id, description=description, created_at=datetime.fromisoformat(created_at))\n\n\ndef list_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = c.fetchall()\n    tasks = [Task(id=row[0], description=row[1], created_at=datetime.fromisoformat(row[2])) for row in rows]\n    return tasks\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import sys\nfrom src.storage import init_db, add_task, list_tasks\n\ndef main() -> None:\n    init_db()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage:')\n        print('  Add a task: python cli.py add \"task description\"')\n        print('  List tasks: python cli.py list')\n        sys.exit(1)\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2 or not args[1].strip():\n            print('Error: Task description is required for add command.')\n            sys.exit(1)\n        description = args[1].strip()\n        task = add_task(description)\n        print(f'Task added with ID {task.id}')\n\n    elif command == 'list':\n        tasks = list_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            print(f'{task.id}: {task.description} (created at {task.created_at.isoformat()})')\n\n    else:\n        print(f'Unknown command: {command}')\n        print('Available commands: add, list')\n        sys.exit(1)\n"
+    }
+  ],
+  "entrypoint": "src/cli.py:main",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "The design follows a layered architecture with separation of concerns between domain model, persistence, and user interface.",
+    "Persistence uses a local SQLite database file for storing tasks with id, description, and created_at timestamp.",
+    "The CLI module handles user input validation and output formatting.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance and WI-METHOD-0041 constraints."
+  ],
+  "text": "# File: src/models.py\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass(frozen=True)\nclass Task:\n    id: int\n    description: str\n    created_at: datetime\n\n# File: src/storage.py\nimport sqlite3\nfrom datetime import datetime\nfrom typing import List\nfrom src.models import Task\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef add_task(description: str) -> Task:\n    created_at = datetime.utcnow().isoformat()\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('INSERT INTO tasks (description, created_at) VALUES (?, ?)', (description, created_at))\n        task_id = c.lastrowid\n        conn.commit()\n    return Task(id=task_id, description=description, created_at=datetime.fromisoformat(created_at))\n\n\ndef list_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = c.fetchall()\n    tasks = [Task(id=row[0], description=row[1], created_at=datetime.fromisoformat(row[2])) for row in rows]\n    return tasks\n\n# File: src/cli.py\nimport sys\nfrom src.storage import init_db, add_task, list_tasks\n\ndef main() -> None:\n    init_db()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage:')\n        print('  Add a task: python cli.py add \"task description\"')\n        print('  List tasks: python cli.py list')\n        sys.exit(1)\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2 or not args[1].strip():\n            print('Error: Task description is required for add command.')\n            sys.exit(1)\n        description = args[1].strip()\n        task = add_task(description)\n        print(f'Task added with ID {task.id}')\n\n    elif command == 'list':\n        tasks = list_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            print(f'{task.id}: {task.description} (created at {task.created_at.isoformat()})')\n\n    else:\n        print(f'Unknown command: {command}')\n        print('Available commands: add, list')\n        sys.exit(1)",
+  "usage": {
+    "prompt_tokens": 951,
+    "completion_tokens": 847,
+    "total_tokens": 1798,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

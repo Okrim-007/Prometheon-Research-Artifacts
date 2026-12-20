@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# AES-256 File Encryption/Decryption Builder Summary\n\n## Core Objective\nProvide a standalone utility for symmetric encryption/decryption of files using AES-256-GCM, with key derivation from passphrases and authenticated encryption to prevent tampering.\n\n## Minimal Stack\n- **Language**: Python 3.10+\n- **Crypto**: `cryptography` library (Fernet or direct AES-GCM)\n- **CLI**: `argparse` or `click`\n- **UI**: Command-line interface; optional: simple tkinter GUI for file selection\n- **Persistence**: Encrypted file format with embedded salt, IV, and authentication tag\n\n## Primary Data Model\n```\nEncryptedFile {\n  version: 1 byte\n  salt: 16 bytes (random, for key derivation)\n  iv: 12 bytes (random, for GCM)\n  ciphertext: variable\n  tag: 16 bytes (GCM authentication)\n}\n```\nKey derivation: PBKDF2(passphrase, salt, 100k iterations) → 32-byte AES key\n\n## Required User Flows\n1. **Encrypt**: Select file → Enter passphrase → Derive key → Generate IV/salt → Encrypt with GCM → Write .enc file\n2. **Decrypt**: Select .enc file → Enter passphrase → Extract salt/IV → Derive key → Verify tag → Decrypt → Write output\n3. **Error handling**: Wrong passphrase detection (tag mismatch), file corruption, missing files\n\n## Minimal Implementation Sequence\n1. Core crypto module (key derivation, AES-GCM encrypt/decrypt)\n2. File I/O handler (read binary, write encrypted format)\n3. CLI interface (encrypt/decrypt commands with file paths)\n4. Passphrase input (secure, no echo)\n5. Integration tests (round-trip, wrong passphrase, corrupted files)\n6. Optional: GUI wrapper\n\n## Validation Criteria\n- Encrypt/decrypt round-trip produces identical output\n- Wrong passphrase fails with clear error (no silent corruption)\n- File format is portable across systems\n- Performance acceptable for files >1GB\n- No plaintext leakage in temp files\n- Salt/IV randomization verified per operation",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

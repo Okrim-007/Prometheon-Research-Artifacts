@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.",
+  "architecture": {
+    "style": "layered_monolithic",
+    "runtime": "Python 3.11 standard library with sqlite3",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3 local database for documents, embeddings, and query history"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filename",
+        "content",
+        "upload_timestamp",
+        "file_hash"
+      ]
+    },
+    {
+      "name": "DocumentChunk",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_index",
+        "text_content",
+        "chunk_hash"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "query_timestamp",
+        "answer_text",
+        "source_document_ids"
+      ]
+    },
+    {
+      "name": "QueryResult",
+      "fields": [
+        "id",
+        "query_id",
+        "document_id",
+        "relevance_score",
+        "matched_chunk_text"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "document_ingestion",
+      "steps": [
+        "user_selects_local_text_file",
+        "application_reads_file_content",
+        "application_computes_file_hash",
+        "application_checks_duplicate_by_hash",
+        "application_chunks_document_into_segments",
+        "application_stores_document_record_in_database",
+        "application_stores_chunk_records_in_database",
+        "application_confirms_ingestion_to_user"
+      ]
+    },
+    {
+      "name": "query_answering",
+      "steps": [
+        "user_enters_question",
+        "application_tokenizes_query",
+        "application_searches_document_chunks_by_text_similarity",
+        "application_ranks_matching_chunks_by_relevance",
+        "application_retrieves_top_k_chunks",
+        "application_constructs_context_from_chunks",
+        "application_generates_answer_from_context",
+        "application_stores_query_and_results_in_database",
+        "application_displays_answer_and_source_references_to_user"
+      ]
+    },
+    {
+      "name": "document_management",
+      "steps": [
+        "user_requests_document_list",
+        "application_queries_all_documents_from_database",
+        "application_displays_document_metadata",
+        "user_selects_document_to_delete",
+        "application_removes_document_and_associated_chunks",
+        "application_confirms_deletion"
+      ]
+    },
+    {
+      "name": "query_history",
+      "steps": [
+        "user_requests_query_history",
+        "application_retrieves_all_queries_from_database",
+        "application_displays_query_text_and_timestamp",
+        "user_selects_previous_query",
+        "application_displays_stored_answer_and_sources"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation permitted",
+    "All artifacts must be deterministic and reproducible",
+    "Single-user local execution on Windows",
+    "No external API dependencies required",
+    "Text similarity matching must use standard library only",
+    "Persistent storage via sqlite3 only",
+    "Document chunks must be deterministically sized and indexed",
+    "Query results must include source document references"
+  ],
+  "usage": {
+    "input_tokens": 1324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1019,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

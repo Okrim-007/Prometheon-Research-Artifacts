@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_puzzle.py",
+      "purpose": "Defines the SudokuPuzzle entity representing the puzzle state and validation logic.",
+      "exports": [
+        "SudokuPuzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implements the Sudoku solving algorithms applying deterministic techniques and returns SolverResult.",
+      "exports": [
+        "SolverResult",
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles loading and saving Sudoku puzzles to local text files.",
+      "exports": [
+        "load_puzzle",
+        "save_puzzle"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction: inputting puzzles, invoking solver, and displaying results.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver.py",
+        "src/persistence.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating UI, solver logic, and persistence.",
+    "All modules are deterministic and respect WI-METHOD-0041 governance.",
+    "The CLI module is the single entrypoint for the application.",
+    "Persistence uses local text files for puzzle storage as per architecture constraints."
+  ],
+  "usage": {
+    "prompt_tokens": 1108,
+    "completion_tokens": 348,
+    "total_tokens": 1456,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "Solution",
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/puzzle_engine.py",
+      "purpose": "Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation",
+      "exports": [
+        "initialize_puzzle",
+        "generate_valid_moves",
+        "apply_move",
+        "validate_state_safety",
+        "is_goal_state"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations",
+      "exports": [
+        "query_reasoning_system",
+        "construct_reasoning_request",
+        "parse_reasoning_response"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "SQLite3 database operations: schema initialization, solution trace persistence, and query utilities",
+      "exports": [
+        "initialize_database",
+        "persist_solution",
+        "persist_move",
+        "get_solution_history"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion",
+      "exports": [
+        "solve_puzzle"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/puzzle_engine.py",
+        "src/reasoning_client.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface: parse arguments, display solution steps, format output, and handle user interaction",
+      "exports": [
+        "main",
+        "display_solution",
+        "format_state"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/solver.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization marker",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point that invokes CLI main function",
+      "exports": [],
+      "dependencies": [
+        "src/cli.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "Models module uses Python 3.11 dataclasses for entity definitions",
+    "Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)",
+    "Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing",
+    "Persistence module creates SQLite database in local application directory",
+    "Solver coordinates the main solution loop and integrates all components",
+    "CLI provides clear step-by-step output of solution path",
+    "All modules use standard library where possible (dataclasses, sqlite3, json, typing)",
+    "Design supports single-user local execution on Windows",
+    "External reasoning system interface designed for future HTTP/API integration"
+  ],
+  "usage": {
+    "input_tokens": 1647,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 981,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "Multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting. Provides secure user registration, login, token issuance, token refresh with rotation, and token revocation capabilities.",
+  "architecture": {
+    "style": "REST API with token-based authentication",
+    "runtime": "Python 3.11",
+    "ui_surface": "CLI client for demonstration",
+    "persistence": "SQLite3"
+  },
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "user_id",
+        "username",
+        "password_hash",
+        "created_at"
+      ]
+    },
+    {
+      "name": "RefreshToken",
+      "fields": [
+        "token_id",
+        "user_id",
+        "token_hash",
+        "issued_at",
+        "expires_at",
+        "revoked"
+      ]
+    },
+    {
+      "name": "BlacklistedToken",
+      "fields": [
+        "token_jti",
+        "blacklisted_at",
+        "expires_at"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "user_registration",
+      "steps": [
+        "validate_username_uniqueness",
+        "hash_password",
+        "create_user_record",
+        "return_user_id"
+      ]
+    },
+    {
+      "name": "user_login",
+      "steps": [
+        "validate_credentials",
+        "generate_access_token",
+        "generate_refresh_token",
+        "store_refresh_token",
+        "return_tokens"
+      ]
+    },
+    {
+      "name": "token_refresh",
+      "steps": [
+        "validate_refresh_token",
+        "check_token_not_revoked",
+        "revoke_old_refresh_token",
+        "generate_new_access_token",
+        "generate_new_refresh_token",
+        "store_new_refresh_token",
+        "return_new_tokens"
+      ]
+    },
+    {
+      "name": "token_revocation",
+      "steps": [
+        "extract_token_jti",
+        "add_to_blacklist",
+        "mark_refresh_token_revoked",
+        "return_success"
+      ]
+    },
+    {
+      "name": "protected_resource_access",
+      "steps": [
+        "extract_access_token",
+        "verify_token_signature",
+        "check_token_not_blacklisted",
+        "check_token_not_expired",
+        "return_protected_data"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No Track A modification",
+    "No legacy WI mutation",
+    "Deterministic artifacts required",
+    "Governing WI = WI-METHOD-0041",
+    "Use Python 3.11 standard library where possible",
+    "Use SQLite3 for persistence",
+    "JWT tokens must include jti claim for blacklisting",
+    "Refresh tokens must be hashed before storage",
+    "Access tokens expire in 15 minutes",
+    "Refresh tokens expire in 7 days",
+    "Blacklist entries persist until token natural expiration"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 750,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

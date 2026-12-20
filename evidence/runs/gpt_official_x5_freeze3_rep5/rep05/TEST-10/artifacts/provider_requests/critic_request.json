@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "Core Objective:\nBuild a local text file indexing and Q&A system that uses embeddings to semantically search and answer questions about folder-contained documents without external APIs.\n\nLikely Minimal Stack:\n- Language: Python (for rich NLP and embedding libraries)\n- Embedding library: Open-source embedding model (e.g., SentenceTransformers)\n- Vector store: FAISS or similar lightweight local vector database\n- Text processing: Standard Python file I/O + text cleaning libraries\n- UI: Minimal CLI or lightweight web UI (Flask or Streamlit) for question input and answer display\n- Persistence: Local file system for raw texts, serialized vector index on disk\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, embedding_vector}\n- Vector index: FAISS index mapping embedding vectors to document ids and text chunks\n- Query: user question embedding vector for similarity search\n\nRequired User Flows:\n1. Indexing flow: User points to folder → system reads all text files → preprocesses and chunks text → generates embeddings → builds and saves vector index.\n2. Query flow: User inputs question → system embeds query → searches vector index for top matches → retrieves and ranks relevant text chunks → returns concise answer or relevant excerpts.\n3. Optional: Re-index or update folder on demand.\n\nMinimal Implementation Sequence:\n1. Folder reading and text extraction with chunking.\n2. Embedding generation for chunks using local model.\n3. Build and persist FAISS vector index.\n4. Implement query embedding and similarity search.\n5. Develop CLI or minimal web UI for question input and answer display.\n6. Add error handling, logging, and basic performance tuning.\n\nLikely Validation Criteria:\n- Correctly indexes all text files in a given folder.\n- Returns semantically relevant answers to diverse questions.\n- Query latency under a few seconds on typical datasets.\n- Persistence of index and ability to reload without re-indexing.\n- User can easily run indexing and query flows without errors.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

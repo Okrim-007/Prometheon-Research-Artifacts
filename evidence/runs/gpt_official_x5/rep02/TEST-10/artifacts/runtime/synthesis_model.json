@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "architecture": {
+    "style": "Modular layered architecture with indexing, embedding, query processing, and persistence layers",
+    "runtime": "Python 3.11 local runtime",
+    "ui_surface": "Command-line interface or simple local GUI for query input and response display",
+    "persistence": "Local file system for text files and SQLite database for storing embeddings and index metadata"
+  },
+  "entities": [
+    {
+      "name": "TextFile",
+      "fields": [
+        "filepath",
+        "content",
+        "last_modified"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "fields": [
+        "text_segment",
+        "vector",
+        "source_file",
+        "offset"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "embedding_id",
+        "text_file_id",
+        "embedding_vector"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "query_text",
+        "embedding_vector",
+        "results"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Indexing Flow",
+      "steps": [
+        "Scan folder for text files",
+        "Read and preprocess text content",
+        "Generate embeddings for text segments",
+        "Store embeddings and metadata in local database"
+      ]
+    },
+    {
+      "name": "Query Processing Flow",
+      "steps": [
+        "Accept user query input",
+        "Generate embedding vector for query",
+        "Search local embedding index for nearest neighbors",
+        "Retrieve and rank relevant text segments",
+        "Return answers or relevant content to user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1172,
+    "completion_tokens": 447,
+    "total_tokens": 1619,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema creation, and connection management for SQLite3 persistence layer",
+      "exports": [
+        "init_database",
+        "get_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data access layer for Puzzle and Solution entities with CRUD operations",
+      "exports": [
+        "save_puzzle",
+        "get_puzzle",
+        "update_puzzle_solved",
+        "save_solution",
+        "get_solution_by_puzzle_id"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "json",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Sudoku constraint validation for rows, columns, and 3x3 boxes",
+      "exports": [
+        "validate_grid",
+        "is_valid_placement",
+        "is_complete"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Backtracking algorithm implementation for Sudoku puzzle solving",
+      "exports": [
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/validator.py"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Terminal CLI interface for puzzle input, display, and user interaction",
+      "exports": [
+        "display_grid",
+        "input_puzzle",
+        "display_menu",
+        "input_puzzle_id"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entrypoint orchestrating solve_puzzle and load_puzzle flows",
+      "exports": [],
+      "dependencies": [
+        "src/database.py",
+        "src/models.py",
+        "src/validator.py",
+        "src/solver.py",
+        "src/ui.py",
+        "time"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-module procedural style implemented across focused modules for clarity",
+    "Database schema includes puzzles and solutions tables with foreign key relationship",
+    "Grid state stored as JSON string representation of 9x9 integer array",
+    "Backtracking solver uses constraint propagation with is_valid_placement checks",
+    "CLI menu supports: (1) solve new puzzle, (2) load existing puzzle, (3) exit",
+    "Computation time tracked in milliseconds for solution performance metrics",
+    "All modules use Python 3.11 standard library only",
+    "Windows-compatible file paths using pathlib",
+    "Database file stored in local application directory"
+  ],
+  "usage": {
+    "input_tokens": 1317,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 778,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

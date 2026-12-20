@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api.py",
+      "purpose": "Defines RESTful API endpoints for user authentication, token refresh, and token blacklisting.",
+      "exports": [
+        "login_endpoint",
+        "refresh_token_endpoint",
+        "logout_endpoint"
+      ],
+      "dependencies": [
+        "src.auth_service.py",
+        "asyncio"
+      ]
+    },
+    {
+      "path": "src/auth_service.py",
+      "purpose": "Implements authentication logic including credential verification, JWT access token issuance, refresh token rotation, and token blacklisting.",
+      "exports": [
+        "authenticate_user",
+        "refresh_tokens",
+        "blacklist_token",
+        "verify_token"
+      ],
+      "dependencies": [
+        "src.persistence.py",
+        "jwt",
+        "datetime",
+        "hashlib",
+        "hmac"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles all database interactions with SQLite for users, refresh tokens, and blacklisted tokens.",
+      "exports": [
+        "get_user_by_username",
+        "store_refresh_token",
+        "revoke_refresh_token",
+        "is_token_blacklisted",
+        "blacklist_token_record"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "asyncio"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Defines data models for User, AccessToken, RefreshToken, and BlacklistedToken entities.",
+      "exports": [
+        "User",
+        "AccessToken",
+        "RefreshToken",
+        "BlacklistedToken"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Holds configuration constants such as JWT secret keys, token expiration times, and database connection strings.",
+      "exports": [
+        "JWT_SECRET",
+        "ACCESS_TOKEN_EXPIRY",
+        "REFRESH_TOKEN_EXPIRY",
+        "DATABASE_PATH"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/api.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating API, business logic, and persistence.",
+    "All modules are designed for asynchronous operation using asyncio for scalability.",
+    "JWT tokens are stateless; refresh tokens are stored and rotated securely in the database.",
+    "Token blacklisting is implemented to revoke compromised tokens effectively.",
+    "The design complies with WI-METHOD-0041 governance and preserves existing Track A components."
+  ],
+  "usage": {
+    "prompt_tokens": 1288,
+    "completion_tokens": 497,
+    "total_tokens": 1785,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

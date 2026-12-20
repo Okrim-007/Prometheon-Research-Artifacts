@@ -1,0 +1,738 @@
+// ============================================================
+// Prometheon WI-METHOD Corpus — Full ABox
+// prometheon_wi_full.ergo — ErgoAI 3.0
+// status=done (post final-commit corpus), has_verify=true (all)
+// depends_on: direct upstream dependencies
+// ============================================================
+
+// ── TBox — Class Hierarchy ────────────────────────────────
+WorkItem[].
+MethodologyWI :: WorkItem.
+ToolsWI       :: WorkItem.
+RefAppWI      :: WorkItem.
+
+// ── TBox — Typed method signatures ────────────────────────
+WorkItem[| role       => \symbol  |].
+WorkItem[| status     => \symbol  |].
+WorkItem[| has_verify => \boolean |].
+
+// Status and verification evidence are extracted from the WI documents
+// by extract_wi_status.py (WI-METHOD-0096), not assigned here.
+#include prometheon_wi_status.ergo.
+
+
+// ============================================================
+// ABox — 84 WI-METHOD instances
+// ============================================================
+
+// WI-METHOD-0001 — Methodology v1 close-out lock (DoD + evidence map + scope boun
+wi_method_0001 : MethodologyWI[ role -> governance ].
+
+// WI-METHOD-0002 — RefApp readiness handoff checklist (Methodology v1 in action p
+wi_method_0002 : MethodologyWI[ role -> governance ].
+wi_method_0002 : MethodologyWI[ depends_on -> wi_method_0001 ].
+
+// WI-METHOD-0003 — External app-development orchestration protocol (CLI frontdoor
+wi_method_0003 : MethodologyWI[ role -> artifact_contract ].
+
+// WI-METHOD-0004 — Autonomous CLI↔LLM runtime loop v1 (user-gated execution + tel
+wi_method_0004 : MethodologyWI[ role -> execution_model ].
+
+// WI-METHOD-0005 — runtime run-record + state machine skeleton v1 (transport-free
+wi_method_0005 : MethodologyWI[ role -> execution_model ].
+
+// WI-METHOD-0006 — runtime controller skeleton v1 (transport-free)
+wi_method_0006 : MethodologyWI[ role -> execution_model ].
+wi_method_0006 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0006 : MethodologyWI[ produces -> src_contextpackager_runtime_state_machine_py ].
+wi_method_0006 : MethodologyWI[ produces -> src_contextpackager_runtime_store_py ].
+wi_method_0006 : MethodologyWI[ depends_on -> wi_method_0005 ].
+
+// WI-METHOD-0007 — user-gated checkpoint queue + resume skeleton v1 (transport-fr
+wi_method_0007 : MethodologyWI[ role -> execution_model ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_controller_py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_events_py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_resume_py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_state_machine_py ].
+wi_method_0007 : MethodologyWI[ produces -> src_contextpackager_runtime_user_actions_py ].
+wi_method_0007 : MethodologyWI[ depends_on -> wi_method_0006 ].
+
+// WI-METHOD-0008 — telemetry log skeleton v1 (transport-free)
+wi_method_0008 : MethodologyWI[ role -> execution_model ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_controller_py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_events_py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_state_machine_py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_telemetry_py ].
+wi_method_0008 : MethodologyWI[ produces -> src_contextpackager_runtime_user_actions_py ].
+wi_method_0008 : MethodologyWI[ depends_on -> wi_method_0005 ].
+
+// WI-METHOD-0009 — terminal summary + reason-code skeleton v1 (transport-free)
+wi_method_0009 : MethodologyWI[ role -> documentation ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_controller_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_events_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_state_machine_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_telemetry_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_terminal_summary_py ].
+wi_method_0009 : MethodologyWI[ produces -> src_contextpackager_runtime_user_actions_py ].
+wi_method_0009 : MethodologyWI[ depends_on -> wi_method_0005 ].
+
+// WI-METHOD-0010 — dry-run proof skeleton v1 (transport-free)
+wi_method_0010 : MethodologyWI[ role -> verification ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_controller_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_dry_run_proof_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_events_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_telemetry_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_terminal_summary_py ].
+wi_method_0010 : MethodologyWI[ produces -> src_contextpackager_runtime_user_actions_py ].
+wi_method_0010 : MethodologyWI[ depends_on -> wi_method_0005 ].
+
+// WI-METHOD-0011 — runtime snapshot/export bundle skeleton v1 (transport-free)
+wi_method_0011 : MethodologyWI[ role -> execution_model ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_controller_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_dry_run_proof_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_events_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_snapshot_bundle_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_telemetry_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_terminal_summary_py ].
+wi_method_0011 : MethodologyWI[ produces -> src_contextpackager_runtime_user_actions_py ].
+wi_method_0011 : MethodologyWI[ depends_on -> wi_method_0005 ].
+
+// WI-METHOD-0012 — runtime artifact persistence/layout skeleton v1 (transport-fre
+wi_method_0012 : MethodologyWI[ role -> execution_model ].
+wi_method_0012 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0012 : MethodologyWI[ produces -> src_contextpackager_runtime_artifact_persistence_py ].
+wi_method_0012 : MethodologyWI[ depends_on -> wi_method_0011 ].
+
+// WI-METHOD-0013 — runtime artifact inspection/manifest skeleton v1 (transport-fr
+wi_method_0013 : MethodologyWI[ role -> execution_model ].
+wi_method_0013 : MethodologyWI[ produces -> src_contextpackager_runtime___init___py ].
+wi_method_0013 : MethodologyWI[ produces -> src_contextpackager_runtime_artifact_inspection_py ].
+wi_method_0013 : MethodologyWI[ depends_on -> wi_method_0012 ].
+
+// WI-METHOD-0014 — runtime artifact inspection CLI surface skeleton v1 (transport
+wi_method_0014 : MethodologyWI[ role -> documentation ].
+wi_method_0014 : MethodologyWI[ depends_on -> wi_method_0013 ].
+
+// WI-METHOD-0015 — runtime artifact workflow report CLI skeleton v1 (transport-fr
+wi_method_0015 : MethodologyWI[ role -> documentation ].
+wi_method_0015 : MethodologyWI[ depends_on -> wi_method_0014 ].
+
+// WI-METHOD-0016 — runtime CLI readiness/handoff summary skeleton v1 (transport-f
+wi_method_0016 : MethodologyWI[ role -> documentation ].
+wi_method_0016 : MethodologyWI[ depends_on -> wi_method_0015 ].
+
+// WI-METHOD-0017 — runtime CLI demo path / operator flow skeleton v1 (transport-f
+wi_method_0017 : MethodologyWI[ role -> documentation ].
+wi_method_0017 : MethodologyWI[ depends_on -> wi_method_0016 ].
+
+// WI-METHOD-0018 — Methodology v1 in action runtime CLI demo scenario contract sk
+wi_method_0018 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0018 : MethodologyWI[ depends_on -> wi_method_0017 ].
+
+// WI-METHOD-0019 — Methodology v1 close-out lock: definition of done + boundary c
+wi_method_0019 : MethodologyWI[ role -> governance ].
+wi_method_0019 : MethodologyWI[ depends_on -> wi_method_0018 ].
+
+// WI-METHOD-0020 — Add post-persistence inspection gate to the semantic pipeline.
+wi_method_0020 : MethodologyWI[ role -> verification ].
+wi_method_0020 : MethodologyWI[ produces -> src_contextpackager_semantic_semantic_orchestrator_py ].
+
+// WI-METHOD-0021 — Add runtime CLI commands for persisted semantic run discovery 
+wi_method_0021 : MethodologyWI[ role -> documentation ].
+wi_method_0021 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+
+// WI-METHOD-0022 — Define and implement a deterministic run evidence bundle for M
+wi_method_0022 : MethodologyWI[ role -> verification ].
+wi_method_0022 : MethodologyWI[ produces -> evidence_bundle_json ].
+
+// WI-METHOD-0023 — Run Evidence CLI
+wi_method_0023 : MethodologyWI[ role -> documentation ].
+wi_method_0023 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0023 : MethodologyWI[ produces -> src_contextpackager_runtime_artifact_inspection_py ].
+wi_method_0023 : MethodologyWI[ depends_on -> wi_method_0022 ].
+
+// WI-METHOD-0024 — wi_method_0024
+wi_method_0024 : MethodologyWI[ role -> verification ].
+wi_method_0024 : MethodologyWI[ depends_on -> wi_method_0023 ].
+
+// WI-METHOD-0025 — wi_method_0025
+wi_method_0025 : MethodologyWI[ role -> verification ].
+wi_method_0025 : MethodologyWI[ depends_on -> wi_method_0024 ].
+
+// WI-METHOD-0026 — wi_method_0026
+wi_method_0026 : MethodologyWI[ role -> verification ].
+wi_method_0026 : MethodologyWI[ depends_on -> wi_method_0025 ].
+
+// WI-METHOD-0027 — wi_method_0027
+wi_method_0027 : MethodologyWI[ role -> documentation ].
+wi_method_0027 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0027 : MethodologyWI[ produces -> src_contextpackager_runtime_cli_runtime_py ].
+wi_method_0027 : MethodologyWI[ depends_on -> wi_method_0026 ].
+
+// WI-METHOD-0028 — wi_method_0028
+wi_method_0028 : MethodologyWI[ role -> verification ].
+wi_method_0028 : MethodologyWI[ depends_on -> wi_method_0027 ].
+
+// WI-METHOD-0029 — wi_method_0029
+wi_method_0029 : MethodologyWI[ role -> verification ].
+wi_method_0029 : MethodologyWI[ depends_on -> wi_method_0028 ].
+
+// WI-METHOD-0030 — wi_method_0030
+wi_method_0030 : MethodologyWI[ role -> verification ].
+wi_method_0030 : MethodologyWI[ depends_on -> wi_method_0029 ].
+
+// WI-METHOD-0031 — wi_method_0031
+wi_method_0031 : MethodologyWI[ role -> execution_model ].
+wi_method_0031 : MethodologyWI[ produces -> development_cycle_report ].
+wi_method_0031 : MethodologyWI[ depends_on -> wi_method_0030 ].
+
+// WI-METHOD-0032 — wi_method_0032
+wi_method_0032 : MethodologyWI[ role -> execution_model ].
+wi_method_0032 : MethodologyWI[ produces -> cycle_history ].
+wi_method_0032 : MethodologyWI[ depends_on -> wi_method_0031 ].
+
+// WI-METHOD-0033 — Cycle Diagnostics Engine
+wi_method_0033 : MethodologyWI[ role -> execution_model ].
+wi_method_0033 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0033 : MethodologyWI[ depends_on -> wi_method_0032 ].
+
+// WI-METHOD-0034 — Cycle Strategy Engine
+wi_method_0034 : MethodologyWI[ role -> execution_model ].
+wi_method_0034 : MethodologyWI[ depends_on -> wi_method_0033 ].
+
+// WI-METHOD-0035 — Apply Cycle Strategy
+wi_method_0035 : MethodologyWI[ role -> execution_model ].
+wi_method_0035 : MethodologyWI[ produces -> cycle_strategy_application_report ].
+wi_method_0035 : MethodologyWI[ depends_on -> wi_method_0033 ].
+wi_method_0035 : MethodologyWI[ depends_on -> wi_method_0034 ].
+
+// WI-METHOD-0036 — Adaptive Run Loop
+wi_method_0036 : MethodologyWI[ role -> execution_model ].
+wi_method_0036 : MethodologyWI[ produces -> adaptive_run_loop_report ].
+wi_method_0036 : MethodologyWI[ depends_on -> wi_method_0030 ].
+wi_method_0036 : MethodologyWI[ depends_on -> wi_method_0031 ].
+wi_method_0036 : MethodologyWI[ depends_on -> wi_method_0032 ].
+wi_method_0036 : MethodologyWI[ depends_on -> wi_method_0033 ].
+
+// WI-METHOD-0037 — Execution Policy Binding
+wi_method_0037 : MethodologyWI[ role -> execution_model ].
+wi_method_0037 : MethodologyWI[ produces -> policy_enforcement_report ].
+wi_method_0037 : MethodologyWI[ depends_on -> wi_method_0030 ].
+wi_method_0037 : MethodologyWI[ depends_on -> wi_method_0031 ].
+wi_method_0037 : MethodologyWI[ depends_on -> wi_method_0032 ].
+wi_method_0037 : MethodologyWI[ depends_on -> wi_method_0033 ].
+
+// WI-METHOD-0038 — Adaptive Loop Termination Contract
+wi_method_0038 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0038 : MethodologyWI[ produces -> session_termination_report ].
+wi_method_0038 : MethodologyWI[ depends_on -> wi_method_0030 ].
+wi_method_0038 : MethodologyWI[ depends_on -> wi_method_0031 ].
+wi_method_0038 : MethodologyWI[ depends_on -> wi_method_0032 ].
+wi_method_0038 : MethodologyWI[ depends_on -> wi_method_0033 ].
+
+// WI-METHOD-0039 — Autonomous Session Evidence
+wi_method_0039 : MethodologyWI[ role -> verification ].
+wi_method_0039 : MethodologyWI[ produces -> session_evidence_report ].
+wi_method_0039 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0039 : MethodologyWI[ depends_on -> wi_method_0038 ].
+
+// WI-METHOD-0040 — Methodology v1 Finalization
+wi_method_0040 : MethodologyWI[ role -> governance ].
+wi_method_0040 : MethodologyWI[ depends_on -> wi_method_0039 ].
+
+// WI-METHOD-0041 — wi_method_0041
+wi_method_0041 : MethodologyWI[ role -> integration ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap___init___py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_artifacts_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_cli_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_mapping_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_models_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_normalize_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_bootstrap_retrieval_py ].
+wi_method_0041 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+
+// WI-METHOD-0042 — Bootstrap → Autonomous Development Bridge
+wi_method_0042 : MethodologyWI[ role -> integration ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_autonomy___init___py ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_autonomy_plan_payload_py ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_autonomy_planning_bridge_py ].
+wi_method_0042 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0042 : MethodologyWI[ depends_on -> wi_method_0041 ].
+
+// WI-METHOD-0043 — Autonomous Planning → Methodology Work Planning Bridge
+wi_method_0043 : MethodologyWI[ role -> integration ].
+wi_method_0043 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0043 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0043 : MethodologyWI[ produces -> src_contextpackager_autonomy_planning_bridge_py ].
+wi_method_0043 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_plan_bridge_py ].
+wi_method_0043 : MethodologyWI[ depends_on -> wi_method_0042 ].
+
+// WI-METHOD-0044 — Autonomy Planning Test Deduplication
+wi_method_0044 : MethodologyWI[ role -> evaluation ].
+wi_method_0044 : MethodologyWI[ depends_on -> wi_method_0043 ].
+
+// WI-METHOD-0045 — Deterministic Planning Result Contract
+wi_method_0045 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0045 : MethodologyWI[ depends_on -> wi_method_0043 ].
+
+// WI-METHOD-0046 — Autonomy Artifact Bundle Contract Hardening
+wi_method_0046 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0046 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0046 : MethodologyWI[ depends_on -> wi_method_0045 ].
+
+// WI-METHOD-0047 — Autonomy Planning → Work Loop Entry Stub
+wi_method_0047 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0047 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0047 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0047 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_entry_py ].
+wi_method_0047 : MethodologyWI[ depends_on -> wi_method_0046 ].
+
+// WI-METHOD-0048 — Autonomy Planning → Work Loop Invocation Stub
+wi_method_0048 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0048 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0048 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0048 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_invocation_py ].
+wi_method_0048 : MethodologyWI[ depends_on -> wi_method_0047 ].
+
+// WI-METHOD-0049 — Autonomy Planning → Work Loop Result Stub
+wi_method_0049 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0049 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0049 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0049 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_result_py ].
+wi_method_0049 : MethodologyWI[ depends_on -> wi_method_0048 ].
+
+// WI-METHOD-0050 — wi_method_0050
+wi_method_0050 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0050 : MethodologyWI[ depends_on -> wi_method_0043 ].
+wi_method_0050 : MethodologyWI[ depends_on -> wi_method_0044 ].
+wi_method_0050 : MethodologyWI[ depends_on -> wi_method_0045 ].
+wi_method_0050 : MethodologyWI[ depends_on -> wi_method_0046 ].
+
+// WI-METHOD-0051 — Work-Loop Execution Runner
+wi_method_0051 : MethodologyWI[ role -> evaluation ].
+wi_method_0051 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0051 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0051 : MethodologyWI[ produces -> src_contextpackager_autonomy_run_summary_py ].
+wi_method_0051 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_execution_py ].
+wi_method_0051 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_result_py ].
+
+// WI-METHOD-0052 — Autonomy Runtime Phase 2 — Full Work Loop Execution (plan → ap
+wi_method_0052 : MethodologyWI[ role -> execution_model ].
+wi_method_0052 : MethodologyWI[ depends_on -> wi_method_0051 ].
+
+// WI-METHOD-0053 — Autonomy Runtime Phase 3 — Full Methodology Work Loop Executio
+wi_method_0053 : MethodologyWI[ role -> execution_model ].
+wi_method_0053 : MethodologyWI[ depends_on -> wi_method_0052 ].
+
+// WI-METHOD-0054 — Autonomy Run Controller
+wi_method_0054 : MethodologyWI[ role -> execution_model ].
+wi_method_0054 : MethodologyWI[ produces -> src_contextpackager_autonomy_run_controller_py ].
+
+// WI-METHOD-0055 — Terminal Conditions
+wi_method_0055 : MethodologyWI[ role -> execution_model ].
+wi_method_0055 : MethodologyWI[ produces -> src_contextpackager_autonomy_terminal_conditions_py ].
+wi_method_0055 : MethodologyWI[ depends_on -> wi_method_0054 ].
+
+// WI-METHOD-0056 — Session Artifact Aggregation
+wi_method_0056 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0056 : MethodologyWI[ produces -> src_contextpackager_autonomy_session_artifacts_py ].
+
+// WI-METHOD-0057 — Decision Policy Between Cycles
+wi_method_0057 : MethodologyWI[ role -> execution_model ].
+wi_method_0057 : MethodologyWI[ produces -> src_contextpackager_autonomy_decision_policy_py ].
+
+// WI-METHOD-0058 — Final Methodology v1 Stabilization
+wi_method_0058 : MethodologyWI[ role -> governance ].
+wi_method_0058 : MethodologyWI[ produces -> src_contextpackager_autonomy_stabilization_audit_py ].
+wi_method_0058 : MethodologyWI[ depends_on -> wi_method_0057 ].
+
+// WI-METHOD-0059 — Prometheon Work Plan Execution Step
+wi_method_0059 : MethodologyWI[ role -> execution_model ].
+wi_method_0059 : MethodologyWI[ produces -> src_contextpackager_prometheon_artifacts_py ].
+wi_method_0059 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0059 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+
+// WI-METHOD-0060 — Prometheon Work Plan Materialization
+wi_method_0060 : MethodologyWI[ role -> execution_model ].
+wi_method_0060 : MethodologyWI[ produces -> src_contextpackager_autonomy_artifacts_py ].
+wi_method_0060 : MethodologyWI[ produces -> src_contextpackager_autonomy_cli_py ].
+wi_method_0060 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_plan_materializer_py ].
+wi_method_0060 : MethodologyWI[ produces -> work_plan ].
+wi_method_0060 : MethodologyWI[ depends_on -> wi_method_0059 ].
+
+// WI-METHOD-0061 — Enrich Prometheon Work Execution Record with Step Metadata
+wi_method_0061 : MethodologyWI[ role -> execution_model ].
+wi_method_0061 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0061 : MethodologyWI[ depends_on -> wi_method_0060 ].
+
+// WI-METHOD-0062 — Canonical Runtime Schema Contract
+wi_method_0062 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0062 : MethodologyWI[ depends_on -> wi_method_0061 ].
+
+// WI-METHOD-0063 — Final Runtime Stabilization / Evidence Consistency
+wi_method_0063 : MethodologyWI[ role -> governance ].
+wi_method_0063 : MethodologyWI[ produces -> src_contextpackager_prometheon_artifacts_py ].
+wi_method_0063 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0063 : MethodologyWI[ depends_on -> wi_method_0062 ].
+
+// WI-METHOD-0064 — Prometheon Runtime Kernel Closeout
+wi_method_0064 : MethodologyWI[ role -> governance ].
+wi_method_0064 : MethodologyWI[ produces -> src_contextpackager_prometheon_artifacts_py ].
+wi_method_0064 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0064 : MethodologyWI[ produces -> src_contextpackager_prometheon_models_py ].
+wi_method_0064 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0064 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_plan_materializer_py ].
+wi_method_0064 : MethodologyWI[ depends_on -> wi_method_0063 ].
+
+// WI-METHOD-0065 — Structured GUI Request Shell for Prometheon
+wi_method_0065 : MethodologyWI[ role -> documentation ].
+wi_method_0065 : MethodologyWI[ depends_on -> wi_method_0064 ].
+
+// WI-METHOD-0066 — General Application Synthesis Backend Architecture
+wi_method_0066 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0066 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+
+// WI-METHOD-0067 — Application Synthesis Specification (Synthesis IR v1)
+wi_method_0067 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0067 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0067 : MethodologyWI[ depends_on -> wi_method_0066 ].
+
+// WI-METHOD-0068 — Project Structure Synthesizer
+wi_method_0068 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0068 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0068 : MethodologyWI[ depends_on -> wi_method_0067 ].
+
+// WI-METHOD-0069 — Application File Materializer
+wi_method_0069 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0069 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0069 : MethodologyWI[ depends_on -> wi_method_0068 ].
+
+// WI-METHOD-0070 — Work Executor Refactor for Synthesis Backend
+wi_method_0070 : MethodologyWI[ role -> execution_model ].
+wi_method_0070 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0070 : MethodologyWI[ depends_on -> wi_method_0069 ].
+
+// WI-METHOD-0071 — Synthesis IR Builder
+wi_method_0071 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0071 : MethodologyWI[ depends_on -> wi_method_0070 ].
+
+// WI-METHOD-0072 — Implement Synthesis IR Builder
+wi_method_0072 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0072 : MethodologyWI[ depends_on -> wi_method_0071 ].
+
+// WI-METHOD-0073 — Implement Project Structure Synthesizer
+wi_method_0073 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0073 : MethodologyWI[ depends_on -> wi_method_0072 ].
+
+// WI-METHOD-0074 — Implement Application File Materializer
+wi_method_0074 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0074 : MethodologyWI[ depends_on -> wi_method_0073 ].
+
+// WI-METHOD-0075 — Prometheon Semantic Synthesis Alignment
+wi_method_0075 : MethodologyWI[ role -> execution_model ].
+wi_method_0075 : MethodologyWI[ produces -> src_contextpackager_prometheon_file_materializer_py ].
+wi_method_0075 : MethodologyWI[ produces -> src_contextpackager_prometheon_project_structure_py ].
+wi_method_0075 : MethodologyWI[ produces -> src_contextpackager_prometheon_synthesis_ir_py ].
+wi_method_0075 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0075 : MethodologyWI[ depends_on -> wi_method_0074 ].
+
+// WI-METHOD-0076 — Prometheon Interrupt Architecture and LLM Execution Model
+wi_method_0076 : MethodologyWI[ role -> execution_model ].
+wi_method_0076 : MethodologyWI[ depends_on -> wi_method_0075 ].
+
+// WI-METHOD-0077 — Interrupt Frame and Stack Model
+wi_method_0077 : MethodologyWI[ role -> execution_model ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_artifacts_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_deliberation_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_file_materializer_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_interrupt_stack_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_interrupts_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_project_structure_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_providers_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_synthesis_ir_py ].
+wi_method_0077 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0077 : MethodologyWI[ depends_on -> wi_method_0076 ].
+
+// WI-METHOD-0078 — Bounded LLM Action Protocol
+wi_method_0078 : MethodologyWI[ role -> execution_model ].
+wi_method_0078 : MethodologyWI[ produces -> src_contextpackager_prometheon_llm_actions_py ].
+wi_method_0078 : MethodologyWI[ depends_on -> wi_method_0077 ].
+
+// WI-METHOD-0079 — Interrupt Dispatch Loop
+wi_method_0079 : MethodologyWI[ role -> execution_model ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_artifacts_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_deliberation_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_interrupt_dispatch_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_interrupt_stack_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_llm_actions_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_providers_py ].
+wi_method_0079 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+wi_method_0079 : MethodologyWI[ depends_on -> wi_method_0078 ].
+
+// WI-METHOD-0080 — Artifact-Coupled LLM Development Actions
+wi_method_0080 : MethodologyWI[ role -> execution_model ].
+wi_method_0080 : MethodologyWI[ produces -> src_contextpackager_prometheon_development_actions_py ].
+wi_method_0080 : MethodologyWI[ depends_on -> wi_method_0079 ].
+
+// WI-METHOD-0081 — Canonical Project State Artifact
+wi_method_0081 : MethodologyWI[ role -> execution_model ].
+wi_method_0081 : MethodologyWI[ produces -> src_contextpackager_prometheon_project_state_py ].
+wi_method_0081 : MethodologyWI[ depends_on -> wi_method_0080 ].
+
+// WI-METHOD-0082 — Distributed Multi-LLM Scheduling
+wi_method_0082 : MethodologyWI[ role -> execution_model ].
+wi_method_0082 : MethodologyWI[ produces -> src_contextpackager_prometheon_multi_llm_scheduler_py ].
+wi_method_0082 : MethodologyWI[ depends_on -> wi_method_0081 ].
+
+// WI-METHOD-0083 — Minimal Deterministic LLM Invocation Bridge (Option A)
+wi_method_0083 : MethodologyWI[ role -> integration ].
+wi_method_0083 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0083 : MethodologyWI[ produces -> src_contextpackager_prometheon_work_executor_py ].
+
+// WI-METHOD-0084 — Execution Proof Layer
+wi_method_0084 : MethodologyWI[ role -> verification ].
+wi_method_0084 : MethodologyWI[ produces -> execution_proof ].
+wi_method_0084 : MethodologyWI[ depends_on -> wi_method_0083 ].
+
+// WI-METHOD-0085 — Execution Failure Diagnosis
+wi_method_0085 : MethodologyWI[ role -> verification ].
+wi_method_0085 : MethodologyWI[ produces -> src_contextpackager_prometheon_execution_diagnosis_py ].
+wi_method_0085 : MethodologyWI[ depends_on -> wi_method_0084 ].
+// WI-METHOD-0086 — Execution Failure Recovery Loop
+wi_method_0086 : MethodologyWI[ role -> execution_model ].
+wi_method_0086 : MethodologyWI[ produces -> src_contextpackager_prometheon_execution_recovery_py ].
+wi_method_0086 : MethodologyWI[ depends_on -> wi_method_0085 ].
+// WI-METHOD-0087 — Test Runner: Single Test Option and Per-Test Timer
+wi_method_0087 : MethodologyWI[ role -> evaluation ].
+wi_method_0087 : MethodologyWI[ produces -> tooling_prometheon_test_runner_py ].
+wi_method_0087 : MethodologyWI[ depends_on -> wi_method_0084 ].
+// WI-METHOD-0088 — Generation Structure Validation
+wi_method_0088 : MethodologyWI[ role -> verification ].
+wi_method_0088 : MethodologyWI[ produces -> src_contextpackager_prometheon_generation_structure_validator_py ].
+wi_method_0088 : MethodologyWI[ depends_on -> wi_method_0086 ].
+
+// WI-METHOD-0089 — Module Design Structural Validation
+wi_method_0089 : MethodologyWI[ role -> verification ].
+wi_method_0089 : MethodologyWI[ produces -> src_contextpackager_prometheon_module_design_validator_py ].
+wi_method_0089 : MethodologyWI[ depends_on -> wi_method_0088 ].
+wi_method_0089 : MethodologyWI[ depends_on -> wi_method_0086 ].
+// WI-METHOD-0090 — Pipeline Recovery Contract
+wi_method_0090 : MethodologyWI[ role -> governance ].
+wi_method_0090 : MethodologyWI[ produces -> src_contextpackager_prometheon_project_state_py ].
+wi_method_0090 : MethodologyWI[ produces -> src_contextpackager_prometheon_execution_recovery_py ].
+wi_method_0090 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0090 : MethodologyWI[ depends_on -> wi_method_0086 ].
+wi_method_0090 : MethodologyWI[ depends_on -> wi_method_0088 ].
+wi_method_0090 : MethodologyWI[ depends_on -> wi_method_0089 ].
+wi_method_0090 : MethodologyWI[ depends_on -> wi_method_0081 ].
+
+// WI-METHOD-0091 — MCP Provider Integration
+wi_method_0091 : MethodologyWI[ role -> integration ].
+wi_method_0091 : MethodologyWI[ produces -> src_contextpackager_prometheon_mcp_provider_py ].
+wi_method_0091 : MethodologyWI[ produces -> src_contextpackager_prometheon_providers_py ].
+wi_method_0091 : MethodologyWI[ produces -> src_contextpackager_prometheon_deliberation_py ].
+wi_method_0091 : MethodologyWI[ produces -> tests_test_mcp_provider_py ].
+wi_method_0091 : MethodologyWI[ depends_on -> wi_method_0083 ].
+wi_method_0091 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0091 : MethodologyWI[ depends_on -> wi_method_0086 ].
+wi_method_0091 : MethodologyWI[ depends_on -> wi_method_0090 ].
+wi_method_0091 : MethodologyWI[ depends_on -> wi_method_0076 ].
+
+// WI-METHOD-0092 — MCP Prompt Template and Known Gap Protocol
+wi_method_0092 : MethodologyWI[ role -> specification ].
+wi_method_0092 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0092_md ].
+wi_method_0092 : MethodologyWI[ produces -> scripts_mcp_mock_server_py ].
+wi_method_0092 : MethodologyWI[ depends_on -> wi_method_0091 ].
+wi_method_0092 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0092 : MethodologyWI[ depends_on -> wi_method_0076 ].
+
+// WI-METHOD-0093 -- Module Design Validation: Absence-Valued Architectural Attributes
+wi_method_0093 : MethodologyWI[ role -> verification ].
+wi_method_0093 : MethodologyWI[ produces -> src_contextpackager_prometheon_module_design_validator_py ].
+wi_method_0093 : MethodologyWI[ produces -> tests_test_module_design_validator_absence_py ].
+wi_method_0093 : MethodologyWI[ depends_on -> wi_method_0089 ].
+
+// WI-METHOD-0094 -- Recovery Re-Dispatch
+wi_method_0094 : MethodologyWI[ role -> execution_model ].
+wi_method_0094 : MethodologyWI[ produces -> src_contextpackager_prometheon_cli_py ].
+wi_method_0094 : MethodologyWI[ produces -> tests_test_wi0094_recovery_redispatch_py ].
+wi_method_0094 : MethodologyWI[ produces -> tests_wi0094_scripted_provider_py ].
+wi_method_0094 : MethodologyWI[ depends_on -> wi_method_0086 ].
+wi_method_0094 : MethodologyWI[ depends_on -> wi_method_0088 ].
+wi_method_0094 : MethodologyWI[ depends_on -> wi_method_0089 ].
+wi_method_0094 : MethodologyWI[ depends_on -> wi_method_0090 ].
+
+// WI-METHOD-0095 -- Execution Proof Calibration
+wi_method_0095 : MethodologyWI[ role -> verification ].
+wi_method_0095 : MethodologyWI[ produces -> src_contextpackager_prometheon_execution_proof_py ].
+wi_method_0095 : MethodologyWI[ produces -> tests_test_wi0095_execution_proof_calibration_py ].
+wi_method_0095 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0095 : MethodologyWI[ depends_on -> wi_method_0085 ].
+wi_method_0095 : MethodologyWI[ depends_on -> wi_method_0094 ].
+
+// ------------------------------------------------------------
+// Products declared by WI-METHOD-0096. Source: the files added or changed
+// by each WI's own commits; specification WIs produce their document.
+// ------------------------------------------------------------
+wi_method_0001 : MethodologyWI[ produces -> docs_methodology_readme_md ].
+wi_method_0001 : MethodologyWI[ produces -> docs_methodology_v1_closeout_md ].
+wi_method_0005 : MethodologyWI[ produces -> src_contextpackager_runtime_models_py ].
+wi_method_0005 : MethodologyWI[ produces -> src_contextpackager_runtime_state_machine_py ].
+wi_method_0005 : MethodologyWI[ produces -> src_contextpackager_runtime_store_py ].
+wi_method_0014 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0015 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0016 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0017 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0018 : MethodologyWI[ produces -> docs_methodology_v1_in_action_runtime_cli_demo_scenario_md ].
+wi_method_0024 : MethodologyWI[ produces -> src_contextpackager_work_cli_py ].
+wi_method_0025 : MethodologyWI[ produces -> src_contextpackager_work_cli_py ].
+wi_method_0026 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0028 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0029 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0030 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0034 : MethodologyWI[ produces -> src_contextpackager_cli_py ].
+wi_method_0044 : MethodologyWI[ produces -> tests_autonomy_test_autonomy_planning_execution_py ].
+wi_method_0045 : MethodologyWI[ produces -> src_contextpackager_autonomy_planning_result_py ].
+wi_method_0052 : MethodologyWI[ produces -> src_contextpackager_autonomy_work_loop_result_py ].
+wi_method_0062 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0062_md ].  // specification
+wi_method_0071 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0071_md ].  // specification
+wi_method_0072 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0072_md ].  // specification
+wi_method_0073 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0073_md ].  // specification
+wi_method_0074 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0074_md ].  // specification
+wi_method_0076 : MethodologyWI[ produces -> project_state_wi_methodology_wi_method_0076_md ].  // specification
+
+// WI-METHOD-0096 -- Governance Rule Verification and Evidence-Derived Status
+wi_method_0096 : MethodologyWI[ role -> verification ].
+wi_method_0096 : MethodologyWI[ produces -> ergoai_prometheon_governance_rules_ergo ].
+wi_method_0096 : MethodologyWI[ produces -> ergoai_governance_rules_test_ergo ].
+wi_method_0096 : MethodologyWI[ produces -> ergoai_extract_wi_status_py ].
+wi_method_0096 : MethodologyWI[ produces -> tests_test_wi0096_governance_rules_py ].
+wi_method_0096 : MethodologyWI[ depends_on -> wi_method_0001 ].
+
+// WI-METHOD-0097 -- Entrypoint Invocability Validation
+wi_method_0097 : MethodologyWI[ role -> verification ].
+wi_method_0097 : MethodologyWI[ produces -> src_contextpackager_prometheon_entrypoint_validator_py ].
+wi_method_0097 : MethodologyWI[ produces -> tests_test_wi0097_entrypoint_invocability_py ].
+wi_method_0097 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0097 : MethodologyWI[ depends_on -> wi_method_0090 ].
+wi_method_0097 : MethodologyWI[ depends_on -> wi_method_0094 ].
+wi_method_0097 : MethodologyWI[ depends_on -> wi_method_0095 ].
+
+// WI-METHOD-0098 -- Defeasible Verdict Precedence
+wi_method_0098 : MethodologyWI[ role -> governance ].
+wi_method_0098 : MethodologyWI[ produces -> ergoai_prometheon_verdicts_ergo ].
+wi_method_0098 : MethodologyWI[ produces -> ergoai_extract_verdict_facts_py ].
+wi_method_0098 : MethodologyWI[ produces -> ergoai_prometheon_verdict_facts_ergo ].
+wi_method_0098 : MethodologyWI[ produces -> ergoai_run_verdicts_bat ].
+wi_method_0098 : MethodologyWI[ produces -> tests_test_wi0098_defeasible_verdicts_py ].
+wi_method_0098 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0098 : MethodologyWI[ depends_on -> wi_method_0095 ].
+wi_method_0098 : MethodologyWI[ depends_on -> wi_method_0096 ].
+wi_method_0098 : MethodologyWI[ depends_on -> wi_method_0097 ].
+
+// WI-METHOD-0099 Environment-Aware Execution Proof
+wi_method_0099 : MethodologyWI[ role -> verification ].
+wi_method_0099 : MethodologyWI[ produces -> src_contextpackager_prometheon_environment_check_py ].
+wi_method_0099 : MethodologyWI[ produces -> tests_test_wi0099_environment_aware_proof_py ].
+wi_method_0099 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0099 : MethodologyWI[ depends_on -> wi_method_0085 ].
+wi_method_0099 : MethodologyWI[ depends_on -> wi_method_0090 ].
+wi_method_0099 : MethodologyWI[ depends_on -> wi_method_0095 ].
+
+// WI-METHOD-0100 HiLog Meta-Level Governance
+wi_method_0100 : MethodologyWI[ role -> governance ].
+wi_method_0100 : MethodologyWI[ produces -> ergoai_prometheon_meta_ergo ].
+wi_method_0100 : MethodologyWI[ produces -> ergoai_prometheon_verdict_authority_ergo ].
+wi_method_0100 : MethodologyWI[ produces -> tests_test_wi0100_hilog_meta_py ].
+wi_method_0100 : MethodologyWI[ depends_on -> wi_method_0096 ].
+wi_method_0100 : MethodologyWI[ depends_on -> wi_method_0098 ].
+
+// WI-METHOD-0101 Entrypoint Notation Normalization
+wi_method_0101 : MethodologyWI[ role -> verification ].
+wi_method_0101 : MethodologyWI[ produces -> src_contextpackager_prometheon_entrypoint_validator_py ].
+wi_method_0101 : MethodologyWI[ produces -> tests_test_wi0101_entrypoint_notation_py ].
+wi_method_0101 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0101 : MethodologyWI[ depends_on -> wi_method_0097 ].
+
+// WI-METHOD-0102 Distinct Aggregates in the Governance Rules
+wi_method_0102 : MethodologyWI[ role -> governance ].
+wi_method_0102 : MethodologyWI[ produces -> tests_test_wi0102_distinct_aggregates_py ].
+wi_method_0102 : MethodologyWI[ depends_on -> wi_method_0096 ].
+wi_method_0102 : MethodologyWI[ depends_on -> wi_method_0100 ].
+
+// WI-METHOD-0104 Delivery Completeness
+wi_method_0104 : MethodologyWI[ role -> artifact_contract ].
+wi_method_0104 : MethodologyWI[ produces -> src_contextpackager_prometheon_delivery_completeness_py ].
+wi_method_0104 : MethodologyWI[ produces -> tests_test_wi0104_delivery_completeness_py ].
+wi_method_0104 : MethodologyWI[ depends_on -> wi_method_0084 ].
+wi_method_0104 : MethodologyWI[ depends_on -> wi_method_0088 ].
+wi_method_0104 : MethodologyWI[ depends_on -> wi_method_0099 ].
+
+// WI-METHOD-0103 Pre-Execution Governance Gate
+wi_method_0103 : MethodologyWI[ role -> governance ].
+wi_method_0103 : MethodologyWI[ produces -> src_contextpackager_prometheon_governance_gate_py ].
+wi_method_0103 : MethodologyWI[ produces -> ergoai_prometheon_gate_ergo ].
+wi_method_0103 : MethodologyWI[ produces -> tests_test_wi0103_governance_gate_py ].
+wi_method_0103 : MethodologyWI[ depends_on -> wi_method_0080 ].
+wi_method_0103 : MethodologyWI[ depends_on -> wi_method_0082 ].
+wi_method_0103 : MethodologyWI[ depends_on -> wi_method_0090 ].
+wi_method_0103 : MethodologyWI[ depends_on -> wi_method_0096 ].
+
+// WI-METHOD-0105 Scope of Declared Exemptions in the Governance Rules
+wi_method_0105 : MethodologyWI[ role -> governance ].
+wi_method_0105 : MethodologyWI[ produces -> tests_test_wi0105_exemption_scope_py ].
+wi_method_0105 : MethodologyWI[ depends_on -> wi_method_0096 ].
+wi_method_0105 : MethodologyWI[ depends_on -> wi_method_0100 ].
+
+// ── Action contracts (checked by the governance gate, WI-METHOD-0103) ──
+// declares_action(?WI, ?Action, ?OutputKind), declares_input(?WI, ?Action, ?InputKind)
+// WI-METHOD-0080, section "Initial Development Actions"
+declares_action(wi_method_0080, analyze_work_plan, analysis_summary).
+declares_input(wi_method_0080, analyze_work_plan, work_plan).
+declares_action(wi_method_0080, derive_synthesis_model, synthesis_model).
+declares_input(wi_method_0080, derive_synthesis_model, work_plan).
+declares_action(wi_method_0080, generate_module_design, module_design).
+declares_input(wi_method_0080, generate_module_design, synthesis_model).
+declares_action(wi_method_0080, generate_code_fragment, code_fragment).
+declares_input(wi_method_0080, generate_code_fragment, module_design).
+// The critic action is named in WI-METHOD-0082 (critic supported actions) but
+// no Work Item declared its contract; WI-METHOD-0103 declares it from the code
+// (cli.py _build_initial_interrupt_stack, critic-in-the-loop, commit 66bbe4f).
+declares_action(wi_method_0103, critique_module_design, critique).
+declares_input(wi_method_0103, critique_module_design, module_design).
+declares_input(wi_method_0103, critique_module_design, analysis_summary).
+declares_input(wi_method_0103, critique_module_design, synthesis_model).
+
+// ── Recovery coverage (checked by the governance gate, WI-METHOD-0103) ──
+// WI-METHOD-0090 recovery taxonomy, column "Responsible WI"
+wi_method_0086 : MethodologyWI[ handles_error -> timeout ].
+wi_method_0086 : MethodologyWI[ handles_error -> syntax_error ].
+wi_method_0086 : MethodologyWI[ handles_error -> import_error ].
+wi_method_0086 : MethodologyWI[ handles_error -> name_error ].
+wi_method_0086 : MethodologyWI[ handles_error -> type_error ].
+wi_method_0086 : MethodologyWI[ handles_error -> runtime_error ].
+wi_method_0088 : MethodologyWI[ handles_error -> structure_mismatch ].
+// WI-METHOD-0090 names this class module_design_mismatch; WI-METHOD-0089 and
+// the code (cli.py _push_module_design_recovery) name it
+// module_design_structure_mismatch. The class is recorded under the name the
+// runtime raises.
+wi_method_0089 : MethodologyWI[ handles_error -> module_design_structure_mismatch ].
+// WI-METHOD-0097: entry function defined but not invoked
+wi_method_0097 : MethodologyWI[ handles_error -> entrypoint_not_invocable ].
+// WI-METHOD-0085 defines the fallback class unknown; the WI-METHOD-0090
+// taxonomy omits it, and the recovery loop of WI-METHOD-0086 recovers it as
+// any other diagnosed failure (cli.py, ExecutionProofFailed branch).
+// Declared by WI-METHOD-0103.
+wi_method_0086 : MethodologyWI[ handles_error -> unknown ].

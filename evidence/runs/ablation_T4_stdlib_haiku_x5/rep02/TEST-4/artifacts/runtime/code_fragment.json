@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/response.py",
+      "content": "class HTMLResponse:\n    def __init__(self, status_code, content_type, body):\n        self.status_code = status_code\n        self.content_type = content_type\n        self.body = body\n\ndef get_html_body():\n    return \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Prometheon HTTP Server</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }\n        h1 { color: #333; }\n        p { color: #666; line-height: 1.6; }\n        .info { background-color: #e8f4f8; padding: 15px; border-radius: 5px; }\n    </style>\n</head>\n<body>\n    <h1>Prometheon HTTP Server</h1>\n    <div class=\"info\">\n        <p>Server is running successfully on localhost:8000</p>\n        <p>This is a minimal HTTP server built with Python 3.11 standard library.</p>\n    </div>\n</body>\n</html>\"\"\"\n"
+    },
+    {
+      "path": "src/handler.py",
+      "content": "from http.server import SimpleHTTPRequestHandler\nfrom src.response import HTMLResponse, get_html_body\n\nclass CustomHTTPRequestHandler(SimpleHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == '/':\n            response = HTMLResponse(200, 'text/html', get_html_body())\n            self.send_response(response.status_code)\n            self.send_header('Content-type', response.content_type)\n            self.end_headers()\n            self.wfile.write(response.body.encode('utf-8'))\n        else:\n            self.send_response(404)\n            self.send_header('Content-type', 'text/html')\n            self.end_headers()\n            self.wfile.write(b'<html><body><h1>404 Not Found</h1></body></html>')\n    \n    def log_message(self, format, *args):\n        print(f\"[{self.client_address[0]}] {format % args}\")\n"
+    },
+    {
+      "path": "src/server.py",
+      "content": "from http.server import HTTPServer\nfrom socketserver import TCPServer\nfrom src.handler import CustomHTTPRequestHandler\n\ndef start_server(host='localhost', port=8000):\n    server_address = (host, port)\n    httpd = HTTPServer(server_address, CustomHTTPRequestHandler)\n    print(f\"Server started on http://{host}:{port}\")\n    print(\"Press Ctrl+C to stop the server\")\n    return httpd\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "import signal\nimport sys\nfrom src.server import start_server\n\ndef main():\n    httpd = start_server('localhost', 8000)\n    \n    def signal_handler(sig, frame):\n        print(\"\\nShutting down server...\")\n        httpd.shutdown()\n        sys.exit(0)\n    \n    signal.signal(signal.SIGINT, signal_handler)\n    \n    try:\n        httpd.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nServer interrupted\")\n        httpd.shutdown()\n        sys.exit(0)\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python -m src.main",
+  "notes": [
+    "Modular HTTP server with separate concerns: response generation, request handling, server lifecycle, and entry point",
+    "Binds to localhost:8000 as specified",
+    "Serves HTML content on GET / with 404 for other paths",
+    "Graceful shutdown via Ctrl+C (SIGINT)",
+    "Uses only Python 3.11 standard library (http.server, socketserver, signal, sys)",
+    "Deterministic and reproducible behavior",
+    "Single-user local application on Windows"
+  ],
+  "text": "# File: src/response.py\nclass HTMLResponse:\n    def __init__(self, status_code, content_type, body):\n        self.status_code = status_code\n        self.content_type = content_type\n        self.body = body\n\ndef get_html_body():\n    return \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Prometheon HTTP Server</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }\n        h1 { color: #333; }\n        p { color: #666; line-height: 1.6; }\n        .info { background-color: #e8f4f8; padding: 15px; border-radius: 5px; }\n    </style>\n</head>\n<body>\n    <h1>Prometheon HTTP Server</h1>\n    <div class=\"info\">\n        <p>Server is running successfully on localhost:8000</p>\n        <p>This is a minimal HTTP server built with Python 3.11 standard library.</p>\n    </div>\n</body>\n</html>\"\"\"\n\n# File: src/handler.py\nfrom http.server import SimpleHTTPRequestHandler\nfrom src.response import HTMLResponse, get_html_body\n\nclass CustomHTTPRequestHandler(SimpleHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == '/':\n            response = HTMLResponse(200, 'text/html', get_html_body())\n            self.send_response(response.status_code)\n            self.send_header('Content-type', response.content_type)\n            self.end_headers()\n            self.wfile.write(response.body.encode('utf-8'))\n        else:\n            self.send_response(404)\n            self.send_header('Content-type', 'text/html')\n            self.end_headers()\n            self.wfile.write(b'<html><body><h1>404 Not Found</h1></body></html>')\n    \n    def log_message(self, format, *args):\n        print(f\"[{self.client_address[0]}] {format % args}\")\n\n# File: src/server.py\nfrom http.server import HTTPServer\nfrom socketserver import TCPServer\nfrom src.handler import CustomHTTPRequestHandler\n\ndef start_server(host='localhost', port=8000):\n    server_address = (host, port)\n    httpd = HTTPServer(server_address, CustomHTTPRequestHandler)\n    print(f\"Server started on http://{host}:{port}\")\n    print(\"Press Ctrl+C to stop the server\")\n    return httpd\n\n# File: src/main.py\nimport signal\nimport sys\nfrom src.server import start_server\n\ndef main():\n    httpd = start_server('localhost', 8000)\n    \n    def signal_handler(sig, frame):\n        print(\"\\nShutting down server...\")\n        httpd.shutdown()\n        sys.exit(0)\n    \n    signal.signal(signal.SIGINT, signal_handler)\n    \n    try:\n        httpd.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nServer interrupted\")\n        httpd.shutdown()\n        sys.exit(0)\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "input_tokens": 1339,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1210,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

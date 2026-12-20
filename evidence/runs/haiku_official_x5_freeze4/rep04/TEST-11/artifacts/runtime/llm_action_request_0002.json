@@ -1,0 +1,145 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to their original form. Supports secure key derivation using PBKDF2 and random salt generation.",
+            "architecture": {
+              "persistence": "sqlite3_local_single_user",
+              "runtime": "Python 3.11 standard library",
+              "style": "modular_functional",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "AES-256 encryption mandatory",
+              "PBKDF2 key derivation with minimum 100000 iterations",
+              "Random salt generation for each encryption operation",
+              "GCM mode for authenticated encryption",
+              "Single-user local deployment on Windows",
+              "SQLite3 for metadata persistence",
+              "No external cryptographic libraries beyond Python standard library (use cryptography module if available, fallback to built-in hashlib)",
+              "File paths must be validated before processing",
+              "Encrypted files must include IV and authentication tag",
+              "Password input must be securely handled without logging"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "key_id: str",
+                  "salt: bytes",
+                  "derived_key: bytes",
+                  "algorithm: str",
+                  "created_at: datetime"
+                ],
+                "name": "EncryptionKey"
+              },
+              {
+                "fields": [
+                  "file_id: str",
+                  "original_filename: str",
+                  "encrypted_path: str",
+                  "key_id: str",
+                  "iv: bytes",
+                  "tag: bytes",
+                  "encrypted_at: datetime"
+                ],
+                "name": "EncryptedFile"
+              },
+              {
+                "fields": [
+                  "log_id: str",
+                  "file_id: str",
+                  "decrypted_path: str",
+                  "success: bool",
+                  "decrypted_at: datetime"
+                ],
+                "name": "DecryptionLog"
+              }
+            ],
+            "flows": [
+              {
+                "name": "encrypt_file_flow",
+                "steps": [
+                  "accept_file_path_and_password_input",
+                  "generate_random_salt",
+                  "derive_key_from_password_using_pbkdf2",
+                  "generate_random_iv",
+                  "read_file_contents",
+                  "encrypt_contents_using_aes256_gcm",
+                  "store_encryption_metadata_in_database",
+                  "write_encrypted_file_to_disk",
+                  "return_success_status"
+                ]
+              },
+              {
+                "name": "decrypt_file_flow",
+                "steps": [
+                  "accept_encrypted_file_path_and_password_input",
+                  "retrieve_encryption_metadata_from_database",
+                  "derive_key_from_password_using_stored_salt",
+                  "read_encrypted_file_contents",
+                  "decrypt_contents_using_aes256_gcm",
+                  "verify_authentication_tag",
+                  "write_decrypted_file_to_disk",
+                  "log_decryption_event",
+                  "return_success_status"
+                ]
+              },
+              {
+                "name": "key_derivation_flow",
+                "steps": [
+                  "accept_password_and_salt",
+                  "apply_pbkdf2_with_100000_iterations",
+                  "use_sha256_hash_function",
+                  "return_32_byte_key"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to their original form. Supports secure key derivation using PBKDF2 and random salt generation.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"AES-256 encryption mandatory\",\"PBKDF2 key derivation with minimum 100000 iterations\",\"Random salt generation for each encryption operation\",\"GCM mode for authenticated encryption\",\"Single-user local deployment on Windows\",\"SQLite3 for metadata persistence\",\"No external cryptographic libraries beyond Python standard library (use cryptography module if available, fallback to built-in hashlib)\",\"File paths must be validated before processing\",\"Encrypted files must include IV and authentication tag\",\"Password input must be securely handled without logging\"],\"entities\":[{\"fields\":[\"key_id: str\",\"salt: bytes\",\"derived_key: bytes\",\"algorithm: str\",\"created_at: datetime\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"file_id: str\",\"original_filename: str\",\"encrypted_path: str\",\"key_id: str\",\"iv: bytes\",\"tag: bytes\",\"encrypted_at: datetime\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"log_id: str\",\"file_id: str\",\"decrypted_path: str\",\"success: bool\",\"decrypted_at: datetime\"],\"name\":\"DecryptionLog\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_input\",\"generate_random_salt\",\"derive_key_from_password_using_pbkdf2\",\"generate_random_iv\",\"read_file_contents\",\"encrypt_contents_using_aes256_gcm\",\"store_encryption_metadata_in_database\",\"write_encrypted_file_to_disk\",\"return_success_status\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_input\",\"retrieve_encryption_metadata_from_database\",\"derive_key_from_password_using_stored_salt\",\"read_encrypted_file_contents\",\"decrypt_contents_using_aes256_gcm\",\"verify_authentication_tag\",\"write_decrypted_file_to_disk\",\"log_decryption_event\",\"return_success_status\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_100000_iterations\",\"use_sha256_hash_function\",\"return_32_byte_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to their original form. Supports secure key derivation using PBKDF2 and random salt generation.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"AES-256 encryption mandatory\",\"PBKDF2 key derivation with minimum 100000 iterations\",\"Random salt generation for each encryption operation\",\"GCM mode for authenticated encryption\",\"Single-user local deployment on Windows\",\"SQLite3 for metadata persistence\",\"No external cryptographic libraries beyond Python standard library (use cryptography module if available, fallback to built-in hashlib)\",\"File paths must be validated before processing\",\"Encrypted files must include IV and authentication tag\",\"Password input must be securely handled without logging\"],\"entities\":[{\"fields\":[\"key_id: str\",\"salt: bytes\",\"derived_key: bytes\",\"algorithm: str\",\"created_at: datetime\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"file_id: str\",\"original_filename: str\",\"encrypted_path: str\",\"key_id: str\",\"iv: bytes\",\"tag: bytes\",\"encrypted_at: datetime\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"log_id: str\",\"file_id: str\",\"decrypted_path: str\",\"success: bool\",\"decrypted_at: datetime\"],\"name\":\"DecryptionLog\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_input\",\"generate_random_salt\",\"derive_key_from_password_using_pbkdf2\",\"generate_random_iv\",\"read_file_contents\",\"encrypt_contents_using_aes256_gcm\",\"store_encryption_metadata_in_database\",\"write_encrypted_file_to_disk\",\"return_success_status\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_input\",\"retrieve_encryption_metadata_from_database\",\"derive_key_from_password_using_stored_salt\",\"read_encrypted_file_contents\",\"decrypt_contents_using_aes256_gcm\",\"verify_authentication_tag\",\"write_decrypted_file_to_disk\",\"log_decryption_event\",\"return_success_status\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_100000_iterations\",\"use_sha256_hash_function\",\"return_32_byte_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to their original form. Supports secure key derivation using PBKDF2 and random salt generation.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"AES-256 encryption mandatory\",\"PBKDF2 key derivation with minimum 100000 iterations\",\"Random salt generation for each encryption operation\",\"GCM mode for authenticated encryption\",\"Single-user local deployment on Windows\",\"SQLite3 for metadata persistence\",\"No external cryptographic libraries beyond Python standard library (use cryptography module if available, fallback to built-in hashlib)\",\"File paths must be validated before processing\",\"Encrypted files must include IV and authentication tag\",\"Password input must be securely handled without logging\"],\"entities\":[{\"fields\":[\"key_id: str\",\"salt: bytes\",\"derived_key: bytes\",\"algorithm: str\",\"created_at: datetime\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"file_id: str\",\"original_filename: str\",\"encrypted_path: str\",\"key_id: str\",\"iv: bytes\",\"tag: bytes\",\"encrypted_at: datetime\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"log_id: str\",\"file_id: str\",\"decrypted_path: str\",\"success: bool\",\"decrypted_at: datetime\"],\"name\":\"DecryptionLog\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_input\",\"generate_random_salt\",\"derive_key_from_password_using_pbkdf2\",\"generate_random_iv\",\"read_file_contents\",\"encrypt_contents_using_aes256_gcm\",\"store_encryption_metadata_in_database\",\"write_encrypted_file_to_disk\",\"return_success_status\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_input\",\"retrieve_encryption_metadata_from_database\",\"derive_key_from_password_using_stored_salt\",\"read_encrypted_file_contents\",\"decrypt_contents_using_aes256_gcm\",\"verify_authentication_tag\",\"write_decrypted_file_to_disk\",\"log_decryption_event\",\"return_success_status\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_100000_iterations\",\"use_sha256_hash_function\",\"return_32_byte_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to their original form. Supports secure key derivation using PBKDF2 and random salt generation.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"AES-256 encryption mandatory\",\"PBKDF2 key derivation with minimum 100000 iterations\",\"Random salt generation for each encryption operation\",\"GCM mode for authenticated encryption\",\"Single-user local deployment on Windows\",\"SQLite3 for metadata persistence\",\"No external cryptographic libraries beyond Python standard library (use cryptography module if available, fallback to built-in hashlib)\",\"File paths must be validated before processing\",\"Encrypted files must include IV and authentication tag\",\"Password input must be securely handled without logging\"],\"entities\":[{\"fields\":[\"key_id: str\",\"salt: bytes\",\"derived_key: bytes\",\"algorithm: str\",\"created_at: datetime\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"file_id: str\",\"original_filename: str\",\"encrypted_path: str\",\"key_id: str\",\"iv: bytes\",\"tag: bytes\",\"encrypted_at: datetime\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"log_id: str\",\"file_id: str\",\"decrypted_path: str\",\"success: bool\",\"decrypted_at: datetime\"],\"name\":\"DecryptionLog\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_input\",\"generate_random_salt\",\"derive_key_from_password_using_pbkdf2\",\"generate_random_iv\",\"read_file_contents\",\"encrypt_contents_using_aes256_gcm\",\"store_encryption_metadata_in_database\",\"write_encrypted_file_to_disk\",\"return_success_status\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_input\",\"retrieve_encryption_metadata_from_database\",\"derive_key_from_password_using_stored_salt\",\"read_encrypted_file_contents\",\"decrypt_contents_using_aes256_gcm\",\"verify_authentication_tag\",\"write_decrypted_file_to_disk\",\"log_decryption_event\",\"return_success_status\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_100000_iterations\",\"use_sha256_hash_function\",\"return_32_byte_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

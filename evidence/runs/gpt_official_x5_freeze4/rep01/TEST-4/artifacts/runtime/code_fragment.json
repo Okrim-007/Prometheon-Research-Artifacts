@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/server.py",
+      "content": "import http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f'Serving at http://localhost:{PORT}')\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print('\\nServer stopped by user')\n            httpd.server_close()\n\n\nif __name__ == '__main__':\n    run_server()\n"
+    },
+    {
+      "path": "src/static/index.html",
+      "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display</title>\n</head>\n<body>\n    <h1>Real-time Text Input Display</h1>\n    <input type=\"text\" id=\"userInput\" placeholder=\"Type something...\" autocomplete=\"off\" />\n    <div id=\"displayArea\" style=\"margin-top: 1em; font-weight: bold;\"></div>\n    <script src=\"app.js\"></script>\n</body>\n</html>\n"
+    },
+    {
+      "path": "src/static/app.js",
+      "content": "const input = document.getElementById('userInput');\nconst display = document.getElementById('displayArea');\n\ninput.addEventListener('input', () => {\n    display.textContent = input.value;\n});\n"
+    }
+  ],
+  "entrypoint": "src/server.py",
+  "run_command": "python src/server.py",
+  "notes": [
+    "The server serves static files from src/static directory on localhost:8000.",
+    "index.html provides a text input and a display area.",
+    "app.js updates the display area in real time as the user types.",
+    "No persistent storage is used.",
+    "Designed for local single-user use on Windows with Python 3.11."
+  ],
+  "text": "# File: src/server.py\nimport http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f'Serving at http://localhost:{PORT}')\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print('\\nServer stopped by user')\n            httpd.server_close()\n\n\nif __name__ == '__main__':\n    run_server()\n\n# File: src/static/index.html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display</title>\n</head>\n<body>\n    <h1>Real-time Text Input Display</h1>\n    <input type=\"text\" id=\"userInput\" placeholder=\"Type something...\" autocomplete=\"off\" />\n    <div id=\"displayArea\" style=\"margin-top: 1em; font-weight: bold;\"></div>\n    <script src=\"app.js\"></script>\n</body>\n</html>\n\n# File: src/static/app.js\nconst input = document.getElementById('userInput');\nconst display = document.getElementById('displayArea');\n\ninput.addEventListener('input', () => {\n    display.textContent = input.value;\n});",
+  "usage": {
+    "prompt_tokens": 901,
+    "completion_tokens": 583,
+    "total_tokens": 1484,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Prometheon Builder Summary – Request 518cf0e573f1\n\n## Core Objective\nBuild a local document Q&A system that ingests text files, indexes them for semantic search, and returns contextually relevant answers to user queries without external API dependencies.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for document processing and query handling\n- **Embedding/Search**: Local embedding model (sentence-transformers) + vector store (FAISS or Chroma)\n- **LLM**: Ollama or local quantized model (Mistral 7B, Llama 2) for answer generation\n- **Frontend**: React SPA or vanilla JS with fetch API\n- **Persistence**: SQLite for metadata; vector store serialized to disk\n\n## Primary Data Model\n- **Document**: id, filename, content, upload_timestamp, chunk_count\n- **Chunk**: id, document_id, text, embedding_vector, position\n- **Query**: id, text, timestamp, top_k_results, answer\n\n## Required User Flows\n1. **Upload**: Select/drag local text files → parse → chunk → embed → persist\n2. **Query**: Enter question → retrieve top-k similar chunks → pass to LLM → stream answer\n3. **Browse**: List uploaded documents, view chunk count, delete documents\n4. **Settings**: Configure chunk size, embedding model, LLM parameters\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (chunking, embedding, storage)\n2. Vector similarity search endpoint\n3. LLM integration for answer generation with context injection\n4. Basic file upload UI\n5. Query interface with result display\n6. Document management (list, delete)\n\n## Validation Criteria\n- Documents successfully indexed and retrievable\n- Answers grounded in uploaded content (no hallucination outside corpus)\n- Sub-2s query latency for typical documents\n- UI handles file upload and displays answers correctly\n- No external API calls required",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

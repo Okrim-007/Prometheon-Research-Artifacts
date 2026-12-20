@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Expense Tracker Builder Summary\n\n## Core Objective\nBuild a lightweight expense tracking application enabling users to log daily expenses, categorize them, and view spending summaries by category and time period.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) with local state management\n- **Backend**: Node.js/Express or Python/Flask REST API\n- **Database**: SQLite (single-file, zero-ops) or PostgreSQL\n- **Deployment**: Docker container, cloud-ready\n- **Auth**: Session-based or JWT (optional for MVP)\n\n## Primary Data Model\n```\nUser (id, email, password_hash, created_at)\nExpense (id, user_id, amount, category, description, date, created_at)\nCategory (id, name, color_code)\n```\nMinimal schema: 3 tables, no complex relationships.\n\n## Required User Flows\n1. **Register/Login** → session persistence\n2. **Add Expense** → form with amount, category dropdown, date picker, optional note\n3. **View Expenses** → paginated list with filters (date range, category)\n4. **Summary Dashboard** → total spent, category breakdown (pie/bar chart), month-over-month comparison\n5. **Edit/Delete** → modify or remove entries\n\n## Minimal Implementation Sequence\n1. **Week 1**: Schema design, API scaffolding (CRUD endpoints)\n2. **Week 2**: Frontend form + list view, basic styling\n3. **Week 3**: Summary calculations, chart rendering (Chart.js or Recharts)\n4. **Week 4**: Auth layer, validation, error handling, deployment\n\n## Validation Criteria\n- Expenses persist across sessions\n- Category filtering works correctly\n- Summary totals match manual calculation\n- Form rejects invalid amounts (negative, non-numeric)\n- Date range queries return accurate subsets\n- UI responsive on mobile/desktop\n- Load time <2s for 1000+ expense records",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

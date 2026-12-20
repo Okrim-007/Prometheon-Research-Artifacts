@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests CSV transaction files, validates data integrity, tracks processing lineage, and outputs structured compliance reports with audit trails and error logging.\n\n## Minimal Stack\n- Python 3.10+ (csv, datetime, dataclasses)\n- SQLite for audit persistence\n- Pandas for CSV parsing and validation\n- JSON for report output format\n- argparse for CLI interface\n\n## Primary Data Model\n**Transaction**: id, date, amount, account_id, transaction_type, description, source_file, processed_timestamp\n**ValidationError**: transaction_id, error_type, field_name, error_message, severity\n**AuditLog**: record_id, operation, timestamp, status, metadata\n\n## Required User Flows\n1. **Ingest**: `process --input transactions.csv --output report.json`\n2. **Validate**: Check required fields, date formats, numeric ranges, duplicate detection\n3. **Report**: Generate JSON with valid_count, error_summary, audit_trail, per-record timestamps\n4. **Query**: Optional `audit --transaction-id X` for lineage lookup\n\n## Minimal Implementation Sequence\n1. CSV parser with schema definition (required columns, types)\n2. Validation engine: null checks, type coercion, business rules (amount > 0, valid dates)\n3. SQLite persistence layer: insert transactions + errors atomically\n4. Audit logger: capture ingestion start/end, record-level processing timestamps\n5. Report generator: aggregate statistics, error grouping, export JSON\n6. CLI wrapper with error handling and progress indication\n\n## Validation Criteria\n- Processes 10K records in <5 seconds\n- Catches: missing fields, invalid dates, negative amounts, duplicates\n- Report includes: total/valid/invalid counts, error breakdown by type, ISO timestamps\n- Audit trail queryable by transaction ID\n- Idempotent re-runs (same input = same output)",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 452,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

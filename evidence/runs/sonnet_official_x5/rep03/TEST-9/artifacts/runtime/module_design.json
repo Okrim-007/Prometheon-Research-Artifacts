@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for document indexing and querying operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/commands.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/commands.py",
+      "purpose": "Command handlers for index, query, list, remove, clear, and stats operations",
+      "exports": [
+        "index_command",
+        "query_command",
+        "list_command",
+        "remove_command",
+        "clear_command",
+        "stats_command"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/query_engine.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database initialization, schema management, and connection handling",
+      "exports": [
+        "init_database",
+        "get_connection"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data access layer for Document, DocumentChunk, and Query entities with CRUD operations",
+      "exports": [
+        "DocumentModel",
+        "DocumentChunkModel",
+        "QueryModel"
+      ],
+      "dependencies": [
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Document ingestion, text extraction, chunking, hash computation, and storage orchestration",
+      "exports": [
+        "index_file",
+        "index_directory"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/text_processor.py",
+        "src/hash_utils.py"
+      ]
+    },
+    {
+      "path": "src/text_processor.py",
+      "purpose": "Text extraction from supported formats (txt, md) and content chunking logic",
+      "exports": [
+        "extract_text",
+        "chunk_text"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/hash_utils.py",
+      "purpose": "File hash computation for duplicate detection using SHA-256",
+      "exports": [
+        "compute_file_hash"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting",
+      "exports": [
+        "execute_query"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/ranking.py"
+      ]
+    },
+    {
+      "path": "src/ranking.py",
+      "purpose": "Relevance scoring for document chunks using TF-IDF or simple keyword overlap",
+      "exports": [
+        "rank_chunks"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Uses sqlite3 from Python standard library for all persistence",
+    "Text extraction limited to txt and md formats using standard library to avoid external dependencies",
+    "Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance",
+    "Single-user local design with database file stored in application directory",
+    "All modules use Python 3.11 standard library except where explicitly noted",
+    "Error handling included for file I/O, database operations, and invalid inputs",
+    "CLI uses argparse from standard library for command parsing",
+    "Deterministic behavior ensured through consistent hashing and reproducible chunking"
+  ],
+  "usage": {
+    "input_tokens": 1495,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 865,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

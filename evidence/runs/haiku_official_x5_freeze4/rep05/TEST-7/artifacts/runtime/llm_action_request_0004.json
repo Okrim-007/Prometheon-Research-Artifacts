@@ -1,0 +1,181 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "datetime",
+                  "json"
+                ],
+                "exports": [
+                  "Database",
+                  "init_schema",
+                  "APISource",
+                  "FetchedData",
+                  "DisplayCache"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite3 persistence layer managing APISource, FetchedData, and DisplayCache entities with schema initialization and CRUD operations"
+              },
+              {
+                "dependencies": [
+                  "urllib.request",
+                  "urllib.error",
+                  "json",
+                  "datetime"
+                ],
+                "exports": [
+                  "APIClient",
+                  "fetch_data",
+                  "validate_response"
+                ],
+                "path": "src/api_client.py",
+                "purpose": "HTTP client for fetching data from configured API endpoints with timeout, error handling, and response validation"
+              },
+              {
+                "dependencies": [
+                  "json",
+                  "datetime"
+                ],
+                "exports": [
+                  "format_api_response",
+                  "format_error",
+                  "format_api_source"
+                ],
+                "path": "src/formatter.py",
+                "purpose": "Data formatting and display rendering for console output with human-readable text formatting"
+              },
+              {
+                "dependencies": [
+                  "src.database",
+                  "urllib.parse"
+                ],
+                "exports": [
+                  "SourceManager",
+                  "add_source",
+                  "list_sources",
+                  "update_source",
+                  "delete_source",
+                  "validate_url"
+                ],
+                "path": "src/source_manager.py",
+                "purpose": "API source configuration management with add, list, update, delete operations and user input validation"
+              },
+              {
+                "dependencies": [
+                  "src.database",
+                  "datetime"
+                ],
+                "exports": [
+                  "DisplayCacheManager",
+                  "cache_display",
+                  "get_cached_display",
+                  "clear_cache"
+                ],
+                "path": "src/display_cache.py",
+                "purpose": "Display state caching and retrieval for formatted output with timestamp tracking"
+              },
+              {
+                "dependencies": [
+                  "sys"
+                ],
+                "exports": [
+                  "ConsoleUI",
+                  "show_main_menu",
+                  "show_source_menu",
+                  "prompt_user",
+                  "display_output"
+                ],
+                "path": "src/ui.py",
+                "purpose": "Console user interface with menu navigation, input prompts, and output rendering"
+              },
+              {
+                "dependencies": [
+                  "src.database",
+                  "src.api_client",
+                  "src.formatter",
+                  "src.source_manager",
+                  "src.display_cache",
+                  "src.ui"
+                ],
+                "exports": [
+                  "Application",
+                  "run",
+                  "fetch_and_display",
+                  "manage_sources",
+                  "handle_error"
+                ],
+                "path": "src/application.py",
+                "purpose": "Main application orchestrator coordinating fetch_and_display, manage_api_sources, and error_handling flows"
+              },
+              {
+                "dependencies": [
+                  "src.application",
+                  "src.database"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "main.py",
+                "purpose": "Application entry point initializing database and launching main event loop"
+              }
+            ],
+            "notes": [
+              "Layered monolithic architecture with clear separation: persistence (database), integration (api_client), transformation (formatter), management (source_manager, display_cache), presentation (ui), and orchestration (application)",
+              "All HTTP requests use urllib.request with timeout and exception handling per constraints",
+              "SQLite3 database stored locally on Windows with deterministic schema initialization",
+              "Console-based UI with text-only output, no external UI frameworks",
+              "Error handling integrated at api_client and application layers with user-friendly messaging",
+              "Display caching reduces redundant formatting and improves responsiveness",
+              "All external inputs validated before database storage or API requests",
+              "Minimal external dependencies: only requests module if needed, otherwise urllib from stdlib"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"datetime\",\"json\"],\"exports\":[\"Database\",\"init_schema\",\"APISource\",\"FetchedData\",\"DisplayCache\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer managing APISource, FetchedData, and DisplayCache entities with schema initialization and CRUD operations\"},{\"dependencies\":[\"urllib.request\",\"urllib.error\",\"json\",\"datetime\"],\"exports\":[\"APIClient\",\"fetch_data\",\"validate_response\"],\"path\":\"src/api_client.py\",\"purpose\":\"HTTP client for fetching data from configured API endpoints with timeout, error handling, and response validation\"},{\"dependencies\":[\"json\",\"datetime\"],\"exports\":[\"format_api_response\",\"format_error\",\"format_api_source\"],\"path\":\"src/formatter.py\",\"purpose\":\"Data formatting and display rendering for console output with human-readable text formatting\"},{\"dependencies\":[\"src.database\",\"urllib.parse\"],\"exports\":[\"SourceManager\",\"add_source\",\"list_sources\",\"update_source\",\"delete_source\",\"validate_url\"],\"path\":\"src/source_manager.py\",\"purpose\":\"API source configuration management with add, list, update, delete operations and user input validation\"},{\"dependencies\":[\"src.database\",\"datetime\"],\"exports\":[\"DisplayCacheManager\",\"cache_display\",\"get_cached_display\",\"clear_cache\"],\"path\":\"src/display_cache.py\",\"purpose\":\"Display state caching and retrieval for formatted output with timestamp tracking\"},{\"dependencies\":[\"sys\"],\"exports\":[\"ConsoleUI\",\"show_main_menu\",\"show_source_menu\",\"prompt_user\",\"display_output\"],\"path\":\"src/ui.py\",\"purpose\":\"Console user interface with menu navigation, input prompts, and output rendering\"},{\"dependencies\":[\"src.database\",\"src.api_client\",\"src.formatter\",\"src.source_manager\",\"src.display_cache\",\"src.ui\"],\"exports\":[\"Application\",\"run\",\"fetch_and_display\",\"manage_sources\",\"handle_error\"],\"path\":\"src/application.py\",\"purpose\":\"Main application orchestrator coordinating fetch_and_display, manage_api_sources, and error_handling flows\"},{\"dependencies\":[\"src.application\",\"src.database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database and launching main event loop\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), integration (api_client), transformation (formatter), management (source_manager, display_cache), presentation (ui), and orchestration (application)\",\"All HTTP requests use urllib.request with timeout and exception handling per constraints\",\"SQLite3 database stored locally on Windows with deterministic schema initialization\",\"Console-based UI with text-only output, no external UI frameworks\",\"Error handling integrated at api_client and application layers with user-friendly messaging\",\"Display caching reduces redundant formatting and improves responsiveness\",\"All external inputs validated before database storage or API requests\",\"Minimal external dependencies: only requests module if needed, otherwise urllib from stdlib\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"datetime\",\"json\"],\"exports\":[\"Database\",\"init_schema\",\"APISource\",\"FetchedData\",\"DisplayCache\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer managing APISource, FetchedData, and DisplayCache entities with schema initialization and CRUD operations\"},{\"dependencies\":[\"urllib.request\",\"urllib.error\",\"json\",\"datetime\"],\"exports\":[\"APIClient\",\"fetch_data\",\"validate_response\"],\"path\":\"src/api_client.py\",\"purpose\":\"HTTP client for fetching data from configured API endpoints with timeout, error handling, and response validation\"},{\"dependencies\":[\"json\",\"datetime\"],\"exports\":[\"format_api_response\",\"format_error\",\"format_api_source\"],\"path\":\"src/formatter.py\",\"purpose\":\"Data formatting and display rendering for console output with human-readable text formatting\"},{\"dependencies\":[\"src.database\",\"urllib.parse\"],\"exports\":[\"SourceManager\",\"add_source\",\"list_sources\",\"update_source\",\"delete_source\",\"validate_url\"],\"path\":\"src/source_manager.py\",\"purpose\":\"API source configuration management with add, list, update, delete operations and user input validation\"},{\"dependencies\":[\"src.database\",\"datetime\"],\"exports\":[\"DisplayCacheManager\",\"cache_display\",\"get_cached_display\",\"clear_cache\"],\"path\":\"src/display_cache.py\",\"purpose\":\"Display state caching and retrieval for formatted output with timestamp tracking\"},{\"dependencies\":[\"sys\"],\"exports\":[\"ConsoleUI\",\"show_main_menu\",\"show_source_menu\",\"prompt_user\",\"display_output\"],\"path\":\"src/ui.py\",\"purpose\":\"Console user interface with menu navigation, input prompts, and output rendering\"},{\"dependencies\":[\"src.database\",\"src.api_client\",\"src.formatter\",\"src.source_manager\",\"src.display_cache\",\"src.ui\"],\"exports\":[\"Application\",\"run\",\"fetch_and_display\",\"manage_sources\",\"handle_error\"],\"path\":\"src/application.py\",\"purpose\":\"Main application orchestrator coordinating fetch_and_display, manage_api_sources, and error_handling flows\"},{\"dependencies\":[\"src.application\",\"src.database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database and launching main event loop\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), integration (api_client), transformation (formatter), management (source_manager, display_cache), presentation (ui), and orchestration (application)\",\"All HTTP requests use urllib.request with timeout and exception handling per constraints\",\"SQLite3 database stored locally on Windows with deterministic schema initialization\",\"Console-based UI with text-only output, no external UI frameworks\",\"Error handling integrated at api_client and application layers with user-friendly messaging\",\"Display caching reduces redundant formatting and improves responsiveness\",\"All external inputs validated before database storage or API requests\",\"Minimal external dependencies: only requests module if needed, otherwise urllib from stdlib\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"datetime\",\"json\"],\"exports\":[\"Database\",\"init_schema\",\"APISource\",\"FetchedData\",\"DisplayCache\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer managing APISource, FetchedData, and DisplayCache entities with schema initialization and CRUD operations\"},{\"dependencies\":[\"urllib.request\",\"urllib.error\",\"json\",\"datetime\"],\"exports\":[\"APIClient\",\"fetch_data\",\"validate_response\"],\"path\":\"src/api_client.py\",\"purpose\":\"HTTP client for fetching data from configured API endpoints with timeout, error handling, and response validation\"},{\"dependencies\":[\"json\",\"datetime\"],\"exports\":[\"format_api_response\",\"format_error\",\"format_api_source\"],\"path\":\"src/formatter.py\",\"purpose\":\"Data formatting and display rendering for console output with human-readable text formatting\"},{\"dependencies\":[\"src.database\",\"urllib.parse\"],\"exports\":[\"SourceManager\",\"add_source\",\"list_sources\",\"update_source\",\"delete_source\",\"validate_url\"],\"path\":\"src/source_manager.py\",\"purpose\":\"API source configuration management with add, list, update, delete operations and user input validation\"},{\"dependencies\":[\"src.database\",\"datetime\"],\"exports\":[\"DisplayCacheManager\",\"cache_display\",\"get_cached_display\",\"clear_cache\"],\"path\":\"src/display_cache.py\",\"purpose\":\"Display state caching and retrieval for formatted output with timestamp tracking\"},{\"dependencies\":[\"sys\"],\"exports\":[\"ConsoleUI\",\"show_main_menu\",\"show_source_menu\",\"prompt_user\",\"display_output\"],\"path\":\"src/ui.py\",\"purpose\":\"Console user interface with menu navigation, input prompts, and output rendering\"},{\"dependencies\":[\"src.database\",\"src.api_client\",\"src.formatter\",\"src.source_manager\",\"src.display_cache\",\"src.ui\"],\"exports\":[\"Application\",\"run\",\"fetch_and_display\",\"manage_sources\",\"handle_error\"],\"path\":\"src/application.py\",\"purpose\":\"Main application orchestrator coordinating fetch_and_display, manage_api_sources, and error_handling flows\"},{\"dependencies\":[\"src.application\",\"src.database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database and launching main event loop\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), integration (api_client), transformation (formatter), management (source_manager, display_cache), presentation (ui), and orchestration (application)\",\"All HTTP requests use urllib.request with timeout and exception handling per constraints\",\"SQLite3 database stored locally on Windows with deterministic schema initialization\",\"Console-based UI with text-only output, no external UI frameworks\",\"Error handling integrated at api_client and application layers with user-friendly messaging\",\"Display caching reduces redundant formatting and improves responsiveness\",\"All external inputs validated before database storage or API requests\",\"Minimal external dependencies: only requests module if needed, otherwise urllib from stdlib\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"datetime\",\"json\"],\"exports\":[\"Database\",\"init_schema\",\"APISource\",\"FetchedData\",\"DisplayCache\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer managing APISource, FetchedData, and DisplayCache entities with schema initialization and CRUD operations\"},{\"dependencies\":[\"urllib.request\",\"urllib.error\",\"json\",\"datetime\"],\"exports\":[\"APIClient\",\"fetch_data\",\"validate_response\"],\"path\":\"src/api_client.py\",\"purpose\":\"HTTP client for fetching data from configured API endpoints with timeout, error handling, and response validation\"},{\"dependencies\":[\"json\",\"datetime\"],\"exports\":[\"format_api_response\",\"format_error\",\"format_api_source\"],\"path\":\"src/formatter.py\",\"purpose\":\"Data formatting and display rendering for console output with human-readable text formatting\"},{\"dependencies\":[\"src.database\",\"urllib.parse\"],\"exports\":[\"SourceManager\",\"add_source\",\"list_sources\",\"update_source\",\"delete_source\",\"validate_url\"],\"path\":\"src/source_manager.py\",\"purpose\":\"API source configuration management with add, list, update, delete operations and user input validation\"},{\"dependencies\":[\"src.database\",\"datetime\"],\"exports\":[\"DisplayCacheManager\",\"cache_display\",\"get_cached_display\",\"clear_cache\"],\"path\":\"src/display_cache.py\",\"purpose\":\"Display state caching and retrieval for formatted output with timestamp tracking\"},{\"dependencies\":[\"sys\"],\"exports\":[\"ConsoleUI\",\"show_main_menu\",\"show_source_menu\",\"prompt_user\",\"display_output\"],\"path\":\"src/ui.py\",\"purpose\":\"Console user interface with menu navigation, input prompts, and output rendering\"},{\"dependencies\":[\"src.database\",\"src.api_client\",\"src.formatter\",\"src.source_manager\",\"src.display_cache\",\"src.ui\"],\"exports\":[\"Application\",\"run\",\"fetch_and_display\",\"manage_sources\",\"handle_error\"],\"path\":\"src/application.py\",\"purpose\":\"Main application orchestrator coordinating fetch_and_display, manage_api_sources, and error_handling flows\"},{\"dependencies\":[\"src.application\",\"src.database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database and launching main event loop\"}],\"notes\":[\"Layered monolithic architecture with clear separation: persistence (database), integration (api_client), transformation (formatter), management (source_manager, display_cache), presentation (ui), and orchestration (application)\",\"All HTTP requests use urllib.request with timeout and exception handling per constraints\",\"SQLite3 database stored locally on Windows with deterministic schema initialization\",\"Console-based UI with text-only output, no external UI frameworks\",\"Error handling integrated at api_client and application layers with user-friendly messaging\",\"Display caching reduces redundant formatting and improves responsiveness\",\"All external inputs validated before database storage or API requests\",\"Minimal external dependencies: only requests module if needed, otherwise urllib from stdlib\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

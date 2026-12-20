@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "fc997e04080a",
+  "statement": "Create a program that prints the first 10 prime numbers.",
+  "builder_summary": "# BUILDER SUMMARY: Prime Number Generator\n\n## Core Objective\nGenerate and display the first 10 prime numbers to stdout with minimal overhead.\n\n## Minimal Stack\n- Language: Python (or compiled equivalent for performance)\n- Runtime: Standard library only\n- Persistence: None required\n- UI: CLI output (plain text)\n\n## Primary Data Model\n- Single collection: List<Integer> storing primes\n- State: Counter for primes found, candidate number under test\n- No external storage or database\n\n## Required User Flows\n1. **Initialization**: Start with candidate=2, primes=[]\n2. **Prime Detection**: Test each candidate for divisibility\n3. **Collection**: Append valid primes until count=10\n4. **Output**: Print formatted list to console\n5. **Termination**: Exit after display\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Implement primality test (trial division up to sqrt)\n2. **Phase 2**: Implement iteration loop with counter\n3. **Phase 3**: Collect results into list\n4. **Phase 4**: Format and print output\n5. **Phase 5**: Verify correctness against known set\n\n## Validation Criteria\n- Output exactly 10 primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n- No duplicates\n- Primes in ascending order\n- Execution completes in <100ms\n- No external dependencies\n- Handles edge case (first prime is 2)\n\n**Estimated LOC**: 15–25 lines",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

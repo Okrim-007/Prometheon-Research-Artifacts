@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.",
+  "architecture": {
+    "style": "Modular layered architecture with ingestion, indexing, query processing, and UI layers",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface or simple GUI for user question input and answer display",
+    "persistence": "Local file system storage for documents and an embedded SQLite database for indexing and metadata"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "title",
+        "content",
+        "filepath",
+        "ingested_timestamp"
+      ]
+    },
+    {
+      "name": "IndexEntry",
+      "fields": [
+        "id",
+        "document_id",
+        "term",
+        "position"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "Answer",
+      "fields": [
+        "id",
+        "query_id",
+        "document_id",
+        "snippet",
+        "confidence_score"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Document Ingestion and Indexing",
+      "steps": [
+        "User or system selects local text documents for ingestion",
+        "Documents are read and parsed into Document entities",
+        "Content is tokenized and indexed into IndexEntry entities",
+        "Index and document metadata are persisted in local storage"
+      ]
+    },
+    {
+      "name": "Question Answering",
+      "steps": [
+        "User inputs a question via the UI surface",
+        "Query entity is created and logged",
+        "Query is processed against the index to find relevant documents and snippets",
+        "Answer entities are generated with snippets and confidence scores",
+        "Answers are presented to the user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1140,
+    "completion_tokens": 520,
+    "total_tokens": 1660,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

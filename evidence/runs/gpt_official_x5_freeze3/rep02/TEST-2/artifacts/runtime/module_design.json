@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Defines the Task entity with its fields and any related data structures.",
+      "exports": [
+        "Task"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles all interactions with the local SQLite database, including creating tables, inserting tasks, and querying tasks.",
+      "exports": [
+        "init_db",
+        "add_task",
+        "get_all_tasks"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implements the core application logic such as validating input, creating Task instances, and coordinating persistence operations.",
+      "exports": [
+        "add_task",
+        "list_tasks"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provides the command-line interface for user interaction, including input prompts and displaying task lists and confirmations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business_logic.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and persistence.",
+    "The Task entity is a simple data class with id, description, and created_at fields.",
+    "Persistence uses sqlite3 with a local database file.",
+    "The CLI is minimal and synchronous, suitable for local single-user use on Windows.",
+    "All modules are deterministic and comply with Methodology v1 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 936,
+    "completion_tokens": 371,
+    "total_tokens": 1307,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

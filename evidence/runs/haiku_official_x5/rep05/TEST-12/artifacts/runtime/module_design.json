@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, schema management, and connection pooling for users, tokens, blacklist, and sessions",
+      "exports": [
+        "init_db",
+        "get_db_connection",
+        "close_db_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "threading"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities",
+      "exports": [
+        "User",
+        "RefreshToken",
+        "TokenBlacklist",
+        "Session",
+        "create_user",
+        "get_user_by_username",
+        "get_user_by_id",
+        "update_user",
+        "create_refresh_token",
+        "get_refresh_token",
+        "revoke_refresh_token",
+        "add_to_blacklist",
+        "is_token_blacklisted",
+        "create_session",
+        "get_session",
+        "update_session_activity",
+        "invalidate_session"
+      ],
+      "dependencies": [
+        "src.database",
+        "datetime",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/crypto.py",
+      "purpose": "Cryptographic operations including password hashing, JWT token generation/validation, and token hashing",
+      "exports": [
+        "hash_password",
+        "verify_password",
+        "generate_access_token",
+        "generate_refresh_token",
+        "verify_token",
+        "hash_token",
+        "get_token_claims"
+      ],
+      "dependencies": [
+        "bcrypt",
+        "jwt",
+        "datetime",
+        "secrets",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/auth_service.py",
+      "purpose": "Business logic for authentication flows: registration, login, token refresh, logout, and token validation",
+      "exports": [
+        "register_user",
+        "login_user",
+        "refresh_access_token",
+        "logout_user",
+        "validate_token",
+        "get_current_user"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.crypto",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/api.py",
+      "purpose": "Flask REST API endpoints for authentication operations with request/response handling and error management",
+      "exports": [
+        "create_app",
+        "register_endpoint",
+        "login_endpoint",
+        "refresh_endpoint",
+        "logout_endpoint",
+        "protected_endpoint"
+      ],
+      "dependencies": [
+        "flask",
+        "src.auth_service",
+        "src.crypto",
+        "functools"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration management for JWT secrets, token expiry times, database paths, and security parameters",
+      "exports": [
+        "JWT_SECRET_KEY",
+        "JWT_ALGORITHM",
+        "ACCESS_TOKEN_EXPIRY_MINUTES",
+        "REFRESH_TOKEN_EXPIRY_DAYS",
+        "BCRYPT_ROUNDS",
+        "DATABASE_PATH",
+        "get_config"
+      ],
+      "dependencies": [
+        "os",
+        "secrets"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and initialization orchestrator",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.api",
+        "src.database",
+        "src.config"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "All timestamps stored and returned in UTC ISO 8601 format",
+    "Password hashing uses bcrypt with minimum 12 rounds per constraints",
+    "JWT tokens use HS256 algorithm with secure secret key from config",
+    "Access tokens expire in 15 minutes, refresh tokens in 7 days",
+    "Token blacklist persists entries until natural token expiry",
+    "Refresh token rotation mandatory: old token revoked on each refresh",
+    "Session tracking includes IP address for security audit capability",
+    "Database schema supports concurrent access via connection pooling",
+    "No plaintext passwords stored; all passwords hashed before persistence",
+    "Token validation checks signature, expiry, and blacklist status",
+    "Deterministic and reproducible design per WI-METHOD-0041 governance"
+  ],
+  "usage": {
+    "input_tokens": 2043,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1210,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

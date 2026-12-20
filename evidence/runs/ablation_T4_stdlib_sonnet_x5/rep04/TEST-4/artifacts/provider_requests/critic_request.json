@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "16de9d7c9b73",
+  "statement": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+  "builder_summary": "# Builder Summary: Minimal Python Standard Library Web Server\n\n## Core Objective\nBuild a lightweight HTTP server using only Python stdlib (http.server module) that serves static HTML and processes GET requests without external dependencies.\n\n## Minimal Stack\n- **Server**: http.server.HTTPServer + BaseHTTPRequestHandler\n- **Routing**: Path-based conditional logic in do_GET()\n- **Templates**: String formatting or f-strings for HTML generation\n- **Persistence**: None required (stateless) or optional JSON file via json module\n- **Deployment**: Direct Python execution, no WSGI needed\n\n## Primary Data Model\nNo database. If state needed:\n- In-memory dict for session data\n- Optional: JSON file read/write for persistence between restarts\n- Request data extracted from self.path and parsed query strings via urllib.parse\n\n## Required User Flows\n1. **Root access**: GET / returns main HTML page\n2. **Static content**: GET /page returns additional HTML content\n3. **Query handling**: GET /api?param=value returns formatted response\n4. **404 handling**: Unknown paths return error page\n\n## Minimal Implementation Sequence\n1. Create custom RequestHandler class extending BaseHTTPRequestHandler\n2. Implement do_GET() with path routing logic\n3. Add send_response(), send_header(), end_headers() for HTTP protocol\n4. Write HTML content generation functions\n5. Implement query string parsing for parameterized requests\n6. Add basic error handling and 404 responses\n7. Instantiate HTTPServer with handler on localhost:8000\n8. Add serve_forever() loop with keyboard interrupt handling\n\n## Validation Criteria\n- Server starts without errors on specified port\n- Browser successfully loads root page\n- Multiple routes return correct HTML content\n- Query parameters correctly parsed and reflected in response\n- 404 page displays for invalid routes\n- Server handles concurrent requests without crashing\n- Clean shutdown on Ctrl+C\n\n**Estimated LOC**: 80-120 lines single file",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

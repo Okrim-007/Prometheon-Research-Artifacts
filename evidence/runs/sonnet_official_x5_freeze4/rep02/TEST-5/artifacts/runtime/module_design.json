@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_solver.py",
+      "purpose": "Core Sudoku solving logic including grid representation, constraint validation, backtracking algorithm, and solution verification",
+      "exports": [
+        "SudokuGrid",
+        "SudokuSolver",
+        "validate_grid",
+        "solve_puzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/io_handler.py",
+      "purpose": "Input/output operations for loading puzzles from files or stdin and outputting solutions to stdout",
+      "exports": [
+        "load_puzzle_from_input",
+        "output_solved_grid",
+        "parse_grid_text"
+      ],
+      "dependencies": [
+        "src/sudoku_solver.py"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Command-line interface entry point that orchestrates puzzle loading, solving, and output",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/sudoku_solver.py",
+        "src/io_handler.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-module CLI architecture decomposed into three modules to separate concerns",
+    "sudoku_solver.py contains all constraint satisfaction and backtracking logic",
+    "io_handler.py manages file-based I/O and text parsing for command-line interface",
+    "main.py provides CLI entry point and orchestrates the solve_puzzle flow",
+    "All modules use only Python 3.11 standard library",
+    "Design supports both file input and stdin as specified in constraints",
+    "Deterministic backtracking ensures reproducible solutions"
+  ],
+  "usage": {
+    "input_tokens": 1319,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 490,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

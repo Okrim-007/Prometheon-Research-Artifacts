@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Prometheon Builder Summary – Task Manager (66ea8526fc95)\n\n## Core Objective\nMinimal task persistence and retrieval system. Users add tasks to a list and view all stored tasks. No deletion, editing, or priority features in MVP.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python Flask) – single file, no framework overhead\n- **Persistence**: SQLite or JSON file (no DB setup friction)\n- **Frontend**: HTML form + vanilla JS, or CLI interface\n- **Deployment**: Single process, no containerization required\n\n## Primary Data Model\n```\nTask {\n  id: uuid/auto-increment\n  title: string (required, max 255 chars)\n  created_at: timestamp\n  completed: boolean (optional, default false)\n}\n```\nSingle table. No relationships.\n\n## Required User Flows\n1. **Add Task**: Form input → validate title non-empty → persist → confirmation\n2. **List Tasks**: Fetch all tasks → display chronologically (newest first) → show count\n3. **View Empty State**: Message when no tasks exist\n\n## Minimal Implementation Sequence\n1. Define schema + initialize persistence layer (JSON or SQLite)\n2. Build POST /tasks endpoint with title validation\n3. Build GET /tasks endpoint with ordering\n4. Create single-page HTML form + fetch calls\n5. Add basic error handling (duplicate prevention optional)\n6. Manual testing of add/list flows\n\n## Validation Criteria\n- Task title required, non-empty, persists across restarts\n- List endpoint returns all tasks in insertion order\n- Duplicate titles allowed (no uniqueness constraint)\n- Response time <200ms for <1000 tasks\n- No external dependencies beyond runtime (Node/Python stdlib preferred)\n\n**Estimated LOC**: 150–250 (backend + frontend combined)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

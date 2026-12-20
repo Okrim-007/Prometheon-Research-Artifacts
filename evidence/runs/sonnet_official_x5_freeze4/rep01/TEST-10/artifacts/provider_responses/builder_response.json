@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Local Document Q&A System - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests text files from a directory, generates embeddings locally, stores them with metadata, and answers natural language questions by retrieving semantically similar chunks.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model for local embeddings)\n- chromadb or FAISS for vector storage\n- langchain or direct OpenAI API for answer generation\n- click for CLI interface\n\n## Primary Data Model\n```\nDocument: {id, filepath, content, metadata{size, modified}}\nChunk: {id, doc_id, text, start_pos, end_pos}\nEmbedding: {chunk_id, vector[384], stored in vector DB}\n```\n\nChunking strategy: 500 char overlap sliding window (1000 char chunks).\n\n## Required User Flows\n1. **Index**: `python main.py index ./docs` - recursively scan, chunk, embed, store\n2. **Query**: `python main.py query \"What is X?\"` - embed question, retrieve top-k chunks, generate answer with context\n3. **List**: `python main.py list` - show indexed documents\n4. **Clear**: `python main.py clear` - reset index\n\n## Implementation Sequence\n1. File scanner + text extraction (handle .txt, .md initially)\n2. Chunking logic with overlap tracking\n3. Embedding generation pipeline with batch processing\n4. Vector DB initialization and storage layer\n5. Similarity search with configurable top-k\n6. Answer synthesis from retrieved chunks\n7. CLI commands with progress indicators\n\n## Validation Criteria\n- Index 100 documents in <2 minutes\n- Query response in <3 seconds\n- Retrieve relevant chunks for domain-specific questions\n- Handle re-indexing without duplicates\n- Graceful error handling for missing files/corrupted text",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 446,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

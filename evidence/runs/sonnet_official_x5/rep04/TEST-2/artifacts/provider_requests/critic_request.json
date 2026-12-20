@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nBuild a minimal task management application enabling users to create and view tasks with persistent storage.\n\n## Likely Minimal Stack\n- **Backend**: Node.js with Express (lightweight REST API)\n- **Frontend**: Vanilla JavaScript with HTML/CSS (no framework overhead)\n- **Persistence**: SQLite (zero-config, file-based, sufficient for task lists)\n- **Alternative**: Single-file JSON storage if database seems excessive\n\n## Primary Data Model\n**Task Entity:**\n- `id` (integer, auto-increment primary key)\n- `title` (string, required, max 200 chars)\n- `created_at` (timestamp, auto-generated)\n- `completed` (boolean, default false)\n\nSingle table schema. No user authentication in v1.\n\n## Required User Flows\n1. **Add Task**: Input field + submit button → POST /tasks → refresh list\n2. **List Tasks**: Page load → GET /tasks → render chronological display\n3. **Error Handling**: Display validation failures (empty title, server errors)\n\n## Minimal Implementation Sequence\n1. Initialize Node project, install express + sqlite3\n2. Create database schema and connection module\n3. Implement POST /tasks endpoint with validation\n4. Implement GET /tasks endpoint returning JSON array\n5. Build static HTML page with form and task container\n6. Write client-side JS for form submission and list rendering\n7. Add basic CSS for readable layout\n8. Test create/read operations manually\n\n## Likely Validation Criteria\n- Task persists across server restarts\n- Empty task submission rejected with error message\n- Tasks display in creation order (newest first or oldest first)\n- API returns proper HTTP status codes (200, 201, 400, 500)\n- UI updates without full page reload\n- Application runs on single command (npm start)\n\n**Estimated effort**: 2-4 hours for functional prototype.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

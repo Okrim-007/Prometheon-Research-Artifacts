@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/indexer.py",
+      "purpose": "Scan folder for text files, read and chunk contents, generate embeddings for chunks, and store embeddings and metadata in the local SQLite database.",
+      "exports": [
+        "index_folder",
+        "chunk_text_file"
+      ],
+      "dependencies": [
+        "src.embedding.py",
+        "src.persistence.py",
+        "os",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/embedding.py",
+      "purpose": "Generate embedding vectors for text chunks and queries using a local embedding model or algorithm.",
+      "exports": [
+        "generate_embedding"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manage local file system access for text files and SQLite database operations for storing and retrieving embeddings, text file metadata, and queries.",
+      "exports": [
+        "save_embedding",
+        "get_embeddings",
+        "save_text_file_metadata",
+        "get_text_file_content",
+        "save_query",
+        "get_relevant_chunks"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "os"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Accept user query input, generate query embedding, search local embeddings for closest matches, retrieve and aggregate relevant text chunks, and generate answers based on retrieved content.",
+      "exports": [
+        "process_query"
+      ],
+      "dependencies": [
+        "src.embedding.py",
+        "src.persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for users to input queries and receive answers based on indexed content.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.query_processor.py",
+        "argparse",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating indexing, embedding, persistence, query processing, and UI layers.",
+    "Persistence uses local file system for text files and SQLite for embeddings and metadata.",
+    "All modules are designed for deterministic behavior and local runtime on Python 3.11 on Windows.",
+    "No modification of legacy components or external dependencies beyond standard library and local files.",
+    "Governed by WI-METHOD-0041 and preserves Methodology v1 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 1022,
+    "completion_tokens": 499,
+    "total_tokens": 1521,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

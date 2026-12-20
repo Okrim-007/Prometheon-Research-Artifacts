@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight task management application enabling users to add new tasks and view the existing task list efficiently.\n\nLikely Minimal Stack:\n- Frontend: React or Vue.js for a responsive UI\n- Backend: Node.js with Express for API endpoints (optional if fully client-side)\n- Persistence: LocalStorage for simplicity or lightweight database like SQLite/JSON file if backend is included\n- Build tools: Vite or Create React App for rapid setup\n\nPrimary Data Model:\nTask {\n  id: string (UUID or timestamp-based unique identifier)\n  title: string (non-empty task description)\n  createdAt: datetime (timestamp of task creation)\n  completed: boolean (optional, default false)\n}\n\nRequired User Flows:\n1. Add Task: User inputs a task title and submits; task is validated and saved.\n2. List Tasks: Display all stored tasks in chronological order.\n3. (Optional) Mark Task Complete: Toggle task completion status.\n4. (Optional) Delete Task: Remove a task from the list.\n\nMinimal Implementation Sequence:\n1. Setup project scaffolding with chosen frontend framework.\n2. Implement Task data model and local persistence layer (LocalStorage).\n3. Build UI for task input and submission with validation (non-empty).\n4. Render task list dynamically from stored data.\n5. Add task addition flow connecting UI to persistence.\n6. (Optional) Implement task completion toggle and deletion.\n7. Test core flows for data integrity and UI responsiveness.\n\nLikely Validation Criteria:\n- Tasks cannot be empty or whitespace-only.\n- Added tasks persist across page reloads.\n- Task list updates immediately upon addition.\n- UI remains responsive and accessible on common devices.\n- (Optional) Completion and deletion actions update persistence correctly.\n\nThis approach ensures a minimal, maintainable, and user-friendly task app with clear expansion paths.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

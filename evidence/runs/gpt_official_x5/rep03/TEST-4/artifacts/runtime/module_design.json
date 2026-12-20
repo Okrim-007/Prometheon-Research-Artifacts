@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Implements the HTTP server that serves the SPA HTML/JS and handles real-time text input updates in-memory.",
+      "exports": [
+        "run_server"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/app.js",
+      "purpose": "Client-side JavaScript to capture user input events and update the displayed text area in real time.",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/index.html",
+      "purpose": "The single-page HTML application providing the user interface with an input field and display area.",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/server.py:run_server"
+  ],
+  "notes": [
+    "The application uses an in-memory runtime state with no persistent storage.",
+    "The client-server SPA architecture uses a built-in Python HTTP server to serve static files and handle input.",
+    "Real-time display updates are handled client-side via JavaScript capturing input events.",
+    "The design preserves Methodology v1 governance and does not modify legacy components."
+  ],
+  "usage": {
+    "prompt_tokens": 928,
+    "completion_tokens": 273,
+    "total_tokens": 1201,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

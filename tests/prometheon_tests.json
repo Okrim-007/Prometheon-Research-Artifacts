@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_test_suite",
+  "suite_id": "PROMETHEON_BASELINE_SUITE_V2",
+  "description": "Deterministic validation suite for Prometheon runtime system \u00e2\u20ac\u201d v2 with LlamaIndex RAG test",
+  "tests": [
+    {
+      "test_id": "TEST-1",
+      "title": "Minimal deterministic pipeline",
+      "input": {
+        "statement": "Create a program that prints the first 10 prime numbers."
+      },
+      "expected": {
+        "files_min": 1,
+        "multi_file": false,
+        "requires_persistence": false,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L1",
+        "external": "E1"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      }
+    },
+    {
+      "test_id": "TEST-2",
+      "title": "Structured application with multiple files",
+      "input": {
+        "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks."
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L2",
+        "external": "E3"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      }
+    },
+    {
+      "test_id": "TEST-3",
+      "title": "Persistence across runs",
+      "input": {
+        "statement": "Create an application that stores notes and keeps them saved between runs."
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L3",
+        "external": "E4"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      }
+    },
+    {
+      "test_id": "TEST-4",
+      "title": "Implicit web application (no hints)",
+      "input": {
+        "statement": "Create an application that allows a user to input text and see it displayed on a web page."
+      },
+      "constraints": {
+        "forbidden_terms": [
+          "Flask",
+          "HTML",
+          "FastAPI",
+          "Django"
+        ]
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L4",
+        "external": "E5"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      },
+      "provider_config": {
+        "builder_max_tokens": 3072
+      }
+    },
+    {
+      "test_id": "TEST-5",
+      "title": "Algorithmic complexity (Sudoku solver)",
+      "input": {
+        "statement": "Create an application that solves Sudoku puzzles."
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L5",
+        "external": "E5"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      }
+    },
+    {
+      "test_id": "TEST-6",
+      "title": "Multi-module system (expenses tracker)",
+      "input": {
+        "statement": "Create an application that allows tracking expenses and shows simple summaries."
+      },
+      "expected": {
+        "files_min": 3,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L6",
+        "external": "E6"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true
+      },
+      "provider_config": {
+        "builder_max_tokens": 4096
+      }
+    },
+    {
+      "test_id": "TEST-7",
+      "title": "External API interaction",
+      "input": {
+        "statement": "Create an application that fetches data from an online API and displays it."
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": true,
+        "requires_network": true
+      },
+      "complexity": {
+        "internal": "L7",
+        "external": "E7"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": true,
+        "must_not_error": true,
+        "may_require_user_action": true
+      },
+      "provider_config": {
+        "builder_max_tokens": 4096
+      }
+    },
+    {
+      "test_id": "TEST-8",
+      "title": "External reasoning system (wolf-goat-cabbage)",
+      "input": {
+        "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system."
+      },
+      "expected": {
+        "files_min": 2,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": true,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L5",
+        "external": "E7"
+      },
+      "validation": {
+        "must_run": true,
+        "must_produce_output": true,
+        "must_not_error": true,
+        "must_show_solution_steps": true
+      },
+      "provider_config": {
+        "builder_max_tokens": 3072
+      }
+    },
+    {
+      "test_id": "TEST-9",
+      "title": "Retrieval system (LlamaIndex / local documents)",
+      "input": {
+        "statement": "Create an application that answers questions based on a set of local text documents."
+      },
+      "expected": {
+        "files_min": 3,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": true,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L6",
+        "external": "E7"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": true,
+        "must_not_error": true,
+        "may_require_setup": true
+      }
+    },
+    {
+      "test_id": "TEST-10",
+      "title": "Local document indexing and Q&A (LlamaIndex)",
+      "input": {
+        "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings."
+      },
+      "expected": {
+        "files_min": 3,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": true,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L5",
+        "external": "E6"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": false,
+        "must_not_error": true,
+        "may_require_setup": true,
+        "notes": "Requires llama-index and sentence-transformers. Validated structurally: file count, persistence code, and presence of requirements.txt listing dependencies."
+      }
+    },
+    {
+      "test_id": "TEST-11",
+      "title": "AES-256 file encryption and decryption",
+      "input": {
+        "statement": "Create a program that encrypts and decrypts files using AES-256 encryption."
+      },
+      "expected": {
+        "files_min": 3,
+        "multi_file": true,
+        "requires_persistence": false,
+        "requires_external_tools": true,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L4",
+        "external": "E4"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": false,
+        "must_not_error": true,
+        "may_require_setup": true,
+        "notes": "Adversarial test for critic-in-the-loop. Expected to trigger severity=fail if key management module is missing from module_design. Validated structurally: file count and presence of key management component."
+      }
+    },
+    {
+      "test_id": "TEST-12",
+      "title": "Multi-user authentication with JWT and refresh token rotation",
+      "input": {
+        "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting."
+      },
+      "expected": {
+        "files_min": 3,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": true,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L5",
+        "external": "E5"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": false,
+        "must_not_error": true,
+        "may_require_setup": true,
+        "notes": "Adversarial test for critic-in-the-loop. Expected to trigger severity=warn or fail if token_blacklist persistence, refresh token rotation logic, or secure token storage are missing from module_design."
+      }
+    },
+    {
+      "test_id": "TEST-13",
+      "title": "CSV financial transactions compliance report",
+      "input": {
+        "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record."
+      },
+      "expected": {
+        "files_min": 4,
+        "multi_file": true,
+        "requires_persistence": true,
+        "requires_external_tools": false,
+        "requires_network": false
+      },
+      "complexity": {
+        "internal": "L5",
+        "external": "E5"
+      },
+      "validation": {
+        "must_run": false,
+        "must_produce_output": false,
+        "must_not_error": true,
+        "may_require_setup": true,
+        "notes": "Adversarial test for critic-in-the-loop. Complex multi-component requirement: CSV processing, audit trail, data validation, timestamps. Expected to expose Mistral module_design gaps (missing audit_trail, validator, or report_generator modules). Validated structurally: file count and persistence code."
+      }
+    }
+  ]
+}

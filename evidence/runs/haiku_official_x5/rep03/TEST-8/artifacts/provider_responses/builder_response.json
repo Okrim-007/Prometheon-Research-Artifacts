@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system returns optimal or valid solution sequence with explanation.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for state management and reasoning orchestration\n- **Reasoning Layer**: OpenAI API (GPT-4) or local LLM (Ollama) for move validation and planning\n- **Frontend**: React SPA or vanilla HTML/JS for state visualization\n- **Persistence**: SQLite for session history; no complex schema needed\n- **Deployment**: Docker container, single-process\n\n## Primary Data Model\n```\nState: {id, puzzle_id, boat_pos, left_bank, right_bank, move_count, parent_state_id}\nMove: {from_state, to_state, action, timestamp}\nSession: {user_id, created_at, solution_found, move_sequence}\n```\n\n## Required User Flows\n1. **Initialize**: Select puzzle variant (classic or custom); display initial state\n2. **Solve**: Submit to reasoning engine; stream solution steps with validation\n3. **Explore**: Manual move selection with constraint checking; undo/redo\n4. **Review**: Display solution path, move count, reasoning trace\n\n## Minimal Implementation Sequence\n1. Define state representation and transition rules (no external calls)\n2. Build reasoning prompt template; integrate LLM API with error handling\n3. Implement state validation and cycle detection\n4. Create REST endpoints: `/initialize`, `/solve`, `/move`, `/history`\n5. Build minimal UI: state display, move buttons, solution panel\n6. Add session persistence and solution caching\n\n## Validation Criteria\n- Solver returns valid solution within 10 seconds\n- No invalid states reachable (goat+wolf or goat+cabbage alone on bank)\n- Solution optimality verified against known benchmark (7 moves minimum)\n- Reasoning trace is human-readable and matches move sequence\n- UI correctly reflects all state transitions",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 485,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

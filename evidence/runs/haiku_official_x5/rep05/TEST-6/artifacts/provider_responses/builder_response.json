@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Expense Tracker – Builder Summary\n\n## Core Objective\nEnable users to log daily expenses, categorize them, and view spending summaries by category and time period without friction.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for responsive UI\n- **Backend**: Node.js/Express or Python/Flask for REST API\n- **Database**: PostgreSQL or SQLite (SQLite for MVP, PostgreSQL for scale)\n- **Deployment**: Docker + simple VPS or Vercel/Railway for quick iteration\n\n## Primary Data Model\n**Expense** (id, userId, amount, category, description, date, timestamp)\n**Category** (id, name, color)\n**User** (id, email, password_hash, created_at)\n\nMinimal schema: 3 tables, no complex joins initially.\n\n## Required User Flows\n1. **Auth**: Register/login (email + password)\n2. **Add Expense**: Form (amount, category dropdown, optional description, date picker)\n3. **List Expenses**: Paginated table with filters (date range, category)\n4. **View Summary**: Bar/pie chart by category; total spend this month/week\n5. **Delete Expense**: Soft delete or hard delete with confirmation\n\n## Minimal Implementation Sequence\n1. **Week 1**: Schema + auth endpoints (register, login, JWT)\n2. **Week 1-2**: Expense CRUD endpoints (POST, GET, DELETE)\n3. **Week 2**: React UI shell + login page + expense form\n4. **Week 2-3**: Expense list + basic filtering\n5. **Week 3**: Summary dashboard with chart library (Chart.js or Recharts)\n6. **Week 3-4**: Polish, validation, error handling, deploy\n\n## Validation Criteria\n- ✓ User can register and persist session across refresh\n- ✓ Add expense with valid amount (>0), category, date\n- ✓ List shows only user's own expenses\n- ✓ Summary totals match filtered expense set\n- ✓ Delete removes expense permanently\n- ✓ No SQL injection; input sanitized\n- ✓ Mobile-responsive UI (mobile-first CSS)\n- ✓ Load time <2s on 3G",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 523,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Command-line entry point that orchestrates CSV processing workflow",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/csv_processor.py",
+        "src/report_generator.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data classes representing Transaction, ValidationError, AuditEntry, and ComplianceReport entities",
+      "exports": [
+        "Transaction",
+        "ValidationError",
+        "AuditEntry",
+        "ComplianceReport"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database initialization, schema creation, and data persistence operations",
+      "exports": [
+        "Database",
+        "init_database",
+        "store_transaction",
+        "store_validation_error",
+        "store_audit_entry",
+        "get_all_transactions",
+        "get_all_validation_errors",
+        "get_all_audit_entries"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/csv_processor.py",
+      "purpose": "CSV file reading, parsing, and transaction object creation with error handling",
+      "exports": [
+        "CSVProcessor",
+        "read_csv_file",
+        "parse_transaction_row"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Transaction validation logic implementing all business rules and constraint checks",
+      "exports": [
+        "TransactionValidator",
+        "validate_transaction"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Audit trail creation and timestamp management for all processing activities",
+      "exports": [
+        "AuditLogger",
+        "create_audit_entry"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/report_generator.py",
+      "purpose": "Compliance report generation with statistics, error summaries, and audit trail formatting",
+      "exports": [
+        "ReportGenerator",
+        "generate_compliance_report",
+        "format_report"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/database.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "All modules use Python 3.11 standard library only",
+    "Database module handles sqlite3 connection lifecycle",
+    "CSV processor handles malformed CSV gracefully with error capture",
+    "Validator returns structured ValidationError objects for all failures",
+    "Audit logger timestamps all operations using datetime.now()",
+    "Report generator queries database for complete processing history",
+    "Main orchestrator coordinates flow: read CSV -> validate -> store -> audit -> report",
+    "All timestamps use ISO 8601 format for deterministic output",
+    "Database schema created on first run if not exists",
+    "Single-user design assumes no concurrent access to database file"
+  ],
+  "usage": {
+    "input_tokens": 1577,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 764,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/entities/task.py",
+      "content": "from dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass\nclass Task:\n    id: int | None\n    description: str\n    created_at: datetime\n"
+    },
+    {
+      "path": "src/persistence/task_repository.py",
+      "content": "import sqlite3\nfrom typing import List\nfrom src.entities.task import Task\n\nDB_PATH = 'tasks.db'\n\n\ndef initialize_database() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef insert_task(task: Task) -> Task:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute(\n            'INSERT INTO tasks (description, created_at) VALUES (?, ?)',\n            (task.description, task.created_at.isoformat())\n        )\n        task_id = cursor.lastrowid\n        conn.commit()\n    return Task(id=task_id, description=task.description, created_at=task.created_at)\n\n\ndef fetch_all_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = cursor.fetchall()\n    tasks = []\n    for row in rows:\n        task_id, description, created_at_str = row\n        created_at = datetime.fromisoformat(created_at_str)\n        tasks.append(Task(id=task_id, description=description, created_at=created_at))\n    return tasks\n"
+    },
+    {
+      "path": "src/business/task_service.py",
+      "content": "from datetime import datetime\nfrom typing import List\nfrom src.persistence.task_repository import insert_task, fetch_all_tasks, initialize_database\nfrom src.entities.task import Task\n\n\ndef add_task(description: str) -> Task:\n    description = description.strip()\n    if not description:\n        raise ValueError('Task description cannot be empty')\n    now = datetime.now()\n    task = Task(id=None, description=description, created_at=now)\n    return insert_task(task)\n\n\ndef list_tasks() -> List[Task]:\n    return fetch_all_tasks()\n"
+    },
+    {
+      "path": "src/ui/cli.py",
+      "content": "import sys\nfrom src.business.task_service import add_task, list_tasks\nfrom src.persistence.task_repository import initialize_database\n\ndef main() -> None:\n    initialize_database()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage:')\n        print('  python -m src.ui.cli add \"task description\"')\n        print('  python -m src.ui.cli list')\n        return\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2:\n            print('Error: Missing task description for add command.')\n            return\n        description = ' '.join(args[1:])\n        try:\n            task = add_task(description)\n            print(f'Task added with ID {task.id}')\n        except ValueError as e:\n            print(f'Error: {e}')\n    elif command == 'list':\n        tasks = list_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            created_str = task.created_at.strftime('%Y-%m-%d %H:%M:%S')\n            print(f'{task.id}: {task.description} (created at {created_str})')\n    else:\n        print(f'Unknown command: {command}')\n        print('Available commands: add, list')\n"
+    }
+  ],
+  "entrypoint": "src/ui/cli.py:main",
+  "run_command": "python -m src.ui.cli add \"Example task\"",
+  "notes": [
+    "The code implements a layered task management CLI application using SQLite for persistence.",
+    "The CLI supports adding tasks and listing all tasks.",
+    "The database file is 'tasks.db' in the current working directory.",
+    "The code uses Python 3.11 standard library and local modules only."
+  ],
+  "text": "# File: src/entities/task.py\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass\nclass Task:\n    id: int | None\n    description: str\n    created_at: datetime\n\n# File: src/persistence/task_repository.py\nimport sqlite3\nfrom typing import List\nfrom src.entities.task import Task\n\nDB_PATH = 'tasks.db'\n\n\ndef initialize_database() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef insert_task(task: Task) -> Task:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute(\n            'INSERT INTO tasks (description, created_at) VALUES (?, ?)',\n            (task.description, task.created_at.isoformat())\n        )\n        task_id = cursor.lastrowid\n        conn.commit()\n    return Task(id=task_id, description=task.description, created_at=task.created_at)\n\n\ndef fetch_all_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        cursor = conn.cursor()\n        cursor.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = cursor.fetchall()\n    tasks = []\n    for row in rows:\n        task_id, description, created_at_str = row\n        created_at = datetime.fromisoformat(created_at_str)\n        tasks.append(Task(id=task_id, description=description, created_at=created_at))\n    return tasks\n\n# File: src/business/task_service.py\nfrom datetime import datetime\nfrom typing import List\nfrom src.persistence.task_repository import insert_task, fetch_all_tasks, initialize_database\nfrom src.entities.task import Task\n\n\ndef add_task(description: str) -> Task:\n    description = description.strip()\n    if not description:\n        raise ValueError('Task description cannot be empty')\n    now = datetime.now()\n    task = Task(id=None, description=description, created_at=now)\n    return insert_task(task)\n\n\ndef list_tasks() -> List[Task]:\n    return fetch_all_tasks()\n\n# File: src/ui/cli.py\nimport sys\nfrom src.business.task_service import add_task, list_tasks\nfrom src.persistence.task_repository import initialize_database\n\ndef main() -> None:\n    initialize_database()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage:')\n        print('  python -m src.ui.cli add \"task description\"')\n        print('  python -m src.ui.cli list')\n        return\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2:\n            print('Error: Missing task description for add command.')\n            return\n        description = ' '.join(args[1:])\n        try:\n            task = add_task(description)\n            print(f'Task added with ID {task.id}')\n        except ValueError as e:\n            print(f'Error: {e}')\n    elif command == 'list':\n        tasks = list_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            created_str = task.created_at.strftime('%Y-%m-%d %H:%M:%S')\n            print(f'{task.id}: {task.description} (created at {created_str})')\n    else:\n        print(f'Unknown command: {command}')\n        print('Available commands: add, list')",
+  "usage": {
+    "prompt_tokens": 1065,
+    "completion_tokens": 1031,
+    "total_tokens": 2096,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

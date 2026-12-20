@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define data models for puzzle state, moves, solutions, and reasoning system communication",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "Solution",
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/puzzle_engine.py",
+      "purpose": "Core puzzle logic including state validation, move generation, and safety constraint checking",
+      "exports": [
+        "initialize_puzzle",
+        "generate_valid_moves",
+        "apply_move",
+        "validate_state_safety",
+        "is_goal_state"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Interface to external LLM-based reasoning system for move selection guidance",
+      "exports": [
+        "query_reasoning_system",
+        "construct_reasoning_request",
+        "parse_reasoning_response"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "SQLite3 database operations for persisting solution traces and puzzle execution history",
+      "exports": [
+        "initialize_database",
+        "persist_solution",
+        "persist_move",
+        "get_solution_history"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Main solution orchestration loop coordinating puzzle engine, reasoning client, and persistence",
+      "exports": [
+        "solve_puzzle"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/puzzle_engine.py",
+        "src/reasoning_client.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction and solution display",
+      "exports": [
+        "display_state",
+        "display_move",
+        "display_solution",
+        "main"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/solver.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "All modules use Python 3.11 standard library except reasoning_client which may require http.client or urllib for external system communication",
+    "PuzzleState tracks items on left_bank and right_bank as sets, boat_position as string, move_number as int",
+    "Safety validation ensures wolf not alone with goat and goat not alone with cabbage on either bank",
+    "Reasoning client constructs JSON requests with current state and receives JSON responses with suggested moves",
+    "Persistence layer creates tables for solutions, moves, and reasoning_traces with foreign key relationships",
+    "CLI provides step-by-step output showing each move and final solution path",
+    "Database file stored in local application directory as puzzle_solutions.db",
+    "Solver implements iterative solution loop with max iteration guard to prevent infinite loops"
+  ],
+  "usage": {
+    "input_tokens": 1647,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 905,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

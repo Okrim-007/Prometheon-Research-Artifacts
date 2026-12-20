@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver Application – Builder Summary\n\n## Core Objective\nProvide a fast, user-friendly Sudoku puzzle solver that accepts puzzle input (empty cells), applies constraint-propagation and backtracking algorithms, and displays the solved grid with step-by-step or instant solution modes.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver logic) or Node.js (if web-first)\n- **Frontend**: React or vanilla JS + Canvas/HTML Grid\n- **Persistence**: SQLite for puzzle history; localStorage for session state\n- **Deployment**: Single-page app (SPA) or lightweight Flask/Express server\n\n## Primary Data Model\n- **Puzzle**: 9×9 grid (81 cells), each cell: value (1–9 or empty), candidates (set of possible values)\n- **Move**: cell position, value, timestamp (for undo/redo)\n- **Session**: puzzle ID, initial state, current state, solve time, difficulty rating\n\n## Required User Flows\n1. **Input**: Manual grid entry or paste-from-text (81-char string)\n2. **Solve**: One-click solve or step-by-step hint mode\n3. **Validate**: Real-time conflict detection (duplicate in row/col/box)\n4. **Control**: Clear, reset, undo, difficulty selector\n5. **History**: Save/load recent puzzles\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Core solver (constraint propagation + backtracking)\n2. **Phase 2**: Grid UI (input, display, validation feedback)\n3. **Phase 3**: Solve/hint actions + undo/redo stack\n4. **Phase 4**: Persistence (localStorage, optional DB)\n5. **Phase 5**: Polish (difficulty detection, performance optimization)\n\n## Validation Criteria\n- Solver completes valid puzzles in <500ms\n- No duplicate values in rows, columns, 3×3 boxes\n- Handles invalid input gracefully (pre-filled conflicts, unsolvable grids)\n- UI responsive on mobile/desktop\n- Undo/redo maintains state integrity",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

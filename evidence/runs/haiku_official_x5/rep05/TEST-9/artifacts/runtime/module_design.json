@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and command-line interface dispatcher",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.cli",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface handler for user interactions and menu navigation",
+      "exports": [
+        "CLIHandler",
+        "display_menu",
+        "get_user_input"
+      ],
+      "dependencies": [
+        "src.document_manager",
+        "src.query_engine",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, connection management, and schema definition",
+      "exports": [
+        "Database",
+        "init_db",
+        "get_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/document_manager.py",
+      "purpose": "Document ingestion, validation, storage, and indexing operations",
+      "exports": [
+        "DocumentManager",
+        "ingest_document",
+        "list_documents",
+        "delete_document"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.indexer",
+        "pathlib",
+        "re"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Word tokenization, index generation, and persistence for document content",
+      "exports": [
+        "Indexer",
+        "tokenize",
+        "build_index",
+        "persist_index"
+      ],
+      "dependencies": [
+        "src.database",
+        "re",
+        "collections"
+      ]
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Question processing, document search, answer extraction, and ranking",
+      "exports": [
+        "QueryEngine",
+        "answer_question",
+        "search_documents",
+        "rank_results"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.indexer",
+        "time"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and entity definitions for Document, Query, DocumentIndex, QueryHistory",
+      "exports": [
+        "Document",
+        "Query",
+        "DocumentIndex",
+        "QueryHistory"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/utils.py",
+      "purpose": "Utility functions for text processing, validation, and formatting",
+      "exports": [
+        "validate_text_file",
+        "format_answer",
+        "extract_passages",
+        "calculate_relevance"
+      ],
+      "dependencies": [
+        "re",
+        "pathlib"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Layered monolithic architecture with clear separation of concerns: CLI, business logic, persistence",
+    "All persistence through SQLite3 with local file storage for documents",
+    "Windows-compatible implementation using pathlib and standard library only",
+    "Document indexing uses in-memory word frequency maps persisted to database",
+    "Query answering uses simple keyword matching and passage extraction with relevance ranking",
+    "Single-user local execution with no network communication",
+    "Query history maintained in database for session and cross-session access",
+    "No external dependencies beyond Python 3.11 standard library and sqlite3"
+  ],
+  "usage": {
+    "input_tokens": 1549,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 813,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/entities.py",
+      "content": "from dataclasses import dataclass, field\nfrom typing import List, Optional\nfrom datetime import datetime\n\n@dataclass\nclass TransactionRecord:\n    transaction_id: str\n    account_id: str\n    amount: float\n    currency: str\n    timestamp: datetime\n    validation_errors: List[str] = field(default_factory=list)\n    processed_timestamp: Optional[datetime] = None\n\n@dataclass\nclass AuditTrailEntry:\n    transaction_id: str\n    event: str\n    timestamp: datetime\n    details: Optional[str] = None\n\n@dataclass\nclass ComplianceReport:\n    total_transactions: int\n    valid_transactions: int\n    invalid_transactions: int\n    validation_errors_summary: dict\n    audit_trail: List[AuditTrailEntry]"
+    },
+    {
+      "path": "src/csv_loader.py",
+      "content": "import csv\nfrom datetime import datetime\nfrom typing import List\nfrom src.entities import TransactionRecord\n\ndef load_transactions_from_csv(file_path: str) -> List[TransactionRecord]:\n    transactions = []\n    with open(file_path, newline='', encoding='utf-8') as csvfile:\n        reader = csv.DictReader(csvfile)\n        for row in reader:\n            try:\n                timestamp = datetime.fromisoformat(row['timestamp'])\n            except Exception:\n                timestamp = None\n            try:\n                amount = float(row['amount'])\n            except Exception:\n                amount = 0.0\n            tr = TransactionRecord(\n                transaction_id=row['transaction_id'],\n                account_id=row['account_id'],\n                amount=amount,\n                currency=row['currency'],\n                timestamp=timestamp\n            )\n            transactions.append(tr)\n    return transactions"
+    },
+    {
+      "path": "src/validator.py",
+      "content": "from datetime import datetime\nfrom src.entities import TransactionRecord\n\ndef validate_transaction(transaction: TransactionRecord) -> None:\n    errors = []\n    if not transaction.transaction_id:\n        errors.append('Missing transaction_id')\n    if not transaction.account_id:\n        errors.append('Missing account_id')\n    if transaction.amount == 0.0:\n        errors.append('Amount is zero or invalid')\n    if not transaction.currency:\n        errors.append('Missing currency')\n    if not transaction.timestamp:\n        errors.append('Invalid or missing timestamp')\n    transaction.validation_errors = errors\n    transaction.processed_timestamp = datetime.utcnow()"
+    },
+    {
+      "path": "src/audit.py",
+      "content": "from datetime import datetime\nfrom src.entities import AuditTrailEntry, TransactionRecord\n\ndef log_audit_entry(transaction: TransactionRecord, event: str, details: str | None = None) -> AuditTrailEntry:\n    return AuditTrailEntry(\n        transaction_id=transaction.transaction_id,\n        event=event,\n        timestamp=datetime.utcnow(),\n        details=details\n    )"
+    },
+    {
+      "path": "src/report_generator.py",
+      "content": "from collections import Counter\nfrom typing import List\nfrom src.entities import TransactionRecord, ComplianceReport, AuditTrailEntry\n\ndef generate_compliance_report(\n    transactions: List[TransactionRecord],\n    audit_trail: List[AuditTrailEntry]\n) -> ComplianceReport:\n    total = len(transactions)\n    invalid = sum(1 for t in transactions if t.validation_errors)\n    valid = total - invalid\n    error_counter = Counter()\n    for t in transactions:\n        for err in t.validation_errors:\n            error_counter[err] += 1\n    return ComplianceReport(\n        total_transactions=total,\n        valid_transactions=valid,\n        invalid_transactions=invalid,\n        validation_errors_summary=dict(error_counter),\n        audit_trail=audit_trail\n    )"
+    },
+    {
+      "path": "src/output.py",
+      "content": "import json\nfrom src.entities import ComplianceReport\n\ndef write_report_to_file(report: ComplianceReport, file_path: str) -> None:\n    def serialize(obj):\n        if hasattr(obj, '__dict__'):\n            return obj.__dict__\n        if isinstance(obj, (list, tuple)):\n            return list(obj)\n        raise TypeError(f'Object of type {obj.__class__.__name__} is not JSON serializable')\n\n    with open(file_path, 'w', encoding='utf-8') as f:\n        json.dump(report, f, default=serialize, indent=2, sort_keys=True)"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import sys\nfrom src.csv_loader import load_transactions_from_csv\nfrom src.validator import validate_transaction\nfrom src.audit import log_audit_entry\nfrom src.report_generator import generate_compliance_report\nfrom src.output import write_report_to_file\n\ndef main():\n    if len(sys.argv) != 3:\n        print(f\"Usage: {sys.argv[0]} <input_csv_file> <output_report_file>\")\n        sys.exit(1)\n\n    input_csv = sys.argv[1]\n    output_report = sys.argv[2]\n\n    transactions = load_transactions_from_csv(input_csv)\n\n    audit_trail = []\n    for tr in transactions:\n        validate_transaction(tr)\n        event = 'Validated'\n        details = None\n        if tr.validation_errors:\n            event = 'ValidationFailed'\n            details = '; '.join(tr.validation_errors)\n        audit_entry = log_audit_entry(tr, event, details)\n        audit_trail.append(audit_entry)\n\n    report = generate_compliance_report(transactions, audit_trail)\n\n    write_report_to_file(report, output_report)\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "entrypoint": "src.cli.main",
+  "run_command": "python src/cli.py input.csv output_report.json",
+  "notes": [
+    "All modules are designed for deterministic batch processing on local file system.",
+    "No mutation of legacy work items or Track A components is performed.",
+    "Compliance report includes audit trail, validation errors, and processing timestamps as required.",
+    "The CLI module serves as the single entrypoint for the application."
+  ],
+  "text": "# File: src/entities.py\nfrom dataclasses import dataclass, field\nfrom typing import List, Optional\nfrom datetime import datetime\n\n@dataclass\nclass TransactionRecord:\n    transaction_id: str\n    account_id: str\n    amount: float\n    currency: str\n    timestamp: datetime\n    validation_errors: List[str] = field(default_factory=list)\n    processed_timestamp: Optional[datetime] = None\n\n@dataclass\nclass AuditTrailEntry:\n    transaction_id: str\n    event: str\n    timestamp: datetime\n    details: Optional[str] = None\n\n@dataclass\nclass ComplianceReport:\n    total_transactions: int\n    valid_transactions: int\n    invalid_transactions: int\n    validation_errors_summary: dict\n    audit_trail: List[AuditTrailEntry]\n\n# File: src/csv_loader.py\nimport csv\nfrom datetime import datetime\nfrom typing import List\nfrom src.entities import TransactionRecord\n\ndef load_transactions_from_csv(file_path: str) -> List[TransactionRecord]:\n    transactions = []\n    with open(file_path, newline='', encoding='utf-8') as csvfile:\n        reader = csv.DictReader(csvfile)\n        for row in reader:\n            try:\n                timestamp = datetime.fromisoformat(row['timestamp'])\n            except Exception:\n                timestamp = None\n            try:\n                amount = float(row['amount'])\n            except Exception:\n                amount = 0.0\n            tr = TransactionRecord(\n                transaction_id=row['transaction_id'],\n                account_id=row['account_id'],\n                amount=amount,\n                currency=row['currency'],\n                timestamp=timestamp\n            )\n            transactions.append(tr)\n    return transactions\n\n# File: src/validator.py\nfrom datetime import datetime\nfrom src.entities import TransactionRecord\n\ndef validate_transaction(transaction: TransactionRecord) -> None:\n    errors = []\n    if not transaction.transaction_id:\n        errors.append('Missing transaction_id')\n    if not transaction.account_id:\n        errors.append('Missing account_id')\n    if transaction.amount == 0.0:\n        errors.append('Amount is zero or invalid')\n    if not transaction.currency:\n        errors.append('Missing currency')\n    if not transaction.timestamp:\n        errors.append('Invalid or missing timestamp')\n    transaction.validation_errors = errors\n    transaction.processed_timestamp = datetime.utcnow()\n\n# File: src/audit.py\nfrom datetime import datetime\nfrom src.entities import AuditTrailEntry, TransactionRecord\n\ndef log_audit_entry(transaction: TransactionRecord, event: str, details: str | None = None) -> AuditTrailEntry:\n    return AuditTrailEntry(\n        transaction_id=transaction.transaction_id,\n        event=event,\n        timestamp=datetime.utcnow(),\n        details=details\n    )\n\n# File: src/report_generator.py\nfrom collections import Counter\nfrom typing import List\nfrom src.entities import TransactionRecord, ComplianceReport, AuditTrailEntry\n\ndef generate_compliance_report(\n    transactions: List[TransactionRecord],\n    audit_trail: List[AuditTrailEntry]\n) -> ComplianceReport:\n    total = len(transactions)\n    invalid = sum(1 for t in transactions if t.validation_errors)\n    valid = total - invalid\n    error_counter = Counter()\n    for t in transactions:\n        for err in t.validation_errors:\n            error_counter[err] += 1\n    return ComplianceReport(\n        total_transactions=total,\n        valid_transactions=valid,\n        invalid_transactions=invalid,\n        validation_errors_summary=dict(error_counter),\n        audit_trail=audit_trail\n    )\n\n# File: src/output.py\nimport json\nfrom src.entities import ComplianceReport\n\ndef write_report_to_file(report: ComplianceReport, file_path: str) -> None:\n    def serialize(obj):\n        if hasattr(obj, '__dict__'):\n            return obj.__dict__\n        if isinstance(obj, (list, tuple)):\n            return list(obj)\n        raise TypeError(f'Object of type {obj.__class__.__name__} is not JSON serializable')\n\n    with open(file_path, 'w', encoding='utf-8') as f:\n        json.dump(report, f, default=serialize, indent=2, sort_keys=True)\n\n# File: src/cli.py\nimport sys\nfrom src.csv_loader import load_transactions_from_csv\nfrom src.validator import validate_transaction\nfrom src.audit import log_audit_entry\nfrom src.report_generator import generate_compliance_report\nfrom src.output import write_report_to_file\n\ndef main():\n    if len(sys.argv) != 3:\n        print(f\"Usage: {sys.argv[0]} <input_csv_file> <output_report_file>\")\n        sys.exit(1)\n\n    input_csv = sys.argv[1]\n    output_report = sys.argv[2]\n\n    transactions = load_transactions_from_csv(input_csv)\n\n    audit_trail = []\n    for tr in transactions:\n        validate_transaction(tr)\n        event = 'Validated'\n        details = None\n        if tr.validation_errors:\n            event = 'ValidationFailed'\n            details = '; '.join(tr.validation_errors)\n        audit_entry = log_audit_entry(tr, event, details)\n        audit_trail.append(audit_entry)\n\n    report = generate_compliance_report(transactions, audit_trail)\n\n    write_report_to_file(report, output_report)\n\nif __name__ == \"__main__\":\n    main()",
+  "usage": {
+    "prompt_tokens": 1320,
+    "completion_tokens": 1414,
+    "total_tokens": 2734,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

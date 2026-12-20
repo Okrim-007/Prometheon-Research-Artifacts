@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Local Document Q&A System - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests text files from a directory, generates embeddings locally, stores them with metadata, and answers natural language questions via semantic search + LLM synthesis.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 for embeddings)\n- chromadb or FAISS for vector storage\n- ollama + llama3.2 for local LLM inference\n- click for CLI interface\n- pathlib for file traversal\n\n## Primary Data Model\n**Document Chunks**: Split files into 500-token segments with 50-token overlap\n- chunk_id (hash of content)\n- source_file (path)\n- content (raw text)\n- embedding (384-dim vector)\n- metadata (file_modified, chunk_index)\n\n**Vector Store**: Persistent ChromaDB collection with cosine similarity search\n\n## Required User Flows\n1. **Index**: `./qa index ./documents` - recursively scan folder, chunk files, generate embeddings, persist to vector DB\n2. **Query**: `./qa ask \"What are the main themes?\"` - embed query, retrieve top-k chunks (k=5), pass to LLM with context, stream answer\n3. **Status**: `./qa status` - show indexed file count, chunk count, last update time\n\n## Implementation Sequence\n1. File ingestion module: recursive .txt reader with chunking logic\n2. Embedding pipeline: batch process chunks through sentence-transformer\n3. Vector store integration: ChromaDB initialization and CRUD operations\n4. Retrieval engine: query embedding + similarity search\n5. LLM integration: context assembly + ollama API call with streaming\n6. CLI wrapper: argument parsing and command routing\n\n## Validation Criteria\n- Indexes 100 files (50KB total) in <30 seconds\n- Retrieves relevant chunks for domain-specific queries\n- Answers cite source files\n- Handles re-indexing without duplication\n- Persists state between sessions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

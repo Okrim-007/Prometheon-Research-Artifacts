@@ -1,0 +1,229 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "The application correctly answers questions based on the content of local text documents",
+              "All development and execution adhere strictly to the constraints outlined",
+              "No unauthorized changes to Track A or legacy work items occur",
+              "Planning and execution artifacts are deterministic and verifiable",
+              "The solution aligns with the governing WI-METHOD-0041 methodology"
+            ],
+            "assumptions": [
+              "Local text documents are accessible and in a format suitable for question answering",
+              "The application will operate within the defined methodology and governance constraints",
+              "The source context includes references to WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER documentation",
+              "Downstream synthesis and execution will rely on minimal deterministic planning artifacts prepared in this plan"
+            ],
+            "constraints": [
+              "Methodology v1 governance must be preserved",
+              "No modification to Track A is allowed",
+              "No mutation of legacy work items (WI) is permitted",
+              "All artifacts produced must be deterministic",
+              "The governing work item is WI-METHOD-0041"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Finalize the detailed scope and requirements for the question answering application",
+              "Ensure all constraints are integrated into the design and implementation plans",
+              "Reference and incorporate source context documents for compliance and guidance",
+              "Prepare and validate minimal deterministic artifacts to support downstream execution and verification",
+              "Proceed to implementation phase following the prepared synthesis inputs"
+            ],
+            "objective": "Create an application that answers questions based on a set of local text documents.",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/app.py:main"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [],
+                "exports": [
+                  "Document"
+                ],
+                "path": "src/document.py",
+                "purpose": "Define the Document entity with fields and methods for loading and metadata extraction from local text files."
+              },
+              {
+                "dependencies": [
+                  "src/document.py"
+                ],
+                "exports": [
+                  "Index",
+                  "IndexManager"
+                ],
+                "path": "src/index.py",
+                "purpose": "Manage Index entity creation, update, and persistence for efficient querying of document content."
+              },
+              {
+                "dependencies": [
+                  "src/index.py"
+                ],
+                "exports": [
+                  "Query",
+                  "QueryProcessor"
+                ],
+                "path": "src/query.py",
+                "purpose": "Define Query entity and handle processing of user queries against indexes, including retrieval and answer generation."
+              },
+              {
+                "dependencies": [
+                  "src/query.py"
+                ],
+                "exports": [
+                  "run_ui"
+                ],
+                "path": "src/ui.py",
+                "purpose": "Provide a command-line interface for user input of questions and display of answers."
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "PersistenceManager"
+                ],
+                "path": "src/persistence.py",
+                "purpose": "Handle local file system storage and retrieval of documents, indexes, and query logs."
+              },
+              {
+                "dependencies": [
+                  "src.document.py",
+                  "src.index.py",
+                  "src.query.py",
+                  "src.ui.py",
+                  "src.persistence.py"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/app.py",
+                "purpose": "Application entry point coordinating document ingestion, indexing, query processing, and UI interaction."
+              }
+            ],
+            "notes": [
+              "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+              "No modification of Track A components or legacy work items is performed.",
+              "Local file system is used for persistence to align with architecture constraints.",
+              "The UI module provides a minimal CLI interface as per application overview."
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.",
+            "architecture": {
+              "persistence": "local file system storage for documents and indexes",
+              "runtime": "Python 3.11 runtime environment",
+              "style": "modular layered architecture",
+              "ui_surface": "command-line interface or minimal GUI for question input and answer display"
+            },
+            "constraints": [
+              "Preserve Methodology v1 governance as per WI-METHOD-0041",
+              "No modification of Track A components",
+              "No mutation of legacy work items",
+              "All artifacts must be deterministic",
+              "Governing work item is WI-METHOD-0041"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "title",
+                  "content",
+                  "filepath",
+                  "last_modified"
+                ],
+                "name": "Document"
+              },
+              {
+                "fields": [
+                  "id",
+                  "document_id",
+                  "index_data",
+                  "created_at"
+                ],
+                "name": "Index"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_text",
+                  "response_text",
+                  "timestamp"
+                ],
+                "name": "Query"
+              }
+            ],
+            "flows": [
+              {
+                "name": "Document Ingestion and Indexing",
+                "steps": [
+                  "Load local text documents from specified directory",
+                  "Parse and extract content and metadata from each document",
+                  "Create or update index entries for each document",
+                  "Persist indexes for efficient querying"
+                ]
+              },
+              {
+                "name": "Question Answering",
+                "steps": [
+                  "Accept user question input via UI surface",
+                  "Process query against the document indexes",
+                  "Retrieve relevant document content",
+                  "Generate or extract answer based on retrieved content",
+                  "Display answer to user"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"The application correctly answers questions based on the content of local text documents\",\"All development and execution adhere strictly to the constraints outlined\",\"No unauthorized changes to Track A or legacy work items occur\",\"Planning and execution artifacts are deterministic and verifiable\",\"The solution aligns with the governing WI-METHOD-0041 methodology\"],\"assumptions\":[\"Local text documents are accessible and in a format suitable for question answering\",\"The application will operate within the defined methodology and governance constraints\",\"The source context includes references to WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER documentation\",\"Downstream synthesis and execution will rely on minimal deterministic planning artifacts prepared in this plan\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No modification to Track A is allowed\",\"No mutation of legacy work items (WI) is permitted\",\"All artifacts produced must be deterministic\",\"The governing work item is WI-METHOD-0041\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Finalize the detailed scope and requirements for the question answering application\",\"Ensure all constraints are integrated into the design and implementation plans\",\"Reference and incorporate source context documents for compliance and guidance\",\"Prepare and validate minimal deterministic artifacts to support downstream execution and verification\",\"Proceed to implementation phase following the prepared synthesis inputs\"],\"objective\":\"Create an application that answers questions based on a set of local text documents.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/app.py:main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"Document\"],\"path\":\"src/document.py\",\"purpose\":\"Define the Document entity with fields and methods for loading and metadata extraction from local text files.\"},{\"dependencies\":[\"src/document.py\"],\"exports\":[\"Index\",\"IndexManager\"],\"path\":\"src/index.py\",\"purpose\":\"Manage Index entity creation, update, and persistence for efficient querying of document content.\"},{\"dependencies\":[\"src/index.py\"],\"exports\":[\"Query\",\"QueryProcessor\"],\"path\":\"src/query.py\",\"purpose\":\"Define Query entity and handle processing of user queries against indexes, including retrieval and answer generation.\"},{\"dependencies\":[\"src/query.py\"],\"exports\":[\"run_ui\"],\"path\":\"src/ui.py\",\"purpose\":\"Provide a command-line interface for user input of questions and display of answers.\"},{\"dependencies\":[],\"exports\":[\"PersistenceManager\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handle local file system storage and retrieval of documents, indexes, and query logs.\"},{\"dependencies\":[\"src.document.py\",\"src.index.py\",\"src.query.py\",\"src.ui.py\",\"src.persistence.py\"],\"exports\":[\"main\"],\"path\":\"src/app.py\",\"purpose\":\"Application entry point coordinating document ingestion, indexing, query processing, and UI interaction.\"}],\"notes\":[\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is performed.\",\"Local file system is used for persistence to align with architecture constraints.\",\"The UI module provides a minimal CLI interface as per application overview.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.\",\"architecture\":{\"persistence\":\"local file system storage for documents and indexes\",\"runtime\":\"Python 3.11 runtime environment\",\"style\":\"modular layered architecture\",\"ui_surface\":\"command-line interface or minimal GUI for question input and answer display\"},\"constraints\":[\"Preserve Methodology v1 governance as per WI-METHOD-0041\",\"No modification of Track A components\",\"No mutation of legacy work items\",\"All artifacts must be deterministic\",\"Governing work item is WI-METHOD-0041\"],\"entities\":[{\"fields\":[\"id\",\"title\",\"content\",\"filepath\",\"last_modified\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"index_data\",\"created_at\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"response_text\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"Document Ingestion and Indexing\",\"steps\":[\"Load local text documents from specified directory\",\"Parse and extract content and metadata from each document\",\"Create or update index entries for each document\",\"Persist indexes for efficient querying\"]},{\"name\":\"Question Answering\",\"steps\":[\"Accept user question input via UI surface\",\"Process query against the document indexes\",\"Retrieve relevant document content\",\"Generate or extract answer based on retrieved content\",\"Display answer to user\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"The application correctly answers questions based on the content of local text documents\",\"All development and execution adhere strictly to the constraints outlined\",\"No unauthorized changes to Track A or legacy work items occur\",\"Planning and execution artifacts are deterministic and verifiable\",\"The solution aligns with the governing WI-METHOD-0041 methodology\"],\"assumptions\":[\"Local text documents are accessible and in a format suitable for question answering\",\"The application will operate within the defined methodology and governance constraints\",\"The source context includes references to WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER documentation\",\"Downstream synthesis and execution will rely on minimal deterministic planning artifacts prepared in this plan\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No modification to Track A is allowed\",\"No mutation of legacy work items (WI) is permitted\",\"All artifacts produced must be deterministic\",\"The governing work item is WI-METHOD-0041\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Finalize the detailed scope and requirements for the question answering application\",\"Ensure all constraints are integrated into the design and implementation plans\",\"Reference and incorporate source context documents for compliance and guidance\",\"Prepare and validate minimal deterministic artifacts to support downstream execution and verification\",\"Proceed to implementation phase following the prepared synthesis inputs\"],\"objective\":\"Create an application that answers questions based on a set of local text documents.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/app.py:main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"Document\"],\"path\":\"src/document.py\",\"purpose\":\"Define the Document entity with fields and methods for loading and metadata extraction from local text files.\"},{\"dependencies\":[\"src/document.py\"],\"exports\":[\"Index\",\"IndexManager\"],\"path\":\"src/index.py\",\"purpose\":\"Manage Index entity creation, update, and persistence for efficient querying of document content.\"},{\"dependencies\":[\"src/index.py\"],\"exports\":[\"Query\",\"QueryProcessor\"],\"path\":\"src/query.py\",\"purpose\":\"Define Query entity and handle processing of user queries against indexes, including retrieval and answer generation.\"},{\"dependencies\":[\"src/query.py\"],\"exports\":[\"run_ui\"],\"path\":\"src/ui.py\",\"purpose\":\"Provide a command-line interface for user input of questions and display of answers.\"},{\"dependencies\":[],\"exports\":[\"PersistenceManager\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handle local file system storage and retrieval of documents, indexes, and query logs.\"},{\"dependencies\":[\"src.document.py\",\"src.index.py\",\"src.query.py\",\"src.ui.py\",\"src.persistence.py\"],\"exports\":[\"main\"],\"path\":\"src/app.py\",\"purpose\":\"Application entry point coordinating document ingestion, indexing, query processing, and UI interaction.\"}],\"notes\":[\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is performed.\",\"Local file system is used for persistence to align with architecture constraints.\",\"The UI module provides a minimal CLI interface as per application overview.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.\",\"architecture\":{\"persistence\":\"local file system storage for documents and indexes\",\"runtime\":\"Python 3.11 runtime environment\",\"style\":\"modular layered architecture\",\"ui_surface\":\"command-line interface or minimal GUI for question input and answer display\"},\"constraints\":[\"Preserve Methodology v1 governance as per WI-METHOD-0041\",\"No modification of Track A components\",\"No mutation of legacy work items\",\"All artifacts must be deterministic\",\"Governing work item is WI-METHOD-0041\"],\"entities\":[{\"fields\":[\"id\",\"title\",\"content\",\"filepath\",\"last_modified\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"index_data\",\"created_at\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"response_text\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"Document Ingestion and Indexing\",\"steps\":[\"Load local text documents from specified directory\",\"Parse and extract content and metadata from each document\",\"Create or update index entries for each document\",\"Persist indexes for efficient querying\"]},{\"name\":\"Question Answering\",\"steps\":[\"Accept user question input via UI surface\",\"Process query against the document indexes\",\"Retrieve relevant document content\",\"Generate or extract answer based on retrieved content\",\"Display answer to user\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"The application correctly answers questions based on the content of local text documents\",\"All development and execution adhere strictly to the constraints outlined\",\"No unauthorized changes to Track A or legacy work items occur\",\"Planning and execution artifacts are deterministic and verifiable\",\"The solution aligns with the governing WI-METHOD-0041 methodology\"],\"assumptions\":[\"Local text documents are accessible and in a format suitable for question answering\",\"The application will operate within the defined methodology and governance constraints\",\"The source context includes references to WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER documentation\",\"Downstream synthesis and execution will rely on minimal deterministic planning artifacts prepared in this plan\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No modification to Track A is allowed\",\"No mutation of legacy work items (WI) is permitted\",\"All artifacts produced must be deterministic\",\"The governing work item is WI-METHOD-0041\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Finalize the detailed scope and requirements for the question answering application\",\"Ensure all constraints are integrated into the design and implementation plans\",\"Reference and incorporate source context documents for compliance and guidance\",\"Prepare and validate minimal deterministic artifacts to support downstream execution and verification\",\"Proceed to implementation phase following the prepared synthesis inputs\"],\"objective\":\"Create an application that answers questions based on a set of local text documents.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/app.py:main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"Document\"],\"path\":\"src/document.py\",\"purpose\":\"Define the Document entity with fields and methods for loading and metadata extraction from local text files.\"},{\"dependencies\":[\"src/document.py\"],\"exports\":[\"Index\",\"IndexManager\"],\"path\":\"src/index.py\",\"purpose\":\"Manage Index entity creation, update, and persistence for efficient querying of document content.\"},{\"dependencies\":[\"src/index.py\"],\"exports\":[\"Query\",\"QueryProcessor\"],\"path\":\"src/query.py\",\"purpose\":\"Define Query entity and handle processing of user queries against indexes, including retrieval and answer generation.\"},{\"dependencies\":[\"src/query.py\"],\"exports\":[\"run_ui\"],\"path\":\"src/ui.py\",\"purpose\":\"Provide a command-line interface for user input of questions and display of answers.\"},{\"dependencies\":[],\"exports\":[\"PersistenceManager\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handle local file system storage and retrieval of documents, indexes, and query logs.\"},{\"dependencies\":[\"src.document.py\",\"src.index.py\",\"src.query.py\",\"src.ui.py\",\"src.persistence.py\"],\"exports\":[\"main\"],\"path\":\"src/app.py\",\"purpose\":\"Application entry point coordinating document ingestion, indexing, query processing, and UI interaction.\"}],\"notes\":[\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is performed.\",\"Local file system is used for persistence to align with architecture constraints.\",\"The UI module provides a minimal CLI interface as per application overview.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.\",\"architecture\":{\"persistence\":\"local file system storage for documents and indexes\",\"runtime\":\"Python 3.11 runtime environment\",\"style\":\"modular layered architecture\",\"ui_surface\":\"command-line interface or minimal GUI for question input and answer display\"},\"constraints\":[\"Preserve Methodology v1 governance as per WI-METHOD-0041\",\"No modification of Track A components\",\"No mutation of legacy work items\",\"All artifacts must be deterministic\",\"Governing work item is WI-METHOD-0041\"],\"entities\":[{\"fields\":[\"id\",\"title\",\"content\",\"filepath\",\"last_modified\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"index_data\",\"created_at\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"response_text\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"Document Ingestion and Indexing\",\"steps\":[\"Load local text documents from specified directory\",\"Parse and extract content and metadata from each document\",\"Create or update index entries for each document\",\"Persist indexes for efficient querying\"]},{\"name\":\"Question Answering\",\"steps\":[\"Accept user question input via UI surface\",\"Process query against the document indexes\",\"Retrieve relevant document content\",\"Generate or extract answer based on retrieved content\",\"Display answer to user\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"The application correctly answers questions based on the content of local text documents\",\"All development and execution adhere strictly to the constraints outlined\",\"No unauthorized changes to Track A or legacy work items occur\",\"Planning and execution artifacts are deterministic and verifiable\",\"The solution aligns with the governing WI-METHOD-0041 methodology\"],\"assumptions\":[\"Local text documents are accessible and in a format suitable for question answering\",\"The application will operate within the defined methodology and governance constraints\",\"The source context includes references to WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER documentation\",\"Downstream synthesis and execution will rely on minimal deterministic planning artifacts prepared in this plan\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No modification to Track A is allowed\",\"No mutation of legacy work items (WI) is permitted\",\"All artifacts produced must be deterministic\",\"The governing work item is WI-METHOD-0041\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Finalize the detailed scope and requirements for the question answering application\",\"Ensure all constraints are integrated into the design and implementation plans\",\"Reference and incorporate source context documents for compliance and guidance\",\"Prepare and validate minimal deterministic artifacts to support downstream execution and verification\",\"Proceed to implementation phase following the prepared synthesis inputs\"],\"objective\":\"Create an application that answers questions based on a set of local text documents.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/app.py:main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"Document\"],\"path\":\"src/document.py\",\"purpose\":\"Define the Document entity with fields and methods for loading and metadata extraction from local text files.\"},{\"dependencies\":[\"src/document.py\"],\"exports\":[\"Index\",\"IndexManager\"],\"path\":\"src/index.py\",\"purpose\":\"Manage Index entity creation, update, and persistence for efficient querying of document content.\"},{\"dependencies\":[\"src/index.py\"],\"exports\":[\"Query\",\"QueryProcessor\"],\"path\":\"src/query.py\",\"purpose\":\"Define Query entity and handle processing of user queries against indexes, including retrieval and answer generation.\"},{\"dependencies\":[\"src/query.py\"],\"exports\":[\"run_ui\"],\"path\":\"src/ui.py\",\"purpose\":\"Provide a command-line interface for user input of questions and display of answers.\"},{\"dependencies\":[],\"exports\":[\"PersistenceManager\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handle local file system storage and retrieval of documents, indexes, and query logs.\"},{\"dependencies\":[\"src.document.py\",\"src.index.py\",\"src.query.py\",\"src.ui.py\",\"src.persistence.py\"],\"exports\":[\"main\"],\"path\":\"src/app.py\",\"purpose\":\"Application entry point coordinating document ingestion, indexing, query processing, and UI interaction.\"}],\"notes\":[\"All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.\",\"No modification of Track A components or legacy work items is performed.\",\"Local file system is used for persistence to align with architecture constraints.\",\"The UI module provides a minimal CLI interface as per application overview.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"An application that answers questions based on a set of local text documents by ingesting, indexing, and querying document content.\",\"architecture\":{\"persistence\":\"local file system storage for documents and indexes\",\"runtime\":\"Python 3.11 runtime environment\",\"style\":\"modular layered architecture\",\"ui_surface\":\"command-line interface or minimal GUI for question input and answer display\"},\"constraints\":[\"Preserve Methodology v1 governance as per WI-METHOD-0041\",\"No modification of Track A components\",\"No mutation of legacy work items\",\"All artifacts must be deterministic\",\"Governing work item is WI-METHOD-0041\"],\"entities\":[{\"fields\":[\"id\",\"title\",\"content\",\"filepath\",\"last_modified\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"index_data\",\"created_at\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"response_text\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"Document Ingestion and Indexing\",\"steps\":[\"Load local text documents from specified directory\",\"Parse and extract content and metadata from each document\",\"Create or update index entries for each document\",\"Persist indexes for efficient querying\"]},{\"name\":\"Question Answering\",\"steps\":[\"Accept user question input via UI surface\",\"Process query against the document indexes\",\"Retrieve relevant document content\",\"Generate or extract answer based on retrieved content\",\"Display answer to user\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

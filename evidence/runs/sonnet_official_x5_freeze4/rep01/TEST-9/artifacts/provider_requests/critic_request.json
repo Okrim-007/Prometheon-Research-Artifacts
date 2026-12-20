@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Builder Summary: Local Document Q&A Application\n\n## Core Objective\nBuild a retrieval-augmented generation (RAG) system that ingests local text documents, indexes their content, and answers natural language questions by retrieving relevant passages and synthesizing responses.\n\n## Likely Minimal Stack\n- **Backend**: Python with FastAPI for API layer\n- **Embedding/Vector Store**: Sentence-transformers for embeddings + FAISS or ChromaDB for vector similarity search\n- **LLM Integration**: OpenAI API or local model via llama.cpp/Ollama\n- **Document Processing**: PyPDF2, python-docx, markdown parsers\n- **Frontend**: Simple web UI with vanilla JS or React for query interface\n- **Storage**: SQLite for document metadata, filesystem for raw files\n\n## Primary Data Model\n- **Documents**: id, filename, filepath, upload_timestamp, chunk_count\n- **Chunks**: id, document_id, content, embedding_vector, position\n- **Queries**: id, query_text, timestamp, retrieved_chunks[], response\n\n## Required User Flows\n1. **Document Upload**: Select/drag files → parse → chunk → embed → store\n2. **Query Submission**: Enter question → retrieve top-k relevant chunks → generate answer with citations\n3. **Document Management**: List uploaded documents, view content, delete\n4. **Response Display**: Show answer with source document references and relevant excerpts\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (parse, chunk 500-token segments with overlap)\n2. Embedding generation and vector index creation\n3. Semantic search endpoint (query → retrieve top 5 chunks)\n4. LLM integration for answer synthesis with context injection\n5. Basic web UI for upload and query\n6. Citation linking (map answers back to source documents/positions)\n\n## Validation Criteria\n- Successfully ingests PDF, TXT, DOCX, MD files\n- Returns relevant answers with <3s latency for typical queries\n- Provides source attribution for all claims\n- Handles 100+ documents without performance degradation\n- Answers verifiable against source material with 80%+ accuracy",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

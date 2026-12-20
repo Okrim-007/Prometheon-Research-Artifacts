@@ -1,0 +1,25 @@
+{
+  "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+  "artifact_kind": "llm_action_result",
+  "result": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "model": "builder-model",
+    "provider": "builder-provider",
+    "response_text": "{\"schema_version\": 1, \"kind\": \"module_design\", \"source\": \"llm_reasoning\", \"modules\": [{\"path\": \"src/database.py\", \"purpose\": \"SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables\", \"exports\": [\"init_db\", \"get_db_connection\", \"create_tables\", \"close_db\"], \"dependencies\": [\"sqlite3\", \"threading\"]}, {\"path\": \"src/models.py\", \"purpose\": \"Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods\", \"exports\": [\"User\", \"RefreshToken\", \"TokenBlacklist\", \"Session\"], \"dependencies\": [\"src/database\", \"datetime\", \"uuid\"]}, {\"path\": \"src/crypto.py\", \"purpose\": \"Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing\", \"exports\": [\"hash_password\", \"verify_password\", \"generate_jwt_token\", \"validate_jwt_token\", \"hash_token\", \"generate_token_string\"], \"dependencies\": [\"bcrypt\", \"jwt\", \"hashlib\", \"secrets\", \"datetime\"]}, {\"path\": \"src/auth_service.py\", \"purpose\": \"Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows\", \"exports\": [\"register_user\", \"login_user\", \"refresh_access_token\", \"logout_user\", \"validate_token\", \"blacklist_token\"], \"dependencies\": [\"src/models\", \"src/crypto\", \"src/database\", \"datetime\"]}, {\"path\": \"src/api.py\", \"purpose\": \"Flask REST API endpoints for authentication operations with request/response handling and error management\", \"exports\": [\"create_app\", \"app\"], \"dependencies\": [\"flask\", \"src/auth_service\", \"src/crypto\", \"json\"]}, {\"path\": \"src/config.py\", \"purpose\": \"Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters\", \"exports\": [\"JWT_SECRET\", \"JWT_ALGORITHM\", \"ACCESS_TOKEN_EXPIRY_MINUTES\", \"REFRESH_TOKEN_EXPIRY_DAYS\", \"DB_PATH\", \"BCRYPT_ROUNDS\"], \"dependencies\": [\"os\"]}, {\"path\": \"src/middleware.py\", \"purpose\": \"Flask middleware for token extraction, validation, and authorization header processing in protected endpoints\", \"exports\": [\"token_required\", \"extract_token_from_header\"], \"dependencies\": [\"flask\", \"functools\", \"src/crypto\"]}, {\"path\": \"main.py\", \"purpose\": \"Application entry point initializing database, creating Flask app, and starting development server\", \"exports\": [\"main\"], \"dependencies\": [\"src/api\", \"src/database\"]}], \"entrypoints\": [\"main.py\"], \"notes\": [\"All database operations use atomic transactions with rollback on error\", \"JWT tokens use HS256 algorithm with configurable secret key\", \"Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints\", \"Password hashing uses bcrypt with configurable rounds\", \"Token blacklist entries persist until natural token expiry\", \"Refresh token rotation creates new token and marks old as revoked on each refresh\", \"Session records track user activity and associated token hashes\", \"Single-user local SQLite3 design on Windows with thread-safe connection handling\", \"All modules follow deterministic, reproducible patterns per WI-METHOD-0041\", \"No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask\"], \"usage\": {\"input_tokens\": 2073, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation\": {\"ephemeral_5m_input_tokens\": 0, \"ephemeral_1h_input_tokens\": 0}, \"output_tokens\": 1152, \"service_tier\": \"standard\", \"inference_geo\": \"not_available\"}}",
+    "status": "success",
+    "timestamp": null,
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "not_available",
+      "input_tokens": 2073,
+      "output_tokens": 1152,
+      "service_tier": "standard"
+    }
+  },
+  "schema_version": 1
+}

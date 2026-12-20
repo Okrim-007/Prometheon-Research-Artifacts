@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight expense tracking application enabling users to log expenses and view straightforward summary reports (daily, weekly, monthly totals).\n\nLikely Minimal Stack:\n- Frontend: React or Vue for responsive UI\n- Backend: Node.js with Express or Python Flask for API\n- Persistence: SQLite or lightweight NoSQL (e.g., lowdb) for local/simple storage\n- Optional: LocalStorage or IndexedDB for purely client-side version\n- Deployment: Single-page app or minimal server backend\n\nPrimary Data Model:\nExpense {\n  id: UUID,\n  amount: Decimal,\n  category: String (e.g., Food, Transport),\n  date: ISO8601 Date,\n  description: String (optional)\n}\n\nRequired User Flows:\n1. Add Expense: User inputs amount, category, date (default today), optional description.\n2. View Expenses: List expenses with filters by date range and category.\n3. Edit/Delete Expense: Modify or remove existing entries.\n4. View Summary: Display aggregated totals by day/week/month and category breakdown.\n5. (Optional) Export Data: CSV or JSON export of expenses.\n\nMinimal Implementation Sequence:\n1. Scaffold frontend UI with expense input form and list view.\n2. Implement local state management and persistence (LocalStorage or backend API).\n3. Build expense CRUD operations.\n4. Develop summary calculations and display components.\n5. Add filtering and sorting capabilities.\n6. Implement basic validation (amount positive, date valid).\n7. Test flows end-to-end.\n8. (Optional) Add export functionality.\n\nLikely Validation Criteria:\n- Expense entries require positive numeric amount and valid date.\n- Categories limited to predefined list or user-defined with validation.\n- Summaries accurately reflect filtered data.\n- UI responsive and intuitive on desktop and mobile.\n- Data persists reliably across sessions.\n- CRUD operations execute without errors.\n- Performance acceptable with typical user data volume (<10,000 entries).",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

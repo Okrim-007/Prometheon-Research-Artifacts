@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that solves the wolf goat cabbage puzzle by leveraging an external reasoning system to determine valid moves and sequences to safely transport all items across the river.",
+  "architecture": {
+    "style": "Modular layered architecture with separation of concerns between UI, reasoning engine integration, and persistence",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface for user interaction and visualization of puzzle state",
+    "persistence": "Local file-based storage for session state and move history"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_items",
+        "right_bank_items",
+        "boat_position"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "item_moved",
+        "from_bank",
+        "to_bank"
+      ]
+    },
+    {
+      "name": "SolutionSequence",
+      "fields": [
+        "moves"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "SolvePuzzleFlow",
+      "steps": [
+        "Initialize puzzle state with all items on the left bank and boat on the left",
+        "Send current puzzle state to external reasoning system",
+        "Receive next valid move from reasoning system",
+        "Apply move to puzzle state",
+        "Update UI to reflect new state",
+        "Repeat until puzzle is solved (all items on right bank)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 407,
+    "total_tokens": 1553,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

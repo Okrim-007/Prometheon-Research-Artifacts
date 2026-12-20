@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_ingestion.py",
+      "purpose": "Load, parse, and store local text documents with metadata into the persistence layer.",
+      "exports": [
+        "ingest_documents",
+        "Document"
+      ],
+      "dependencies": [
+        "os",
+        "datetime",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/indexing.py",
+      "purpose": "Generate content vectors or indexes from documents and store them in the SQLite database for efficient querying.",
+      "exports": [
+        "create_index",
+        "Index"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "hashlib",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/query_processing.py",
+      "purpose": "Process user questions, vectorize queries, search indexes, generate or retrieve answers, and log queries and responses.",
+      "exports": [
+        "process_query",
+        "Query"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Provide abstraction for SQLite database operations and local file system interactions for documents and indexes.",
+      "exports": [
+        "DatabaseManager"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "os"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Command-line interface for user input of questions and display of answers.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "query_processing"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Define data entity classes Document, Index, and Query with their fields and basic validation.",
+      "exports": [
+        "Document",
+        "Index",
+        "Query"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for documents and SQLite for indexing and caching.",
+    "All modules use deterministic operations to comply with governance WI-METHOD-0041.",
+    "No modification of Track A components or legacy work items is performed.",
+    "The UI is minimal CLI to meet the requirement for user question input and answer display."
+  ],
+  "usage": {
+    "prompt_tokens": 1132,
+    "completion_tokens": 477,
+    "total_tokens": 1609,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

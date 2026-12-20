@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/models.py",
+      "content": "from dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass(frozen=True)\nclass Task:\n    id: int\n    description: str\n    created_at: datetime\n"
+    },
+    {
+      "path": "src/persistence.py",
+      "content": "import sqlite3\nfrom typing import List\nfrom src.models import Task\nfrom datetime import datetime\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef add_task(description: str, created_at: datetime) -> Task:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute(\n            'INSERT INTO tasks (description, created_at) VALUES (?, ?)',\n            (description, created_at.isoformat())\n        )\n        task_id = c.lastrowid\n        conn.commit()\n        return Task(id=task_id, description=description, created_at=created_at)\n\n\ndef list_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = c.fetchall()\n        tasks = []\n        for row in rows:\n            task_id, description, created_at_str = row\n            created_at = datetime.fromisoformat(created_at_str)\n            tasks.append(Task(id=task_id, description=description, created_at=created_at))\n        return tasks\n"
+    },
+    {
+      "path": "src/business_logic.py",
+      "content": "from datetime import datetime\nfrom typing import List\nfrom src.models import Task\nfrom src.persistence import init_db, add_task, list_tasks\n\n\ndef validate_task_description(description: str) -> bool:\n    if not description:\n        return False\n    if len(description.strip()) == 0:\n        return False\n    return True\n\n\ndef create_task(description: str) -> Task:\n    if not validate_task_description(description):\n        raise ValueError('Invalid task description')\n    created_at = datetime.now()\n    return add_task(description, created_at)\n\n\ndef get_all_tasks() -> List[Task]:\n    return list_tasks()\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import sys\nfrom src.business_logic import create_task, get_all_tasks\nfrom src.persistence import init_db\n\ndef main() -> None:\n    init_db()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage: cli.py add <description> | list')\n        return\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2:\n            print('Error: Missing task description.')\n            return\n        description = ' '.join(args[1:])\n        try:\n            task = create_task(description)\n            print(f'Task added with ID {task.id}')\n        except ValueError as e:\n            print(f'Error: {e}')\n    elif command == 'list':\n        tasks = get_all_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            print(f'{task.id}: {task.description} (created at {task.created_at.isoformat()})')\n    else:\n        print(f'Unknown command: {command}')\n        print('Usage: cli.py add <description> | list')\n"
+    }
+  ],
+  "entrypoint": "src/cli.py:main",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "The layered architecture separates concerns into UI (cli.py), business logic (business_logic.py), and persistence (persistence.py).",
+    "The Task entity is a simple data class defined in models.py.",
+    "Persistence uses SQLite via the standard library sqlite3 module.",
+    "The CLI module is the single entrypoint for the application.",
+    "All modules are designed for deterministic behavior and local single-user operation on Windows.",
+    "Constraints from WI-METHOD-0041 are preserved with no mutation of legacy work items."
+  ],
+  "text": "# File: src/models.py\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass(frozen=True)\nclass Task:\n    id: int\n    description: str\n    created_at: datetime\n\n# File: src/persistence.py\nimport sqlite3\nfrom typing import List\nfrom src.models import Task\nfrom datetime import datetime\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL,\n                created_at TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n\n\ndef add_task(description: str, created_at: datetime) -> Task:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute(\n            'INSERT INTO tasks (description, created_at) VALUES (?, ?)',\n            (description, created_at.isoformat())\n        )\n        task_id = c.lastrowid\n        conn.commit()\n        return Task(id=task_id, description=description, created_at=created_at)\n\n\ndef list_tasks() -> List[Task]:\n    with sqlite3.connect(DB_PATH) as conn:\n        c = conn.cursor()\n        c.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\n        rows = c.fetchall()\n        tasks = []\n        for row in rows:\n            task_id, description, created_at_str = row\n            created_at = datetime.fromisoformat(created_at_str)\n            tasks.append(Task(id=task_id, description=description, created_at=created_at))\n        return tasks\n\n# File: src/business_logic.py\nfrom datetime import datetime\nfrom typing import List\nfrom src.models import Task\nfrom src.persistence import init_db, add_task, list_tasks\n\n\ndef validate_task_description(description: str) -> bool:\n    if not description:\n        return False\n    if len(description.strip()) == 0:\n        return False\n    return True\n\n\ndef create_task(description: str) -> Task:\n    if not validate_task_description(description):\n        raise ValueError('Invalid task description')\n    created_at = datetime.now()\n    return add_task(description, created_at)\n\n\ndef get_all_tasks() -> List[Task]:\n    return list_tasks()\n\n# File: src/cli.py\nimport sys\nfrom src.business_logic import create_task, get_all_tasks\nfrom src.persistence import init_db\n\ndef main() -> None:\n    init_db()\n    args = sys.argv[1:]\n    if not args:\n        print('Usage: cli.py add <description> | list')\n        return\n\n    command = args[0].lower()\n\n    if command == 'add':\n        if len(args) < 2:\n            print('Error: Missing task description.')\n            return\n        description = ' '.join(args[1:])\n        try:\n            task = create_task(description)\n            print(f'Task added with ID {task.id}')\n        except ValueError as e:\n            print(f'Error: {e}')\n    elif command == 'list':\n        tasks = get_all_tasks()\n        if not tasks:\n            print('No tasks found.')\n            return\n        for task in tasks:\n            print(f'{task.id}: {task.description} (created at {task.created_at.isoformat()})')\n    else:\n        print(f'Unknown command: {command}')\n        print('Usage: cli.py add <description> | list')",
+  "usage": {
+    "prompt_tokens": 1107,
+    "completion_tokens": 1049,
+    "total_tokens": 2156,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "created_at_utc": "2026-10-09T12:07:15Z",
+  "evidence": {
+    "requirements": [
+      {
+        "artifact": "plan.json",
+        "how_verified": "File exists and passes Plan IR v1 validator.",
+        "id": "E1"
+      }
+    ]
+  },
+  "intent": {
+    "success_criteria": [
+      "Write plan.json with schema_version contextpackager.work_plan.v1.",
+      "Plan validator accepts plan.json without disallowed filler phrases."
+    ],
+    "summary": "Define a semantically rich work plan for WI-METHOD-0041 in PROMETHEON_PROJECT."
+  },
+  "project_id": "PROMETHEON_PROJECT",
+  "risks": [
+    {
+      "description": "Regression in existing work loop contracts or CLI outputs.",
+      "id": "R1",
+      "mitigation": "Keep changes minimal and preserve existing artifacts and stdout keys."
+    }
+  ],
+  "schema_version": "contextpackager.work_plan.v1",
+  "scope": {
+    "forbidden_paths": [],
+    "operations": [
+      "modify"
+    ],
+    "touched_paths": []
+  },
+  "steps": [],
+  "verification": {
+    "steps": [
+      {
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -q --maxfail=1 --tb=short",
+        "expect": "Exit code 0 and tests green (with optional OPENAI_API_KEY skip).",
+        "id": "V1"
+      }
+    ]
+  },
+  "wi": "WI-METHOD-0041"
+}

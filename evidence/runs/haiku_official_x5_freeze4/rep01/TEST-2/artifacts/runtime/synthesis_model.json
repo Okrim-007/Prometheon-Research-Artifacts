@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A small task management application that stores a list of tasks and allows users to add new tasks and view all stored tasks. The application provides a simple command-line or file-based interface for task persistence and retrieval.",
+  "architecture": {
+    "style": "single-module procedural",
+    "runtime": "Python 3.11",
+    "ui_surface": "command-line interface",
+    "persistence": "sqlite3 local database"
+  },
+  "entities": [
+    {
+      "name": "Task",
+      "fields": [
+        "id: integer primary key",
+        "title: string",
+        "description: string",
+        "created_at: timestamp",
+        "completed: boolean"
+      ]
+    },
+    {
+      "name": "TaskStore",
+      "fields": [
+        "db_path: string",
+        "connection: sqlite3.Connection"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Initialize Application",
+      "steps": [
+        "Create or connect to sqlite3 database file",
+        "Create tasks table if not exists",
+        "Display main menu"
+      ]
+    },
+    {
+      "name": "Add Task",
+      "steps": [
+        "Prompt user for task title",
+        "Prompt user for task description",
+        "Insert task record into database with current timestamp",
+        "Confirm task creation to user",
+        "Return to main menu"
+      ]
+    },
+    {
+      "name": "List Tasks",
+      "steps": [
+        "Query all tasks from database ordered by created_at",
+        "Format and display tasks with id, title, description, and status",
+        "Display count of total tasks",
+        "Return to main menu"
+      ]
+    },
+    {
+      "name": "Exit Application",
+      "steps": [
+        "Close database connection",
+        "Terminate program"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No Track A modification",
+    "No legacy WI mutation",
+    "Deterministic artifacts required",
+    "Governing WI = WI-METHOD-0041",
+    "Single-user local application design",
+    "Windows-compatible implementation",
+    "Minimal dependencies: Python standard library and sqlite3 only",
+    "Functional implementation must be executable"
+  ],
+  "usage": {
+    "input_tokens": 1334,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 619,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

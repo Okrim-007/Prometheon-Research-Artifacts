@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Prometheon Builder Summary: Document Q&A Application\n\n## Core Objective\nBuild a local-first question-answering system that ingests text documents and retrieves contextually relevant answers without external API dependencies.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for document processing and retrieval\n- **Embedding/Search**: Local embedding model (sentence-transformers) + vector store (FAISS or Chroma)\n- **LLM**: Local model (Ollama, LLaMA.cpp) or lightweight API wrapper\n- **Frontend**: React or Vue.js single-page app\n- **Persistence**: SQLite for metadata; vector DB for embeddings\n\n## Primary Data Model\n- **Document**: id, filename, content, upload_timestamp, chunk_count\n- **Chunk**: id, document_id, text, embedding_vector, position\n- **Query**: id, question, retrieved_chunks, answer, timestamp\n\n## Required User Flows\n1. **Upload**: Drag-drop or file select → chunking → embedding → storage\n2. **Query**: Text input → embedding → semantic search → LLM synthesis → display answer\n3. **Management**: View uploaded docs, delete, re-index\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (chunking, embedding storage)\n2. Vector search retrieval layer\n3. LLM integration for answer generation\n4. REST API endpoints (upload, query, list)\n5. Basic frontend (upload form, query input, result display)\n6. Error handling and logging\n\n## Validation Criteria\n- Documents successfully indexed and retrievable\n- Semantic search returns relevant chunks (top-k accuracy)\n- Generated answers cite source documents\n- Sub-2s query latency on 10-100 document corpus\n- No external API calls required\n- Graceful handling of malformed/large documents",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

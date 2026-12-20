@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external LLM API.\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node.js/Express\n- **External Reasoning**: OpenAI API (GPT-4) or Anthropic Claude\n- **Frontend**: React SPA or simple HTML/JS\n- **Deployment**: Single container (Docker) or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set[entities],\n  right_bank: Set[entities],\n  boat_position: \"left\" | \"right\",\n  move_history: List[Move]\n}\n\nMove: {\n  entity: \"wolf\" | \"goat\" | \"cabbage\" | null,\n  from: \"left\" | \"right\"\n}\n```\n\n## Required User Flows\n1. **Start puzzle**: Initialize state with all entities on left bank\n2. **Request solution**: Send current state to LLM with constraint rules\n3. **Display solution**: Show step-by-step move sequence with state transitions\n4. **Validate solution**: Verify no constraint violations occur\n\n## Implementation Sequence\n1. Create state validator (check illegal configurations: wolf+goat, goat+cabbage alone)\n2. Build LLM prompt template with puzzle rules and state serialization\n3. Implement API endpoint that sends state to LLM and parses move sequence response\n4. Add solution validator that replays moves and checks constraints\n5. Create minimal UI showing initial/goal states and solution steps\n6. Add error handling for invalid LLM responses\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No constraint violations in any intermediate state\n- LLM successfully generates valid move sequence\n- UI clearly displays state transitions\n- System handles LLM failures gracefully\n\n**Token Budget**: ~500 tokens for LLM prompt, ~300 for response parsing.",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 489,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

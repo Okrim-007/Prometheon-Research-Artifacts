@@ -1,0 +1,175 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 3072,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src/cli.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "dataclasses",
+                  "datetime",
+                  "typing"
+                ],
+                "exports": [
+                  "PuzzleState",
+                  "Move",
+                  "Solution"
+                ],
+                "path": "src/models.py",
+                "purpose": "Define data models for PuzzleState, Move, and Solution entities using dataclasses"
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "src.models"
+                ],
+                "exports": [
+                  "DatabaseManager",
+                  "init_database",
+                  "persist_move",
+                  "persist_solution",
+                  "get_solution_history"
+                ],
+                "path": "src/database.py",
+                "purpose": "Handle SQLite persistence for puzzle states, moves, and solution history"
+              },
+              {
+                "dependencies": [
+                  "src.models"
+                ],
+                "exports": [
+                  "validate_state",
+                  "is_win_state",
+                  "check_constraints"
+                ],
+                "path": "src/validator.py",
+                "purpose": "Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)"
+              },
+              {
+                "dependencies": [
+                  "src.models",
+                  "src.validator"
+                ],
+                "exports": [
+                  "generate_valid_moves",
+                  "apply_move"
+                ],
+                "path": "src/move_generator.py",
+                "purpose": "Generate all valid moves from a given puzzle state considering boat capacity and position"
+              },
+              {
+                "dependencies": [
+                  "requests",
+                  "json",
+                  "src.models"
+                ],
+                "exports": [
+                  "ReasonerClient",
+                  "query_reasoner",
+                  "format_state_prompt",
+                  "parse_reasoner_response"
+                ],
+                "path": "src/reasoner_client.py",
+                "purpose": "Interface with external LLM-based reasoning system via HTTP to get move recommendations"
+              },
+              {
+                "dependencies": [
+                  "src.models",
+                  "src.validator",
+                  "src.move_generator",
+                  "src.reasoner_client",
+                  "src.database"
+                ],
+                "exports": [
+                  "PuzzleSolver",
+                  "solve_puzzle"
+                ],
+                "path": "src/solver.py",
+                "purpose": "Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence"
+              },
+              {
+                "dependencies": [
+                  "argparse",
+                  "src.solver",
+                  "src.database",
+                  "src.models"
+                ],
+                "exports": [
+                  "main",
+                  "parse_arguments",
+                  "display_solution"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface entry point for running the puzzle solver with configuration options"
+              },
+              {
+                "dependencies": [
+                  "os",
+                  "pathlib"
+                ],
+                "exports": [
+                  "Config",
+                  "load_config",
+                  "DEFAULT_CONFIG"
+                ],
+                "path": "src/config.py",
+                "purpose": "Configuration management for reasoner API endpoint, database path, and solver parameters"
+              }
+            ],
+            "notes": [
+              "Database schema will include tables: puzzle_states, moves, solutions",
+              "ReasonerClient expects JSON API with state/moves input and move recommendation output",
+              "Solver implements max iteration limit (default 50) to prevent infinite loops",
+              "All timestamps use UTC datetime for consistency",
+              "Configuration supports environment variable overrides for API endpoint",
+              "Move history maintains full audit trail for reproducibility",
+              "Validator enforces both constraint rules and boat capacity limits",
+              "Initial state: wolf, goat, cabbage on left bank; boat on left bank",
+              "Win condition: all items on right bank with no constraint violations"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"dataclasses\",\"datetime\",\"typing\"],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, and Solution entities using dataclasses\"},{\"dependencies\":[\"sqlite3\",\"src.models\"],\"exports\":[\"DatabaseManager\",\"init_database\",\"persist_move\",\"persist_solution\",\"get_solution_history\"],\"path\":\"src/database.py\",\"purpose\":\"Handle SQLite persistence for puzzle states, moves, and solution history\"},{\"dependencies\":[\"src.models\"],\"exports\":[\"validate_state\",\"is_win_state\",\"check_constraints\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)\"},{\"dependencies\":[\"src.models\",\"src.validator\"],\"exports\":[\"generate_valid_moves\",\"apply_move\"],\"path\":\"src/move_generator.py\",\"purpose\":\"Generate all valid moves from a given puzzle state considering boat capacity and position\"},{\"dependencies\":[\"requests\",\"json\",\"src.models\"],\"exports\":[\"ReasonerClient\",\"query_reasoner\",\"format_state_prompt\",\"parse_reasoner_response\"],\"path\":\"src/reasoner_client.py\",\"purpose\":\"Interface with external LLM-based reasoning system via HTTP to get move recommendations\"},{\"dependencies\":[\"src.models\",\"src.validator\",\"src.move_generator\",\"src.reasoner_client\",\"src.database\"],\"exports\":[\"PuzzleSolver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence\"},{\"dependencies\":[\"argparse\",\"src.solver\",\"src.database\",\"src.models\"],\"exports\":[\"main\",\"parse_arguments\",\"display_solution\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface entry point for running the puzzle solver with configuration options\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"Config\",\"load_config\",\"DEFAULT_CONFIG\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration management for reasoner API endpoint, database path, and solver parameters\"}],\"notes\":[\"Database schema will include tables: puzzle_states, moves, solutions\",\"ReasonerClient expects JSON API with state/moves input and move recommendation output\",\"Solver implements max iteration limit (default 50) to prevent infinite loops\",\"All timestamps use UTC datetime for consistency\",\"Configuration supports environment variable overrides for API endpoint\",\"Move history maintains full audit trail for reproducibility\",\"Validator enforces both constraint rules and boat capacity limits\",\"Initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Win condition: all items on right bank with no constraint violations\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"dataclasses\",\"datetime\",\"typing\"],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, and Solution entities using dataclasses\"},{\"dependencies\":[\"sqlite3\",\"src.models\"],\"exports\":[\"DatabaseManager\",\"init_database\",\"persist_move\",\"persist_solution\",\"get_solution_history\"],\"path\":\"src/database.py\",\"purpose\":\"Handle SQLite persistence for puzzle states, moves, and solution history\"},{\"dependencies\":[\"src.models\"],\"exports\":[\"validate_state\",\"is_win_state\",\"check_constraints\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)\"},{\"dependencies\":[\"src.models\",\"src.validator\"],\"exports\":[\"generate_valid_moves\",\"apply_move\"],\"path\":\"src/move_generator.py\",\"purpose\":\"Generate all valid moves from a given puzzle state considering boat capacity and position\"},{\"dependencies\":[\"requests\",\"json\",\"src.models\"],\"exports\":[\"ReasonerClient\",\"query_reasoner\",\"format_state_prompt\",\"parse_reasoner_response\"],\"path\":\"src/reasoner_client.py\",\"purpose\":\"Interface with external LLM-based reasoning system via HTTP to get move recommendations\"},{\"dependencies\":[\"src.models\",\"src.validator\",\"src.move_generator\",\"src.reasoner_client\",\"src.database\"],\"exports\":[\"PuzzleSolver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence\"},{\"dependencies\":[\"argparse\",\"src.solver\",\"src.database\",\"src.models\"],\"exports\":[\"main\",\"parse_arguments\",\"display_solution\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface entry point for running the puzzle solver with configuration options\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"Config\",\"load_config\",\"DEFAULT_CONFIG\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration management for reasoner API endpoint, database path, and solver parameters\"}],\"notes\":[\"Database schema will include tables: puzzle_states, moves, solutions\",\"ReasonerClient expects JSON API with state/moves input and move recommendation output\",\"Solver implements max iteration limit (default 50) to prevent infinite loops\",\"All timestamps use UTC datetime for consistency\",\"Configuration supports environment variable overrides for API endpoint\",\"Move history maintains full audit trail for reproducibility\",\"Validator enforces both constraint rules and boat capacity limits\",\"Initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Win condition: all items on right bank with no constraint violations\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"dataclasses\",\"datetime\",\"typing\"],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, and Solution entities using dataclasses\"},{\"dependencies\":[\"sqlite3\",\"src.models\"],\"exports\":[\"DatabaseManager\",\"init_database\",\"persist_move\",\"persist_solution\",\"get_solution_history\"],\"path\":\"src/database.py\",\"purpose\":\"Handle SQLite persistence for puzzle states, moves, and solution history\"},{\"dependencies\":[\"src.models\"],\"exports\":[\"validate_state\",\"is_win_state\",\"check_constraints\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)\"},{\"dependencies\":[\"src.models\",\"src.validator\"],\"exports\":[\"generate_valid_moves\",\"apply_move\"],\"path\":\"src/move_generator.py\",\"purpose\":\"Generate all valid moves from a given puzzle state considering boat capacity and position\"},{\"dependencies\":[\"requests\",\"json\",\"src.models\"],\"exports\":[\"ReasonerClient\",\"query_reasoner\",\"format_state_prompt\",\"parse_reasoner_response\"],\"path\":\"src/reasoner_client.py\",\"purpose\":\"Interface with external LLM-based reasoning system via HTTP to get move recommendations\"},{\"dependencies\":[\"src.models\",\"src.validator\",\"src.move_generator\",\"src.reasoner_client\",\"src.database\"],\"exports\":[\"PuzzleSolver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence\"},{\"dependencies\":[\"argparse\",\"src.solver\",\"src.database\",\"src.models\"],\"exports\":[\"main\",\"parse_arguments\",\"display_solution\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface entry point for running the puzzle solver with configuration options\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"Config\",\"load_config\",\"DEFAULT_CONFIG\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration management for reasoner API endpoint, database path, and solver parameters\"}],\"notes\":[\"Database schema will include tables: puzzle_states, moves, solutions\",\"ReasonerClient expects JSON API with state/moves input and move recommendation output\",\"Solver implements max iteration limit (default 50) to prevent infinite loops\",\"All timestamps use UTC datetime for consistency\",\"Configuration supports environment variable overrides for API endpoint\",\"Move history maintains full audit trail for reproducibility\",\"Validator enforces both constraint rules and boat capacity limits\",\"Initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Win condition: all items on right bank with no constraint violations\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/cli.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"dataclasses\",\"datetime\",\"typing\"],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, and Solution entities using dataclasses\"},{\"dependencies\":[\"sqlite3\",\"src.models\"],\"exports\":[\"DatabaseManager\",\"init_database\",\"persist_move\",\"persist_solution\",\"get_solution_history\"],\"path\":\"src/database.py\",\"purpose\":\"Handle SQLite persistence for puzzle states, moves, and solution history\"},{\"dependencies\":[\"src.models\"],\"exports\":[\"validate_state\",\"is_win_state\",\"check_constraints\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate puzzle states against constraint rules (wolf-goat, goat-cabbage conflicts)\"},{\"dependencies\":[\"src.models\",\"src.validator\"],\"exports\":[\"generate_valid_moves\",\"apply_move\"],\"path\":\"src/move_generator.py\",\"purpose\":\"Generate all valid moves from a given puzzle state considering boat capacity and position\"},{\"dependencies\":[\"requests\",\"json\",\"src.models\"],\"exports\":[\"ReasonerClient\",\"query_reasoner\",\"format_state_prompt\",\"parse_reasoner_response\"],\"path\":\"src/reasoner_client.py\",\"purpose\":\"Interface with external LLM-based reasoning system via HTTP to get move recommendations\"},{\"dependencies\":[\"src.models\",\"src.validator\",\"src.move_generator\",\"src.reasoner_client\",\"src.database\"],\"exports\":[\"PuzzleSolver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrate puzzle solving loop: state management, reasoner queries, move application, persistence\"},{\"dependencies\":[\"argparse\",\"src.solver\",\"src.database\",\"src.models\"],\"exports\":[\"main\",\"parse_arguments\",\"display_solution\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface entry point for running the puzzle solver with configuration options\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"Config\",\"load_config\",\"DEFAULT_CONFIG\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration management for reasoner API endpoint, database path, and solver parameters\"}],\"notes\":[\"Database schema will include tables: puzzle_states, moves, solutions\",\"ReasonerClient expects JSON API with state/moves input and move recommendation output\",\"Solver implements max iteration limit (default 50) to prevent infinite loops\",\"All timestamps use UTC datetime for consistency\",\"Configuration supports environment variable overrides for API endpoint\",\"Move history maintains full audit trail for reproducibility\",\"Validator enforces both constraint rules and boat capacity limits\",\"Initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Win condition: all items on right bank with no constraint violations\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

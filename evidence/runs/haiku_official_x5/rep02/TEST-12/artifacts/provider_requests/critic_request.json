@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "# Multi-User JWT Authentication System – Builder Summary\n\n## Core Objective\nBuild a stateless, secure authentication service supporting concurrent users with JWT access tokens, automatic refresh token rotation, and server-side blacklisting to revoke compromised credentials.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI\n- **Auth**: JWT (HS256/RS256), bcrypt for password hashing\n- **Persistence**: PostgreSQL (user credentials, refresh tokens, blacklist) + Redis (token blacklist cache for sub-second revocation)\n- **Frontend**: SPA with localStorage/secure cookie storage for tokens\n- **DevOps**: Docker, environment-based secrets\n\n## Primary Data Model\n- **users**: id, email, password_hash, created_at, last_login\n- **refresh_tokens**: id, user_id, token_hash, issued_at, expires_at, revoked_at\n- **token_blacklist**: token_jti, blacklist_reason, blacklist_date (Redis TTL-based)\n\n## Required User Flows\n1. **Register**: Email + password → hash → store user\n2. **Login**: Credentials → validate → issue access (15m) + refresh (7d) tokens\n3. **Refresh**: Valid refresh token → rotate (revoke old, issue new pair)\n4. **Logout**: Blacklist both tokens immediately\n5. **Token Revocation**: Admin/user-initiated invalidation\n6. **Expired Token Handling**: Graceful 401 with refresh hint\n\n## Minimal Implementation Sequence\n1. User model + bcrypt password hashing\n2. JWT generation/validation middleware\n3. Login/register endpoints\n4. Refresh token rotation logic with DB persistence\n5. Redis-backed blacklist with TTL expiry\n6. Logout endpoint + token invalidation\n7. Protected route middleware\n8. Integration tests (login, refresh, revocation, expiry)\n\n## Validation Criteria\n- Access tokens reject after 15m expiry\n- Refresh tokens rotate on use; old token immediately blacklisted\n- Blacklisted tokens denied within 100ms (Redis cache)\n- Concurrent logins per user supported\n- Password reset flow includes token invalidation\n- No token leakage in logs/errors\n- Refresh token reuse detected (security breach signal)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

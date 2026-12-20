@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# AES-256 File Encryption/Decryption Builder Summary\n\n## Core Objective\nProvide a standalone utility for symmetric encryption/decryption of files using AES-256-GCM, with key derivation from passphrases and authenticated encryption to prevent tampering.\n\n## Minimal Stack\n- **Runtime**: Python 3.10+ (cryptography library) or Node.js (crypto module)\n- **Crypto**: AES-256-GCM (authenticated encryption)\n- **Key Derivation**: PBKDF2 (SHA-256, 100k iterations)\n- **UI**: CLI with optional minimal web interface (Flask/Express)\n- **Persistence**: File system (encrypted files + metadata)\n\n## Primary Data Model\n```\nEncryptedFile:\n  - original_filename (string)\n  - salt (16 bytes, random)\n  - nonce/IV (12 bytes, random)\n  - ciphertext (variable)\n  - auth_tag (16 bytes, GCM)\n  - timestamp (ISO 8601)\n```\n\n## Required User Flows\n1. **Encrypt**: Select file → Enter passphrase → Derive key (PBKDF2) → Generate salt/nonce → Encrypt with GCM → Write .enc file\n2. **Decrypt**: Select .enc file → Enter passphrase → Extract salt → Derive key → Verify auth tag → Decrypt → Write original file\n3. **Batch Operations**: Encrypt/decrypt multiple files with single passphrase\n\n## Minimal Implementation Sequence\n1. Core crypto module (key derivation, AES-256-GCM encrypt/decrypt)\n2. File I/O handler (read binary, write encrypted format with metadata)\n3. CLI interface (encrypt/decrypt commands with file path and passphrase)\n4. Error handling (invalid passphrase, corrupted files, auth tag failure)\n5. Optional: Progress indicator for large files\n6. Optional: Web UI wrapper\n\n## Validation Criteria\n- ✓ Encrypted file unreadable without correct passphrase\n- ✓ Auth tag verification prevents tampering detection\n- ✓ Decryption fails gracefully on wrong passphrase\n- ✓ Original filename preserved in metadata\n- ✓ Large files (>1GB) handled without memory overflow\n- ✓ Deterministic encryption (same file + passphrase = different ciphertext due to random salt/nonce)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

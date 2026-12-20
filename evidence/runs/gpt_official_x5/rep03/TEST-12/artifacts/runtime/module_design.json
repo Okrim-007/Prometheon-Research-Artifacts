@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api.py",
+      "purpose": "Defines RESTful API endpoints for user authentication, token refresh, and token blacklisting management.",
+      "exports": [
+        "login_endpoint",
+        "refresh_token_endpoint",
+        "logout_endpoint"
+      ],
+      "dependencies": [
+        "service.auth_service"
+      ]
+    },
+    {
+      "path": "src/service/auth_service.py",
+      "purpose": "Implements authentication logic including credential verification, JWT access token issuance, refresh token rotation, and token blacklisting checks.",
+      "exports": [
+        "authenticate_user",
+        "refresh_tokens",
+        "revoke_token",
+        "is_token_blacklisted"
+      ],
+      "dependencies": [
+        "persistence.user_repo",
+        "persistence.token_repo",
+        "utils.jwt_utils"
+      ]
+    },
+    {
+      "path": "src/persistence/user_repo.py",
+      "purpose": "Handles SQLite database operations related to User entity including retrieval and storage.",
+      "exports": [
+        "get_user_by_username",
+        "create_user",
+        "update_user"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/persistence/token_repo.py",
+      "purpose": "Manages persistence of AccessToken, RefreshToken, and BlacklistedToken entities in SQLite database.",
+      "exports": [
+        "store_refresh_token",
+        "revoke_refresh_token",
+        "is_refresh_token_revoked",
+        "add_blacklisted_token",
+        "is_token_blacklisted"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/utils/jwt_utils.py",
+      "purpose": "Provides utilities for JWT token creation, validation, and decoding.",
+      "exports": [
+        "create_access_token",
+        "decode_token",
+        "validate_token"
+      ],
+      "dependencies": [
+        "jwt",
+        "datetime"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/api.py"
+  ],
+  "notes": [
+    "Layered architecture separates API, service logic, and persistence.",
+    "Asyncio support can be added in API and service layers for scalability.",
+    "SQLite is used for persistence of users, tokens, and blacklisted tokens.",
+    "JWT tokens are stateless; refresh tokens are stored and rotated for session continuity.",
+    "Token blacklisting is enforced by checking blacklist on each token validation."
+  ],
+  "usage": {
+    "prompt_tokens": 1438,
+    "completion_tokens": 483,
+    "total_tokens": 1921,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

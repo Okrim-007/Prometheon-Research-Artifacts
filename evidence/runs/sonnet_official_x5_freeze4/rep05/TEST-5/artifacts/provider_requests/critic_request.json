@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver - Builder Summary\n\n## Core Objective\nBuild an application that accepts incomplete 9x9 Sudoku grids and produces valid solutions using constraint satisfaction algorithms.\n\n## Minimal Stack\n- **Backend**: Python with constraint propagation + backtracking solver\n- **Frontend**: React SPA with grid input interface\n- **API**: FastAPI REST endpoint\n- **Storage**: None required (stateless solving), optional SQLite for puzzle library\n- **Deployment**: Single container (Docker) or serverless function\n\n## Primary Data Model\n```\nGrid: 9x9 integer array (0 = empty, 1-9 = filled)\nCell: {row, col, value, candidates[]}\nPuzzle: {grid, difficulty, solution}\n```\n\n## Required User Flows\n1. **Input Flow**: Click cells to enter/edit numbers 1-9, clear with delete/0\n2. **Solve Flow**: Submit grid → validate input → display solution with step highlighting\n3. **Generate Flow**: Request puzzle by difficulty → receive solvable grid\n4. **Validation Flow**: Check user's partial solution for conflicts\n\n## Minimal Implementation Sequence\n**Phase 1**: Core solver engine (constraint propagation, naked singles, backtracking)\n**Phase 2**: Input validation (check 9x9 constraints, uniqueness)\n**Phase 3**: REST API endpoint accepting/returning grid JSON\n**Phase 4**: React grid component with cell editing\n**Phase 5**: Solve button integration with result display\n**Phase 6**: Puzzle generator using solution removal with difficulty tuning\n**Phase 7**: Visual conflict highlighting and step-by-step mode\n\n## Validation Criteria\n- Solves easy puzzles in <100ms, hard puzzles in <2s\n- Correctly identifies unsolvable/invalid grids\n- Generates puzzles with unique solutions\n- UI prevents invalid entries (duplicates in row/col/box)\n- Handles all 81 cells with responsive grid layout\n- API returns solutions in <3s for worst-case inputs",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

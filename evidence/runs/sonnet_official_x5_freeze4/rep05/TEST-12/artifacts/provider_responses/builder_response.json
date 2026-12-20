@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Multi-User JWT Authentication System - Builder Summary\n\n## Core Objective\nStateless authentication system with JWT access/refresh tokens, automatic rotation, and revocation capability via blacklist. Supports registration, login, token refresh, and logout across multiple concurrent sessions.\n\n## Minimal Stack\n- **Runtime**: Node.js + Express (or Python + FastAPI)\n- **Database**: PostgreSQL for users + Redis for blacklist/refresh tokens\n- **Auth**: bcrypt for passwords, jsonwebtoken library\n- **Validation**: express-validator or Joi\n\n## Primary Data Model\n\n**PostgreSQL:**\n- `users`: id, email (unique), password_hash, created_at\n- `refresh_tokens`: id, user_id, token_hash, expires_at, created_at\n\n**Redis:**\n- Blacklist: `blacklist:{jti}` → expiry timestamp (TTL matches token exp)\n- Active refresh: `refresh:{token_hash}` → user_id (TTL-based)\n\n## Required User Flows\n1. **Register**: Validate email/password → hash password → create user → return tokens\n2. **Login**: Verify credentials → generate access (15min) + refresh (7d) tokens → store refresh token\n3. **Refresh**: Validate refresh token → check blacklist → rotate (invalidate old, issue new pair)\n4. **Logout**: Blacklist current access token + delete refresh token\n5. **Protected Route Access**: Verify access token → check blacklist → allow/deny\n\n## Implementation Sequence\n1. Database schemas + Redis connection\n2. User registration endpoint with password hashing\n3. Login endpoint with dual token generation\n4. JWT middleware for protected routes with blacklist check\n5. Refresh endpoint with rotation logic\n6. Logout endpoint with blacklist insertion\n7. Token cleanup job (remove expired entries)\n\n## Validation Criteria\n- Expired/invalid tokens rejected\n- Blacklisted tokens blocked within 1 second\n- Refresh rotation invalidates previous token\n- Concurrent sessions supported\n- Password never stored plaintext\n- Tokens contain minimal claims (user_id, jti, exp)",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 483,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

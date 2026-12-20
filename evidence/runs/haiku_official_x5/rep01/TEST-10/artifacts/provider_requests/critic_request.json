@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Prometheon Builder Summary: Local Text Indexing & QA System\n\n## Core Objective\nBuild a lightweight CLI/web tool that ingests a folder of text files, generates local embeddings, stores them persistently, and answers natural language questions by retrieving and ranking relevant document chunks.\n\n## Minimal Stack\n- **Embedding**: Ollama (local, no API keys) or sentence-transformers (Python)\n- **Storage**: SQLite + vector extension (sqlite-vec) or simple JSON + numpy for embeddings\n- **Backend**: Python (FastAPI for optional web UI, or pure CLI)\n- **Frontend**: Optional lightweight web interface (HTML/JS) or stdin/stdout CLI\n- **Runtime**: Python 3.10+, minimal dependencies\n\n## Primary Data Model\n- **Documents table**: id, filename, full_text, chunk_index\n- **Chunks table**: id, doc_id, text (512-token windows, 50% overlap), embedding_vector\n- **Queries**: user_question → embedding → cosine similarity search → top-k chunks → LLM synthesis (optional)\n\n## Required User Flows\n1. **Index**: Scan folder → chunk text → generate embeddings → persist to DB\n2. **Query**: Accept question → embed → retrieve top-5 similar chunks → return ranked results (+ optional LLM summary)\n3. **Manage**: List indexed files, re-index folder, clear index\n\n## Minimal Implementation Sequence\n1. File ingestion + chunking logic (no embedding yet)\n2. Local embedding generation (Ollama or sentence-transformers)\n3. SQLite schema + vector storage\n4. Similarity search endpoint\n5. CLI interface (argparse)\n6. Optional: lightweight web UI (single HTML file + FastAPI)\n\n## Validation Criteria\n- Index 100+ text files without memory overflow\n- Query response <2s (embedding + search)\n- Retrieve relevant chunks (manual spot-check top-3 results)\n- Persistence survives restart\n- Handle edge cases: empty files, special characters, duplicate content",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

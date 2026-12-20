@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define data entities representing puzzle state, moves, and reasoning requests and responses.",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handle local file-based storage and retrieval of puzzle state and configurations.",
+      "exports": [
+        "save_puzzle_state",
+        "load_puzzle_state"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Interface with the external reasoning system to send reasoning requests and receive responses.",
+      "exports": [
+        "send_reasoning_request"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide a command-line interface for user interaction and visualization of the puzzle state.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py",
+        "src/reasoning_client.py"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Coordinate the puzzle solving flow, integrating UI, reasoning client, and persistence modules.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py",
+        "src/reasoning_client.py",
+        "src/ui.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/app.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating UI, reasoning integration, and persistence.",
+    "All modules use Python 3.11 standard library and local file storage for determinism and simplicity.",
+    "The UI module implements the command-line interface as specified.",
+    "The reasoning_client module abstracts communication with the external reasoning system.",
+    "Persistence uses local files to store and load puzzle state to support session continuity."
+  ],
+  "usage": {
+    "prompt_tokens": 1110,
+    "completion_tokens": 441,
+    "total_tokens": 1551,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and well-structured for implementing a secure multi-user JWT authentication system with refresh token rotation and blacklisting. It covers essential components: user and token models, token lifecycle flows, and security best practices.\n\nTop risks include: \n1) Ensuring concurrency-safe refresh token rotation to prevent race conditions and token reuse.\n2) Efficient and scalable token blacklisting, especially for access tokens with short TTLs.\n3) Secure storage and hashing of refresh tokens to prevent token theft.\n4) Proper error handling and edge case coverage (e.g., expired, malformed, or revoked tokens).\n5) Potential complexity in managing replaced_by_token_id chains for refresh tokens.\n\nMissing constraints/assumptions:\n- No explicit token expiration durations or security parameters (e.g., JWT signing algorithm, secret management).\n- Lack of clarity on how blacklisted tokens are purged or expired to avoid storage bloat.\n- No mention of rate limiting or brute force protections on auth endpoints.\n- Assumes single device/session per refresh token; multi-device scenarios are not addressed.\n\nMinimum corrections before execution:\n- Define explicit token expiry times and JWT signing/security configurations.\n- Specify concurrency control mechanisms for refresh token rotation.\n- Clarify blacklisting data retention and cleanup strategy.\n- Include assumptions about session management scope (single vs multi-device).\n- Add rate limiting and brute force mitigation considerations to protect endpoints.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 277,
+      "total_tokens": 903,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

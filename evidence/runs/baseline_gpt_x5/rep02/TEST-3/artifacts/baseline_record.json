@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that stores notes and keeps them saved between runs.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import sqlite3\\nimport sys\\n\\nDB_PATH = 'notes.db'\\n\\nCREATE_TABLE_SQL = '''\\nCREATE TABLE IF NOT EXISTS notes (\\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\\n    content TEXT NOT NULL\\n);\\n'''\\n\\nINSERT_NOTE_SQL = 'INSERT INTO notes (content) VALUES (?)'\\nSELECT_ALL_SQL = 'SELECT id, content FROM notes ORDER BY id'\\n\\n\\ndef init_db(conn):\\n    with conn:\\n        conn.execute(CREATE_TABLE_SQL)\\n\\n\\ndef add_note(conn, content: str):\\n    with conn:\\n        conn.execute(INSERT_NOTE_SQL, (content,))\\n\\n\\ndef list_notes(conn):\\n    cur = conn.execute(SELECT_ALL_SQL)\\n    return cur.fetchall()\\n\\n\\ndef main():\\n    conn = sqlite3.connect(DB_PATH)\\n    init_db(conn)\\n\\n    if len(sys.argv) < 2:\\n        print(\\\"Usage:\\\")\\n        print(\\\"  python main.py add <note content>  - Add a new note\\\")\\n        print(\\\"  python main.py list               - List all notes\\\")\\n        sys.exit(1)\\n\\n    cmd = sys.argv[1].lower()\\n\\n    if cmd == 'add':\\n        if len(sys.argv) < 3:\\n            print(\\\"Error: No note content provided.\\\")\\n            sys.exit(1)\\n        note_content = ' '.join(sys.argv[2:])\\n        add_note(conn, note_content)\\n        print(\\\"Note added.\\\")\\n\\n    elif cmd == 'list':\\n        notes = list_notes(conn)\\n        if not notes:\\n            print(\\\"No notes found.\\\")\\n        else:\\n            for note_id, content in notes:\\n                print(f\\\"{note_id}: {content}\\\")\\n    else:\\n        print(f\\\"Unknown command: {cmd}\\\")\\n        sys.exit(1)\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"This is a simple CLI notes app using sqlite3 for persistence.\",\n    \"Use 'python src/main.py add Your note here' to add a note.\",\n    \"Use 'python src/main.py list' to list all saved notes.\",\n    \"Notes are saved in a local SQLite database file 'notes.db' in the working directory.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 274,
+    "completion_tokens": 593,
+    "total_tokens": 867,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

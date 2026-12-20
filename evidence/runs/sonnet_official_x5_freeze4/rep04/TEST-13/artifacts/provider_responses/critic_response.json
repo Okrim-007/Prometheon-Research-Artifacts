@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable, providing a clear modular approach with appropriate data models, validation steps, audit logging, and reporting. It leverages suitable technologies (Python, Pandas, SQLite) and outlines a logical implementation sequence.\n\nTop risks include potential performance bottlenecks processing 10K+ records under 5 seconds using Pandas combined with SQLite audit logging, which may introduce I/O overhead. The audit trail design must ensure atomicity and concurrency safety. Validation complexity (e.g., duplicate detection) could slow processing if not optimized. Also, user identification for audit logs is unclear, risking incomplete audit data.\n\nMissing constraints include explicit CSV schema definitions (field formats, mandatory fields), user context for audit entries, error severity levels definition, and handling of malformed CSVs or partial failures. Assumptions about environment (single-user vs multi-user), file sizes beyond 10K records, and report format specifics (JSON vs CSV) are not stated.\n\nMinimum corrections before execution: define strict CSV schema and validation rules upfront; clarify user context for audit logging; specify error severity taxonomy; assess and optimize audit logging strategy for performance; and explicitly state assumptions about concurrency and environment to avoid implementation ambiguity.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 573,
+      "completion_tokens": 239,
+      "total_tokens": 812,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "Core Objective:\nBuild a lightweight task management app enabling users to add new tasks and view the existing task list efficiently.\n\nLikely Minimal Stack:\n- Frontend: React or Vue for dynamic UI rendering.\n- Backend: Node.js with Express for API endpoints.\n- Persistence: Lightweight database like SQLite or JSON file storage for simplicity.\n- Optional: In-memory store for session state if no backend persistence is used.\n- Deployment: Local or simple cloud hosting (e.g., Vercel, Heroku).\n\nPrimary Data Model:\nTask {\n  id: string (UUID or incremental),\n  description: string (non-empty),\n  createdAt: timestamp,\n  completed: boolean (optional for future extension)\n}\n\nRequired User Flows:\n1. Add Task: User inputs a task description and submits; task is saved and reflected in the list.\n2. List Tasks: User views all stored tasks in chronological order.\n3. (Optional) Task Validation: Prevent empty or whitespace-only tasks.\n\nMinimal Implementation Sequence:\n1. Setup project scaffolding with chosen frontend and backend frameworks.\n2. Define Task data model and persistence layer.\n3. Implement backend API endpoints:\n   - POST /tasks to add a task.\n   - GET /tasks to retrieve all tasks.\n4. Build frontend UI:\n   - Input form for adding tasks with validation.\n   - Task list display component fetching from backend.\n5. Integrate frontend with backend API.\n6. Test core flows: adding and listing tasks.\n7. Deploy and verify persistence across sessions.\n\nLikely Validation Criteria:\n- Adding a task with a valid non-empty description results in task appearing in the list.\n- Listing tasks returns all previously added tasks in correct order.\n- Input validation prevents empty submissions.\n- Data persists across page reloads or server restarts.\n- UI updates reflect backend state changes without errors.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

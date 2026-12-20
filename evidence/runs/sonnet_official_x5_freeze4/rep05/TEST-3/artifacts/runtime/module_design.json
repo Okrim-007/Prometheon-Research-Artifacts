@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point that initializes the database and launches the GUI",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/gui.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Database layer providing CRUD operations for notes using SQLite3",
+      "exports": [
+        "Database",
+        "init_database",
+        "create_note",
+        "get_all_notes",
+        "get_note_by_id",
+        "update_note",
+        "delete_note"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and entity definitions for the application domain",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/gui.py",
+      "purpose": "Main GUI window with note list and action buttons",
+      "exports": [
+        "MainWindow"
+      ],
+      "dependencies": [
+        "tkinter",
+        "src/database.py",
+        "src/models.py",
+        "src/dialogs.py"
+      ]
+    },
+    {
+      "path": "src/dialogs.py",
+      "purpose": "Dialog windows for creating and editing notes",
+      "exports": [
+        "CreateNoteDialog",
+        "EditNoteDialog",
+        "ConfirmDeleteDialog"
+      ],
+      "dependencies": [
+        "tkinter",
+        "src/models.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database file will be stored as 'notes.db' in the application directory",
+    "All modules use only Python 3.11 standard library",
+    "GUI uses tkinter for cross-platform compatibility on Windows",
+    "Database module handles schema initialization on first run",
+    "Models module uses dataclasses for clean entity representation",
+    "Dialogs are modal windows that return user input to the main window",
+    "Main window coordinates between database operations and UI updates"
+  ],
+  "usage": {
+    "input_tokens": 1673,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 545,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

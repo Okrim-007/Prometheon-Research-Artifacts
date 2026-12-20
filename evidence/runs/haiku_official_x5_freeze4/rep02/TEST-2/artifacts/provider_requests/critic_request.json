@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Prometheon Builder Summary – Task Manager (66ea8526fc95)\n\n## Core Objective\nMinimal task persistence and retrieval system. Users add tasks with optional metadata (title, description, due date) and view a filterable/sortable list. No authentication, no collaboration.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python Flask) – single-file entry point\n- **Persistence**: SQLite (file-based, zero setup) or JSON file for ultra-minimal variant\n- **Frontend**: HTML5 + vanilla JS or lightweight framework (Alpine.js/htmx)\n- **Deployment**: Single process, no containerization required initially\n\n## Primary Data Model\n```\nTask {\n  id: UUID/auto-increment\n  title: string (required, max 255 chars)\n  description: string (optional, max 2000 chars)\n  dueDate: ISO8601 date (optional)\n  completed: boolean (default false)\n  createdAt: timestamp\n  updatedAt: timestamp\n}\n```\n\n## Required User Flows\n1. **Add Task**: Form submission → validate title → persist → refresh list\n2. **List Tasks**: Fetch all tasks → render with completion status, due date\n3. **Toggle Complete**: Click checkbox → update completed flag → visual feedback\n4. **Delete Task**: Confirm → remove → list refresh\n5. **Optional**: Filter by completion status, sort by due date\n\n## Minimal Implementation Sequence\n1. Define schema + database initialization\n2. Build POST /tasks endpoint (create) + GET /tasks (list)\n3. Add PATCH /tasks/:id (toggle complete) + DELETE /tasks/:id\n4. Create single-page HTML with form + task list rendering\n5. Wire form submission to API + auto-refresh\n6. Add basic CSS for usability\n7. Validation layer (empty title rejection, date format)\n\n## Validation Criteria\n- ✓ Task persists across server restart\n- ✓ Title required; empty submission rejected\n- ✓ List displays all tasks with metadata\n- ✓ Completion toggle works without page reload\n- ✓ Delete removes task permanently\n- ✓ Due date optional but validated if provided\n- ✓ Response time <200ms for typical list (100 tasks)\n\n**Estimated scope**: 2–4 hours for full working prototype.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+  "artifact_kind": "llm_action_result",
+  "result": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "model": "builder-model",
+    "provider": "builder-provider",
+    "response_text": "{\"schema_version\": 1, \"kind\": \"module_design\", \"source\": \"llm_reasoning\", \"modules\": [{\"path\": \"src/entities.py\", \"purpose\": \"Define data entity classes representing core domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.\", \"exports\": [\"TransactionRecord\", \"ComplianceReport\", \"AuditTrailEntry\"], \"dependencies\": []}, {\"path\": \"src/csv_loader.py\", \"purpose\": \"Load and parse CSV files into TransactionRecord instances.\", \"exports\": [\"load_transactions_from_csv\"], \"dependencies\": [\"entities\"]}, {\"path\": \"src/validator.py\", \"purpose\": \"Validate TransactionRecord instances, populate validation errors, and add processing timestamps.\", \"exports\": [\"validate_transaction\"], \"dependencies\": [\"entities\", \"datetime\"]}, {\"path\": \"src/audit.py\", \"purpose\": \"Create and manage AuditTrailEntry records for processing actions; optionally persist audit trail to SQLite.\", \"exports\": [\"log_audit_entry\", \"AuditTrailManager\"], \"dependencies\": [\"entities\", \"sqlite3\", \"datetime\"]}, {\"path\": \"src/report_generator.py\", \"purpose\": \"Aggregate validated transactions and audit trail entries to generate a ComplianceReport and output it to a file.\", \"exports\": [\"generate_compliance_report\", \"write_report_to_file\"], \"dependencies\": [\"entities\", \"json\", \"datetime\"]}, {\"path\": \"src/cli.py\", \"purpose\": \"Command line interface to orchestrate CSV processing, validation, audit logging, report generation, and output.\", \"exports\": [\"main\"], \"dependencies\": [\"csv_loader\", \"validator\", \"audit\", \"report_generator\", \"sys\", \"os\"]}], \"entrypoints\": [\"src/cli.py:main\"], \"notes\": [\"All modules are designed for deterministic batch processing on local Windows environment using Python 3.11.\", \"Audit trail persistence is optional and implemented via SQLite in audit.py if enabled.\", \"Compliance report includes audit trail, validation errors, and processing timestamps as required.\", \"No mutation of legacy or Track A components; governance per WI-METHOD-0041 is preserved.\"], \"usage\": {\"prompt_tokens\": 1062, \"completion_tokens\": 493, \"total_tokens\": 1555, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}}",
+    "status": "success",
+    "timestamp": null,
+    "usage": {
+      "completion_tokens": 493,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens": 1062,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1555
+    }
+  },
+  "schema_version": 1
+}

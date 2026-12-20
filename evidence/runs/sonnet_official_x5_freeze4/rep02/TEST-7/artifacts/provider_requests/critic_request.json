@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "3ff1e6863f66",
+  "statement": "Create an application that fetches data from an online API and displays it.",
+  "builder_summary": "# Builder Summary: API Data Fetcher & Display\n\n## Core Objective\nBuild a web application that retrieves data from a public REST API and renders it in a user-friendly interface with error handling and loading states.\n\n## Likely Minimal Stack\n- **Frontend**: React with TypeScript for type safety\n- **HTTP Client**: Axios or native fetch API\n- **Styling**: Tailwind CSS for rapid UI development\n- **State Management**: React hooks (useState, useEffect)\n- **Build Tool**: Vite for fast development\n- **Deployment**: Vercel or Netlify static hosting\n\n## Primary Data Model\n```\nAPIResponse {\n  data: Array<ResourceItem>\n  metadata: { timestamp, count }\n}\n\nResourceItem {\n  id: string\n  title: string\n  description: string\n  additionalFields: dynamic\n}\n```\n\n## Required User Flows\n1. **Initial Load**: App fetches API data on mount, displays loading spinner\n2. **Data Display**: Render items in card/list layout with key fields visible\n3. **Error Handling**: Show user-friendly error message on API failure with retry option\n4. **Refresh**: Manual refresh button to re-fetch data\n5. **Optional Filter/Search**: Client-side filtering if dataset is manageable\n\n## Minimal Implementation Sequence\n1. Project scaffold with Vite + React + TypeScript\n2. API service module with fetch logic and error handling\n3. Loading/Error/Success state components\n4. Main display component with data rendering\n5. Basic styling and responsive layout\n6. Add refresh functionality\n7. Environment configuration for API endpoint\n8. Production build and deployment\n\n## Validation Criteria\n- Successfully fetches from target API endpoint\n- Displays all critical data fields clearly\n- Loading state visible during fetch\n- Error states handled gracefully with user feedback\n- Responsive on mobile and desktop\n- Sub-3s initial load time\n- No console errors in production build",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

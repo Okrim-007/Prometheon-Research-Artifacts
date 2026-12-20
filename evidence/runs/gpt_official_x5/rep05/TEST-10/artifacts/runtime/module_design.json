@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_scanner.py",
+      "purpose": "Scan a specified folder for text files and read their content into TextFile entities.",
+      "exports": [
+        "scan_folder_for_text_files"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embedding vectors from text content for both files and queries.",
+      "exports": [
+        "generate_embedding_vector"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/index_storage.py",
+      "purpose": "Manage SQLite database for storing and retrieving Embedding entities with metadata.",
+      "exports": [
+        "store_embedding",
+        "search_embeddings"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Process user queries by generating embeddings, searching the index, retrieving relevant content, and generating answers with source references.",
+      "exports": [
+        "process_query"
+      ],
+      "dependencies": [
+        "embedding_generator",
+        "index_storage",
+        "file_scanner"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface to interact with the user for indexing and querying operations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_scanner",
+        "embedding_generator",
+        "index_storage",
+        "query_processor"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for text files and SQLite for embedding index storage.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance.",
+    "No mutation of legacy work items or modification of Track A is performed."
+  ],
+  "usage": {
+    "prompt_tokens": 1008,
+    "completion_tokens": 398,
+    "total_tokens": 1406,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

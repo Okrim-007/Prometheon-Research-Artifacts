@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and persistence layer for transactions, validation errors, audit trail, and compliance reports",
+      "exports": [
+        "init_database",
+        "get_connection",
+        "create_tables",
+        "insert_transaction",
+        "insert_validation_error",
+        "insert_audit_entry",
+        "insert_compliance_report",
+        "query_all_transactions",
+        "query_validation_errors",
+        "query_audit_trail",
+        "query_compliance_reports"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data model definitions for Transaction, ValidationError, AuditTrail, and ComplianceReport entities",
+      "exports": [
+        "Transaction",
+        "ValidationError",
+        "AuditTrail",
+        "ComplianceReport"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Transaction validation logic including required fields, amount format/range, account number format, and date format validation",
+      "exports": [
+        "validate_transaction",
+        "check_required_fields",
+        "validate_amount",
+        "validate_account_number",
+        "validate_date"
+      ],
+      "dependencies": [
+        "re",
+        "datetime",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/csv_processor.py",
+      "purpose": "CSV file reading, parsing, and row-to-transaction object conversion with schema validation",
+      "exports": [
+        "read_csv_file",
+        "parse_csv_rows",
+        "process_csv_input"
+      ],
+      "dependencies": [
+        "csv",
+        "pathlib",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Audit trail recording for transaction receipt, validation checkpoints, and report generation events with immutable timestamp tracking",
+      "exports": [
+        "record_transaction_receipt",
+        "record_validation_checkpoint",
+        "record_report_generation",
+        "create_audit_entry"
+      ],
+      "dependencies": [
+        "datetime",
+        "src.models",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/compliance.py",
+      "purpose": "Compliance report generation including error aggregation, audit summary compilation, metrics calculation, and report export",
+      "exports": [
+        "generate_compliance_report",
+        "aggregate_validation_errors",
+        "compile_audit_summary",
+        "calculate_metrics",
+        "export_report_to_csv"
+      ],
+      "dependencies": [
+        "csv",
+        "datetime",
+        "pathlib",
+        "src.models",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/pipeline.py",
+      "purpose": "Main processing pipeline orchestrating CSV ingestion, validation, audit recording, and compliance report generation",
+      "exports": [
+        "run_pipeline",
+        "process_transactions",
+        "validate_and_store",
+        "generate_report"
+      ],
+      "dependencies": [
+        "src.csv_processor",
+        "src.validator",
+        "src.database",
+        "src.audit",
+        "src.compliance",
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction, argument parsing, and pipeline invocation",
+      "exports": [
+        "main",
+        "parse_arguments",
+        "run_cli"
+      ],
+      "dependencies": [
+        "argparse",
+        "sys",
+        "pathlib",
+        "src.pipeline",
+        "src.database"
+      ]
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point",
+      "exports": [],
+      "dependencies": [
+        "src.cli"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "All modules use Python 3.11 standard library only",
+    "sqlite3 database persisted locally on Windows",
+    "Every transaction receives processing_timestamp at ingestion",
+    "Validation errors logged with error_type and field_name before database persistence",
+    "Audit trail immutable and complete with all action timestamps",
+    "CSV validation occurs before database storage",
+    "Compliance reports include error_summary and audit_summary",
+    "Single-user local execution model",
+    "Deterministic and reproducible processing pipeline",
+    "No external dependencies beyond Python 3.11 standard library"
+  ],
+  "usage": {
+    "input_tokens": 1783,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1260,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

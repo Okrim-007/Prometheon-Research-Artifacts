@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that solves the wolf goat cabbage puzzle by leveraging an external reasoning system to determine valid moves and sequences to safely transport all items across the river.",
+  "architecture": {
+    "style": "Modular layered architecture with separation of concerns between UI, reasoning engine integration, and persistence",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface for user interaction and visualization of puzzle state",
+    "persistence": "Local file-based storage for session state and puzzle configurations"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_items",
+        "right_bank_items",
+        "boat_position"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "item_to_move",
+        "from_bank",
+        "to_bank"
+      ]
+    },
+    {
+      "name": "ReasoningRequest",
+      "fields": [
+        "current_state",
+        "goal_state"
+      ]
+    },
+    {
+      "name": "ReasoningResponse",
+      "fields": [
+        "valid_moves",
+        "solution_sequence"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Puzzle Solving Flow",
+      "steps": [
+        "Initialize puzzle state with all items on the left bank and boat on the left bank",
+        "User requests next move or solution",
+        "Application sends current puzzle state as ReasoningRequest to external reasoning system",
+        "Receive ReasoningResponse containing valid moves or full solution sequence",
+        "Update PuzzleState based on chosen move",
+        "Display updated puzzle state to user",
+        "Repeat until puzzle is solved"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modifications to Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 462,
+    "total_tokens": 1608,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

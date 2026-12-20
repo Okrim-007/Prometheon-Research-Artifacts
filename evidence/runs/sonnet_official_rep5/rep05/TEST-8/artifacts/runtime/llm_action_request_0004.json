@@ -1,0 +1,152 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 3072,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "src/puzzle_state.py",
+                  "src/solver.py",
+                  "src/persistence.py",
+                  "src/display.py"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point and orchestration of puzzle solving flow"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "PuzzleState",
+                  "Move",
+                  "validate_state",
+                  "generate_valid_moves",
+                  "is_goal_state"
+                ],
+                "path": "src/puzzle_state.py",
+                "purpose": "Models puzzle state, entities, and state validation logic"
+              },
+              {
+                "dependencies": [
+                  "src/puzzle_state.py",
+                  "src/reasoning_client.py",
+                  "src/persistence.py"
+                ],
+                "exports": [
+                  "Solver",
+                  "solve_puzzle"
+                ],
+                "path": "src/solver.py",
+                "purpose": "Orchestrates puzzle solving by coordinating state generation, reasoning queries, and move application"
+              },
+              {
+                "dependencies": [
+                  "src/puzzle_state.py"
+                ],
+                "exports": [
+                  "ReasoningClient",
+                  "query_reasoning_system",
+                  "ReasoningRequest",
+                  "ReasoningResponse"
+                ],
+                "path": "src/reasoning_client.py",
+                "purpose": "Interfaces with external LLM-based reasoning system for move selection"
+              },
+              {
+                "dependencies": [
+                  "sqlite3"
+                ],
+                "exports": [
+                  "PersistenceManager",
+                  "save_state",
+                  "save_solution",
+                  "load_solution"
+                ],
+                "path": "src/persistence.py",
+                "purpose": "Manages SQLite3 database for state and solution persistence"
+              },
+              {
+                "dependencies": [
+                  "src/puzzle_state.py"
+                ],
+                "exports": [
+                  "display_state",
+                  "display_solution",
+                  "display_error"
+                ],
+                "path": "src/display.py",
+                "purpose": "Formats and displays puzzle states and solution paths to command line"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "REASONING_ENDPOINT",
+                  "DATABASE_PATH",
+                  "MAX_MOVES",
+                  "TIMEOUT_SECONDS"
+                ],
+                "path": "src/config.py",
+                "purpose": "Configuration constants for reasoning system endpoint, database path, and application settings"
+              }
+            ],
+            "notes": [
+              "main.py orchestrates the complete solve_puzzle flow",
+              "puzzle_state.py contains all domain logic for state validation and move generation",
+              "solver.py implements the iterative solving loop with external reasoning integration",
+              "reasoning_client.py abstracts external LLM communication with error handling",
+              "persistence.py uses sqlite3 for tracking solution history and state snapshots",
+              "display.py provides CLI output formatting for user interaction",
+              "config.py centralizes configuration to support local Windows deployment",
+              "All modules use Python 3.11 standard library except for external HTTP calls in reasoning_client",
+              "Error handling for reasoning system failures implemented in solver.py and reasoning_client.py",
+              "State validation enforces wolf-goat-cabbage safety constraints before and after moves"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/puzzle_state.py\",\"src/solver.py\",\"src/persistence.py\",\"src/display.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration of puzzle solving flow\"},{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"validate_state\",\"generate_valid_moves\",\"is_goal_state\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Models puzzle state, entities, and state validation logic\"},{\"dependencies\":[\"src/puzzle_state.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"Solver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrates puzzle solving by coordinating state generation, reasoning queries, and move application\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"ReasoningClient\",\"query_reasoning_system\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interfaces with external LLM-based reasoning system for move selection\"},{\"dependencies\":[\"sqlite3\"],\"exports\":[\"PersistenceManager\",\"save_state\",\"save_solution\",\"load_solution\"],\"path\":\"src/persistence.py\",\"purpose\":\"Manages SQLite3 database for state and solution persistence\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"display_state\",\"display_solution\",\"display_error\"],\"path\":\"src/display.py\",\"purpose\":\"Formats and displays puzzle states and solution paths to command line\"},{\"dependencies\":[],\"exports\":[\"REASONING_ENDPOINT\",\"DATABASE_PATH\",\"MAX_MOVES\",\"TIMEOUT_SECONDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants for reasoning system endpoint, database path, and application settings\"}],\"notes\":[\"main.py orchestrates the complete solve_puzzle flow\",\"puzzle_state.py contains all domain logic for state validation and move generation\",\"solver.py implements the iterative solving loop with external reasoning integration\",\"reasoning_client.py abstracts external LLM communication with error handling\",\"persistence.py uses sqlite3 for tracking solution history and state snapshots\",\"display.py provides CLI output formatting for user interaction\",\"config.py centralizes configuration to support local Windows deployment\",\"All modules use Python 3.11 standard library except for external HTTP calls in reasoning_client\",\"Error handling for reasoning system failures implemented in solver.py and reasoning_client.py\",\"State validation enforces wolf-goat-cabbage safety constraints before and after moves\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/puzzle_state.py\",\"src/solver.py\",\"src/persistence.py\",\"src/display.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration of puzzle solving flow\"},{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"validate_state\",\"generate_valid_moves\",\"is_goal_state\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Models puzzle state, entities, and state validation logic\"},{\"dependencies\":[\"src/puzzle_state.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"Solver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrates puzzle solving by coordinating state generation, reasoning queries, and move application\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"ReasoningClient\",\"query_reasoning_system\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interfaces with external LLM-based reasoning system for move selection\"},{\"dependencies\":[\"sqlite3\"],\"exports\":[\"PersistenceManager\",\"save_state\",\"save_solution\",\"load_solution\"],\"path\":\"src/persistence.py\",\"purpose\":\"Manages SQLite3 database for state and solution persistence\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"display_state\",\"display_solution\",\"display_error\"],\"path\":\"src/display.py\",\"purpose\":\"Formats and displays puzzle states and solution paths to command line\"},{\"dependencies\":[],\"exports\":[\"REASONING_ENDPOINT\",\"DATABASE_PATH\",\"MAX_MOVES\",\"TIMEOUT_SECONDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants for reasoning system endpoint, database path, and application settings\"}],\"notes\":[\"main.py orchestrates the complete solve_puzzle flow\",\"puzzle_state.py contains all domain logic for state validation and move generation\",\"solver.py implements the iterative solving loop with external reasoning integration\",\"reasoning_client.py abstracts external LLM communication with error handling\",\"persistence.py uses sqlite3 for tracking solution history and state snapshots\",\"display.py provides CLI output formatting for user interaction\",\"config.py centralizes configuration to support local Windows deployment\",\"All modules use Python 3.11 standard library except for external HTTP calls in reasoning_client\",\"Error handling for reasoning system failures implemented in solver.py and reasoning_client.py\",\"State validation enforces wolf-goat-cabbage safety constraints before and after moves\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/puzzle_state.py\",\"src/solver.py\",\"src/persistence.py\",\"src/display.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration of puzzle solving flow\"},{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"validate_state\",\"generate_valid_moves\",\"is_goal_state\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Models puzzle state, entities, and state validation logic\"},{\"dependencies\":[\"src/puzzle_state.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"Solver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrates puzzle solving by coordinating state generation, reasoning queries, and move application\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"ReasoningClient\",\"query_reasoning_system\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interfaces with external LLM-based reasoning system for move selection\"},{\"dependencies\":[\"sqlite3\"],\"exports\":[\"PersistenceManager\",\"save_state\",\"save_solution\",\"load_solution\"],\"path\":\"src/persistence.py\",\"purpose\":\"Manages SQLite3 database for state and solution persistence\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"display_state\",\"display_solution\",\"display_error\"],\"path\":\"src/display.py\",\"purpose\":\"Formats and displays puzzle states and solution paths to command line\"},{\"dependencies\":[],\"exports\":[\"REASONING_ENDPOINT\",\"DATABASE_PATH\",\"MAX_MOVES\",\"TIMEOUT_SECONDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants for reasoning system endpoint, database path, and application settings\"}],\"notes\":[\"main.py orchestrates the complete solve_puzzle flow\",\"puzzle_state.py contains all domain logic for state validation and move generation\",\"solver.py implements the iterative solving loop with external reasoning integration\",\"reasoning_client.py abstracts external LLM communication with error handling\",\"persistence.py uses sqlite3 for tracking solution history and state snapshots\",\"display.py provides CLI output formatting for user interaction\",\"config.py centralizes configuration to support local Windows deployment\",\"All modules use Python 3.11 standard library except for external HTTP calls in reasoning_client\",\"Error handling for reasoning system failures implemented in solver.py and reasoning_client.py\",\"State validation enforces wolf-goat-cabbage safety constraints before and after moves\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/puzzle_state.py\",\"src/solver.py\",\"src/persistence.py\",\"src/display.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration of puzzle solving flow\"},{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"validate_state\",\"generate_valid_moves\",\"is_goal_state\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Models puzzle state, entities, and state validation logic\"},{\"dependencies\":[\"src/puzzle_state.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"Solver\",\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Orchestrates puzzle solving by coordinating state generation, reasoning queries, and move application\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"ReasoningClient\",\"query_reasoning_system\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interfaces with external LLM-based reasoning system for move selection\"},{\"dependencies\":[\"sqlite3\"],\"exports\":[\"PersistenceManager\",\"save_state\",\"save_solution\",\"load_solution\"],\"path\":\"src/persistence.py\",\"purpose\":\"Manages SQLite3 database for state and solution persistence\"},{\"dependencies\":[\"src/puzzle_state.py\"],\"exports\":[\"display_state\",\"display_solution\",\"display_error\"],\"path\":\"src/display.py\",\"purpose\":\"Formats and displays puzzle states and solution paths to command line\"},{\"dependencies\":[],\"exports\":[\"REASONING_ENDPOINT\",\"DATABASE_PATH\",\"MAX_MOVES\",\"TIMEOUT_SECONDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants for reasoning system endpoint, database path, and application settings\"}],\"notes\":[\"main.py orchestrates the complete solve_puzzle flow\",\"puzzle_state.py contains all domain logic for state validation and move generation\",\"solver.py implements the iterative solving loop with external reasoning integration\",\"reasoning_client.py abstracts external LLM communication with error handling\",\"persistence.py uses sqlite3 for tracking solution history and state snapshots\",\"display.py provides CLI output formatting for user interaction\",\"config.py centralizes configuration to support local Windows deployment\",\"All modules use Python 3.11 standard library except for external HTTP calls in reasoning_client\",\"Error handling for reasoning system failures implemented in solver.py and reasoning_client.py\",\"State validation enforces wolf-goat-cabbage safety constraints before and after moves\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "3ff1e6863f66",
+  "statement": "Create an application that fetches data from an online API and displays it.",
+  "builder_summary": "# Prometheon Builder Summary – API Data Display Application\n\n## Core Objective\nBuild a lightweight application that retrieves structured data from an external API endpoint and presents it to users with minimal latency and clear visual hierarchy.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for reactive UI updates\n- **Backend**: Node.js/Express or Python/FastAPI as optional middleware layer (for API key masking, caching, rate-limit handling)\n- **Persistence**: Browser localStorage for session state; optional Redis for server-side caching\n- **Transport**: REST API consumption; consider GraphQL if data shape is complex\n\n## Primary Data Model\n- **Entity**: Generic API response object with fields: id, title, description, timestamp, metadata\n- **State shape**: { data: [], loading: boolean, error: string, lastFetch: timestamp }\n- **Caching strategy**: Timestamp-based invalidation (e.g., 5-min TTL)\n\n## Required User Flows\n1. **Initial load**: Fetch data on mount, display spinner\n2. **Display**: Render paginated or scrollable list with key fields\n3. **Refresh**: Manual trigger to re-fetch with loading state\n4. **Error handling**: Show user-friendly message with retry button\n5. **Detail view** (optional): Click item to expand or navigate to detail page\n\n## Minimal Implementation Sequence\n1. Scaffold project; configure API endpoint and auth (if needed)\n2. Build fetch service with error handling and timeout logic\n3. Create list component with loading/error states\n4. Implement localStorage caching layer\n5. Add refresh button and manual invalidation\n6. Style for mobile responsiveness\n7. Test API failure scenarios\n\n## Validation Criteria\n- Data fetches and displays within 3 seconds on first load\n- Error states render gracefully (network failure, 4xx/5xx responses)\n- Refresh button clears cache and re-fetches\n- No API key exposure in client code\n- Responsive layout on mobile (320px+)\n- Handles empty result sets",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

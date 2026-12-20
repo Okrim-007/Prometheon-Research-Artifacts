@@ -1,0 +1,252 @@
+{
+ "tool": "make_test_vectors.py 1.1.0",
+ "warning": "PUBLIC TEST KEY. Not the publication key PRM-PUB-HMAC-K2. Never use these values as publication tags.",
+ "format": "message = 'PRM-HMAC/1' 0x00 DOMAIN 0x00 PAYLOAD; 0x00 is one NUL byte; label and DOMAIN ASCII; PAYLOAD raw bytes, no normalisation; tag = HMAC-SHA256(key, message), lowercase hex",
+ "test_key_id": "PRM-TST-HMAC-K0",
+ "test_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+ "test_kcv_hex": "97387c69b1d8df96485c66930d68dd1f83847157a70a27b4216f8a48fc088839",
+ "tag_vectors": [
+  {
+   "id": "abc/template-text",
+   "domain": "template-text",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310074656d706c6174652d7465787400616263",
+   "tag_hex": "a2376bf49de6b8559a791edd28d84420d6cea31b402cea1d494d1bdc5f070a3c",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "abc/request-file",
+   "domain": "request-file",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f3100726571756573742d66696c6500616263",
+   "tag_hex": "44c4fe802acc9cdb3bb558148175178d99ae6e02b7fdfb8917c629374b5f00a4",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "abc/regression-log",
+   "domain": "regression-log",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310072656772657373696f6e2d6c6f6700616263",
+   "tag_hex": "bb34d485427c0f2e6b89f85360c2c8e46c1fd7084fb6db5a80658410793238ea",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "abc/traceback-span",
+   "domain": "traceback-span",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310074726163656261636b2d7370616e00616263",
+   "tag_hex": "718f6310448f63e3caaba7e6a884a6d36117eca6a5988b4d69fdb0c99557b34a",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "abc/provider-source",
+   "domain": "provider-source",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310070726f76696465722d736f7572636500616263",
+   "tag_hex": "0e1d4d6ba235569142bf7e59235b8e4ba162fc276acea6d0b4fb2545c4fd4273",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "abc/key-check",
+   "domain": "key-check",
+   "payload_hex": "616263",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f31006b65792d636865636b00616263",
+   "tag_hex": "2dc7a232b6d6995ffaf23b18f1ed4997476678b8096d831560397b037174ce45",
+   "note": "same payload in every domain: six unrelated tags (domain separation)"
+  },
+  {
+   "id": "empty/template-text",
+   "domain": "template-text",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f310074656d706c6174652d7465787400",
+   "tag_hex": "2e156b9f1561b1fb4f35a9a85b60c1ad917e9a6e29f7ad34a2bcdd3eac9b503c",
+   "note": "empty payload"
+  },
+  {
+   "id": "empty/request-file",
+   "domain": "request-file",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f3100726571756573742d66696c6500",
+   "tag_hex": "18aab8524de015e4150fe2d2b7826ea4360e6e1b155c6693af20410587ecbceb",
+   "note": "empty payload"
+  },
+  {
+   "id": "empty/regression-log",
+   "domain": "regression-log",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f310072656772657373696f6e2d6c6f6700",
+   "tag_hex": "1b5d7a4e1c1a54e7783ad4ce600242168fe52f3a8846223ef396db8b3aa3c339",
+   "note": "empty payload"
+  },
+  {
+   "id": "empty/traceback-span",
+   "domain": "traceback-span",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f310074726163656261636b2d7370616e00",
+   "tag_hex": "9da412b417a6ef9fb8b04463231ec6a0335fe013b149b5aa3a13416b4464c83a",
+   "note": "empty payload"
+  },
+  {
+   "id": "empty/provider-source",
+   "domain": "provider-source",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f310070726f76696465722d736f7572636500",
+   "tag_hex": "48127bc50ea5367b487eedd54313fd2a2b928b07b8254229f1e7c67514b2005b",
+   "note": "empty payload"
+  },
+  {
+   "id": "empty/key-check",
+   "domain": "key-check",
+   "payload_hex": "",
+   "payload_len": 0,
+   "message_hex": "50524d2d484d41432f31006b65792d636865636b00",
+   "tag_hex": "f13ef59c198b04c4e127f1ca7c0c32f4cbc55a179fab12514ea67ea0d5f6d8b9",
+   "note": "empty payload"
+  },
+  {
+   "id": "lf",
+   "domain": "regression-log",
+   "payload_hex": "6c696e65206f6e650a6c696e652074776f0a",
+   "payload_len": 18,
+   "message_hex": "50524d2d484d41432f310072656772657373696f6e2d6c6f67006c696e65206f6e650a6c696e652074776f0a",
+   "tag_hex": "ab051fad9e935b12f6c4f577da43b6f64af8f6941780971b4241788bea7b1b9b",
+   "note": "LF line endings"
+  },
+  {
+   "id": "crlf",
+   "domain": "regression-log",
+   "payload_hex": "6c696e65206f6e650d0a6c696e652074776f0d0a",
+   "payload_len": 20,
+   "message_hex": "50524d2d484d41432f310072656772657373696f6e2d6c6f67006c696e65206f6e650d0a6c696e652074776f0d0a",
+   "tag_hex": "08b933d83cf54c5edcd1e5988a48b8126dde9524d517444bb68cd85858ae6821",
+   "note": "same text with CRLF: different tag (no normalisation)"
+  },
+  {
+   "id": "no-final-newline",
+   "domain": "regression-log",
+   "payload_hex": "6c696e65206f6e650a6c696e652074776f",
+   "payload_len": 17,
+   "message_hex": "50524d2d484d41432f310072656772657373696f6e2d6c6f67006c696e65206f6e650a6c696e652074776f",
+   "tag_hex": "87d33f5e899c5f40de9dc554c931fa6301a10aac5dd7af1dd314a49e55bae5c3",
+   "note": "missing final LF: different tag"
+  },
+  {
+   "id": "bom",
+   "domain": "request-file",
+   "payload_hex": "efbbbf7b7d",
+   "payload_len": 5,
+   "message_hex": "50524d2d484d41432f3100726571756573742d66696c6500efbbbf7b7d",
+   "tag_hex": "734935ae55d29eb23616e3937fa6633bcbd8a4384b71ef75a110b901f751d55c",
+   "note": "UTF-8 BOM kept as payload bytes"
+  },
+  {
+   "id": "no-bom",
+   "domain": "request-file",
+   "payload_hex": "7b7d",
+   "payload_len": 2,
+   "message_hex": "50524d2d484d41432f3100726571756573742d66696c65007b7d",
+   "tag_hex": "3f2ca54d1ea2c938905a33a7dba1aca8e827b179bcb945758bdbe2359680a556",
+   "note": "same JSON without BOM: different tag"
+  },
+  {
+   "id": "nfc",
+   "domain": "template-text",
+   "payload_hex": "c5be",
+   "payload_len": 2,
+   "message_hex": "50524d2d484d41432f310074656d706c6174652d7465787400c5be",
+   "tag_hex": "b3a4517f55ed262705f16d9dba9b5d2688bfc05bde54d510e64ba5c953dc3746",
+   "note": "U+017E precomposed (NFC), UTF-8 c5be"
+  },
+  {
+   "id": "nfd",
+   "domain": "template-text",
+   "payload_hex": "7acc8c",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310074656d706c6174652d74657874007acc8c",
+   "tag_hex": "2a8b5cd0740577c5f19846bf2dc0f5d2ec831bf64ff5959ea5b3e081ad14bdde",
+   "note": "z + U+030C combining (NFD): different tag (no Unicode normalisation)"
+  },
+  {
+   "id": "json-escaped",
+   "domain": "traceback-span",
+   "payload_hex": "5c75323530322078205c7532353032",
+   "payload_len": 15,
+   "message_hex": "50524d2d484d41432f310074726163656261636b2d7370616e005c75323530322078205c7532353032",
+   "tag_hex": "d9ce0391307b1b0e2a5f9d33c69cee81d3bec2309b2554eabd06a5e8ffde5230",
+   "note": "raw JSON-escaped bytes of a span, as stored in the file"
+  },
+  {
+   "id": "json-decoded",
+   "domain": "traceback-span",
+   "payload_hex": "e29482207820e29482",
+   "payload_len": 9,
+   "message_hex": "50524d2d484d41432f310074726163656261636b2d7370616e00e29482207820e29482",
+   "tag_hex": "0d457290d80029cae556bff45929269012264f7082b6cf21a983a063a449ed6a",
+   "note": "the same text decoded and UTF-8 encoded: different tag"
+  },
+  {
+   "id": "nul-inside",
+   "domain": "provider-source",
+   "payload_hex": "610062",
+   "payload_len": 3,
+   "message_hex": "50524d2d484d41432f310070726f76696465722d736f7572636500610062",
+   "tag_hex": "da8208b1dc3a320688957da586026fcb9d4666acbfde5d04a48c672b33cd4b0b",
+   "note": "payload may contain NUL; DOMAIN never does, so the split is unambiguous"
+  },
+  {
+   "id": "trailing-space",
+   "domain": "template-text",
+   "payload_hex": "7465787420",
+   "payload_len": 5,
+   "message_hex": "50524d2d484d41432f310074656d706c6174652d74657874007465787420",
+   "tag_hex": "cd4b5229b93d575ed105fe067a1fd52f73fa24299e8414d29a867309fd9f2b76",
+   "note": "trailing space kept"
+  },
+  {
+   "id": "kcv-formula",
+   "domain": "key-check",
+   "payload_hex": "50524d2d5055422d484d41432d4b32",
+   "payload_len": 15,
+   "message_hex": "50524d2d484d41432f31006b65792d636865636b0050524d2d5055422d484d41432d4b32",
+   "tag_hex": "28675b58c86664eee49f8ee04fbada7f5979f26e489de4e0f5c428f960cfe174",
+   "note": "the KCV formula of the publication key, evaluated with the TEST key (the real KCV uses the real key)"
+  }
+ ],
+ "rfc4231_primitive_checks": [
+  {
+   "id": "RFC4231-TC1",
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "data_hex": "4869205468657265",
+   "hmac_sha256": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
+   "expected_by_rfc": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+  },
+  {
+   "id": "RFC4231-TC2",
+   "key_hex": "4a656665",
+   "data_hex": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+   "hmac_sha256": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+   "expected_by_rfc": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+  }
+ ],
+ "backup_vector": {
+  "note": "PRMKEYBK v1 with the test key, the test passphrase, fixed salt and nonce (production uses fresh CSPRNG values per backup). header = GCM associated data. Full file bytes: backup_hex (computed by the PowerShell harness with .NET AesGcm).",
+  "passphrase_ascii": "correct horse battery staple prm test",
+  "iterations": 600000,
+  "salt_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+  "nonce_hex": "c0c1c2c3c4c5c6c7c8c9cacb",
+  "kek_hex": "94c2121c2e5fc62e4a94189497551e526659c45a64755385ca6efea24ae6ed1e",
+  "header_hex": "50524d4b4559424b0101000927c020a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf01c0c1c2c3c4c5c6c7c8c9cacb100f50524d2d5453542d484d41432d4b3097387c69b1d8df96485c66930d68dd1f83847157a70a27b4216f8a48fc08883920",
+  "backup_hex": "50524d4b4559424b0101000927c020a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf01c0c1c2c3c4c5c6c7c8c9cacb100f50524d2d5453542d484d41432d4b3097387c69b1d8df96485c66930d68dd1f83847157a70a27b4216f8a48fc08883920702e0c0cae1bbdc47d74971db01bb770db4e1ce39d28d2198a99976f354fd6d050d29d35977a48fd0a801c3868337ecd"
+ }
+}

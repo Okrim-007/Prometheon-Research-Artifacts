@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities.py",
+      "purpose": "Define core data entities representing the puzzle state, moves, and solution.",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "Solution"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Interface with the external reasoning system to request and receive valid moves based on the current puzzle state.",
+      "exports": [
+        "request_next_move"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate moves received from the external reasoning system against puzzle constraints to ensure correctness.",
+      "exports": [
+        "validate_move"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/puzzle_manager.py",
+      "purpose": "Manage the puzzle state lifecycle, apply validated moves, and determine puzzle completion.",
+      "exports": [
+        "PuzzleManager"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "src/validator.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction, presenting the solution steps and controlling the puzzle solving flow.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/puzzle_manager.py",
+        "src/reasoning_client.py",
+        "src/entities.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "All state is managed in-memory with no persistent storage.",
+    "The external reasoning system is abstracted behind a client module to isolate integration details.",
+    "Validation is performed locally to ensure moves comply with puzzle rules before state mutation.",
+    "The CLI module orchestrates the puzzle solving flow and user presentation.",
+    "The design complies with WI-METHOD-0041 governance and preserves existing Track A components."
+  ],
+  "usage": {
+    "prompt_tokens": 1152,
+    "completion_tokens": 439,
+    "total_tokens": 1591,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

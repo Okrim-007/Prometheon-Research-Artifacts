@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "Core Objective:\nDevelop a secure, efficient command-line utility to encrypt and decrypt files using AES-256 symmetric encryption, ensuring confidentiality and integrity of user data.\n\nLikely Minimal Stack:\n- Language: Python or Go for portability and cryptographic library support\n- Crypto Library: PyCryptodome (Python) or Go’s crypto/aes package\n- CLI Framework: argparse (Python) or flag (Go)\n- File I/O: native OS file handling APIs\n- Optional: secure password input (getpass in Python)\n\nPrimary Data Model:\n- Input file (binary data)\n- Output file (encrypted or decrypted binary data)\n- Encryption key derived from user password via PBKDF2 or scrypt with salt\n- Metadata: Initialization Vector (IV), salt, and possibly HMAC for integrity appended or prepended to output file\n\nRequired User Flows:\n1. Encrypt File:\n   - User provides input file path and password\n   - Program derives key, generates random IV and salt\n   - Encrypts file content with AES-256-CBC or GCM mode\n   - Outputs encrypted file with embedded metadata\n2. Decrypt File:\n   - User provides encrypted file path and password\n   - Program extracts salt, IV, and verifies integrity (if HMAC/GCM)\n   - Derives key and decrypts content\n   - Outputs original file or error on failure\n\nMinimal Implementation Sequence:\n1. Setup project skeleton with CLI argument parsing for encrypt/decrypt modes\n2. Implement secure password input and key derivation (PBKDF2/scrypt)\n3. Implement AES-256 encryption with IV generation and file reading/writing\n4. Implement AES-256 decryption with metadata extraction and integrity check\n5. Add error handling for incorrect passwords, corrupted files, and I/O errors\n6. Test with various file sizes and binary data\n7. Document usage and security considerations\n\nLikely Validation Criteria:\n- Correctness: decrypted output matches original input exactly\n- Security: uses strong key derivation and random IVs; no key or plaintext leakage\n- Robustness: handles invalid passwords, corrupted files gracefully without crashes\n- Usability: clear CLI interface with helpful error messages and usage instructions\n- Performance: reasonable encryption/decryption speed on typical file sizes",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

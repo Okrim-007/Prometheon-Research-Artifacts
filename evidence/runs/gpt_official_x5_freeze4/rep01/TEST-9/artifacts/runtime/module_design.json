@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_manager.py",
+      "purpose": "Manage scanning, loading, parsing, and persistence of local text documents and their indexes.",
+      "exports": [
+        "DocumentManager"
+      ],
+      "dependencies": [
+        "os",
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Create and update indexes for documents to enable efficient querying.",
+      "exports": [
+        "Indexer"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "json",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/question_processor.py",
+      "purpose": "Parse, validate, and represent user questions as Question entities.",
+      "exports": [
+        "QuestionProcessor"
+      ],
+      "dependencies": [
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/answer_generator.py",
+      "purpose": "Query indexes, process relevant documents, generate answers with confidence scores.",
+      "exports": [
+        "AnswerGenerator"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide a command-line interface for user input of questions and display of answers.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "question_processor",
+        "answer_generator"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Define data entity classes: Document, Question, Answer, Index.",
+      "exports": [
+        "Document",
+        "Question",
+        "Answer",
+        "Index"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handle SQLite database connections and operations for caching and indexing.",
+      "exports": [
+        "Database"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design preserves Methodology v1 governance and does not modify Track A components or legacy work items.",
+    "All modules are deterministic and use local file system and SQLite for persistence.",
+    "The UI is minimal CLI to meet the requirement for user question input and answer display.",
+    "Modules are layered to separate concerns: persistence, data models, document management, indexing, question processing, answer generation, and UI."
+  ],
+  "usage": {
+    "prompt_tokens": 1126,
+    "completion_tokens": 494,
+    "total_tokens": 1620,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/primality.py",
+      "purpose": "Implements primality testing logic for integer candidates",
+      "exports": [
+        "is_prime"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/generator.py",
+      "purpose": "Implements prime number generation and collection logic",
+      "exports": [
+        "generate_first_n_primes"
+      ],
+      "dependencies": [
+        "src/primality"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point; orchestrates prime generation and console output",
+      "exports": [],
+      "dependencies": [
+        "src/generator"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Primality module encapsulates is_prime(number: int) -> bool with trial division up to sqrt(candidate)",
+    "Generator module encapsulates generate_first_n_primes(count: int) -> list[int] using primality module",
+    "Main module calls generator and prints results to stdout",
+    "No persistence layer; all state is in-memory and local",
+    "Windows-compatible; uses only Python 3.11 standard library",
+    "Deterministic output: exactly 10 primes in ascending order"
+  ],
+  "usage": {
+    "input_tokens": 1381,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 361,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

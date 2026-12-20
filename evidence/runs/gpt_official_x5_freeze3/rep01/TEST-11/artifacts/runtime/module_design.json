@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle reading and writing files to the local file system, encapsulating file byte operations.",
+      "exports": [
+        "read_file_bytes",
+        "write_file_bytes"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/crypto.py",
+      "purpose": "Provide AES-256 encryption and decryption functionality using CBC mode with PKCS7 padding, including key and IV management.",
+      "exports": [
+        "encrypt_bytes",
+        "decrypt_bytes",
+        "generate_key",
+        "generate_iv"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data structures representing FileData, EncryptionKey, and CipherConfig entities.",
+      "exports": [
+        "FileData",
+        "EncryptionKey",
+        "CipherConfig"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to perform file encryption and decryption operations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_io",
+        "crypto",
+        "entities"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with separation of concerns.",
+    "All file I/O is isolated in file_io.py to abstract persistence details.",
+    "Cryptographic operations are encapsulated in crypto.py to isolate security logic.",
+    "Entities module defines core data structures for clarity and type safety.",
+    "CLI module orchestrates user commands and integrates other modules.",
+    "The design respects constraints including deterministic behavior and governance WI-METHOD-0041."
+  ],
+  "usage": {
+    "prompt_tokens": 1022,
+    "completion_tokens": 379,
+    "total_tokens": 1401,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

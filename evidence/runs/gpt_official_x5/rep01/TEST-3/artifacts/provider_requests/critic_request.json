@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight note-taking application that persists user notes across sessions, enabling creation, viewing, editing, and deletion of notes with reliable data retention.\n\nLikely Minimal Stack:\n- Frontend/UI: React or Vue for responsive, component-based UI\n- Persistence: Local file storage (JSON or SQLite) for desktop apps, or browser localStorage/IndexedDB for web apps\n- Backend: None required if local persistence suffices; optional lightweight Node.js/Express API if multi-device sync or advanced features needed\n\nPrimary Data Model:\nNote {\n  id: string (UUID),\n  title: string,\n  content: string,\n  createdAt: timestamp,\n  updatedAt: timestamp\n}\n\nRequired User Flows:\n1. Create Note: User inputs title and content, saves note.\n2. View Notes List: Display all saved notes with titles and timestamps.\n3. Edit Note: Select a note, modify title/content, save changes.\n4. Delete Note: Remove a note from storage with confirmation.\n5. Persistence: Notes remain accessible after app/browser restart.\n\nMinimal Implementation Sequence:\n1. Setup project scaffold with chosen frontend framework.\n2. Implement Note data model and in-memory state management.\n3. Build UI for listing notes and creating new notes.\n4. Add editing and deletion capabilities in UI.\n5. Integrate persistence layer (localStorage/IndexedDB or file/SQLite).\n6. Implement data loading on app start and saving on changes.\n7. Add basic validation (non-empty title/content).\n8. Test persistence across app restarts and CRUD operations.\n\nLikely Validation Criteria:\n- Notes persist accurately between app/browser sessions.\n- User can create, edit, delete notes without errors.\n- UI updates reflect current data state immediately.\n- Data integrity maintained (no data loss or corruption).\n- Minimal latency on CRUD operations.\n- Basic input validation prevents empty or invalid notes.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

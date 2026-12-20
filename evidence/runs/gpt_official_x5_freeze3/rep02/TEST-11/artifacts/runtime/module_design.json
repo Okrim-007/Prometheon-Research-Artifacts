@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle file input and output operations including reading plaintext and encrypted files and writing encrypted and decrypted files.",
+      "exports": [
+        "read_file",
+        "write_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_key.py",
+      "purpose": "Manage AES-256 encryption key generation, loading, and storage.",
+      "exports": [
+        "EncryptionKey",
+        "generate_key",
+        "load_key",
+        "save_key"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/aes256_cipher.py",
+      "purpose": "Provide AES-256 cipher initialization and encryption/decryption operations using symmetric key cryptography.",
+      "exports": [
+        "AES256Cipher"
+      ],
+      "dependencies": [
+        "encryption_key"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to encrypt and decrypt files using the provided modules.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_io",
+        "encryption_key",
+        "aes256_cipher"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "File I/O is isolated from cryptographic operations to facilitate testing and maintenance.",
+    "EncryptionKey module abstracts key management to comply with security best practices.",
+    "AES256Cipher module encapsulates cipher details including mode and IV handling.",
+    "CLI module serves as the user interface layer, orchestrating the encryption and decryption flows.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 1042,
+    "completion_tokens": 387,
+    "total_tokens": 1429,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

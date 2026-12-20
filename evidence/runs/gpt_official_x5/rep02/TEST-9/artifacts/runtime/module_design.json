@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_ingestion.py",
+      "purpose": "Load local text documents, parse content and metadata, and store them in the persistence layer.",
+      "exports": [
+        "ingest_documents",
+        "parse_document"
+      ],
+      "dependencies": [
+        "os",
+        "json",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/indexing.py",
+      "purpose": "Create and store index entries for efficient querying of document content.",
+      "exports": [
+        "create_index",
+        "store_index"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_processing.py",
+      "purpose": "Process user queries, search indexed documents, retrieve relevant content, and generate answers.",
+      "exports": [
+        "process_query",
+        "retrieve_relevant_documents",
+        "generate_answer"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "document_ingestion",
+        "indexing"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manage local file system storage for documents and SQLite database for indexing and metadata.",
+      "exports": [
+        "save_document",
+        "load_documents",
+        "save_index",
+        "load_index",
+        "log_query_response"
+      ],
+      "dependencies": [
+        "os",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide a command-line interface for user question input and answer display.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "query_processing"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for documents and SQLite for indexing and metadata.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+    "No modification of Track A components or legacy work items is allowed."
+  ],
+  "usage": {
+    "prompt_tokens": 1082,
+    "completion_tokens": 421,
+    "total_tokens": 1503,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

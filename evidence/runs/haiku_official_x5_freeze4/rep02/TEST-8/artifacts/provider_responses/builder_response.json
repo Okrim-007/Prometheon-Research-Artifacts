@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that uses an external reasoning system (LLM or constraint solver) to find and explain the optimal sequence of moves for transporting wolf, goat, and cabbage across a river with a single-capacity boat, respecting constraints (wolf eats goat, goat eats cabbage).\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) + external API client (OpenAI/Claude or local constraint solver)\n- **Frontend**: React or vanilla JS + HTML/CSS\n- **Persistence**: SQLite for game state history, solution cache\n- **External Reasoning**: LLM API (Claude/GPT) or dedicated constraint solver (Z3/Prolog)\n\n## Primary Data Model\n```\nState: {id, position_wolf, position_goat, position_cabbage, position_boat, side}\nMove: {state_id, action, timestamp, reasoning}\nSolution: {puzzle_id, moves[], total_steps, reasoning_trace}\n```\n\n## Required User Flows\n1. **Initialize**: Display puzzle rules, current state (all on left bank)\n2. **Request Move**: User selects entity to move or requests AI suggestion\n3. **Validate & Execute**: Backend checks legality, updates state, prevents invalid moves\n4. **Solve**: User requests full solution; external reasoner generates optimal path\n5. **Review**: Display move sequence with reasoning from external system\n\n## Minimal Implementation Sequence\n1. Define state representation and validation logic (move legality)\n2. Integrate external reasoning API (prompt engineering or constraint model)\n3. Build backend endpoints: `/state`, `/move`, `/solve`, `/history`\n4. Create frontend UI: state display, move buttons, solution viewer\n5. Add persistence layer for game sessions and solution caching\n6. Test with known optimal solution (7 moves)\n\n## Validation Criteria\n- All moves respect constraints (no wolf+goat or goat+cabbage alone)\n- Boat capacity enforced (max 1 entity per trip)\n- External reasoner produces correct 7-move solution\n- State transitions logged and reproducible\n- UI reflects real-time state changes\n- Solution explanation from reasoning system is human-readable",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 520,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

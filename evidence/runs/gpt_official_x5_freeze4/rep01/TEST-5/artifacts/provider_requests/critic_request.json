@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "Core Objective:\nDevelop a responsive Sudoku solver application that accepts user-input puzzles, validates them, and outputs correct solutions efficiently.\n\nLikely Minimal Stack:\n- Frontend: React or Vue for dynamic UI with grid input and solution display\n- Backend: Node.js with Express or Python Flask for solver logic API (optional if solver runs client-side)\n- Solver Algorithm: Backtracking or constraint propagation implemented in JavaScript or Python\n- Persistence: None required for minimal viable product; optional localStorage for saving puzzles\n\nPrimary Data Model:\n- Sudoku Grid: 9x9 matrix of integers (0 or null for empty cells, 1-9 for filled cells)\n- Puzzle State: Input grid, validation status, solution grid\n- User Input: Cell coordinates and values\n\nRequired User Flows:\n1. User inputs or uploads a Sudoku puzzle via a 9x9 grid interface\n2. User triggers puzzle validation and solving\n3. System validates puzzle correctness (no conflicts)\n4. System computes and displays the solution or error message if unsolvable\n5. Optional: User can reset or input a new puzzle\n\nMinimal Implementation Sequence:\n1. Design UI grid for puzzle input with cell validation (digits 1-9, empty allowed)\n2. Implement client-side validation to check puzzle legality (no duplicates in rows, columns, boxes)\n3. Develop Sudoku solver algorithm (backtracking) and integrate with UI\n4. Implement solution display and error handling for unsolvable puzzles\n5. Add user controls: solve button, reset button\n6. Optional: Persist last puzzle in localStorage for session continuity\n\nLikely Validation Criteria:\n- Correctness: Solver returns valid completed Sudoku grids matching rules\n- Input Validation: Reject puzzles with conflicting initial numbers\n- Performance: Solve typical puzzles within 1 second on client devices\n- Usability: Intuitive grid input, clear solution display, and error messages\n- Robustness: Handles edge cases like empty puzzles or invalid inputs gracefully",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

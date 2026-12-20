@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "# Multi-User JWT Authentication System - Builder Summary\n\n## Core Objective\nStateless authentication system with JWT access/refresh tokens, automatic rotation, and revocation capability via blacklist. Supports registration, login, token refresh, and logout across multiple concurrent sessions.\n\n## Minimal Stack\n- **Runtime**: Node.js + Express or Python + FastAPI\n- **Database**: PostgreSQL (relational integrity for users/tokens)\n- **Auth**: jsonwebtoken/PyJWT library\n- **Hashing**: bcrypt\n- **Cache**: Redis (token blacklist with TTL expiration)\n\n## Primary Data Model\n**Users**: id, email, password_hash, created_at, updated_at\n**RefreshTokens**: id, user_id, token_hash, expires_at, created_at, revoked_at\n**Blacklist** (Redis): key=access_token_jti, value=1, TTL=token_expiry\n\n## Required User Flows\n1. **Register**: Validate email/password → hash password → create user → return tokens\n2. **Login**: Verify credentials → generate access (15min) + refresh (7d) tokens → store refresh token hash\n3. **Refresh**: Validate refresh token → check not revoked → rotate (invalidate old, issue new pair) → update database\n4. **Logout**: Blacklist current access token → revoke refresh token in database\n5. **Protected Route Access**: Verify access token → check blacklist → allow/deny\n\n## Implementation Sequence\n1. User model + registration/login endpoints with password hashing\n2. JWT generation (access + refresh with distinct expiry)\n3. Refresh token database storage with hashing\n4. Token refresh endpoint with rotation logic\n5. Redis blacklist integration for access tokens\n6. Logout endpoint (dual revocation)\n7. Authentication middleware with blacklist check\n\n## Validation Criteria\n- Access token expires and requires refresh\n- Refresh token rotation invalidates previous token\n- Logged-out tokens rejected on protected routes\n- Concurrent sessions supported per user\n- Revoked refresh tokens cannot generate new access tokens\n- Blacklist auto-expires with token TTL",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,14 @@
+// ============================================================
+// Prometheon -- authority of verdict priorities (WI-METHOD-0100)
+// File: prometheon_verdict_authority.ergo
+//
+// A priority among verdict rules holds only if the Work Item that introduced
+// the overriding rule is complete, with recorded verification evidence, in
+// the WI corpus. The verdicts of the evaluation are thereby governed by the
+// same knowledge base that validates the corpus.
+// ============================================================
+
+#include prometheon_wi_full.ergo.
+#include prometheon_governance_rules.ergo.
+
+authorized(?WI) :- wi_complete(?WI).

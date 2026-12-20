@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate against compliance rules, generate audit-trail reports with error logs and processing metadata for regulatory review.\n\n## Minimal Stack\n- **Backend**: Python (pandas for CSV parsing, dataclass for models)\n- **Persistence**: SQLite (transaction records, audit log, validation errors)\n- **UI**: CLI with optional HTML report export\n- **Validation**: Custom rule engine (amount ranges, required fields, date formats)\n\n## Primary Data Model\n```\nTransaction: id, date, amount, account, description, status\nAuditLog: transaction_id, action, timestamp, validator, result\nValidationError: transaction_id, field, rule_violated, error_message, severity\nProcessingRun: run_id, file_name, start_time, end_time, total_records, error_count\n```\n\n## Required User Flows\n1. **Upload & Parse**: CSV ingestion with encoding detection\n2. **Validate**: Row-by-row rule checking with error capture\n3. **Audit**: Log each validation decision with timestamp\n4. **Report**: Generate summary (pass/fail counts, error details, audit trail)\n5. **Export**: HTML/PDF report with compliance metadata\n\n## Minimal Implementation Sequence\n1. Define transaction and audit models; create SQLite schema\n2. Build CSV parser with error handling\n3. Implement validation rule engine (required fields, type checks, range validation)\n4. Create audit logger (timestamp each check, store results)\n5. Build report generator (summary stats, error table, audit trail)\n6. Add CLI interface (file upload, run report, export options)\n7. Add HTML export template\n\n## Validation Criteria\n- All required fields present and non-null\n- Amount is numeric, positive, within acceptable range\n- Date format valid (ISO 8601)\n- Account ID matches known accounts\n- No duplicate transaction IDs within run\n- Processing timestamp recorded for every record\n- Audit trail immutable (append-only log)\n- Report includes error severity classification",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

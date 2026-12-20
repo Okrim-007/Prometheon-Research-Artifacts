@@ -1,0 +1,29 @@
+{
+  "model": "claude-sonnet-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate a small application that stores a list of tasks and allows adding and listing tasks.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "```json\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import sqlite3\\nimport sys\\nfrom pathlib import Path\\n\\ndef init_db(conn):\\n    cursor = conn.cursor()\\n    cursor.execute('''\\n        CREATE TABLE IF NOT EXISTS tasks (\\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\\n            description TEXT NOT NULL,\\n            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\\n        )\\n    ''')\\n    conn.commit()\\n\\ndef add_task(conn, description):\\n    cursor = conn.cursor()\\n    cursor.execute('INSERT INTO tasks (description) VALUES (?)', (description,))\\n    conn.commit()\\n    print(f\\\"Task added: {description}\\\")\\n\\ndef list_tasks(conn):\\n    cursor = conn.cursor()\\n    cursor.execute('SELECT id, description, created_at FROM tasks ORDER BY id')\\n    tasks = cursor.fetchall()\\n    if not tasks:\\n        print(\\\"No tasks found.\\\")\\n    else:\\n        print(\\\"\\\\nTasks:\\\")\\n        print(\\\"-\\\" * 60)\\n        for task_id, description, created_at in tasks:\\n            print(f\\\"{task_id}. {description} (added: {created_at})\\\")\\n        print(\\\"-\\\" * 60)\\n\\ndef main():\\n    db_path = Path.home() / 'tasks.db'\\n    conn = sqlite3.connect(db_path)\\n    init_db(conn)\\n    \\n    if len(sys.argv) < 2:\\n        print(\\\"Usage:\\\")\\n        print(\\\"  python main.py add <task description>\\\")\\n        print(\\\"  python main.py list\\\")\\n        conn.close()\\n        return\\n    \\n    command = sys.argv[1].lower()\\n    \\n    if command == 'add':\\n        if len(sys.argv) < 3:\\n            print(\\\"Error: Please provide a task description\\\")\\n        else:\\n            description = ' '.join(sys.argv[2:])\\n            add_task(conn, description)\\n    elif command == 'list':\\n        list_tasks(conn)\\n    else:\\n        print(f\\\"Unknown command: {command}\\\")\\n        print(\\\"Available commands: add, list\\\")\\n    \\n    conn.close()\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py list\",\n  \"notes\": [\n    \"SQLite database stored in user home directory as tasks.db\",\n    \"Run 'python src/main.py add Buy groceries' to add a task\",\n    \"Run 'python src/main.py list' to list all tasks\",\n    \"No external dependencies required\"\n  ]\n}\n```",
+  "usage": {
+    "input_tokens": 321,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 765,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

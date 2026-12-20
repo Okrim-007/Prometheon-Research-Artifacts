@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_puzzle.py",
+      "purpose": "Defines the SudokuPuzzle entity representing the input Sudoku grid and provides validation methods.",
+      "exports": [
+        "SudokuPuzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver_result.py",
+      "purpose": "Defines the SolverResult entity encapsulating the solved grid, solution status, and solving steps.",
+      "exports": [
+        "SolverResult"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implements deterministic Sudoku solving algorithms that take a SudokuPuzzle and produce a SolverResult.",
+      "exports": [
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver_result.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles saving and loading Sudoku puzzles to and from local plain text files.",
+      "exports": [
+        "save_puzzle",
+        "load_puzzle"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user input of Sudoku puzzles, invoking the solver, and displaying results.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver.py",
+        "src/solver_result.py",
+        "src/persistence.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating UI, solver logic, and persistence.",
+    "All modules are deterministic and comply with Methodology v1 governance and WI-METHOD-0041 constraints.",
+    "The CLI module is the single entrypoint for user interaction.",
+    "Persistence uses local plain text files for puzzle storage as per architecture specification."
+  ],
+  "usage": {
+    "prompt_tokens": 1040,
+    "completion_tokens": 427,
+    "total_tokens": 1467,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

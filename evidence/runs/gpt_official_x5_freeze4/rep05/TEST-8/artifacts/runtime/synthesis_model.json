@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that solves the wolf goat cabbage puzzle by leveraging an external reasoning system to determine valid moves and ensure puzzle constraints are met.",
+  "architecture": {
+    "style": "Modular layered architecture with separation of concerns between UI, reasoning engine integration, and persistence",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface for user interaction and puzzle state visualization",
+    "persistence": "In-memory state management with optional local file-based logging for moves history"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_items: list of strings",
+        "right_bank_items: list of strings",
+        "boat_position: string (either 'left' or 'right')"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "item: string (item to move or 'none' for empty boat)",
+        "from_bank: string",
+        "to_bank: string"
+      ]
+    },
+    {
+      "name": "ReasoningRequest",
+      "fields": [
+        "current_state: PuzzleState"
+      ]
+    },
+    {
+      "name": "ReasoningResponse",
+      "fields": [
+        "valid_moves: list of Move",
+        "solution_steps: list of Move (optional)"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "User Interaction and Puzzle Solving Flow",
+      "steps": [
+        "Initialize PuzzleState with all items on the left bank and boat on the left",
+        "Display current PuzzleState to the user",
+        "User requests next valid move or solution",
+        "Application sends ReasoningRequest with current PuzzleState to external reasoning system",
+        "Receive ReasoningResponse with valid moves or solution steps",
+        "Present valid moves or solution steps to the user",
+        "User selects a move to execute",
+        "Update PuzzleState according to the selected Move",
+        "Check for puzzle completion or invalid states",
+        "Repeat until puzzle is solved or user exits"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and execution must be deterministic",
+    "Governing work item identifier must remain WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 542,
+    "total_tokens": 1688,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

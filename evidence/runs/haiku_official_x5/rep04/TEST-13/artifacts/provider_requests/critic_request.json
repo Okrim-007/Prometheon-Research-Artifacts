@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nIngest CSV transaction files, validate records against compliance rules, track processing lineage, and emit audit-ready compliance reports with error logs and timestamps.\n\n## Minimal Stack\n- **Runtime**: Python 3.11+\n- **CSV Processing**: pandas (vectorized parsing, type coercion)\n- **Validation**: pydantic (schema enforcement, error collection)\n- **Persistence**: SQLite (audit log, transaction cache, report metadata)\n- **Reporting**: Jinja2 templates + CSV export (human-readable + machine-parseable output)\n- **CLI**: argparse (file input, output path, rule selection)\n\n## Primary Data Model\n- **Transaction Record**: id, date, amount, account_from, account_to, description, transaction_type\n- **Validation Event**: record_id, rule_id, status (pass/fail), error_message, timestamp\n- **Processing Session**: session_id, file_name, row_count, error_count, start_time, end_time\n- **Audit Trail**: session_id, record_id, action, validator_name, result, timestamp\n\n## Required User Flows\n1. **Upload & Parse**: Select CSV → detect schema → stream-parse rows\n2. **Validate**: Apply rule set (amount bounds, account format, date validity, duplicate detection) → collect errors per record\n3. **Review**: Display validation summary (pass count, fail count, error categories)\n4. **Export Report**: Generate compliance report (passed records, failed records with reasons, audit trail, processing metadata)\n\n## Minimal Implementation Sequence\n1. Define pydantic Transaction schema + validation rules\n2. Build CSV reader with error recovery (skip/flag malformed rows)\n3. Implement SQLite schema for audit_log, validation_events, sessions\n4. Create validation engine (rule registry, batch execution)\n5. Build report generator (Jinja2 templates for HTML/CSV output)\n6. CLI wrapper with file I/O and session tracking\n7. Add timestamp injection at parse, validate, export stages\n\n## Validation Criteria\n- All records timestamped at ingestion, validation, export\n- Every validation failure logged with rule name + reason\n- Audit trail immutable (append-only SQLite inserts)\n- Report reproducible: same input file + rule set = identical output\n- CSV malformations captured (row number, raw content, parse error)\n- Session metadata (file hash, row count, duration) included in report",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

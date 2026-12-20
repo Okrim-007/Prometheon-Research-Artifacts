@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A command-line file encryption and decryption utility using AES-256 encryption. The program accepts file paths and passwords, encrypts files with AES-256-CBC, and decrypts previously encrypted files. It operates as a single-user local tool on Windows with minimal dependencies.",
+  "architecture": {
+    "style": "command_line_utility",
+    "runtime": "python_3.11",
+    "ui_surface": "cli_argparse",
+    "persistence": "file_system"
+  },
+  "entities": [
+    {
+      "name": "EncryptionService",
+      "fields": [
+        "password",
+        "salt",
+        "key",
+        "iv"
+      ]
+    },
+    {
+      "name": "FileHandler",
+      "fields": [
+        "input_path",
+        "output_path",
+        "file_data"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "encrypt_file",
+      "steps": [
+        "Parse command-line arguments for input file path, output file path, and password",
+        "Read plaintext file data from input path",
+        "Generate random salt and initialization vector",
+        "Derive AES-256 key from password using PBKDF2",
+        "Encrypt file data using AES-256-CBC with derived key and IV",
+        "Write salt, IV, and encrypted data to output file",
+        "Confirm encryption success"
+      ]
+    },
+    {
+      "name": "decrypt_file",
+      "steps": [
+        "Parse command-line arguments for input file path, output file path, and password",
+        "Read encrypted file data from input path",
+        "Extract salt and IV from encrypted file header",
+        "Derive AES-256 key from password using PBKDF2 with extracted salt",
+        "Decrypt file data using AES-256-CBC with derived key and IV",
+        "Write decrypted plaintext data to output file",
+        "Confirm decryption success"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use AES-256 encryption algorithm exclusively",
+    "Use Python 3.11 standard library where possible",
+    "Use cryptography library for AES-256 implementation",
+    "Operate on local file system only",
+    "Single-user design with no network or multi-user features",
+    "Command-line interface using argparse",
+    "Windows-compatible file path handling",
+    "Deterministic key derivation using PBKDF2",
+    "Store salt and IV with encrypted data for decryption",
+    "No external configuration files or databases required",
+    "Minimal dependencies beyond Python standard library and cryptography package"
+  ],
+  "usage": {
+    "input_tokens": 1348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 700,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

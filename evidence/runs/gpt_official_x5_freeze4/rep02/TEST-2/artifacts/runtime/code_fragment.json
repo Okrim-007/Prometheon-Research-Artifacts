@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/persistence.py",
+      "content": "import sqlite3\nfrom typing import List, Tuple\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n    finally:\n        conn.close()\n\n\ndef insert_task(description: str) -> None:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('INSERT INTO tasks (description) VALUES (?)', (description,))\n        conn.commit()\n    finally:\n        conn.close()\n\n\ndef fetch_all_tasks() -> List[Tuple[int, str]]:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('SELECT id, description FROM tasks ORDER BY id')\n        rows = cursor.fetchall()\n        return rows\n    finally:\n        conn.close()\n"
+    },
+    {
+      "path": "src/business_logic.py",
+      "content": "from typing import List, Tuple\nimport src.persistence as persistence\n\n\ndef add_task(description: str) -> None:\n    description = description.strip()\n    if not description:\n        raise ValueError('Task description cannot be empty.')\n    persistence.insert_task(description)\n\n\ndef list_tasks() -> List[Tuple[int, str]]:\n    return persistence.fetch_all_tasks()\n"
+    },
+    {
+      "path": "src/ui_cli.py",
+      "content": "import sys\nimport src.business_logic as bl\n\n\ndef main() -> None:\n    bl.persistence.init_db()\n    print('Simple Task Manager')\n    print('Commands: add <task>, list, exit')\n\n    while True:\n        try:\n            command = input('> ').strip()\n        except EOFError:\n            print()\n            break\n\n        if not command:\n            continue\n\n        if command == 'exit':\n            break\n\n        if command == 'list':\n            tasks = bl.list_tasks()\n            if not tasks:\n                print('No tasks found.')\n            else:\n                for tid, desc in tasks:\n                    print(f'{tid}: {desc}')\n            continue\n\n        if command.startswith('add '):\n            task_desc = command[4:].strip()\n            try:\n                bl.add_task(task_desc)\n                print('Task added.')\n            except ValueError as e:\n                print(f'Error: {e}')\n            continue\n\n        print('Unknown command. Use add <task>, list, or exit.')\n\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/ui_cli.py:main",
+  "run_command": "python src/ui_cli.py",
+  "notes": [
+    "The persistence module manages SQLite database operations for tasks.",
+    "The business logic module validates and coordinates task operations.",
+    "The UI module provides a simple CLI for adding and listing tasks.",
+    "The database file is 'tasks.db' in the current working directory.",
+    "The code is compatible with Python 3.11 and uses only standard libraries."
+  ],
+  "text": "# File: src/persistence.py\nimport sqlite3\nfrom typing import List, Tuple\n\nDB_PATH = 'tasks.db'\n\n\ndef init_db() -> None:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                description TEXT NOT NULL\n            )\n        ''')\n        conn.commit()\n    finally:\n        conn.close()\n\n\ndef insert_task(description: str) -> None:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('INSERT INTO tasks (description) VALUES (?)', (description,))\n        conn.commit()\n    finally:\n        conn.close()\n\n\ndef fetch_all_tasks() -> List[Tuple[int, str]]:\n    conn = sqlite3.connect(DB_PATH)\n    try:\n        cursor = conn.cursor()\n        cursor.execute('SELECT id, description FROM tasks ORDER BY id')\n        rows = cursor.fetchall()\n        return rows\n    finally:\n        conn.close()\n\n# File: src/business_logic.py\nfrom typing import List, Tuple\nimport src.persistence as persistence\n\n\ndef add_task(description: str) -> None:\n    description = description.strip()\n    if not description:\n        raise ValueError('Task description cannot be empty.')\n    persistence.insert_task(description)\n\n\ndef list_tasks() -> List[Tuple[int, str]]:\n    return persistence.fetch_all_tasks()\n\n# File: src/ui_cli.py\nimport sys\nimport src.business_logic as bl\n\n\ndef main() -> None:\n    bl.persistence.init_db()\n    print('Simple Task Manager')\n    print('Commands: add <task>, list, exit')\n\n    while True:\n        try:\n            command = input('> ').strip()\n        except EOFError:\n            print()\n            break\n\n        if not command:\n            continue\n\n        if command == 'exit':\n            break\n\n        if command == 'list':\n            tasks = bl.list_tasks()\n            if not tasks:\n                print('No tasks found.')\n            else:\n                for tid, desc in tasks:\n                    print(f'{tid}: {desc}')\n            continue\n\n        if command.startswith('add '):\n            task_desc = command[4:].strip()\n            try:\n                bl.add_task(task_desc)\n                print('Task added.')\n            except ValueError as e:\n                print(f'Error: {e}')\n            continue\n\n        print('Unknown command. Use add <task>, list, or exit.')\n\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 933,
+    "completion_tokens": 796,
+    "total_tokens": 1729,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

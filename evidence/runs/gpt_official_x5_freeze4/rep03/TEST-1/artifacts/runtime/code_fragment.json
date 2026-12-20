@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/prime_generator.py",
+      "content": "from typing import List\n\nclass PrimeNumberGenerator:\n    def __init__(self, count: int):\n        self.count = count\n        self.primes: List[int] = []\n\n    def generate_primes(self) -> None:\n        self.primes = []\n        num = 2\n        while len(self.primes) < self.count:\n            if is_prime(num):\n                self.primes.append(num)\n            num += 1\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "from src.prime_generator import PrimeNumberGenerator\n\ndef main() -> None:\n    count = 10\n    generator = PrimeNumberGenerator(count)\n    generator.generate_primes()\n    for prime in generator.primes:\n        print(prime)\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python src/main.py",
+  "notes": [
+    "The design follows a procedural style with separation of concerns between prime generation and application control.",
+    "No persistence layer is included as per architecture constraints.",
+    "The PrimeNumberGenerator encapsulates the count and primes list as per the entity definition.",
+    "All outputs and behavior are deterministic and comply with WI-METHOD-0041 governance."
+  ],
+  "text": "# File: src/prime_generator.py\nfrom typing import List\n\nclass PrimeNumberGenerator:\n    def __init__(self, count: int):\n        self.count = count\n        self.primes: List[int] = []\n\n    def generate_primes(self) -> None:\n        self.primes = []\n        num = 2\n        while len(self.primes) < self.count:\n            if is_prime(num):\n                self.primes.append(num)\n            num += 1\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n# File: src/main.py\nfrom src.prime_generator import PrimeNumberGenerator\n\ndef main() -> None:\n    count = 10\n    generator = PrimeNumberGenerator(count)\n    generator.generate_primes()\n    for prime in generator.primes:\n        print(prime)\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 855,
+    "completion_tokens": 456,
+    "total_tokens": 1311,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

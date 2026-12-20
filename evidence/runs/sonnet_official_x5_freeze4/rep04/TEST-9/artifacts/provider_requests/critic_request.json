@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Builder Summary: Local Document Q&A System\n\n## Core Objective\nBuild a retrieval-augmented generation (RAG) application that ingests local text documents, indexes their content, and answers natural language questions by retrieving relevant passages and synthesizing responses.\n\n## Likely Minimal Stack\n- **Backend**: Python with FastAPI for API layer\n- **Embedding/Vector Store**: Sentence-transformers for embeddings + ChromaDB or FAISS for vector similarity search\n- **LLM Integration**: OpenAI API or local model via llama.cpp/Ollama\n- **Document Processing**: PyPDF2, python-docx, markdown parsers\n- **Frontend**: Simple HTML/JS interface or Streamlit for rapid prototyping\n\n## Primary Data Model\n- **Documents**: file_path, content_hash, metadata (title, date, size)\n- **Chunks**: document_id, text_content, embedding_vector, position_index\n- **Queries**: query_text, timestamp, retrieved_chunks, generated_answer\n\n## Required User Flows\n1. **Document Upload**: Select local files → parse/chunk → generate embeddings → store in vector DB\n2. **Question Answering**: Enter question → embed query → retrieve top-k similar chunks → pass to LLM with context → display answer with source citations\n3. **Document Management**: View indexed documents, re-index, delete\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (file reading, text extraction, chunking strategy)\n2. Embedding generation and vector store integration\n3. Retrieval mechanism with similarity scoring\n4. LLM prompt engineering for context-aware answering\n5. Basic web interface connecting flows\n6. Source attribution linking answers to document sections\n\n## Validation Criteria\n- Successfully indexes common formats (PDF, TXT, DOCX, MD)\n- Retrieves relevant passages for test questions\n- Generates accurate answers grounded in document content\n- Response time under 5 seconds for typical queries\n- Correctly cites source documents in responses",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

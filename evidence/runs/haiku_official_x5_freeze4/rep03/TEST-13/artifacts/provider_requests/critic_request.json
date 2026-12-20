@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate records against compliance rules, generate audit-trail reports with error tracking and processing timestamps for regulatory submission.\n\n## Minimal Stack\n- Python 3.11+ (pandas for CSV parsing, dataclass for models)\n- SQLite for audit persistence (lightweight, file-based)\n- Jinja2 for report templating (HTML/PDF output)\n- Click for CLI interface\n- No external API dependencies initially\n\n## Primary Data Model\n```\nTransaction: id, date, amount, account, counterparty, type, status\nAuditLog: transaction_id, validation_rule, result, error_msg, timestamp, processor_id\nValidationRule: rule_id, field, condition, severity (error/warning)\nReport: report_id, generated_at, total_records, passed, failed, warnings, file_path\n```\n\n## Required User Flows\n1. Upload CSV → parse → validate against ruleset\n2. Log each validation step with timestamp and rule reference\n3. Collect errors/warnings per record\n4. Generate HTML/PDF report with summary + detailed error table\n5. Export audit trail as CSV for compliance archive\n\n## Minimal Implementation Sequence\n1. Define Transaction and AuditLog dataclasses + SQLite schema\n2. Build CSV parser with row-level error handling\n3. Implement 5-8 core validation rules (amount range, date format, required fields, duplicate detection, account format)\n4. Create audit logger that writes to DB with transaction context\n5. Build report generator (summary stats + error detail table)\n6. CLI wrapper (file input, output path, rule config)\n7. Add batch processing for multiple files\n\n## Validation Criteria\n- All records processed with timestamp recorded\n- Validation failures logged with rule ID and error detail\n- Report includes pass/fail counts and error distribution\n- Audit trail queryable by transaction ID or date range\n- Processing time < 5s for 10K records\n- Zero data loss on validation failure",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

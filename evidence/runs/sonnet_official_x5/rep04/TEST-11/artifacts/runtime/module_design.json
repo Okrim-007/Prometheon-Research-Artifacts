@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/crypto_config.py",
+      "purpose": "Define cryptographic configuration constants for AES-256 encryption including key size, block size, PBKDF2 iterations, salt size, and IV size",
+      "exports": [
+        "CryptoConfig"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/crypto_operations.py",
+      "purpose": "Implement core cryptographic operations including key derivation using PBKDF2, AES-256-CBC encryption and decryption, salt and IV generation",
+      "exports": [
+        "derive_key",
+        "encrypt_data",
+        "decrypt_data",
+        "generate_salt",
+        "generate_iv"
+      ],
+      "dependencies": [
+        "hashlib",
+        "os",
+        "Crypto.Cipher.AES",
+        "Crypto.Protocol.KDF"
+      ]
+    },
+    {
+      "path": "src/file_operations.py",
+      "purpose": "Handle file I/O operations for reading plaintext files, writing encrypted files with salt and IV prepended, and reading encrypted files with extraction of salt, IV, and ciphertext",
+      "exports": [
+        "read_file",
+        "write_encrypted_file",
+        "read_encrypted_file"
+      ],
+      "dependencies": [
+        "os",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/encryption_service.py",
+      "purpose": "Orchestrate the encryption flow by coordinating file reading, salt and IV generation, key derivation, encryption, and writing encrypted output",
+      "exports": [
+        "encrypt_file"
+      ],
+      "dependencies": [
+        "src.crypto_config",
+        "src.crypto_operations",
+        "src.file_operations"
+      ]
+    },
+    {
+      "path": "src/decryption_service.py",
+      "purpose": "Orchestrate the decryption flow by coordinating encrypted file reading, salt and IV extraction, key derivation, decryption, and writing plaintext output",
+      "exports": [
+        "decrypt_file"
+      ],
+      "dependencies": [
+        "src.crypto_config",
+        "src.crypto_operations",
+        "src.file_operations"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide command-line interface for accepting user commands, file paths, and passwords, and routing to encryption or decryption services",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "argparse",
+        "getpass",
+        "sys",
+        "src.encryption_service",
+        "src.decryption_service"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization file for src module",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "Using Python 3.11 standard library only with pycryptodome for AES implementation",
+    "Salt and IV are prepended to encrypted file in format: [salt_bytes][iv_bytes][ciphertext_bytes]",
+    "PBKDF2 with SHA-256 used for key derivation from password",
+    "AES-256-CBC mode for encryption and decryption",
+    "CLI accepts encrypt/decrypt commands with input file, output file, and password arguments",
+    "Password input uses getpass for secure entry without echo",
+    "File format is deterministic: salt_size bytes + iv_size bytes + variable ciphertext",
+    "Error handling for invalid files, incorrect passwords, and I/O errors included in services"
+  ],
+  "usage": {
+    "input_tokens": 1489,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 867,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

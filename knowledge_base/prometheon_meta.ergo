@@ -1,0 +1,49 @@
+// ============================================================
+// Prometheon -- meta-level analysis of the governance rule base
+// File: prometheon_meta.ergo  (WI-METHOD-0100)
+// ErgoAI 3.0 (HiLog, reification, rule introspection)
+//
+// The knowledge base reasons about its own rules. Included by
+//   prometheon_governance_full.ergo  (validation of the corpus)
+//   governance_rules_test.ergo       (seeded-violation tests)
+//
+// M1 every derived predicate that a validation query or an invariant uses
+//    has a defining rule (rule introspection, clause{}). This is the check
+//    that would have caught the query of WI-METHOD-0096, which referred to a
+//    rule that was not loaded and therefore reported "no gaps" for months.
+// M2 every governance rule is tested both ways: by at least one seeded
+//    expectation that it holds and one that it does not (HiLog unification
+//    on the reified goals of the test table).
+// ============================================================
+
+// ---- the derived predicates in use: in_use(Key, Name, Arity)
+// Name is the predicate name as a HiLog term; a parameterized name such as
+// wi_with_role(?_) stands for the whole family. Key is a plain atom, so that
+// default negation is applied to ground goals only.
+in_use(wi_complete,    wi_complete,    1).   in_use(chain_gap,     chain_gap,      2).
+in_use(gap_target,     gap_target,     1).   in_use(transitive_dep, transitive_dep, 2).
+in_use(role_present,   role_present,   1).   in_use(deep_chain,    deep_chain,     2).
+in_use(role_count,     role_count,     2).   in_use(wi_with_role,  wi_with_role(?_), 1).
+in_use(orphan_wi,      orphan_wi,      1).   in_use(deps_declare_products, deps_declare_products, 1).
+in_use(linked,         linked,         1).   in_use(violates,      violates,       2).
+
+// ---- M1: a predicate in use is defined by a rule
+defined(?P, 1) :- clause{?P(?_), ?_}.
+defined(?P, 2) :- clause{?P(?_, ?_), ?_}.
+defined_key(?K, ?N)      :- in_use(?K, ?P, ?N), defined(?P, ?N).
+undefined_in_use(?K, ?N) :- in_use(?K, ?_, ?N), \naf defined_key(?K, ?N).
+
+// ---- the predicate of a reified test goal (expect(Name, ${Goal}, Expected));
+// HiLog unification also yields parameterized names such as wi_with_role(governance)
+goal_predicate(?G, ?P, 1) :- ?G = ${?P(?_)}.
+goal_predicate(?G, ?P, 2) :- ?G = ${?P(?_, ?_)}.
+
+tested(?K, ?N, ?Polarity) :-
+    in_use(?K, ?P, ?N), expect(?_, ?G, ?Polarity), goal_predicate(?G, ?P, ?N).
+
+// ---- M2: a rule in use without a test of each polarity
+untested(?K, ?N, holds) :- in_use(?K, ?_, ?N), \naf tested(?K, ?N, \true).
+untested(?K, ?N, fails) :- in_use(?K, ?_, ?N), \naf tested(?K, ?N, \false).
+
+// a corpus without a test table has no expectations
+expect(none, ${\false}, none).

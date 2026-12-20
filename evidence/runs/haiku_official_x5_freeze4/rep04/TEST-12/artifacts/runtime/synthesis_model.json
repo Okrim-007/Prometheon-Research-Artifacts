@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "Multi-user authentication system with JWT token management, including refresh token rotation and token blacklisting capabilities. Provides secure user registration, login, token refresh, and logout flows with stateful token revocation.",
+  "architecture": {
+    "style": "REST API with stateful token management",
+    "runtime": "Python 3.11 with Flask",
+    "ui_surface": "HTTP REST endpoints",
+    "persistence": "SQLite3 local database"
+  },
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "id",
+        "username",
+        "email",
+        "password_hash",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "RefreshToken",
+      "fields": [
+        "id",
+        "user_id",
+        "token_hash",
+        "expires_at",
+        "created_at",
+        "rotation_count"
+      ]
+    },
+    {
+      "name": "TokenBlacklist",
+      "fields": [
+        "id",
+        "token_hash",
+        "token_type",
+        "user_id",
+        "blacklisted_at",
+        "expires_at"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "User Registration",
+      "steps": [
+        "Receive username, email, password",
+        "Validate input constraints",
+        "Hash password with bcrypt",
+        "Create User record in database",
+        "Return user_id and confirmation"
+      ]
+    },
+    {
+      "name": "User Login",
+      "steps": [
+        "Receive username and password",
+        "Query User by username",
+        "Verify password hash",
+        "Generate JWT access token (15min expiry)",
+        "Generate refresh token and store in RefreshToken table",
+        "Return access_token and refresh_token"
+      ]
+    },
+    {
+      "name": "Token Refresh",
+      "steps": [
+        "Receive refresh_token",
+        "Validate refresh_token signature and expiry",
+        "Check token not in TokenBlacklist",
+        "Query RefreshToken record",
+        "Generate new access token",
+        "Rotate refresh token: create new RefreshToken, increment rotation_count",
+        "Add old refresh_token to TokenBlacklist",
+        "Return new access_token and new refresh_token"
+      ]
+    },
+    {
+      "name": "User Logout",
+      "steps": [
+        "Receive access_token and refresh_token",
+        "Validate tokens",
+        "Add both tokens to TokenBlacklist with expiry times",
+        "Delete corresponding RefreshToken record",
+        "Return logout confirmation"
+      ]
+    },
+    {
+      "name": "Protected Resource Access",
+      "steps": [
+        "Receive request with Authorization header (Bearer token)",
+        "Extract and validate JWT access_token",
+        "Check token not in TokenBlacklist",
+        "Verify token signature and expiry",
+        "Extract user_id from token claims",
+        "Grant access to protected resource"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation",
+    "All artifacts must be deterministic and reproducible",
+    "JWT access tokens expire in 15 minutes",
+    "Refresh tokens expire in 7 days",
+    "Blacklisted tokens must be checked on every protected request",
+    "Password hashing required using bcrypt with salt rounds >= 12",
+    "Refresh token rotation mandatory on each refresh operation",
+    "Token blacklist entries cleaned up after expiry",
+    "Single-user local SQLite3 database on Windows",
+    "No external authentication providers required"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 985,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

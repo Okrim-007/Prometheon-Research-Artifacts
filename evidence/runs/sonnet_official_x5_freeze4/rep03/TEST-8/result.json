@@ -1,0 +1,119 @@
+{
+  "rep": 3,
+  "test_id": "TEST-8",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "paper_status": "PASS",
+  "fail_reason": null,
+  "file_count": 14,
+  "request_id": "b95f40fb6285",
+  "pipeline": {
+    "pipeline_exit": 0,
+    "execution_proof_valid": true,
+    "execution_proof_exit_code": 0,
+    "execution_proof_timeout": false,
+    "execution_proof_liveness_kind": null,
+    "execution_proof_deferred": false,
+    "execution_proof_environment": null,
+    "execution_retry_count": 1,
+    "max_execution_retries": 2,
+    "module_design_retry_count": 0,
+    "max_module_design_retries": 2,
+    "critique_severity": "ok",
+    "recovery_exhausted": false,
+    "dispatch_cycles": 6
+  },
+  "usage": {
+    "usd": 0.227194,
+    "per_model": {
+      "claude-sonnet-4-5": {
+        "input_tokens": 8318,
+        "output_tokens": 13349,
+        "calls": 6,
+        "usd": 0.225189
+      },
+      "gpt-4.1-mini": {
+        "input_tokens": 3976,
+        "output_tokens": 259,
+        "calls": 2,
+        "usd": 0.0020048
+      }
+    }
+  },
+  "seconds": 211.4,
+  "paper_evidence": {
+    "test_id": "TEST-8",
+    "status": "PASS",
+    "request_id": "b95f40fb6285",
+    "artifact_dir": "PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285",
+    "generated_app_path": "PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285",
+    "validation": {
+      "artifacts_path_exists": true,
+      "app_path_exists": true,
+      "artifacts_path": "PRIVATE_REPO_ROOT\\_artifacts\\prometheon\\b95f40fb6285",
+      "file_count": 14,
+      "files_min_required": 2
+    },
+    "execution": {
+      "prometheon_stdout": "Autonomous planning completed.\nrequest_id: b95f40fb6285\nartifact_dir: PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285\n",
+      "prometheon_stderr": "",
+      "prometheon_exit_code": 0,
+      "app": {
+        "executed": true,
+        "exit_code": 0,
+        "stdout": "Wolf, Goat, and Cabbage Puzzle Solver\n============================================================\n\nConfiguration:\n  Reasoning System URL: http://localhost:8000/reason\n  Max Iterations: 50\n  Database Path: puzzle_solutions.db\n\nInitial State:\nLeft Bank <BOAT>: [cabbage, farmer, goat, wolf]\nRight Bank : [empty]\n\nSolving puzzle...\n\n============================================================\nSOLUTION PATH\n============================================================\n\nMove 1: Farmer crosses from left to right with goat\nMove 2: Farmer crosses from right to left with alone\nMove 3: Farmer crosses from left to right with alone\n\nFinal State:\nLeft Bank : [cabbage, wolf]\nRight Bank <BOAT>: [farmer, goat]\n\nFAILURE: Puzzle not solved.\n============================================================\nSolution saved to database with ID: 2",
+        "stderr": "",
+        "timeout": false
+      }
+    }
+  },
+  "calls": [
+    {
+      "call": "deliberation_builder",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 168,
+      "output_tokens": 470
+    },
+    {
+      "call": "deliberation_critic",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 558,
+      "output_tokens": 204
+    },
+    {
+      "call": "llm_action_result_0000",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 1290,
+      "output_tokens": 573
+    },
+    {
+      "call": "llm_action_result_0001",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 1348,
+      "output_tokens": 816
+    },
+    {
+      "call": "llm_action_result_0002",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 1651,
+      "output_tokens": 853
+    },
+    {
+      "call": "llm_action_result_0003",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 3418,
+      "output_tokens": 55
+    },
+    {
+      "call": "llm_action_result_0004",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 1907,
+      "output_tokens": 5618
+    },
+    {
+      "call": "llm_action_result_0006",
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 1954,
+      "output_tokens": 5019
+    }
+  ]
+}

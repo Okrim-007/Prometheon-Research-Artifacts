@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight application that ingests local text documents and enables users to ask natural language questions, returning accurate, context-aware answers derived solely from the uploaded documents.\n\nLikely Minimal Stack:\n- Backend: Python with FastAPI for API endpoints and document processing\n- NLP: Open-source transformer-based QA model (e.g., Hugging Face’s DistilBERT or similar) fine-tuned or adapted for extractive QA\n- Vector Search: FAISS or similar lightweight vector database for semantic retrieval\n- Frontend: React or minimal web UI framework for document upload and Q&A interface\n- Persistence: Local file storage for documents, lightweight DB (SQLite) or in-memory for metadata and embeddings cache\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, processed_text, embeddings}\n- Query: {id, text, timestamp, response}\n- Embeddings Index: vector representations of document chunks for similarity search\n\nRequired User Flows:\n1. Document Upload: User selects and uploads one or multiple local text files.\n2. Document Processing: System splits documents into chunks, generates embeddings, and indexes them.\n3. Question Input: User submits a natural language question.\n4. Answer Retrieval: System performs semantic search over embeddings, extracts relevant context, runs QA model, and returns answer.\n5. History/Session: Optional display of past queries and answers for user reference.\n\nMinimal Implementation Sequence:\n1. Setup backend API with document upload endpoint and local storage.\n2. Implement document chunking and embedding generation pipeline.\n3. Integrate vector search index (FAISS) for semantic retrieval.\n4. Integrate pretrained QA model for answer extraction.\n5. Build minimal frontend for upload and Q&A interaction.\n6. Connect frontend and backend, enabling end-to-end flow.\n7. Add basic session or query history tracking.\n8. Test with sample documents and refine retrieval and answer accuracy.\n\nLikely Validation Criteria:\n- Correct ingestion and indexing of diverse text documents.\n- Fast and accurate retrieval of relevant document chunks for queries.\n- QA model returns contextually accurate answers grounded in uploaded documents.\n- UI supports seamless upload, question input, and answer display.\n- System handles multiple documents and multiple queries per session without failure.\n- Response latency within acceptable limits (<5 seconds per query).",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver Application – Builder Summary\n\n## Core Objective\nProvide fast, reliable Sudoku puzzle solving with visual feedback. Support puzzle input (manual entry or image), constraint validation, step-by-step solving, and solution verification.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver via backtracking + constraint propagation)\n- **Frontend**: React or vanilla JS with Canvas/SVG for grid rendering\n- **Persistence**: SQLite for puzzle history; JSON for session state\n- **Optional**: OpenCV/Tesseract for OCR-based puzzle import\n\n## Primary Data Model\n```\nPuzzle {\n  id, difficulty, created_at, solved_at\n  grid: 9x9 int array (0 = empty)\n  solution: 9x9 int array\n  candidates: Map<cell_id, Set<1-9>>\n}\nHistory {\n  puzzle_id, user_id, solve_time, method (manual/auto)\n}\n```\n\n## Required User Flows\n1. **Input**: Manual grid entry, paste string (81 chars), or upload image\n2. **Solve**: Auto-solve with speed toggle; step-by-step walkthrough\n3. **Validate**: Real-time conflict detection (row/col/box duplicates)\n4. **Export**: Save solution, share puzzle string, download PDF\n5. **History**: Browse past puzzles, retry, compare solve times\n\n## Minimal Implementation Sequence\n1. Core solver engine (backtracking + naked singles/hidden singles)\n2. 9x9 grid UI with click-to-enter, candidate display\n3. Input parser (string, manual, basic image OCR)\n4. Validation layer (constraint checking)\n5. Step-by-step UI (highlight current cell, show reasoning)\n6. Persistence (SQLite history, local session cache)\n7. Performance optimization (memoization, early pruning)\n\n## Validation Criteria\n- Solves valid puzzles in <500ms (hard difficulty)\n- Rejects invalid puzzles with clear error messages\n- Grid accepts 1-9 input only; prevents duplicate entries in active row/col/box\n- Solution matches expected answer for test suite (50+ puzzles)\n- UI renders 9x9 grid legibly; touch-friendly on mobile\n- History persists across sessions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

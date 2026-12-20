@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data classes representing core puzzle entities such as PuzzleState, Move, ReasoningRequest, and ReasoningResponse.",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Handle communication with the external reasoning system, sending ReasoningRequest and receiving ReasoningResponse.",
+      "exports": [
+        "send_reasoning_request"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manage in-memory puzzle state and optional local file-based logging of session history.",
+      "exports": [
+        "PuzzleSessionManager"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide command-line interface for user interaction, displaying puzzle state, presenting valid moves, and accepting user input.",
+      "exports": [
+        "display_puzzle_state",
+        "display_valid_moves",
+        "get_user_move_selection",
+        "display_success_message"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point coordinating the user interaction and puzzle solving flow using other modules.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "src/reasoning_client.py",
+        "src/persistence.py",
+        "src/ui.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The design enforces separation of concerns: entities define data structures, reasoning_client handles external logic, persistence manages state and logging, ui manages user interaction, and main orchestrates the flow.",
+    "All modules use Python 3.11 standard library features and maintain deterministic behavior.",
+    "The PuzzleSessionManager in persistence.py supports optional logging to a local file for session history without affecting in-memory state.",
+    "The reasoning_client.py abstracts external reasoning system communication to allow easy replacement or mocking.",
+    "The UI is a command-line interface as per the architecture specification."
+  ],
+  "usage": {
+    "prompt_tokens": 1268,
+    "completion_tokens": 486,
+    "total_tokens": 1754,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

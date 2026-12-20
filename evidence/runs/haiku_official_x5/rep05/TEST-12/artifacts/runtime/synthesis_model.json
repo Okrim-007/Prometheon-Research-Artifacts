@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "Multi-user authentication system with JWT token management, including token issuance, refresh token rotation, and token blacklisting capabilities. Supports secure user authentication, session management, and token lifecycle control.",
+  "architecture": {
+    "style": "REST API with stateless JWT authentication",
+    "runtime": "Python 3.11 with Flask/FastAPI",
+    "ui_surface": "HTTP REST endpoints for authentication operations",
+    "persistence": "SQLite3 local database for users, tokens, and blacklist"
+  },
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "user_id",
+        "username",
+        "email",
+        "password_hash",
+        "created_at",
+        "updated_at",
+        "is_active"
+      ]
+    },
+    {
+      "name": "RefreshToken",
+      "fields": [
+        "token_id",
+        "user_id",
+        "token_hash",
+        "issued_at",
+        "expires_at",
+        "rotation_count",
+        "is_revoked"
+      ]
+    },
+    {
+      "name": "TokenBlacklist",
+      "fields": [
+        "blacklist_id",
+        "token_hash",
+        "token_type",
+        "user_id",
+        "blacklisted_at",
+        "expires_at",
+        "reason"
+      ]
+    },
+    {
+      "name": "Session",
+      "fields": [
+        "session_id",
+        "user_id",
+        "access_token_hash",
+        "refresh_token_id",
+        "created_at",
+        "last_activity",
+        "ip_address"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "User Registration",
+      "steps": [
+        "Receive registration request with username, email, password",
+        "Validate input constraints and uniqueness",
+        "Hash password using bcrypt",
+        "Create user record in database",
+        "Return success response with user_id"
+      ]
+    },
+    {
+      "name": "User Login",
+      "steps": [
+        "Receive login credentials",
+        "Validate user exists and password matches",
+        "Generate JWT access token with 15-minute expiry",
+        "Generate refresh token with 7-day expiry",
+        "Store refresh token hash in database",
+        "Create session record",
+        "Return access_token and refresh_token"
+      ]
+    },
+    {
+      "name": "Token Refresh",
+      "steps": [
+        "Receive refresh token from client",
+        "Validate token signature and expiry",
+        "Check token not in blacklist",
+        "Check token not revoked in database",
+        "Generate new access token",
+        "Rotate refresh token: generate new token, mark old as revoked",
+        "Update session with new tokens",
+        "Return new access_token and refresh_token"
+      ]
+    },
+    {
+      "name": "Token Blacklisting",
+      "steps": [
+        "Receive logout request with access token",
+        "Extract token claims and hash",
+        "Add token hash to blacklist with expiry matching token expiry",
+        "Revoke associated refresh token",
+        "Invalidate session",
+        "Return success response"
+      ]
+    },
+    {
+      "name": "Token Validation",
+      "steps": [
+        "Receive request with Authorization header",
+        "Extract JWT token",
+        "Verify signature using secret key",
+        "Check token expiry",
+        "Check token not in blacklist",
+        "Extract user_id and claims",
+        "Allow request to proceed or return 401 Unauthorized"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation permitted",
+    "All artifacts must be deterministic and reproducible",
+    "JWT tokens must use HS256 algorithm with secure secret key",
+    "Access tokens expire in 15 minutes",
+    "Refresh tokens expire in 7 days",
+    "Password hashing required using bcrypt with minimum 12 rounds",
+    "Token blacklist entries must persist until token natural expiry",
+    "Refresh token rotation mandatory on each refresh operation",
+    "Session tracking required for security audit",
+    "All timestamps in UTC ISO 8601 format",
+    "Database schema must support concurrent access",
+    "No plaintext password storage allowed"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1150,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

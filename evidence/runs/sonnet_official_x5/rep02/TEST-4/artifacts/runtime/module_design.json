@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point that initializes the database and starts the HTTP server",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/server.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/server.py",
+      "purpose": "HTTP server implementation handling GET and POST requests for form submission and display",
+      "exports": [
+        "TextServer",
+        "run_server"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/templates.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database operations for storing and retrieving text entries",
+      "exports": [
+        "Database",
+        "init_database",
+        "insert_text_entry",
+        "get_all_text_entries"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/templates.py",
+      "purpose": "HTML template generation for form input and text display pages",
+      "exports": [
+        "render_form_page",
+        "render_display_page"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Uses http.server.BaseHTTPRequestHandler for minimal HTTP server implementation",
+    "SQLite3 database file stored in local data directory",
+    "All HTML rendering done server-side with string templates",
+    "Single-user design with no authentication or session management",
+    "POST requests redirect to GET display page after storing data",
+    "Database schema: TextEntry(id INTEGER PRIMARY KEY, content TEXT, timestamp TEXT)"
+  ],
+  "usage": {
+    "input_tokens": 1243,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 445,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

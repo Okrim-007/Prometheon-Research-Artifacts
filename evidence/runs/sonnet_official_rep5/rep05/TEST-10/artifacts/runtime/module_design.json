@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for index and query operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/query.py",
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration constants including database path, chunk size, and embedding dimensions",
+      "exports": [
+        "DB_PATH",
+        "CHUNK_SIZE",
+        "CHUNK_OVERLAP",
+        "TOP_K_RESULTS"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database initialization, schema creation, and connection management",
+      "exports": [
+        "init_db",
+        "get_connection"
+      ],
+      "dependencies": [
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/embeddings.py",
+      "purpose": "Local embedding generation using deterministic hashing-based vector representation",
+      "exports": [
+        "generate_embedding",
+        "compute_similarity"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/chunker.py",
+      "purpose": "Text splitting into overlapping chunks with configurable size",
+      "exports": [
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Folder scanning, file reading, chunking, embedding generation, and database storage",
+      "exports": [
+        "index_folder"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py",
+        "src/chunker.py",
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/query.py",
+      "purpose": "Question embedding, similarity search, and ranked result retrieval",
+      "exports": [
+        "answer_question"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py",
+        "src/config.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Uses deterministic local embedding via feature hashing to avoid external API dependencies",
+    "SQLite stores embeddings as JSON-serialized arrays for simplicity",
+    "Cosine similarity computed in-memory for ranking results",
+    "All file I/O uses UTF-8 encoding with error handling",
+    "Database schema includes documents and embeddings tables matching synthesis entities",
+    "CLI accepts 'index <folder_path>' and 'query <question>' commands"
+  ],
+  "usage": {
+    "input_tokens": 1275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 666,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

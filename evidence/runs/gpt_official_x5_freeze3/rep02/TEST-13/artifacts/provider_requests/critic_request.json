@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "Core Objective:\nDevelop a program to ingest CSV files of financial transactions, validate and process each record, and generate a compliance report detailing audit trails, data validation errors, and processing timestamps per record.\n\nLikely Minimal Stack:\n- Language: Python (for rapid CSV processing and rich libraries)\n- Libraries: pandas or csv module for parsing, datetime for timestamps, built-in logging for audit trails\n- Persistence: Lightweight embedded DB (SQLite) or structured JSON/CSV output for reports\n- UI: Command-line interface (CLI) for file input and report generation; optional minimal web UI for report viewing if needed\n\nPrimary Data Model:\n- Transaction Record: {TransactionID, Date, Amount, AccountID, Description, Status, ValidationErrors[], ProcessedTimestamp}\n- Audit Trail Entry: {TransactionID, Action, Timestamp, User/ProcessID}\n- Compliance Report: Aggregated summary of processed transactions with error counts and audit logs\n\nRequired User Flows:\n1. User inputs CSV file via CLI or UI.\n2. System parses and validates each transaction record.\n3. System logs validation errors and audit trail entries per record.\n4. System timestamps processing events.\n5. System generates and outputs a compliance report summarizing all processed records.\n6. User reviews report and optionally reprocesses corrected files.\n\nMinimal Implementation Sequence:\n1. Setup project environment and dependencies.\n2. Implement CSV ingestion and parsing.\n3. Define data model classes/structures.\n4. Implement validation rules and error capturing.\n5. Add audit trail logging per record processing step.\n6. Capture processing timestamps.\n7. Generate compliance report output (CSV/JSON/HTML).\n8. Build CLI interface for file input and report generation.\n9. Test with sample CSV files covering valid and invalid data.\n10. Optional: Add minimal UI for report visualization.\n\nLikely Validation Criteria:\n- Mandatory fields presence (TransactionID, Date, Amount, AccountID)\n- Date format correctness and logical date ranges\n- Amount numeric and within expected bounds\n- AccountID format and existence (if reference data available)\n- Duplicate TransactionID detection\n- No missing or malformed data fields\n- Consistency checks (e.g., Amount sign matches transaction type)\n- Capture and report all validation errors per record without halting processing\n\nThis approach ensures a robust, traceable, and auditable compliance reporting tool with clear error visibility and processing transparency.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

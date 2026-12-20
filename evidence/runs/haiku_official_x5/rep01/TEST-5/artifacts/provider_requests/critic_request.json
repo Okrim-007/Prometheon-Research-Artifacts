@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver Application – Builder Summary\n\n## Core Objective\nProvide a fast, user-friendly Sudoku puzzle solver that accepts puzzle input (empty cells), applies constraint-propagation and backtracking algorithms, and displays the solved grid with step-by-step or instant solution modes.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver logic) or Node.js (if web-first)\n- **Frontend**: React or vanilla JS + HTML5 Canvas/Grid CSS\n- **Persistence**: SQLite or IndexedDB (store puzzle history, user preferences)\n- **Deployment**: Single-page app or lightweight Flask/Express server\n\n## Primary Data Model\n- **Puzzle**: 9×9 grid (81 cells), each cell: value (1–9 or empty), candidates (set of possible values)\n- **History**: Original puzzle state, solution state, solve timestamp, difficulty rating\n- **User session**: Saved puzzles, solver preferences (speed vs. visualization)\n\n## Required User Flows\n1. **Input**: Manual grid entry, paste from text, camera/OCR scan (optional)\n2. **Solve**: Instant solve or animated step-by-step with candidate elimination display\n3. **Validate**: Check for conflicts, verify solution correctness\n4. **Export**: Download as image, PDF, or text\n5. **History**: View/replay past puzzles\n\n## Minimal Implementation Sequence\n1. Core solver engine (constraint propagation + backtracking)\n2. 9×9 grid UI with cell input and visual feedback\n3. Solve button triggering algorithm, display result\n4. Validation layer (conflict detection, solution verification)\n5. LocalStorage persistence for puzzle history\n6. Optional: Step-by-step animation, difficulty detection\n\n## Validation Criteria\n- Solves valid puzzles correctly within <500ms\n- Rejects invalid puzzles (duplicate values, unsolvable)\n- UI responsive on mobile/desktop\n- Handles edge cases (empty grid, pre-filled puzzles)\n- Solution uniqueness verification (optional advanced feature)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

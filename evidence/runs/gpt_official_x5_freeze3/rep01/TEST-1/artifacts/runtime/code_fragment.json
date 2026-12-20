@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/prime_generator.py",
+      "content": "from typing import List\n\nclass PrimeNumberGenerator:\n    def __init__(self):\n        self._primes = []\n\n    def generate_primes(self, limit: int) -> List[int]:\n        self._primes = []\n        for num in range(2, limit + 1):\n            if is_prime(num):\n                self._primes.append(num)\n        return self._primes\n\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n\ndef generate_primes(limit: int) -> List[int]:\n    generator = PrimeNumberGenerator()\n    return generator.generate_primes(limit)\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "from src.prime_generator import PrimeNumberGenerator\n\n\ndef main() -> None:\n    limit = 100\n    generator = PrimeNumberGenerator()\n    primes = generator.generate_primes(limit)\n    print(f\"Prime numbers up to {limit}:\")\n    print(primes)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python src/main.py",
+  "notes": [
+    "The prime number generation logic is encapsulated in src/prime_generator.py.",
+    "The main application entry point is src/main.py which prints primes up to 100.",
+    "No persistence or external dependencies are used.",
+    "Code is compatible with Python 3.11 and uses only standard library."
+  ],
+  "text": "# File: src/prime_generator.py\nfrom typing import List\n\nclass PrimeNumberGenerator:\n    def __init__(self):\n        self._primes = []\n\n    def generate_primes(self, limit: int) -> List[int]:\n        self._primes = []\n        for num in range(2, limit + 1):\n            if is_prime(num):\n                self._primes.append(num)\n        return self._primes\n\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n\ndef generate_primes(limit: int) -> List[int]:\n    generator = PrimeNumberGenerator()\n    return generator.generate_primes(limit)\n\n# File: src/main.py\nfrom src.prime_generator import PrimeNumberGenerator\n\n\ndef main() -> None:\n    limit = 100\n    generator = PrimeNumberGenerator()\n    primes = generator.generate_primes(limit)\n    print(f\"Prime numbers up to {limit}:\")\n    print(primes)\n\n\nif __name__ == \"__main__\":\n    main()",
+  "usage": {
+    "prompt_tokens": 835,
+    "completion_tokens": 488,
+    "total_tokens": 1323,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

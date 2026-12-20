@@ -1,0 +1,28 @@
+{
+  "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+  "artifact_kind": "llm_action_result",
+  "result": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "model": "builder-model",
+    "provider": "builder-provider",
+    "response_text": "{\"schema_version\": 1, \"kind\": \"module_design\", \"source\": \"llm_reasoning\", \"modules\": [{\"path\": \"src/entities.py\", \"purpose\": \"Define data entity classes representing core domain objects: TransactionRecord, AuditTrailEntry, and ComplianceReport.\", \"exports\": [\"TransactionRecord\", \"AuditTrailEntry\", \"ComplianceReport\"], \"dependencies\": []}, {\"path\": \"src/csv_loader.py\", \"purpose\": \"Load and parse CSV files into TransactionRecord instances.\", \"exports\": [\"load_transactions_from_csv\"], \"dependencies\": [\"src/entities.py\"]}, {\"path\": \"src/validator.py\", \"purpose\": \"Validate TransactionRecord instances, annotate validation errors, and add processing timestamps.\", \"exports\": [\"validate_transaction\"], \"dependencies\": [\"src/entities.py\"]}, {\"path\": \"src/audit.py\", \"purpose\": \"Create and manage AuditTrailEntry records for processing actions.\", \"exports\": [\"log_audit_entry\"], \"dependencies\": [\"src/entities.py\"]}, {\"path\": \"src/report_generator.py\", \"purpose\": \"Aggregate validated transactions and audit trail entries to generate a ComplianceReport.\", \"exports\": [\"generate_compliance_report\"], \"dependencies\": [\"src/entities.py\", \"src/audit.py\"]}, {\"path\": \"src/output.py\", \"purpose\": \"Serialize and output ComplianceReport to a file in a deterministic manner.\", \"exports\": [\"write_report_to_file\"], \"dependencies\": [\"src/entities.py\"]}, {\"path\": \"src/cli.py\", \"purpose\": \"Command line interface to orchestrate CSV processing, validation, auditing, report generation, and output.\", \"exports\": [\"main\"], \"dependencies\": [\"src/csv_loader.py\", \"src/validator.py\", \"src/audit.py\", \"src/report_generator.py\", \"src/output.py\"]}], \"entrypoints\": [\"src/cli.py:main\"], \"notes\": [\"All modules are designed for deterministic batch processing on local files.\", \"The design respects governance constraints including no mutation of legacy work items and deterministic outputs.\", \"The CLI module is the single entrypoint coordinating the full processing flow.\"], \"usage\": {\"prompt_tokens\": 1028, \"completion_tokens\": 505, \"total_tokens\": 1533, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}}",
+    "status": "success",
+    "timestamp": null,
+    "usage": {
+      "completion_tokens": 505,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens": 1028,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1533
+    }
+  },
+  "schema_version": 1
+}

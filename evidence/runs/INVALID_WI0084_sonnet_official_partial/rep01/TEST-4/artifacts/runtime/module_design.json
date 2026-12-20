@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "HTTP server entry point that handles GET and POST requests, serves HTML form, and displays submitted text",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "http.server",
+        "urllib.parse"
+      ]
+    },
+    {
+      "path": "src/handler.py",
+      "purpose": "Request handler that processes form submissions and generates HTML responses",
+      "exports": [
+        "TextDisplayHandler"
+      ],
+      "dependencies": [
+        "http.server",
+        "urllib.parse"
+      ]
+    },
+    {
+      "path": "src/templates.py",
+      "purpose": "HTML template generation for the form and display page",
+      "exports": [
+        "generate_page_html"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/server.py"
+  ],
+  "notes": [
+    "Single-page application using Python 3.11 http.server from standard library",
+    "No external dependencies required",
+    "No persistence layer - text displayed only in current response",
+    "Handler processes both GET (show form) and POST (show form with submitted text)",
+    "Templates module generates HTML with form and optional display area",
+    "Local single-user design on Windows - binds to localhost:8000 by default"
+  ],
+  "usage": {
+    "input_tokens": 1097,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 358,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

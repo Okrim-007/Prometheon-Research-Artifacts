@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entry point and command routing for document indexing and querying operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/commands.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/commands.py",
+      "purpose": "Command handlers for index, query, list, remove, clear, and stats operations",
+      "exports": [
+        "index_command",
+        "query_command",
+        "list_command",
+        "remove_command",
+        "clear_command",
+        "stats_command"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/query_engine.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and connection handling for sqlite3",
+      "exports": [
+        "init_database",
+        "get_connection",
+        "close_connection"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data access layer for Document, DocumentChunk, and Query entities with CRUD operations",
+      "exports": [
+        "DocumentModel",
+        "DocumentChunkModel",
+        "QueryModel"
+      ],
+      "dependencies": [
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Document ingestion, text extraction, chunking, hash computation, and storage orchestration",
+      "exports": [
+        "index_file",
+        "index_directory",
+        "compute_file_hash",
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/text_extractor.py"
+      ]
+    },
+    {
+      "path": "src/text_extractor.py",
+      "purpose": "Text extraction from supported file formats (txt, md, pdf if available)",
+      "exports": [
+        "extract_text"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/query_engine.py",
+      "purpose": "Query processing, chunk retrieval, relevance ranking, and result formatting",
+      "exports": [
+        "search_documents",
+        "rank_chunks",
+        "format_results"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/similarity.py"
+      ]
+    },
+    {
+      "path": "src/similarity.py",
+      "purpose": "Text similarity computation using term frequency and keyword matching for ranking",
+      "exports": [
+        "compute_similarity",
+        "extract_keywords"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema includes tables for documents, document_chunks, and queries matching entity definitions",
+    "Text extraction supports .txt and .md natively; .pdf support conditional on pypdf availability",
+    "Similarity ranking uses keyword-based term frequency without external embedding models to maintain no-API constraint",
+    "File hash computation uses hashlib.sha256 for duplicate detection",
+    "Chunking strategy splits documents into fixed-size overlapping segments for retrieval granularity",
+    "All database operations use context managers for proper connection lifecycle",
+    "Error handling covers file not found, permission errors, and database integrity issues",
+    "CLI uses argparse for command parsing with subcommands for each operation",
+    "Query logging stores query text and timestamp for audit trail as specified in flows"
+  ],
+  "usage": {
+    "input_tokens": 1495,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 848,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

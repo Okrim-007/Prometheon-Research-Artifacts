@@ -1,0 +1,142 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.",
+            "architecture": {
+              "persistence": "sqlite3 database for indexed documents and embeddings",
+              "runtime": "Python 3.11 standard library with local embedding inference",
+              "style": "modular_pipeline",
+              "ui_surface": "command_line_interface with interactive query loop"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No external API calls; all embeddings generated locally",
+              "Single-user local execution on Windows",
+              "Deterministic artifact generation required",
+              "sqlite3 persistence layer mandatory",
+              "Python 3.11 standard library preferred",
+              "Minimal functional implementation without external ML frameworks",
+              "Text file format support required (.txt, .md, .log minimum)"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "filename",
+                  "filepath",
+                  "content",
+                  "indexed_at"
+                ],
+                "name": "Document"
+              },
+              {
+                "fields": [
+                  "id",
+                  "document_id",
+                  "chunk_text",
+                  "embedding_vector",
+                  "chunk_index"
+                ],
+                "name": "Embedding"
+              },
+              {
+                "fields": [
+                  "id",
+                  "folder_path",
+                  "document_count",
+                  "created_at",
+                  "last_updated"
+                ],
+                "name": "Index"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_text",
+                  "query_embedding",
+                  "results",
+                  "timestamp"
+                ],
+                "name": "Query"
+              }
+            ],
+            "flows": [
+              {
+                "name": "index_folder",
+                "steps": [
+                  "scan target folder for text files",
+                  "read each file content",
+                  "chunk content into semantic units",
+                  "generate embeddings for each chunk using local model",
+                  "store documents and embeddings in sqlite database",
+                  "create index metadata record"
+                ]
+              },
+              {
+                "name": "answer_question",
+                "steps": [
+                  "accept user query input",
+                  "generate embedding for query using same local model",
+                  "compute similarity scores against indexed embeddings",
+                  "retrieve top-k most relevant chunks",
+                  "synthesize answer from relevant chunks",
+                  "return answer with source references"
+                ]
+              },
+              {
+                "name": "interactive_session",
+                "steps": [
+                  "initialize index from database or create new",
+                  "enter query loop",
+                  "prompt user for question",
+                  "execute answer_question flow",
+                  "display results",
+                  "repeat until exit command"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "fc997e04080a",
+  "statement": "Create a program that prints the first 10 prime numbers.",
+  "builder_summary": "# BUILDER SUMMARY: Prime Number Generator\n\n## Core Objective\nGenerate and display the first 10 prime numbers to stdout with minimal overhead.\n\n## Minimal Stack\n- Language: Python (or compiled equivalent for performance)\n- Runtime: Standard library only\n- Persistence: None required\n- UI: CLI output (formatted list)\n\n## Primary Data Model\n- Input: None (hardcoded target: 10 primes)\n- Output: Ordered list of integers [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n- State: Counter (primes found), candidate number, primality test results\n\n## Required User Flows\n1. **Execute**: User runs program → system generates primes → output prints to console\n2. **Verify**: User visually confirms 10 numbers appear, all prime, in ascending order\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Implement trial-division primality test (divisibility check up to √n)\n2. **Phase 2**: Iterate from 2, test each candidate, accumulate primes until count=10\n3. **Phase 3**: Format output (one per line or comma-separated)\n4. **Phase 4**: Execute and validate\n\n## Validation Criteria\n- Output contains exactly 10 numbers\n- All numbers are prime (no composite numbers)\n- Numbers are in ascending order\n- First number is 2, last is 29\n- Execution completes in <100ms\n- No external dependencies\n\n**Estimated LOC**: 15–25 lines",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

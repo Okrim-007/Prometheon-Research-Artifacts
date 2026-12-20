@@ -1,0 +1,126 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "Expense tracking application with transaction logging and summary reporting. Users can record expenses, categorize them, and view aggregated summaries by category and time period.",
+            "architecture": {
+              "persistence": "SQLite3 local database",
+              "runtime": "Python 3.11 with standard library",
+              "style": "single-user desktop application with local persistence",
+              "ui_surface": "command-line interface with tabular output"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Single-user local application only",
+              "SQLite3 database stored locally",
+              "Python 3.11 standard library only",
+              "No external dependencies beyond standard library",
+              "Windows-compatible file paths and operations"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id: integer primary key",
+                  "date: ISO 8601 date string",
+                  "amount: decimal",
+                  "category: string",
+                  "description: string",
+                  "created_at: ISO 8601 timestamp"
+                ],
+                "name": "Expense"
+              },
+              {
+                "fields": [
+                  "id: integer primary key",
+                  "name: string unique",
+                  "created_at: ISO 8601 timestamp"
+                ],
+                "name": "Category"
+              },
+              {
+                "fields": [
+                  "category: string",
+                  "total_amount: decimal",
+                  "transaction_count: integer",
+                  "period: string"
+                ],
+                "name": "Summary"
+              }
+            ],
+            "flows": [
+              {
+                "name": "Record Expense",
+                "steps": [
+                  "User provides date, amount, category, and description",
+                  "Validate input data types and ranges",
+                  "Insert expense record into database",
+                  "Confirm successful recording with transaction ID"
+                ]
+              },
+              {
+                "name": "View Summary",
+                "steps": [
+                  "User requests summary by category or time period",
+                  "Query database for matching expenses",
+                  "Aggregate amounts by category",
+                  "Display formatted summary table with totals and counts"
+                ]
+              },
+              {
+                "name": "List Expenses",
+                "steps": [
+                  "User requests expense list with optional filters",
+                  "Query database with filter criteria",
+                  "Sort results by date descending",
+                  "Display formatted table with all expense details"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application with transaction logging and summary reporting. Users can record expenses, categorize them, and view aggregated summaries by category and time period.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 with standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with tabular output\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local application only\",\"SQLite3 database stored locally\",\"Python 3.11 standard library only\",\"No external dependencies beyond standard library\",\"Windows-compatible file paths and operations\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: ISO 8601 date string\",\"amount: decimal\",\"category: string\",\"description: string\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: string unique\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Category\"},{\"fields\":[\"category: string\",\"total_amount: decimal\",\"transaction_count: integer\",\"period: string\"],\"name\":\"Summary\"}],\"flows\":[{\"name\":\"Record Expense\",\"steps\":[\"User provides date, amount, category, and description\",\"Validate input data types and ranges\",\"Insert expense record into database\",\"Confirm successful recording with transaction ID\"]},{\"name\":\"View Summary\",\"steps\":[\"User requests summary by category or time period\",\"Query database for matching expenses\",\"Aggregate amounts by category\",\"Display formatted summary table with totals and counts\"]},{\"name\":\"List Expenses\",\"steps\":[\"User requests expense list with optional filters\",\"Query database with filter criteria\",\"Sort results by date descending\",\"Display formatted table with all expense details\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application with transaction logging and summary reporting. Users can record expenses, categorize them, and view aggregated summaries by category and time period.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 with standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with tabular output\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local application only\",\"SQLite3 database stored locally\",\"Python 3.11 standard library only\",\"No external dependencies beyond standard library\",\"Windows-compatible file paths and operations\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: ISO 8601 date string\",\"amount: decimal\",\"category: string\",\"description: string\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: string unique\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Category\"},{\"fields\":[\"category: string\",\"total_amount: decimal\",\"transaction_count: integer\",\"period: string\"],\"name\":\"Summary\"}],\"flows\":[{\"name\":\"Record Expense\",\"steps\":[\"User provides date, amount, category, and description\",\"Validate input data types and ranges\",\"Insert expense record into database\",\"Confirm successful recording with transaction ID\"]},{\"name\":\"View Summary\",\"steps\":[\"User requests summary by category or time period\",\"Query database for matching expenses\",\"Aggregate amounts by category\",\"Display formatted summary table with totals and counts\"]},{\"name\":\"List Expenses\",\"steps\":[\"User requests expense list with optional filters\",\"Query database with filter criteria\",\"Sort results by date descending\",\"Display formatted table with all expense details\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application with transaction logging and summary reporting. Users can record expenses, categorize them, and view aggregated summaries by category and time period.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 with standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with tabular output\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local application only\",\"SQLite3 database stored locally\",\"Python 3.11 standard library only\",\"No external dependencies beyond standard library\",\"Windows-compatible file paths and operations\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: ISO 8601 date string\",\"amount: decimal\",\"category: string\",\"description: string\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: string unique\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Category\"},{\"fields\":[\"category: string\",\"total_amount: decimal\",\"transaction_count: integer\",\"period: string\"],\"name\":\"Summary\"}],\"flows\":[{\"name\":\"Record Expense\",\"steps\":[\"User provides date, amount, category, and description\",\"Validate input data types and ranges\",\"Insert expense record into database\",\"Confirm successful recording with transaction ID\"]},{\"name\":\"View Summary\",\"steps\":[\"User requests summary by category or time period\",\"Query database for matching expenses\",\"Aggregate amounts by category\",\"Display formatted summary table with totals and counts\"]},{\"name\":\"List Expenses\",\"steps\":[\"User requests expense list with optional filters\",\"Query database with filter criteria\",\"Sort results by date descending\",\"Display formatted table with all expense details\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application with transaction logging and summary reporting. Users can record expenses, categorize them, and view aggregated summaries by category and time period.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 with standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with tabular output\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local application only\",\"SQLite3 database stored locally\",\"Python 3.11 standard library only\",\"No external dependencies beyond standard library\",\"Windows-compatible file paths and operations\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: ISO 8601 date string\",\"amount: decimal\",\"category: string\",\"description: string\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: string unique\",\"created_at: ISO 8601 timestamp\"],\"name\":\"Category\"},{\"fields\":[\"category: string\",\"total_amount: decimal\",\"transaction_count: integer\",\"period: string\"],\"name\":\"Summary\"}],\"flows\":[{\"name\":\"Record Expense\",\"steps\":[\"User provides date, amount, category, and description\",\"Validate input data types and ranges\",\"Insert expense record into database\",\"Confirm successful recording with transaction ID\"]},{\"name\":\"View Summary\",\"steps\":[\"User requests summary by category or time period\",\"Query database for matching expenses\",\"Aggregate amounts by category\",\"Display formatted summary table with totals and counts\"]},{\"name\":\"List Expenses\",\"steps\":[\"User requests expense list with optional filters\",\"Query database with filter criteria\",\"Sort results by date descending\",\"Display formatted table with all expense details\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

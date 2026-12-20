@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models/note.py",
+      "purpose": "Defines the Note entity with its fields and data validation logic.",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence/db.py",
+      "purpose": "Handles SQLite database connection, schema creation, and CRUD operations for notes.",
+      "exports": [
+        "Database"
+      ],
+      "dependencies": [
+        "src/models/note.py"
+      ]
+    },
+    {
+      "path": "src/business/note_service.py",
+      "purpose": "Implements business logic for creating, retrieving, updating, and deleting notes, including input validation.",
+      "exports": [
+        "NoteService"
+      ],
+      "dependencies": [
+        "src/models/note.py",
+        "src/persistence/db.py"
+      ]
+    },
+    {
+      "path": "src/ui/cli.py",
+      "purpose": "Provides the command-line interface for user interaction to manage notes.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business/note_service.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui/cli.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture: UI (CLI), Business Logic, Persistence, and Models.",
+    "Persistence uses SQLite for local file-based storage ensuring data persistence across runs.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance.",
+    "No modification of Track A components or legacy work items is required.",
+    "The CLI module serves as the application entrypoint."
+  ],
+  "usage": {
+    "prompt_tokens": 1046,
+    "completion_tokens": 349,
+    "total_tokens": 1395,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

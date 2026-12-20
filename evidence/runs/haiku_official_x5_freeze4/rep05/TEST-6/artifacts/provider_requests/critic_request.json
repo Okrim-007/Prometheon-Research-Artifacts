@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Expense Tracker – Builder Summary\n\n## Core Objective\nLightweight expense logging and categorized summary dashboard enabling users to record daily spending, view totals by category/period, and identify spending patterns without complexity.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (REST API)\n- **Database**: SQLite (file-based, zero ops)\n- **Frontend**: React SPA with Vite\n- **Deployment**: Single container or static + serverless function\n\n## Primary Data Model\n```\nExpense: id, userId, amount, category, description, date, timestamp\nCategory: id, name, color (predefined: Food, Transport, Utilities, Entertainment, Other)\nUser: id, email, passwordHash (basic auth)\n```\n\n## Required User Flows\n1. **Register/Login** → session token\n2. **Add Expense** → form (amount, category, date, note) → persist\n3. **View Dashboard** → total spent (today/week/month), category breakdown (pie/bar), recent list\n4. **Filter/Search** → by date range, category\n5. **Edit/Delete** → modify or remove entries\n\n## Minimal Implementation Sequence\n1. Database schema + SQLite setup\n2. Auth endpoints (register, login, token validation)\n3. CRUD endpoints (create, read, update, delete expense)\n4. Summary aggregation queries (totals, category sums)\n5. React components (form, dashboard, list, filters)\n6. Basic styling (Tailwind or vanilla CSS)\n7. Error handling + input validation\n\n## Validation Criteria\n- ✓ Expenses persist across sessions\n- ✓ Dashboard totals match database sums\n- ✓ Category filtering returns correct subset\n- ✓ Date range queries accurate\n- ✓ Auth prevents unauthorized access\n- ✓ Form rejects invalid amounts/dates\n- ✓ UI responsive on mobile\n\n**Estimated scope**: 40–60 hours (solo dev, MVP).",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

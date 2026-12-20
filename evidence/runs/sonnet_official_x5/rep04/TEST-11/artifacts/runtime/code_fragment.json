@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/__init__.py",
+      "content": ""
+    },
+    {
+      "path": "src/crypto_config.py",
+      "content": "class CryptoConfig:\n    KEY_SIZE = 32\n    BLOCK_SIZE = 16\n    PBKDF2_ITERATIONS = 100000\n    SALT_SIZE = 32\n    IV_SIZE = 16\n"
+    },
+    {
+      "path": "src/crypto_operations.py",
+      "content": "import hashlib\nimport os\nfrom Crypto.Cipher import AES\nfrom Crypto.Protocol.KDF import PBKDF2\nfrom Crypto.Util.Padding import pad, unpad\nfrom src.crypto_config import CryptoConfig\n\n\ndef generate_salt():\n    return os.urandom(CryptoConfig.SALT_SIZE)\n\n\ndef generate_iv():\n    return os.urandom(CryptoConfig.IV_SIZE)\n\n\ndef derive_key(password: str, salt: bytes) -> bytes:\n    return PBKDF2(\n        password,\n        salt,\n        dkLen=CryptoConfig.KEY_SIZE,\n        count=CryptoConfig.PBKDF2_ITERATIONS,\n        hmac_hash_module=hashlib.sha256\n    )\n\n\ndef encrypt_data(plaintext: bytes, key: bytes, iv: bytes) -> bytes:\n    cipher = AES.new(key, AES.MODE_CBC, iv)\n    padded_data = pad(plaintext, CryptoConfig.BLOCK_SIZE)\n    return cipher.encrypt(padded_data)\n\n\ndef decrypt_data(ciphertext: bytes, key: bytes, iv: bytes) -> bytes:\n    cipher = AES.new(key, AES.MODE_CBC, iv)\n    padded_plaintext = cipher.decrypt(ciphertext)\n    return unpad(padded_plaintext, CryptoConfig.BLOCK_SIZE)\n"
+    },
+    {
+      "path": "src/file_operations.py",
+      "content": "import os\nfrom pathlib import Path\nfrom src.crypto_config import CryptoConfig\n\n\ndef read_file(file_path: str) -> bytes:\n    with open(file_path, 'rb') as f:\n        return f.read()\n\n\ndef write_encrypted_file(file_path: str, salt: bytes, iv: bytes, ciphertext: bytes):\n    with open(file_path, 'wb') as f:\n        f.write(salt)\n        f.write(iv)\n        f.write(ciphertext)\n\n\ndef read_encrypted_file(file_path: str) -> tuple[bytes, bytes, bytes]:\n    with open(file_path, 'rb') as f:\n        salt = f.read(CryptoConfig.SALT_SIZE)\n        iv = f.read(CryptoConfig.IV_SIZE)\n        ciphertext = f.read()\n    \n    if len(salt) != CryptoConfig.SALT_SIZE:\n        raise ValueError(\"Invalid encrypted file: salt size mismatch\")\n    if len(iv) != CryptoConfig.IV_SIZE:\n        raise ValueError(\"Invalid encrypted file: IV size mismatch\")\n    if len(ciphertext) == 0:\n        raise ValueError(\"Invalid encrypted file: no ciphertext\")\n    \n    return salt, iv, ciphertext\n"
+    },
+    {
+      "path": "src/encryption_service.py",
+      "content": "from src.crypto_operations import generate_salt, generate_iv, derive_key, encrypt_data\nfrom src.file_operations import read_file, write_encrypted_file\n\n\ndef encrypt_file(input_path: str, output_path: str, password: str):\n    plaintext = read_file(input_path)\n    salt = generate_salt()\n    iv = generate_iv()\n    key = derive_key(password, salt)\n    ciphertext = encrypt_data(plaintext, key, iv)\n    write_encrypted_file(output_path, salt, iv, ciphertext)\n"
+    },
+    {
+      "path": "src/decryption_service.py",
+      "content": "from src.crypto_operations import derive_key, decrypt_data\nfrom src.file_operations import read_encrypted_file\n\n\ndef decrypt_file(input_path: str, output_path: str, password: str):\n    salt, iv, ciphertext = read_encrypted_file(input_path)\n    key = derive_key(password, salt)\n    plaintext = decrypt_data(ciphertext, key, iv)\n    \n    with open(output_path, 'wb') as f:\n        f.write(plaintext)\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import argparse\nimport getpass\nimport sys\nfrom src.encryption_service import encrypt_file\nfrom src.decryption_service import decrypt_file\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='File encryption and decryption tool using AES-256-CBC')\n    parser.add_argument('command', choices=['encrypt', 'decrypt'], help='Operation to perform')\n    parser.add_argument('input_file', help='Input file path')\n    parser.add_argument('output_file', help='Output file path')\n    parser.add_argument('-p', '--password', help='Password (if not provided, will prompt securely)')\n    \n    args = parser.parse_args()\n    \n    if args.password:\n        password = args.password\n    else:\n        password = getpass.getpass('Enter password: ')\n    \n    if not password:\n        print('Error: Password cannot be empty', file=sys.stderr)\n        sys.exit(1)\n    \n    try:\n        if args.command == 'encrypt':\n            encrypt_file(args.input_file, args.output_file, password)\n            print(f'Successfully encrypted {args.input_file} to {args.output_file}')\n        elif args.command == 'decrypt':\n            decrypt_file(args.input_file, args.output_file, password)\n            print(f'Successfully decrypted {args.input_file} to {args.output_file}')\n    except FileNotFoundError as e:\n        print(f'Error: File not found - {e}', file=sys.stderr)\n        sys.exit(1)\n    except ValueError as e:\n        print(f'Error: {e}', file=sys.stderr)\n        sys.exit(1)\n    except Exception as e:\n        print(f'Error: {e}', file=sys.stderr)\n        sys.exit(1)\n\n\nif __name__ == '__main__':\n    main()\n"
+    },
+    {
+      "path": "requirements.txt",
+      "content": "pycryptodome==3.19.0\n"
+    }
+  ],
+  "entrypoint": "src/cli.py",
+  "run_command": "python -m src.cli",
+  "notes": [
+    "Install dependencies with: pip install -r requirements.txt",
+    "Encrypt: python -m src.cli encrypt input.txt output.enc",
+    "Decrypt: python -m src.cli decrypt output.enc decrypted.txt",
+    "Password will be prompted securely if not provided via -p flag",
+    "Uses pycryptodome for AES-256-CBC encryption",
+    "File format: [32-byte salt][16-byte IV][ciphertext]",
+    "PBKDF2-SHA256 with 100000 iterations for key derivation"
+  ],
+  "text": "# File: src/__init__.py\n\n\n# File: src/crypto_config.py\nclass CryptoConfig:\n    KEY_SIZE = 32\n    BLOCK_SIZE = 16\n    PBKDF2_ITERATIONS = 100000\n    SALT_SIZE = 32\n    IV_SIZE = 16\n\n# File: src/crypto_operations.py\nimport hashlib\nimport os\nfrom Crypto.Cipher import AES\nfrom Crypto.Protocol.KDF import PBKDF2\nfrom Crypto.Util.Padding import pad, unpad\nfrom src.crypto_config import CryptoConfig\n\n\ndef generate_salt():\n    return os.urandom(CryptoConfig.SALT_SIZE)\n\n\ndef generate_iv():\n    return os.urandom(CryptoConfig.IV_SIZE)\n\n\ndef derive_key(password: str, salt: bytes) -> bytes:\n    return PBKDF2(\n        password,\n        salt,\n        dkLen=CryptoConfig.KEY_SIZE,\n        count=CryptoConfig.PBKDF2_ITERATIONS,\n        hmac_hash_module=hashlib.sha256\n    )\n\n\ndef encrypt_data(plaintext: bytes, key: bytes, iv: bytes) -> bytes:\n    cipher = AES.new(key, AES.MODE_CBC, iv)\n    padded_data = pad(plaintext, CryptoConfig.BLOCK_SIZE)\n    return cipher.encrypt(padded_data)\n\n\ndef decrypt_data(ciphertext: bytes, key: bytes, iv: bytes) -> bytes:\n    cipher = AES.new(key, AES.MODE_CBC, iv)\n    padded_plaintext = cipher.decrypt(ciphertext)\n    return unpad(padded_plaintext, CryptoConfig.BLOCK_SIZE)\n\n# File: src/file_operations.py\nimport os\nfrom pathlib import Path\nfrom src.crypto_config import CryptoConfig\n\n\ndef read_file(file_path: str) -> bytes:\n    with open(file_path, 'rb') as f:\n        return f.read()\n\n\ndef write_encrypted_file(file_path: str, salt: bytes, iv: bytes, ciphertext: bytes):\n    with open(file_path, 'wb') as f:\n        f.write(salt)\n        f.write(iv)\n        f.write(ciphertext)\n\n\ndef read_encrypted_file(file_path: str) -> tuple[bytes, bytes, bytes]:\n    with open(file_path, 'rb') as f:\n        salt = f.read(CryptoConfig.SALT_SIZE)\n        iv = f.read(CryptoConfig.IV_SIZE)\n        ciphertext = f.read()\n    \n    if len(salt) != CryptoConfig.SALT_SIZE:\n        raise ValueError(\"Invalid encrypted file: salt size mismatch\")\n    if len(iv) != CryptoConfig.IV_SIZE:\n        raise ValueError(\"Invalid encrypted file: IV size mismatch\")\n    if len(ciphertext) == 0:\n        raise ValueError(\"Invalid encrypted file: no ciphertext\")\n    \n    return salt, iv, ciphertext\n\n# File: src/encryption_service.py\nfrom src.crypto_operations import generate_salt, generate_iv, derive_key, encrypt_data\nfrom src.file_operations import read_file, write_encrypted_file\n\n\ndef encrypt_file(input_path: str, output_path: str, password: str):\n    plaintext = read_file(input_path)\n    salt = generate_salt()\n    iv = generate_iv()\n    key = derive_key(password, salt)\n    ciphertext = encrypt_data(plaintext, key, iv)\n    write_encrypted_file(output_path, salt, iv, ciphertext)\n\n# File: src/decryption_service.py\nfrom src.crypto_operations import derive_key, decrypt_data\nfrom src.file_operations import read_encrypted_file\n\n\ndef decrypt_file(input_path: str, output_path: str, password: str):\n    salt, iv, ciphertext = read_encrypted_file(input_path)\n    key = derive_key(password, salt)\n    plaintext = decrypt_data(ciphertext, key, iv)\n    \n    with open(output_path, 'wb') as f:\n        f.write(plaintext)\n\n# File: src/cli.py\nimport argparse\nimport getpass\nimport sys\nfrom src.encryption_service import encrypt_file\nfrom src.decryption_service import decrypt_file\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='File encryption and decryption tool using AES-256-CBC')\n    parser.add_argument('command', choices=['encrypt', 'decrypt'], help='Operation to perform')\n    parser.add_argument('input_file', help='Input file path')\n    parser.add_argument('output_file', help='Output file path')\n    parser.add_argument('-p', '--password', help='Password (if not provided, will prompt securely)')\n    \n    args = parser.parse_args()\n    \n    if args.password:\n        password = args.password\n    else:\n        password = getpass.getpass('Enter password: ')\n    \n    if not password:\n        print('Error: Password cannot be empty', file=sys.stderr)\n        sys.exit(1)\n    \n    try:\n        if args.command == 'encrypt':\n            encrypt_file(args.input_file, args.output_file, password)\n            print(f'Successfully encrypted {args.input_file} to {args.output_file}')\n        elif args.command == 'decrypt':\n            decrypt_file(args.input_file, args.output_file, password)\n            print(f'Successfully decrypted {args.input_file} to {args.output_file}')\n    except FileNotFoundError as e:\n        print(f'Error: File not found - {e}', file=sys.stderr)\n        sys.exit(1)\n    except ValueError as e:\n        print(f'Error: {e}', file=sys.stderr)\n        sys.exit(1)\n    except Exception as e:\n        print(f'Error: {e}', file=sys.stderr)\n        sys.exit(1)\n\n\nif __name__ == '__main__':\n    main()\n\n# File: requirements.txt\npycryptodome==3.19.0",
+  "usage": {
+    "input_tokens": 2030,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2028,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

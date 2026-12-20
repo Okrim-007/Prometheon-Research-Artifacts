@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/database.py",
+      "content": "import sqlite3\nimport os\nfrom typing import List, Tuple\n\nDB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tasks.db')\n\ndef initialize_database() -> None:\n    \"\"\"Create database and tasks table if they don't exist.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('''\n        CREATE TABLE IF NOT EXISTS tasks (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            title TEXT NOT NULL,\n            created_at TEXT NOT NULL\n        )\n    ''')\n    conn.commit()\n    conn.close()\n\ndef insert_task(title: str, created_at: str) -> None:\n    \"\"\"Insert a new task into the database.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('INSERT INTO tasks (title, created_at) VALUES (?, ?)', (title, created_at))\n    conn.commit()\n    conn.close()\n\ndef get_all_tasks() -> List[Tuple[int, str, str]]:\n    \"\"\"Retrieve all tasks from the database.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('SELECT id, title, created_at FROM tasks ORDER BY created_at DESC')\n    tasks = cursor.fetchall()\n    conn.close()\n    return tasks\n"
+    },
+    {
+      "path": "src/task_manager.py",
+      "content": "import datetime\nfrom src.database import insert_task, get_all_tasks\n\ndef add_task(title: str) -> bool:\n    \"\"\"Add a new task with validation.\n    \n    Args:\n        title: The task title to add\n        \n    Returns:\n        True if task was added successfully, False if validation failed\n    \"\"\"\n    title = title.strip()\n    if not title:\n        print(\"Error: Task title cannot be empty.\")\n        return False\n    \n    created_at = datetime.datetime.now().isoformat()\n    insert_task(title, created_at)\n    print(f\"Task added successfully: '{title}'\")\n    return True\n\ndef list_tasks() -> None:\n    \"\"\"Display all tasks in a formatted list.\"\"\"\n    tasks = get_all_tasks()\n    \n    if not tasks:\n        print(\"\\nNo tasks found. Your task list is empty.\")\n        return\n    \n    print(f\"\\n{'ID':<5} {'Title':<40} {'Created At':<25}\")\n    print(\"-\" * 70)\n    for task_id, title, created_at in tasks:\n        print(f\"{task_id:<5} {title:<40} {created_at:<25}\")\n    print(f\"\\nTotal tasks: {len(tasks)}\")\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "from src.database import initialize_database\nfrom src.task_manager import add_task, list_tasks\n\ndef display_menu() -> None:\n    \"\"\"Display the main menu options.\"\"\"\n    print(\"\\n=== Task Manager ===\")\n    print(\"1. Add Task\")\n    print(\"2. List Tasks\")\n    print(\"3. Exit\")\n    print(\"====================\")\n\ndef main() -> None:\n    \"\"\"Main application entry point.\"\"\"\n    initialize_database()\n    print(\"Welcome to Task Manager!\")\n    \n    while True:\n        display_menu()\n        choice = input(\"\\nEnter your choice (1-3): \").strip()\n        \n        if choice == '1':\n            title = input(\"Enter task title: \")\n            add_task(title)\n        elif choice == '2':\n            list_tasks()\n        elif choice == '3':\n            print(\"\\nGoodbye!\")\n            break\n        else:\n            print(\"\\nInvalid choice. Please enter 1, 2, or 3.\")\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python src/main.py",
+  "notes": [
+    "Application creates tasks.db in the parent directory of src/ on first run",
+    "All three modules implemented with full functionality as specified in module design",
+    "Uses only Python 3.11 standard library (sqlite3, datetime, os, typing)",
+    "Command-line menu-driven interface with input validation",
+    "Tasks displayed in reverse chronological order (newest first)",
+    "Empty task titles are rejected with error message",
+    "Database connection opened and closed for each operation to ensure data integrity"
+  ],
+  "text": "# File: src/database.py\nimport sqlite3\nimport os\nfrom typing import List, Tuple\n\nDB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tasks.db')\n\ndef initialize_database() -> None:\n    \"\"\"Create database and tasks table if they don't exist.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('''\n        CREATE TABLE IF NOT EXISTS tasks (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            title TEXT NOT NULL,\n            created_at TEXT NOT NULL\n        )\n    ''')\n    conn.commit()\n    conn.close()\n\ndef insert_task(title: str, created_at: str) -> None:\n    \"\"\"Insert a new task into the database.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('INSERT INTO tasks (title, created_at) VALUES (?, ?)', (title, created_at))\n    conn.commit()\n    conn.close()\n\ndef get_all_tasks() -> List[Tuple[int, str, str]]:\n    \"\"\"Retrieve all tasks from the database.\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    cursor = conn.cursor()\n    cursor.execute('SELECT id, title, created_at FROM tasks ORDER BY created_at DESC')\n    tasks = cursor.fetchall()\n    conn.close()\n    return tasks\n\n# File: src/task_manager.py\nimport datetime\nfrom src.database import insert_task, get_all_tasks\n\ndef add_task(title: str) -> bool:\n    \"\"\"Add a new task with validation.\n    \n    Args:\n        title: The task title to add\n        \n    Returns:\n        True if task was added successfully, False if validation failed\n    \"\"\"\n    title = title.strip()\n    if not title:\n        print(\"Error: Task title cannot be empty.\")\n        return False\n    \n    created_at = datetime.datetime.now().isoformat()\n    insert_task(title, created_at)\n    print(f\"Task added successfully: '{title}'\")\n    return True\n\ndef list_tasks() -> None:\n    \"\"\"Display all tasks in a formatted list.\"\"\"\n    tasks = get_all_tasks()\n    \n    if not tasks:\n        print(\"\\nNo tasks found. Your task list is empty.\")\n        return\n    \n    print(f\"\\n{'ID':<5} {'Title':<40} {'Created At':<25}\")\n    print(\"-\" * 70)\n    for task_id, title, created_at in tasks:\n        print(f\"{task_id:<5} {title:<40} {created_at:<25}\")\n    print(f\"\\nTotal tasks: {len(tasks)}\")\n\n# File: src/main.py\nfrom src.database import initialize_database\nfrom src.task_manager import add_task, list_tasks\n\ndef display_menu() -> None:\n    \"\"\"Display the main menu options.\"\"\"\n    print(\"\\n=== Task Manager ===\")\n    print(\"1. Add Task\")\n    print(\"2. List Tasks\")\n    print(\"3. Exit\")\n    print(\"====================\")\n\ndef main() -> None:\n    \"\"\"Main application entry point.\"\"\"\n    initialize_database()\n    print(\"Welcome to Task Manager!\")\n    \n    while True:\n        display_menu()\n        choice = input(\"\\nEnter your choice (1-3): \").strip()\n        \n        if choice == '1':\n            title = input(\"Enter task title: \")\n            add_task(title)\n        elif choice == '2':\n            list_tasks()\n        elif choice == '3':\n            print(\"\\nGoodbye!\")\n            break\n        else:\n            print(\"\\nInvalid choice. Please enter 1, 2, or 3.\")\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "input_tokens": 1329,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1328,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

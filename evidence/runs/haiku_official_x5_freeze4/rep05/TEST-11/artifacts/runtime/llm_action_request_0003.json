@@ -1,0 +1,288 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Program successfully encrypts files using AES-256 in CBC or GCM mode",
+              "Program successfully decrypts previously encrypted files with correct key",
+              "Encrypted output is binary and distinct from plaintext input",
+              "Decrypted output matches original plaintext exactly",
+              "Program handles file I/O errors gracefully",
+              "Key derivation uses cryptographically secure methods",
+              "Implementation is deterministic and reproducible",
+              "Code runs on Windows with Python 3.11 standard library"
+            ],
+            "assumptions": [
+              "AES-256 encryption is the required cryptographic standard",
+              "File I/O operations must handle binary data",
+              "User will provide file paths and encryption/decryption mode selection",
+              "Key management and derivation follows standard practices",
+              "Implementation scope covers file-level encryption only, not directory traversal",
+              "Deterministic execution context is maintained throughout implementation"
+            ],
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Single-user local design on Windows preferred",
+              "Use Python 3.11 and standard library where feasible"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Synthesize implementation artifact with AES-256 encryption module selection",
+              "Define key derivation strategy (PBKDF2 or equivalent)",
+              "Implement file read/write operations with binary mode handling",
+              "Create CLI interface for encryption and decryption modes",
+              "Establish error handling for invalid keys and corrupted files",
+              "Generate executable code artifact ready for verification",
+              "Prepare test cases validating encryption/decryption round-trip"
+            ],
+            "objective": "Create a program that encrypts and decrypts files using AES-256 encryption",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "cryptography.hazmat.primitives.kdf.pbkdf2",
+                  "cryptography.hazmat.primitives.ciphers.aead",
+                  "cryptography.hazmat.backends",
+                  "os"
+                ],
+                "exports": [
+                  "derive_key",
+                  "encrypt_data",
+                  "decrypt_data"
+                ],
+                "path": "src/crypto.py",
+                "purpose": "Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM"
+              },
+              {
+                "dependencies": [
+                  "pathlib",
+                  "struct"
+                ],
+                "exports": [
+                  "read_plaintext_file",
+                  "write_encrypted_file",
+                  "read_encrypted_file",
+                  "write_decrypted_file"
+                ],
+                "path": "src/file_handler.py",
+                "purpose": "File I/O operations: reading plaintext, writing encrypted artifacts, reading encrypted files, writing decrypted output"
+              },
+              {
+                "dependencies": [
+                  "src.crypto",
+                  "src.file_handler",
+                  "os"
+                ],
+                "exports": [
+                  "encrypt_file"
+                ],
+                "path": "src/encryption_engine.py",
+                "purpose": "Orchestration of encryption workflow: coordinate key derivation, file reading, encryption, and artifact writing"
+              },
+              {
+                "dependencies": [
+                  "src.crypto",
+                  "src.file_handler"
+                ],
+                "exports": [
+                  "decrypt_file"
+                ],
+                "path": "src/decryption_engine.py",
+                "purpose": "Orchestration of decryption workflow: coordinate file reading, key derivation, decryption with tag verification, and plaintext writing"
+              },
+              {
+                "dependencies": [
+                  "argparse",
+                  "sys",
+                  "src.encryption_engine",
+                  "src.decryption_engine"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface: argument parsing, user input handling, workflow invocation, status reporting"
+              },
+              {
+                "dependencies": [
+                  "src.encryption_engine",
+                  "src.decryption_engine"
+                ],
+                "exports": [
+                  "encrypt_file",
+                  "decrypt_file"
+                ],
+                "path": "src/__init__.py",
+                "purpose": "Package initialization and public API exposure"
+              },
+              {
+                "dependencies": [
+                  "src.cli"
+                ],
+                "exports": [],
+                "path": "main.py",
+                "purpose": "Application entry point for command-line execution"
+              }
+            ],
+            "notes": [
+              "Encryption file format: 16-byte salt + 12-byte nonce + variable-length ciphertext + 16-byte authentication tag",
+              "PBKDF2 configured with SHA256, 100000 iterations minimum, 32-byte key output",
+              "AES-256-GCM provides authenticated encryption with mandatory tag verification on decryption",
+              "All random values (salt, nonce) generated using os.urandom for cryptographic strength",
+              "Single-user local file system design; no concurrent access handling required",
+              "Windows path compatibility via pathlib.Path",
+              "No external dependencies beyond Python 3.11 standard library and cryptography module"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to plaintext. Uses industry-standard cryptographic libraries with deterministic key derivation.",
+            "architecture": {
+              "persistence": "file_system_based_encrypted_artifacts",
+              "runtime": "Python 3.11 standard library with cryptography module",
+              "style": "modular_functional",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "AES-256 encryption mandatory in GCM mode for authenticated encryption",
+              "PBKDF2 key derivation with minimum 100000 iterations required",
+              "Random salt minimum 16 bytes per encryption operation",
+              "Random nonce minimum 12 bytes per encryption operation",
+              "Authentication tag verification mandatory on decryption",
+              "No external dependencies beyond Python 3.11 standard library and cryptography module",
+              "Single-user local file system design on Windows",
+              "Deterministic artifact outputs required",
+              "No Track A modification permitted",
+              "No legacy WI mutation permitted"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "password: str",
+                  "salt: bytes",
+                  "key_material: bytes",
+                  "derivation_algorithm: str"
+                ],
+                "name": "EncryptionKey"
+              },
+              {
+                "fields": [
+                  "source_path: str",
+                  "output_path: str",
+                  "salt: bytes",
+                  "nonce: bytes",
+                  "ciphertext: bytes",
+                  "tag: bytes",
+                  "algorithm: str"
+                ],
+                "name": "EncryptedFile"
+              },
+              {
+                "fields": [
+                  "encrypted_path: str",
+                  "output_path: str",
+                  "plaintext: bytes",
+                  "verification_status: bool"
+                ],
+                "name": "DecryptedFile"
+              }
+            ],
+            "flows": [
+              {
+                "name": "encrypt_file_flow",
+                "steps": [
+                  "accept_file_path_and_password_from_user",
+                  "generate_random_salt_16_bytes",
+                  "derive_aes256_key_from_password_using_pbkdf2",
+                  "generate_random_nonce_12_bytes",
+                  "read_plaintext_file_into_memory",
+                  "encrypt_plaintext_using_aes256_gcm_mode",
+                  "write_salt_nonce_ciphertext_tag_to_output_file",
+                  "return_success_status_and_output_path"
+                ]
+              },
+              {
+                "name": "decrypt_file_flow",
+                "steps": [
+                  "accept_encrypted_file_path_and_password_from_user",
+                  "read_encrypted_file_header_extract_salt_nonce_tag",
+                  "derive_aes256_key_from_password_using_same_salt",
+                  "extract_ciphertext_from_encrypted_file",
+                  "decrypt_ciphertext_using_aes256_gcm_mode_with_tag_verification",
+                  "write_plaintext_to_output_file",
+                  "return_success_status_and_output_path"
+                ]
+              },
+              {
+                "name": "key_derivation_flow",
+                "steps": [
+                  "accept_password_and_salt",
+                  "apply_pbkdf2_with_sha256_hash_function",
+                  "use_100000_iterations_minimum",
+                  "produce_32_byte_key_material",
+                  "return_derived_key"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully encrypts files using AES-256 in CBC or GCM mode\",\"Program successfully decrypts previously encrypted files with correct key\",\"Encrypted output is binary and distinct from plaintext input\",\"Decrypted output matches original plaintext exactly\",\"Program handles file I/O errors gracefully\",\"Key derivation uses cryptographically secure methods\",\"Implementation is deterministic and reproducible\",\"Code runs on Windows with Python 3.11 standard library\"],\"assumptions\":[\"AES-256 encryption is the required cryptographic standard\",\"File I/O operations must handle binary data\",\"User will provide file paths and encryption/decryption mode selection\",\"Key management and derivation follows standard practices\",\"Implementation scope covers file-level encryption only, not directory traversal\",\"Deterministic execution context is maintained throughout implementation\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use Python 3.11 and standard library where feasible\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact with AES-256 encryption module selection\",\"Define key derivation strategy (PBKDF2 or equivalent)\",\"Implement file read/write operations with binary mode handling\",\"Create CLI interface for encryption and decryption modes\",\"Establish error handling for invalid keys and corrupted files\",\"Generate executable code artifact ready for verification\",\"Prepare test cases validating encryption/decryption round-trip\"],\"objective\":\"Create a program that encrypts and decrypts files using AES-256 encryption\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.primitives.ciphers.aead\",\"cryptography.hazmat.backends\",\"os\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM\"},{\"dependencies\":[\"pathlib\",\"struct\"],\"exports\":[\"read_plaintext_file\",\"write_encrypted_file\",\"read_encrypted_file\",\"write_decrypted_file\"],\"path\":\"src/file_handler.py\",\"purpose\":\"File I/O operations: reading plaintext, writing encrypted artifacts, reading encrypted files, writing decrypted output\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\",\"os\"],\"exports\":[\"encrypt_file\"],\"path\":\"src/encryption_engine.py\",\"purpose\":\"Orchestration of encryption workflow: coordinate key derivation, file reading, encryption, and artifact writing\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\"],\"exports\":[\"decrypt_file\"],\"path\":\"src/decryption_engine.py\",\"purpose\":\"Orchestration of decryption workflow: coordinate file reading, key derivation, decryption with tag verification, and plaintext writing\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: argument parsing, user input handling, workflow invocation, status reporting\"},{\"dependencies\":[\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and public API exposure\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point for command-line execution\"}],\"notes\":[\"Encryption file format: 16-byte salt + 12-byte nonce + variable-length ciphertext + 16-byte authentication tag\",\"PBKDF2 configured with SHA256, 100000 iterations minimum, 32-byte key output\",\"AES-256-GCM provides authenticated encryption with mandatory tag verification on decryption\",\"All random values (salt, nonce) generated using os.urandom for cryptographic strength\",\"Single-user local file system design; no concurrent access handling required\",\"Windows path compatibility via pathlib.Path\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to plaintext. Uses industry-standard cryptographic libraries with deterministic key derivation.\",\"architecture\":{\"persistence\":\"file_system_based_encrypted_artifacts\",\"runtime\":\"Python 3.11 standard library with cryptography module\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"AES-256 encryption mandatory in GCM mode for authenticated encryption\",\"PBKDF2 key derivation with minimum 100000 iterations required\",\"Random salt minimum 16 bytes per encryption operation\",\"Random nonce minimum 12 bytes per encryption operation\",\"Authentication tag verification mandatory on decryption\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\",\"Single-user local file system design on Windows\",\"Deterministic artifact outputs required\",\"No Track A modification permitted\",\"No legacy WI mutation permitted\"],\"entities\":[{\"fields\":[\"password: str\",\"salt: bytes\",\"key_material: bytes\",\"derivation_algorithm: str\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"source_path: str\",\"output_path: str\",\"salt: bytes\",\"nonce: bytes\",\"ciphertext: bytes\",\"tag: bytes\",\"algorithm: str\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"encrypted_path: str\",\"output_path: str\",\"plaintext: bytes\",\"verification_status: bool\"],\"name\":\"DecryptedFile\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_from_user\",\"generate_random_salt_16_bytes\",\"derive_aes256_key_from_password_using_pbkdf2\",\"generate_random_nonce_12_bytes\",\"read_plaintext_file_into_memory\",\"encrypt_plaintext_using_aes256_gcm_mode\",\"write_salt_nonce_ciphertext_tag_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_from_user\",\"read_encrypted_file_header_extract_salt_nonce_tag\",\"derive_aes256_key_from_password_using_same_salt\",\"extract_ciphertext_from_encrypted_file\",\"decrypt_ciphertext_using_aes256_gcm_mode_with_tag_verification\",\"write_plaintext_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_sha256_hash_function\",\"use_100000_iterations_minimum\",\"produce_32_byte_key_material\",\"return_derived_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully encrypts files using AES-256 in CBC or GCM mode\",\"Program successfully decrypts previously encrypted files with correct key\",\"Encrypted output is binary and distinct from plaintext input\",\"Decrypted output matches original plaintext exactly\",\"Program handles file I/O errors gracefully\",\"Key derivation uses cryptographically secure methods\",\"Implementation is deterministic and reproducible\",\"Code runs on Windows with Python 3.11 standard library\"],\"assumptions\":[\"AES-256 encryption is the required cryptographic standard\",\"File I/O operations must handle binary data\",\"User will provide file paths and encryption/decryption mode selection\",\"Key management and derivation follows standard practices\",\"Implementation scope covers file-level encryption only, not directory traversal\",\"Deterministic execution context is maintained throughout implementation\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use Python 3.11 and standard library where feasible\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact with AES-256 encryption module selection\",\"Define key derivation strategy (PBKDF2 or equivalent)\",\"Implement file read/write operations with binary mode handling\",\"Create CLI interface for encryption and decryption modes\",\"Establish error handling for invalid keys and corrupted files\",\"Generate executable code artifact ready for verification\",\"Prepare test cases validating encryption/decryption round-trip\"],\"objective\":\"Create a program that encrypts and decrypts files using AES-256 encryption\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.primitives.ciphers.aead\",\"cryptography.hazmat.backends\",\"os\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM\"},{\"dependencies\":[\"pathlib\",\"struct\"],\"exports\":[\"read_plaintext_file\",\"write_encrypted_file\",\"read_encrypted_file\",\"write_decrypted_file\"],\"path\":\"src/file_handler.py\",\"purpose\":\"File I/O operations: reading plaintext, writing encrypted artifacts, reading encrypted files, writing decrypted output\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\",\"os\"],\"exports\":[\"encrypt_file\"],\"path\":\"src/encryption_engine.py\",\"purpose\":\"Orchestration of encryption workflow: coordinate key derivation, file reading, encryption, and artifact writing\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\"],\"exports\":[\"decrypt_file\"],\"path\":\"src/decryption_engine.py\",\"purpose\":\"Orchestration of decryption workflow: coordinate file reading, key derivation, decryption with tag verification, and plaintext writing\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: argument parsing, user input handling, workflow invocation, status reporting\"},{\"dependencies\":[\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and public API exposure\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point for command-line execution\"}],\"notes\":[\"Encryption file format: 16-byte salt + 12-byte nonce + variable-length ciphertext + 16-byte authentication tag\",\"PBKDF2 configured with SHA256, 100000 iterations minimum, 32-byte key output\",\"AES-256-GCM provides authenticated encryption with mandatory tag verification on decryption\",\"All random values (salt, nonce) generated using os.urandom for cryptographic strength\",\"Single-user local file system design; no concurrent access handling required\",\"Windows path compatibility via pathlib.Path\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to plaintext. Uses industry-standard cryptographic libraries with deterministic key derivation.\",\"architecture\":{\"persistence\":\"file_system_based_encrypted_artifacts\",\"runtime\":\"Python 3.11 standard library with cryptography module\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"AES-256 encryption mandatory in GCM mode for authenticated encryption\",\"PBKDF2 key derivation with minimum 100000 iterations required\",\"Random salt minimum 16 bytes per encryption operation\",\"Random nonce minimum 12 bytes per encryption operation\",\"Authentication tag verification mandatory on decryption\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\",\"Single-user local file system design on Windows\",\"Deterministic artifact outputs required\",\"No Track A modification permitted\",\"No legacy WI mutation permitted\"],\"entities\":[{\"fields\":[\"password: str\",\"salt: bytes\",\"key_material: bytes\",\"derivation_algorithm: str\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"source_path: str\",\"output_path: str\",\"salt: bytes\",\"nonce: bytes\",\"ciphertext: bytes\",\"tag: bytes\",\"algorithm: str\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"encrypted_path: str\",\"output_path: str\",\"plaintext: bytes\",\"verification_status: bool\"],\"name\":\"DecryptedFile\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_from_user\",\"generate_random_salt_16_bytes\",\"derive_aes256_key_from_password_using_pbkdf2\",\"generate_random_nonce_12_bytes\",\"read_plaintext_file_into_memory\",\"encrypt_plaintext_using_aes256_gcm_mode\",\"write_salt_nonce_ciphertext_tag_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_from_user\",\"read_encrypted_file_header_extract_salt_nonce_tag\",\"derive_aes256_key_from_password_using_same_salt\",\"extract_ciphertext_from_encrypted_file\",\"decrypt_ciphertext_using_aes256_gcm_mode_with_tag_verification\",\"write_plaintext_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_sha256_hash_function\",\"use_100000_iterations_minimum\",\"produce_32_byte_key_material\",\"return_derived_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully encrypts files using AES-256 in CBC or GCM mode\",\"Program successfully decrypts previously encrypted files with correct key\",\"Encrypted output is binary and distinct from plaintext input\",\"Decrypted output matches original plaintext exactly\",\"Program handles file I/O errors gracefully\",\"Key derivation uses cryptographically secure methods\",\"Implementation is deterministic and reproducible\",\"Code runs on Windows with Python 3.11 standard library\"],\"assumptions\":[\"AES-256 encryption is the required cryptographic standard\",\"File I/O operations must handle binary data\",\"User will provide file paths and encryption/decryption mode selection\",\"Key management and derivation follows standard practices\",\"Implementation scope covers file-level encryption only, not directory traversal\",\"Deterministic execution context is maintained throughout implementation\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use Python 3.11 and standard library where feasible\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact with AES-256 encryption module selection\",\"Define key derivation strategy (PBKDF2 or equivalent)\",\"Implement file read/write operations with binary mode handling\",\"Create CLI interface for encryption and decryption modes\",\"Establish error handling for invalid keys and corrupted files\",\"Generate executable code artifact ready for verification\",\"Prepare test cases validating encryption/decryption round-trip\"],\"objective\":\"Create a program that encrypts and decrypts files using AES-256 encryption\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.primitives.ciphers.aead\",\"cryptography.hazmat.backends\",\"os\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM\"},{\"dependencies\":[\"pathlib\",\"struct\"],\"exports\":[\"read_plaintext_file\",\"write_encrypted_file\",\"read_encrypted_file\",\"write_decrypted_file\"],\"path\":\"src/file_handler.py\",\"purpose\":\"File I/O operations: reading plaintext, writing encrypted artifacts, reading encrypted files, writing decrypted output\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\",\"os\"],\"exports\":[\"encrypt_file\"],\"path\":\"src/encryption_engine.py\",\"purpose\":\"Orchestration of encryption workflow: coordinate key derivation, file reading, encryption, and artifact writing\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\"],\"exports\":[\"decrypt_file\"],\"path\":\"src/decryption_engine.py\",\"purpose\":\"Orchestration of decryption workflow: coordinate file reading, key derivation, decryption with tag verification, and plaintext writing\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: argument parsing, user input handling, workflow invocation, status reporting\"},{\"dependencies\":[\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and public API exposure\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point for command-line execution\"}],\"notes\":[\"Encryption file format: 16-byte salt + 12-byte nonce + variable-length ciphertext + 16-byte authentication tag\",\"PBKDF2 configured with SHA256, 100000 iterations minimum, 32-byte key output\",\"AES-256-GCM provides authenticated encryption with mandatory tag verification on decryption\",\"All random values (salt, nonce) generated using os.urandom for cryptographic strength\",\"Single-user local file system design; no concurrent access handling required\",\"Windows path compatibility via pathlib.Path\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to plaintext. Uses industry-standard cryptographic libraries with deterministic key derivation.\",\"architecture\":{\"persistence\":\"file_system_based_encrypted_artifacts\",\"runtime\":\"Python 3.11 standard library with cryptography module\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"AES-256 encryption mandatory in GCM mode for authenticated encryption\",\"PBKDF2 key derivation with minimum 100000 iterations required\",\"Random salt minimum 16 bytes per encryption operation\",\"Random nonce minimum 12 bytes per encryption operation\",\"Authentication tag verification mandatory on decryption\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\",\"Single-user local file system design on Windows\",\"Deterministic artifact outputs required\",\"No Track A modification permitted\",\"No legacy WI mutation permitted\"],\"entities\":[{\"fields\":[\"password: str\",\"salt: bytes\",\"key_material: bytes\",\"derivation_algorithm: str\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"source_path: str\",\"output_path: str\",\"salt: bytes\",\"nonce: bytes\",\"ciphertext: bytes\",\"tag: bytes\",\"algorithm: str\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"encrypted_path: str\",\"output_path: str\",\"plaintext: bytes\",\"verification_status: bool\"],\"name\":\"DecryptedFile\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_from_user\",\"generate_random_salt_16_bytes\",\"derive_aes256_key_from_password_using_pbkdf2\",\"generate_random_nonce_12_bytes\",\"read_plaintext_file_into_memory\",\"encrypt_plaintext_using_aes256_gcm_mode\",\"write_salt_nonce_ciphertext_tag_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_from_user\",\"read_encrypted_file_header_extract_salt_nonce_tag\",\"derive_aes256_key_from_password_using_same_salt\",\"extract_ciphertext_from_encrypted_file\",\"decrypt_ciphertext_using_aes256_gcm_mode_with_tag_verification\",\"write_plaintext_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_sha256_hash_function\",\"use_100000_iterations_minimum\",\"produce_32_byte_key_material\",\"return_derived_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully encrypts files using AES-256 in CBC or GCM mode\",\"Program successfully decrypts previously encrypted files with correct key\",\"Encrypted output is binary and distinct from plaintext input\",\"Decrypted output matches original plaintext exactly\",\"Program handles file I/O errors gracefully\",\"Key derivation uses cryptographically secure methods\",\"Implementation is deterministic and reproducible\",\"Code runs on Windows with Python 3.11 standard library\"],\"assumptions\":[\"AES-256 encryption is the required cryptographic standard\",\"File I/O operations must handle binary data\",\"User will provide file paths and encryption/decryption mode selection\",\"Key management and derivation follows standard practices\",\"Implementation scope covers file-level encryption only, not directory traversal\",\"Deterministic execution context is maintained throughout implementation\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Use Python 3.11 and standard library where feasible\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact with AES-256 encryption module selection\",\"Define key derivation strategy (PBKDF2 or equivalent)\",\"Implement file read/write operations with binary mode handling\",\"Create CLI interface for encryption and decryption modes\",\"Establish error handling for invalid keys and corrupted files\",\"Generate executable code artifact ready for verification\",\"Prepare test cases validating encryption/decryption round-trip\"],\"objective\":\"Create a program that encrypts and decrypts files using AES-256 encryption\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.primitives.ciphers.aead\",\"cryptography.hazmat.backends\",\"os\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM\"},{\"dependencies\":[\"pathlib\",\"struct\"],\"exports\":[\"read_plaintext_file\",\"write_encrypted_file\",\"read_encrypted_file\",\"write_decrypted_file\"],\"path\":\"src/file_handler.py\",\"purpose\":\"File I/O operations: reading plaintext, writing encrypted artifacts, reading encrypted files, writing decrypted output\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\",\"os\"],\"exports\":[\"encrypt_file\"],\"path\":\"src/encryption_engine.py\",\"purpose\":\"Orchestration of encryption workflow: coordinate key derivation, file reading, encryption, and artifact writing\"},{\"dependencies\":[\"src.crypto\",\"src.file_handler\"],\"exports\":[\"decrypt_file\"],\"path\":\"src/decryption_engine.py\",\"purpose\":\"Orchestration of decryption workflow: coordinate file reading, key derivation, decryption with tag verification, and plaintext writing\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: argument parsing, user input handling, workflow invocation, status reporting\"},{\"dependencies\":[\"src.encryption_engine\",\"src.decryption_engine\"],\"exports\":[\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and public API exposure\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point for command-line execution\"}],\"notes\":[\"Encryption file format: 16-byte salt + 12-byte nonce + variable-length ciphertext + 16-byte authentication tag\",\"PBKDF2 configured with SHA256, 100000 iterations minimum, 32-byte key output\",\"AES-256-GCM provides authenticated encryption with mandatory tag verification on decryption\",\"All random values (salt, nonce) generated using os.urandom for cryptographic strength\",\"Single-user local file system design; no concurrent access handling required\",\"Windows path compatibility via pathlib.Path\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A file encryption and decryption utility using AES-256 encryption. The application provides command-line and programmatic interfaces to encrypt files with a password-derived key and decrypt them back to plaintext. Uses industry-standard cryptographic libraries with deterministic key derivation.\",\"architecture\":{\"persistence\":\"file_system_based_encrypted_artifacts\",\"runtime\":\"Python 3.11 standard library with cryptography module\",\"style\":\"modular_functional\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"AES-256 encryption mandatory in GCM mode for authenticated encryption\",\"PBKDF2 key derivation with minimum 100000 iterations required\",\"Random salt minimum 16 bytes per encryption operation\",\"Random nonce minimum 12 bytes per encryption operation\",\"Authentication tag verification mandatory on decryption\",\"No external dependencies beyond Python 3.11 standard library and cryptography module\",\"Single-user local file system design on Windows\",\"Deterministic artifact outputs required\",\"No Track A modification permitted\",\"No legacy WI mutation permitted\"],\"entities\":[{\"fields\":[\"password: str\",\"salt: bytes\",\"key_material: bytes\",\"derivation_algorithm: str\"],\"name\":\"EncryptionKey\"},{\"fields\":[\"source_path: str\",\"output_path: str\",\"salt: bytes\",\"nonce: bytes\",\"ciphertext: bytes\",\"tag: bytes\",\"algorithm: str\"],\"name\":\"EncryptedFile\"},{\"fields\":[\"encrypted_path: str\",\"output_path: str\",\"plaintext: bytes\",\"verification_status: bool\"],\"name\":\"DecryptedFile\"}],\"flows\":[{\"name\":\"encrypt_file_flow\",\"steps\":[\"accept_file_path_and_password_from_user\",\"generate_random_salt_16_bytes\",\"derive_aes256_key_from_password_using_pbkdf2\",\"generate_random_nonce_12_bytes\",\"read_plaintext_file_into_memory\",\"encrypt_plaintext_using_aes256_gcm_mode\",\"write_salt_nonce_ciphertext_tag_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"decrypt_file_flow\",\"steps\":[\"accept_encrypted_file_path_and_password_from_user\",\"read_encrypted_file_header_extract_salt_nonce_tag\",\"derive_aes256_key_from_password_using_same_salt\",\"extract_ciphertext_from_encrypted_file\",\"decrypt_ciphertext_using_aes256_gcm_mode_with_tag_verification\",\"write_plaintext_to_output_file\",\"return_success_status_and_output_path\"]},{\"name\":\"key_derivation_flow\",\"steps\":[\"accept_password_and_salt\",\"apply_pbkdf2_with_sha256_hash_function\",\"use_100000_iterations_minimum\",\"produce_32_byte_key_material\",\"return_derived_key\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

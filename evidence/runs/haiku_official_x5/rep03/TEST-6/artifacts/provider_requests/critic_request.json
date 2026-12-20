@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Expense Tracker – Builder Summary\n\n## Core Objective\nLightweight personal expense logging with category-based summaries and period-over-period visibility. Target: solo users or small teams tracking discretionary/project spend.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python/FastAPI)\n- **Database**: SQLite (local) or PostgreSQL (cloud)\n- **Frontend**: React SPA or vanilla JS + HTML/CSS\n- **Deployment**: Vercel/Railway (full-stack) or separate API + static host\n\n## Primary Data Model\n```\nExpense: id, amount, category, date, description, user_id\nCategory: id, name, color (predefined: Food, Transport, Utilities, Other)\nSummary: aggregated by category/week/month\n```\n\n## Required User Flows\n1. **Log expense**: Quick form (amount, category, date, optional note)\n2. **View dashboard**: Current month total, category breakdown (pie/bar chart)\n3. **List view**: Sortable/filterable expense history\n4. **Period selector**: Switch month/week/custom range\n5. **Delete/edit**: Modify recent entries\n\n## Minimal Implementation Sequence\n1. **Week 1**: Schema + CRUD API endpoints (POST/GET/DELETE expense)\n2. **Week 2**: Frontend form + list display + basic styling\n3. **Week 3**: Summary calculations + chart library (Chart.js or Recharts)\n4. **Week 4**: Auth (optional JWT), polish, deploy\n\n## Validation Criteria\n- Amount: positive number, max 2 decimals\n- Category: enum match\n- Date: valid, not future\n- Description: optional, max 200 chars\n- UI: form submission < 1s, dashboard load < 2s\n- Data persistence: survives refresh\n- Export: CSV download of filtered results (stretch)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

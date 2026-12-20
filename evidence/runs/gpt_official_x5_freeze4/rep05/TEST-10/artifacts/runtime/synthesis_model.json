@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "architecture": {
+    "style": "modular layered architecture",
+    "runtime": "Python 3.11 local runtime",
+    "ui_surface": "command-line interface",
+    "persistence": "local file system for text files and SQLite for embeddings index"
+  },
+  "entities": [
+    {
+      "name": "TextFile",
+      "fields": [
+        "file_path",
+        "content"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "fields": [
+        "embedding_vector",
+        "source_file_path",
+        "text_chunk"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "query_text",
+        "embedding_vector"
+      ]
+    },
+    {
+      "name": "Answer",
+      "fields": [
+        "response_text",
+        "source_references"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Indexing Flow",
+      "steps": [
+        "Scan folder for text files",
+        "Read and chunk text file contents",
+        "Generate embeddings for each chunk",
+        "Store embeddings and metadata in local SQLite index"
+      ]
+    },
+    {
+      "name": "Query Answering Flow",
+      "steps": [
+        "Accept user query input",
+        "Generate embedding for query",
+        "Search local embeddings index for nearest neighbors",
+        "Retrieve relevant text chunks",
+        "Generate answer based on retrieved content",
+        "Return answer with source references"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance",
+    "No modification of Track A",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1172,
+    "completion_tokens": 428,
+    "total_tokens": 1600,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

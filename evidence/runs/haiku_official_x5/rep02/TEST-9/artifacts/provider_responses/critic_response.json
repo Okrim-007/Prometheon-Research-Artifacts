@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and aligns well with the core objective of a fully local document Q&A system without external API dependencies. The chosen stack and data model are appropriate for semantic search and answer generation.\n\nTop implementation risks include: \n1) Ensuring embedding and LLM models run efficiently on local hardware to meet the <2s query latency target, especially with larger documents.\n2) Avoiding hallucinations by tightly controlling context injection and prompt design for the LLM.\n3) Managing chunking granularity to balance retrieval relevance and model input size limits.\n4) Persisting and synchronizing vector store and metadata reliably.\n\nMissing constraints/assumptions:\n- Hardware requirements and resource constraints for local model inference are not specified.\n- Expected document sizes and maximum corpus scale are unclear.\n- Security/privacy considerations for local file handling and storage are not addressed.\n- Specifics on streaming answer implementation and fallback if streaming is unsupported.\n\nMinimum corrections before execution:\n- Define hardware and document scale assumptions to guide model choice and performance tuning.\n- Specify chunk size limits and overlap strategy to optimize retrieval and LLM input.\n- Clarify streaming protocol and fallback behavior.\n- Include basic security/privacy guidelines for file uploads and storage.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 554,
+      "completion_tokens": 241,
+      "total_tokens": 795,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

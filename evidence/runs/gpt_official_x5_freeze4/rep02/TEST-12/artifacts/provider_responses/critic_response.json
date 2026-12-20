@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable, covering essential components for a secure multi-user JWT authentication system with refresh token rotation and blacklisting. However, key risks include: improper refresh token rotation leading to token reuse vulnerabilities; insufficient blacklist performance/scalability if stored in a relational DB instead of a fast in-memory store like Redis; potential token leakage if secure cookie or storage mechanisms are not clearly enforced; and incomplete handling of token revocation edge cases (e.g., concurrent refresh requests). Missing constraints include explicit assumptions about HTTPS enforcement, CORS policies, token size limits, and refresh token expiration policies. Also, the plan lacks clarity on how to securely store and compare refresh tokens (hashed vs plaintext) and how to handle token invalidation on password reset at scale. Minimum corrections before execution: explicitly mandate HTTPS and secure cookie usage or secure client storage; specify Redis or equivalent for blacklist and refresh token storage to ensure performance; clarify refresh token hashing and rotation logic to prevent reuse; define token expiration and revocation policies clearly; and include concurrency handling for refresh token rotation to avoid race conditions.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 215,
+      "total_tokens": 866,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

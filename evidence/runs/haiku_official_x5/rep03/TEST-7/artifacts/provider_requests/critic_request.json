@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "3ff1e6863f66",
+  "statement": "Create an application that fetches data from an online API and displays it.",
+  "builder_summary": "# Prometheon Builder Summary – API Data Display Application\n\n## Core Objective\nBuild a lightweight application that retrieves structured data from a remote API endpoint and presents it to users with minimal latency and clear information hierarchy.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for reactive UI updates\n- **Backend**: Node.js/Express or Python/FastAPI as optional proxy layer (if CORS/auth required)\n- **Persistence**: Browser localStorage for caching; optional SQLite for server-side session state\n- **Deployment**: Vercel/Netlify (frontend) + optional lightweight backend on Railway/Render\n\n## Primary Data Model\n- **API Response Schema**: Parse JSON structure from target endpoint\n- **Normalized State**: Single source of truth (Redux/Pinia store or React Context)\n- **Cache Layer**: Timestamp-based invalidation (TTL: 5–15 min default)\n- **Error State**: Explicit handling for network failures, rate limits, malformed responses\n\n## Required User Flows\n1. **Load & Display**: Fetch on mount → render data table/cards → show loading state\n2. **Refresh**: Manual trigger to re-fetch with cache bypass\n3. **Filter/Search**: Client-side filtering on fetched dataset\n4. **Error Recovery**: Retry mechanism with exponential backoff; fallback UI\n5. **Pagination** (if large dataset): Lazy load or offset-based pagination\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Scaffold SPA, wire API endpoint, basic fetch + error handling\n2. **Phase 2**: Build UI component for data display (table or list)\n3. **Phase 3**: Add state management + caching logic\n4. **Phase 4**: Implement refresh, filtering, pagination\n5. **Phase 5**: Polish error states, loading skeletons, accessibility\n\n## Validation Criteria\n- ✓ Data fetches and displays within 3s on first load\n- ✓ Handles network errors gracefully (user-facing message)\n- ✓ Cache prevents redundant API calls within TTL window\n- ✓ UI responsive on mobile (320px+)\n- ✓ No console errors; CORS properly configured\n- ✓ Rate limit compliance (respect API quotas)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

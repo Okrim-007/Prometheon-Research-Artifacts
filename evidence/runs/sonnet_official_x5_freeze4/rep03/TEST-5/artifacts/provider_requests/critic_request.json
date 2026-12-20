@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver - Builder Summary\n\n## Core Objective\nBuild an application that accepts incomplete 9x9 Sudoku grids and computes valid solutions using constraint satisfaction and backtracking algorithms.\n\n## Minimal Stack\n- **Backend**: Python with Flask/FastAPI for API endpoint\n- **Algorithm**: Backtracking with constraint propagation\n- **Frontend**: React or vanilla JS for grid input/display\n- **Storage**: None required (stateless solver); optional SQLite for puzzle library\n- **Deployment**: Single container or serverless function\n\n## Primary Data Model\n```\nGrid: 9x9 integer array (0 or null = empty cell, 1-9 = filled)\nCell: {row: int, col: int, value: int, isFixed: bool}\nConstraint: Row/column/3x3 box uniqueness rules\n```\n\n## Required User Flows\n1. **Input puzzle**: Click cells to enter numbers 1-9, clear with delete/0\n2. **Solve**: Submit grid → backend validates → returns solution or \"unsolvable\"\n3. **Display solution**: Highlight original vs solved cells with visual distinction\n4. **Reset/Clear**: Return to empty or original state\n5. *Optional*: Load sample puzzles, validate user input in real-time\n\n## Minimal Implementation Sequence\n1. **Core solver** (backtracking algorithm with constraint checking) - 2-3 hours\n2. **API endpoint** (POST /solve accepting 9x9 array, returning solution) - 1 hour\n3. **Grid UI component** (editable 9x9 table with number input) - 2 hours\n4. **Integration** (wire frontend to API, display results) - 1 hour\n5. **Input validation** (check grid format, prevent invalid entries) - 1 hour\n\n## Validation Criteria\n- Solves easy/medium/hard puzzles in <1 second\n- Correctly identifies unsolvable grids\n- Validates all row/column/box constraints\n- UI prevents invalid input (letters, numbers >9)\n- Solution preserves original clues\n- Handles edge cases: empty grid, fully filled grid, multiple solutions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

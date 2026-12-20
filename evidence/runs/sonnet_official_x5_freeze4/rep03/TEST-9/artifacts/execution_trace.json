@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_execution_trace",
+  "request_id": "518cf0e573f1",
+  "steps": [
+    {
+      "step_name": "request_submit",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-30T16:53:11Z",
+      "finished_at": "2026-10-30T16:53:12Z",
+      "notes": null
+    },
+    {
+      "step_name": "builder",
+      "role": "builder",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-30T16:53:12Z",
+      "finished_at": "2026-10-30T16:53:25Z",
+      "notes": "# Builder Summary: Local Document Q&A Application\n\n## Core Objective\nBuild a retrieval-augmented generation (RAG) system that ingests local text documents, indexes their content, and answers natural language questions by retrieving relevant passages and synthesizing responses.\n\n## Likely Minimal Stack\n- **Backend**: Python with FastAPI for API layer\n- **Embedding/Vector Store**: Sentence-transformers for embeddings + ChromaDB or FAISS for vector similarity search\n- **LLM Integration**: OpenAI API or local model via llama.cpp/Ollama\n- **Document Processing**: PyPDF2, python-docx, markdown parsers\n- **Frontend**: Simple HTML/JS interface or Streamlit for rapid prototyping\n\n## Primary Data Model\n- **Documents**: file_path, content_hash, metadata (title, date, size)\n- **Chunks**: document_id, text_content, embedding_vector, position_index\n- **Queries**: query_text, timestamp, retrieved_chunks, generated_answer\n\n## Required User Flows\n1. **Document Upload**: Select local files/folders → parse → chunk → embed → store\n2. **Question Asking**: Enter question → embed query → retrieve top-k relevant chunks → generate answer with citations\n3. **Source Verification**: Display answer with linked source passages and document references\n4. **Document Management**: List indexed documents, re-index, delete\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (parse, chunk 500-token segments with overlap)\n2. Embedding generation and vector store integration\n3. Semantic search endpoint (query → retrieve top 5 chunks)\n4. Answer generation with context injection to LLM\n5. Basic web UI with question input and answer display\n6. Citation linking back to source documents\n\n## Validation Criteria\n- Successfully indexes 10+ documents of mixed formats (PDF, TXT, DOCX)\n- Returns relevant answers with <3s latency\n- Provides source citations for all claims\n- Handles follow-up questions maintaining context\n- Gracefully manages documents up to 100 pages"
+    },
+    {
+      "step_name": "researcher",
+      "role": "researcher",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-30T16:53:25Z",
+      "finished_at": "2026-10-30T16:53:25Z",
+      "notes": "2 knowledge sources retrieved"
+    },
+    {
+      "step_name": "critic",
+      "role": "critic",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-30T16:53:25Z",
+      "finished_at": "2026-10-30T16:53:28Z",
+      "notes": "The proposed direction is acceptable and aligns well with standard RAG architectures for local document QA. It covers essential components: multi-format ingestion, chunking with overlap, embedding/vector store, semantic search, LLM-based answer generation, and citation linking.\n\nTop risks include: \n1) Handling diverse document formats robustly (PDFs can be complex to parse accurately).\n2) Managing chunk size and overlap to balance context completeness vs. token limits.\n3) Ensuring low-latency retrieval and generation under 3s, especially with larger document sets.\n4) Maintaining conversational context for follow-up questions, which requires session or state management not explicitly detailed.\n5) Citation accuracy and clear source linking may be challenging if chunk metadata is incomplete.\n\nMissing constraints/assumptions:\n- No explicit mention of maximum document size or total corpus size limits beyond 100 pages per doc.\n- Assumes availability and cost feasibility of OpenAI API or local LLMs.\n- No defined fallback or error handling for unsupported file types or parsing failures.\n- No privacy/security considerations for local document handling.\n\nMinimum corrections before execution:\n- Specify session/context management approach for follow-up questions.\n- Define error handling and unsupported format policies.\n- Clarify performance targets and indexing limits.\n- Confirm embedding model choice and vector store scalability.\n- Add privacy/security assumptions for local data processing."
+    },
+    {
+      "step_name": "autonomy_plan",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:53:28Z",
+      "finished_at": "2026-10-30T16:55:39Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:55:39Z",
+      "finished_at": "2026-10-30T16:55:39Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:55:39Z",
+      "finished_at": "2026-10-30T16:57:15Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:57:15Z",
+      "finished_at": "2026-10-30T16:57:15Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:57:15Z",
+      "finished_at": "2026-10-30T16:58:54Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-30T16:58:54Z",
+      "finished_at": "2026-10-30T16:58:54Z",
+      "notes": "Execution proof failed: exit_code=1"
+    }
+  ]
+}

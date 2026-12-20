@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CSV transaction processor that validates financial data, maintains audit trails, and generates timestamped compliance reports with error tracking.\n\n## Minimal Stack\n- Python 3.9+ (csv, datetime, dataclasses)\n- SQLite for audit persistence\n- Pandas for CSV processing and validation\n- CLI interface (argparse)\n- JSON/CSV for report output\n\n## Primary Data Model\n**Transaction**: id, date, amount, account, type, description, status\n**AuditLog**: transaction_id, timestamp, action, user, validation_status, error_messages\n**ValidationError**: record_number, field, error_type, value, severity\n**ComplianceReport**: run_id, start_time, end_time, total_records, valid_count, error_count, summary\n\n## Required User Flows\n1. **Import Flow**: Load CSV → validate schema → parse records → log entry\n2. **Validation Flow**: Check data types → verify amounts → validate dates → flag duplicates → record errors\n3. **Processing Flow**: Transform valid records → update audit trail → calculate metrics\n4. **Report Flow**: Aggregate results → generate error summary → export compliance report\n\n## Minimal Implementation Sequence\n1. CSV reader with schema validation (date, amount, account formats)\n2. Transaction data class with field validators\n3. SQLite audit table with timestamp triggers\n4. Validation engine (null checks, range validation, format verification)\n5. Error collector with severity classification\n6. Report generator (summary stats, error breakdown, audit trail export)\n7. CLI wrapper with file input/output paths\n\n## Validation Criteria\n- Parses 10K+ records under 5 seconds\n- Catches: null values, invalid dates, negative amounts, duplicate IDs\n- Audit log captures: timestamp, record state changes, validation outcomes\n- Report includes: processing duration, pass/fail counts, error details by type\n- All transactions traceable from input to report",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 450,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/puzzle_state.py",
+      "purpose": "Defines the PuzzleState entity representing the current configuration of items on each bank and the boat position, and provides methods to manipulate and query the puzzle state.",
+      "exports": [
+        "PuzzleState"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/move.py",
+      "purpose": "Defines the Move entity representing a single move of an item from one bank to another.",
+      "exports": [
+        "Move"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles local file-based storage and retrieval of puzzle states and session data to support persistence across runs.",
+      "exports": [
+        "load_puzzle_state",
+        "save_puzzle_state"
+      ],
+      "dependencies": [
+        "puzzle_state"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Implements the command-line interface for user interaction, visualization of the puzzle state, and user input handling to drive the puzzle solving flow.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "puzzle_state",
+        "move",
+        "persistence"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point that initializes components and starts the command-line interface for the puzzle solving application.",
+      "exports": [],
+      "dependencies": [
+        "ui"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "All modules are designed for deterministic behavior and local single-user operation on Windows with Python 3.11.",
+    "Persistence uses local file storage to save and load puzzle states to support session continuity."
+  ],
+  "_seeded_removed": "src/reasoning.py"
+}

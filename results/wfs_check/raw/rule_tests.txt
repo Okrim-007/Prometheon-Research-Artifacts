@@ -1,0 +1,1289 @@
+PASS deps_unproductive
+
+
+PASS view_verification
+
+
+PASS gap_target_productive
+
+
+PASS wi_complete_rejects_not_done
+
+
+PASS meta_every_rule_tested_both_ways
+
+
+PASS deps_productive
+
+
+PASS orphan_count
+
+
+PASS deep_chain_below_threshold
+
+
+PASS view_integration
+
+
+PASS role_count_wrong_count
+
+
+PASS linked_wi
+
+
+PASS violates_none_for_complete
+
+
+PASS violation_count
+
+
+PASS gap_target_seeded
+
+
+PASS transitive_dep_root_has_none
+
+
+PASS chain_gap_target_count
+
+
+PASS chain_gap_ignores_declared_product
+
+
+PASS role_count_execution_model
+
+
+PASS view_governance
+
+
+PASS violates_exempt_root
+
+
+PASS orphan_root
+
+
+PASS role_present_count
+
+
+PASS violates_undeclared_orphan
+
+
+PASS transitive_dep_closure
+
+
+PASS role_count_evaluation
+
+
+PASS wi_complete_count
+
+
+PASS violates_incomplete
+
+
+PASS view_other_role
+
+
+PASS role_present_governance
+
+
+PASS deep_chain_depth
+
+
+PASS deep_chain_threshold
+
+
+PASS linked_orphan
+
+
+PASS orphan_undeclared
+
+
+PASS violates_dependency
+
+
+PASS deep_chain_counts_ancestors_once
+
+
+PASS orphan_linked_wi
+
+
+PASS wi_complete_accepts_evidence
+
+
+PASS meta_all_predicates_defined
+
+
+PASS wi_complete_rejects_missing_verify
+
+
+PASS role_present_absent_role
+
+
+PASS chain_gap_detects_seeded_gap
+
+
+
+Times (in seconds): elapsed = 0.020; pure CPU = 0.031
+
+No
+
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+No
+
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+No
+
+
+END_OF_RULE_TESTS
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+Times (in seconds): elapsed = 1.278; pure CPU = 1.203
+
+Yes
+
+
+
+@@Q|expect
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?Nm = chain_gap_detects_seeded_gap
+
+?G = ${chain_gap(t_a,t_root)@main}
+
+?E = \true
+
+
+
+?Nm = chain_gap_ignores_declared_product
+
+?G = ${chain_gap(t_b,t_a)@main}
+
+?E = \false
+
+
+
+?Nm = chain_gap_target_count
+
+?G = ${n(gap_target,1)@main}
+
+?E = \true
+
+
+
+?Nm = deep_chain_below_threshold
+
+?G = ${deep_chain(t_d8,?_h2675)@main}
+
+?E = \false
+
+
+
+?Nm = deep_chain_counts_ancestors_once
+
+?G = ${deep_chain(t_d12,13)@main}
+
+?E = \true
+
+
+
+?Nm = deep_chain_depth
+
+?G = ${deep_chain(t_d11,12)@main}
+
+?E = \true
+
+
+
+?Nm = deep_chain_threshold
+
+?G = ${deep_chain(t_d9,10)@main}
+
+?E = \true
+
+
+
+?Nm = deps_productive
+
+?G = ${deps_declare_products(t_b)@main}
+
+?E = \true
+
+
+
+?Nm = deps_unproductive
+
+?G = ${deps_declare_products(t_a)@main}
+
+?E = \false
+
+
+
+?Nm = gap_target_productive
+
+?G = ${gap_target(t_a)@main}
+
+?E = \false
+
+
+
+?Nm = gap_target_seeded
+
+?G = ${gap_target(t_root)@main}
+
+?E = \true
+
+
+
+?Nm = linked_orphan
+
+?G = ${linked(t_root)@main}
+
+?E = \false
+
+
+
+?Nm = linked_wi
+
+?G = ${linked(t_a)@main}
+
+?E = \true
+
+
+
+?Nm = meta_all_predicates_defined
+
+?G = ${undefined_in_use(?_h3562,?_h3563)@main}
+
+?E = \false
+
+
+
+?Nm = meta_every_rule_tested_both_ways
+
+?G = ${untested(?_h2587,?_h2588,?_h2589)@main}
+
+?E = \false
+
+
+
+?Nm = none
+
+?G = \false
+
+?E = none
+
+
+
+?Nm = orphan_count
+
+?G = ${n(orphan,2)@main}
+
+?E = \true
+
+
+
+?Nm = orphan_linked_wi
+
+?G = ${orphan_wi(t_a)@main}
+
+?E = \false
+
+
+
+?Nm = orphan_root
+
+?G = ${orphan_wi(t_root)@main}
+
+?E = \true
+
+
+
+?Nm = orphan_undeclared
+
+?G = ${orphan_wi(t_e)@main}
+
+?E = \true
+
+
+
+?Nm = role_count_evaluation
+
+?G = ${role_count(evaluation,12)@main}
+
+?E = \true
+
+
+
+?Nm = role_count_execution_model
+
+?G = ${role_count(execution_model,1)@main}
+
+?E = \true
+
+
+
+?Nm = role_count_wrong_count
+
+?G = ${role_count(evaluation,3)@main}
+
+?E = \false
+
+
+
+?Nm = role_present_absent_role
+
+?G = ${role_present(documentation)@main}
+
+?E = \false
+
+
+
+?Nm = role_present_count
+
+?G = ${n(role,5)@main}
+
+?E = \true
+
+
+
+?Nm = role_present_governance
+
+?G = ${role_present(governance)@main}
+
+?E = \true
+
+
+
+?Nm = transitive_dep_closure
+
+?G = ${transitive_dep(t_c,t_root)@main}
+
+?E = \true
+
+
+
+?Nm = transitive_dep_root_has_none
+
+?G = ${transitive_dep(t_root,?_h2878)@main}
+
+?E = \false
+
+
+
+?Nm = view_governance
+
+?G = ${wi_with_role(governance)(t_root)@main}
+
+?E = \true
+
+
+
+?Nm = view_integration
+
+?G = ${wi_with_role(integration)(t_c)@main}
+
+?E = \true
+
+
+
+?Nm = view_other_role
+
+?G = ${wi_with_role(governance)(t_a)@main}
+
+?E = \false
+
+
+
+?Nm = view_verification
+
+?G = ${wi_with_role(verification)(t_b)@main}
+
+?E = \true
+
+
+
+?Nm = violates_dependency
+
+?G = ${violates(dependencies_productive,t_a)@main}
+
+?E = \true
+
+
+
+?Nm = violates_exempt_root
+
+?G = ${violates(linked_to_corpus,t_root)@main}
+
+?E = \false
+
+
+
+?Nm = violates_incomplete
+
+?G = ${violates(complete_with_evidence,t_b)@main}
+
+?E = \true
+
+
+
+?Nm = violates_none_for_complete
+
+?G = ${violates(complete_with_evidence,t_a)@main}
+
+?E = \false
+
+
+
+?Nm = violates_undeclared_orphan
+
+?G = ${violates(linked_to_corpus,t_e)@main}
+
+?E = \true
+
+
+
+?Nm = violation_count
+
+?G = ${n(violation,4)@main}
+
+?E = \true
+
+
+
+?Nm = wi_complete_accepts_evidence
+
+?G = ${wi_complete(t_a)@main}
+
+?E = \true
+
+
+
+?Nm = wi_complete_count
+
+?G = ${n(complete,15)@main}
+
+?E = \true
+
+
+
+?Nm = wi_complete_rejects_missing_verify
+
+?G = ${wi_complete(t_b)@main}
+
+?E = \false
+
+
+
+?Nm = wi_complete_rejects_not_done
+
+?G = ${wi_complete(t_c)@main}
+
+?E = \false
+
+
+42 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|passes
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?Nm = chain_gap_detects_seeded_gap
+
+
+
+?Nm = chain_gap_ignores_declared_product
+
+
+
+?Nm = chain_gap_target_count
+
+
+
+?Nm = deep_chain_below_threshold
+
+
+
+?Nm = deep_chain_counts_ancestors_once
+
+
+
+?Nm = deep_chain_depth
+
+
+
+?Nm = deep_chain_threshold
+
+
+
+?Nm = deps_productive
+
+
+
+?Nm = deps_unproductive
+
+
+
+?Nm = gap_target_productive
+
+
+
+?Nm = gap_target_seeded
+
+
+
+?Nm = linked_orphan
+
+
+
+?Nm = linked_wi
+
+
+
+?Nm = meta_all_predicates_defined
+
+
+
+?Nm = meta_every_rule_tested_both_ways
+
+
+
+?Nm = orphan_count
+
+
+
+?Nm = orphan_linked_wi
+
+
+
+?Nm = orphan_root
+
+
+
+?Nm = orphan_undeclared
+
+
+
+?Nm = role_count_evaluation
+
+
+
+?Nm = role_count_execution_model
+
+
+
+?Nm = role_count_wrong_count
+
+
+
+?Nm = role_present_absent_role
+
+
+
+?Nm = role_present_count
+
+
+
+?Nm = role_present_governance
+
+
+
+?Nm = transitive_dep_closure
+
+
+
+?Nm = transitive_dep_root_has_none
+
+
+
+?Nm = view_governance
+
+
+
+?Nm = view_integration
+
+
+
+?Nm = view_other_role
+
+
+
+?Nm = view_verification
+
+
+
+?Nm = violates_dependency
+
+
+
+?Nm = violates_exempt_root
+
+
+
+?Nm = violates_incomplete
+
+
+
+?Nm = violates_none_for_complete
+
+
+
+?Nm = violates_undeclared_orphan
+
+
+
+?Nm = violation_count
+
+
+
+?Nm = wi_complete_accepts_evidence
+
+
+
+?Nm = wi_complete_count
+
+
+
+?Nm = wi_complete_rejects_missing_verify
+
+
+
+?Nm = wi_complete_rejects_not_done
+
+
+41 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|tested
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?K = chain_gap
+
+?N = 2
+
+?Pol = \false
+
+
+
+?K = chain_gap
+
+?N = 2
+
+?Pol = \true
+
+
+
+?K = deep_chain
+
+?N = 2
+
+?Pol = \false
+
+
+
+?K = deep_chain
+
+?N = 2
+
+?Pol = \true
+
+
+
+?K = deps_declare_products
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = deps_declare_products
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = gap_target
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = gap_target
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = linked
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = linked
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = orphan_wi
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = orphan_wi
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = role_count
+
+?N = 2
+
+?Pol = \false
+
+
+
+?K = role_count
+
+?N = 2
+
+?Pol = \true
+
+
+
+?K = role_present
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = role_present
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = transitive_dep
+
+?N = 2
+
+?Pol = \false
+
+
+
+?K = transitive_dep
+
+?N = 2
+
+?Pol = \true
+
+
+
+?K = violates
+
+?N = 2
+
+?Pol = \false
+
+
+
+?K = violates
+
+?N = 2
+
+?Pol = \true
+
+
+
+?K = wi_complete
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = wi_complete
+
+?N = 1
+
+?Pol = \true
+
+
+
+?K = wi_with_role
+
+?N = 1
+
+?Pol = \false
+
+
+
+?K = wi_with_role
+
+?N = 1
+
+?Pol = \true
+
+
+24 solution(s) in 0.000 seconds; elapsed time = 0.002
+
+Yes
+
+
+@@Q|untested
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+No
+
+
+@@Q|undefined_in_use
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+No
+
+
+@@Q|wi_complete
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?W = t_a
+
+
+
+?W = t_d1
+
+
+
+?W = t_d10
+
+
+
+?W = t_d11
+
+
+
+?W = t_d12
+
+
+
+?W = t_d2
+
+
+
+?W = t_d3
+
+
+
+?W = t_d4
+
+
+
+?W = t_d5
+
+
+
+?W = t_d6
+
+
+
+?W = t_d7
+
+
+
+?W = t_d8
+
+
+
+?W = t_d9
+
+
+
+?W = t_e
+
+
+
+?W = t_root
+
+
+15 solution(s) in 0.000 seconds; elapsed time = 0.001
+
+Yes
+
+
+@@Q|orphan_wi
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?W = t_e
+
+
+
+?W = t_root
+
+
+2 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|chain_gap
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?W = t_a
+
+?D = t_root
+
+
+1 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|deep_chain
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?W = t_d10
+
+?D = 11
+
+
+
+?W = t_d11
+
+?D = 12
+
+
+
+?W = t_d12
+
+?D = 13
+
+
+
+?W = t_d9
+
+?D = 10
+
+
+4 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|violates
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?I = complete_with_evidence
+
+?X = t_b
+
+
+
+?I = complete_with_evidence
+
+?X = t_c
+
+
+
+?I = dependencies_productive
+
+?X = t_a
+
+
+
+?I = linked_to_corpus
+
+?X = t_e
+
+
+4 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|linked
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?W = t_a
+
+
+
+?W = t_b
+
+
+
+?W = t_c
+
+
+
+?W = t_d1
+
+
+
+?W = t_d10
+
+
+
+?W = t_d11
+
+
+
+?W = t_d12
+
+
+
+?W = t_d2
+
+
+
+?W = t_d3
+
+
+
+?W = t_d4
+
+
+
+?W = t_d5
+
+
+
+?W = t_d6
+
+
+
+?W = t_d7
+
+
+
+?W = t_d8
+
+
+
+?W = t_d9
+
+
+15 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@Q|role_count
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+
+?R = evaluation
+
+?C = 12
+
+
+
+?R = execution_model
+
+?C = 1
+
+
+
+?R = governance
+
+?C = 2
+
+
+
+?R = integration
+
+?C = 1
+
+
+
+?R = verification
+
+?C = 1
+
+
+5 solution(s) in 0.000 seconds; elapsed time = 0.000
+
+Yes
+
+
+@@END
+
+
+Times (in seconds): elapsed = 0.000; pure CPU = 0.000
+
+Yes
+
+
+
+=====STDERR=====
+
+ErgoAI Reasoner 3.0 (Philo) of 2023-05-01 (windows x64; rev: d934cd9)
+
+
+
+For basic commands:  type  \help.  then <Enter>
+
+Documentation:       https://github.com/ErgoAI
+
+
+
+Current folder:      PRIVATE_ARCHIVE\evidence\b06\wfs\kb\rule_tests
+
+
+
+
+
+++Warning[Ergo]> [prometheon_meta.ergo] <Compiler> near line(27)/char(53) `wi_with_role'
+
+                  HiLog function symbol was also used with a different number of arguments on line 58 in file prometheon_governance_rules.ergo 
+		  If this is not an error, use the :- symbol_context directive to suppress this warning
+
+
+++Warning[Ergo]> [governance_rules_test.ergo] <Compiler> near line(136)/char(58) `args'
+
+                  HiLog function symbol was also used with a different number of arguments on line 132 in the same file 
+		  If this is not an error, use the :- symbol_context directive to suppress this warning
+
+
+
+
+++2 warnings
+
+
+
+
+
+++Warning[Ergo]> [prometheon_governance_rules.ergo] <Loader> near line(58)/symbol(wi_with_role)
+
+                  HiLog function symbol was also used with a different number of arguments on line 27 in file prometheon_meta.ergo
+		  If this is not an error, use the :- symbol_context directive to suppress this warning
+
+
+
+
+++1 warning
+
+
+
+
+End XSB (cputime 1.47 secs, elapsetime 1.53 secs)

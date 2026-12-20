@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api.py",
+      "purpose": "Defines RESTful API endpoints for user authentication, token refresh, and token blacklisting management.",
+      "exports": [
+        "app",
+        "login_endpoint",
+        "refresh_endpoint",
+        "logout_endpoint"
+      ],
+      "dependencies": [
+        "auth_service",
+        "fastapi"
+      ]
+    },
+    {
+      "path": "src/auth_service.py",
+      "purpose": "Implements authentication logic including credential verification, JWT token issuance, refresh token rotation, and token blacklisting enforcement.",
+      "exports": [
+        "authenticate_user",
+        "refresh_tokens",
+        "blacklist_token",
+        "validate_token"
+      ],
+      "dependencies": [
+        "persistence",
+        "jwt",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles database interactions for users, JWT tokens, refresh tokens, and blacklisted tokens using a relational database.",
+      "exports": [
+        "get_user_by_username",
+        "store_jwt_token",
+        "store_refresh_token",
+        "revoke_refresh_token",
+        "add_blacklisted_token",
+        "is_token_blacklisted"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "dataclasses"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Defines data models for User, JWTToken, RefreshToken, and BlacklistedToken entities.",
+      "exports": [
+        "User",
+        "JWTToken",
+        "RefreshToken",
+        "BlacklistedToken"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "datetime"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/api.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating API, business logic, persistence, and data models.",
+    "Authentication service enforces refresh token rotation and token blacklisting on every validation.",
+    "Persistence layer uses SQLite for local relational database storage.",
+    "API layer exposes endpoints for login, token refresh, and logout to manage tokens and sessions."
+  ],
+  "usage": {
+    "prompt_tokens": 1530,
+    "completion_tokens": 422,
+    "total_tokens": 1952,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

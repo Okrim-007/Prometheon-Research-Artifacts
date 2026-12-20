@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system returns optimal or valid solution sequence with explanation.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for state management and API layer\n- **Reasoning Engine**: Claude API (or local LLM) for move validation and planning; alternatively constraint solver (Z3/Prolog)\n- **Frontend**: Single-page React app or HTML+JS for state visualization\n- **Persistence**: SQLite for session history; optional Redis for caching explored states\n\n## Primary Data Model\n```\nState: (boat_pos, wolf_pos, goat_pos, cabbage_pos)\nMove: (entity, direction) → new_state\nConstraint: goat+wolf or goat+cabbage cannot be alone without farmer\nSession: {id, initial_state, moves[], solution_found, reasoning_log}\n```\n\n## Required User Flows\n1. **Setup**: Select puzzle variant (classic or custom); display initial state\n2. **Interactive Play**: Click entity to move; system validates legality; reject invalid moves with reason\n3. **Auto-Solve**: Invoke external reasoner; stream solution steps with LLM explanation\n4. **History**: Review move sequence and reasoning trace; replay or branch\n\n## Minimal Implementation Sequence\n1. Define state representation and constraint validator (pure logic)\n2. Build FastAPI endpoints: `/state`, `/validate-move`, `/solve`\n3. Integrate LLM reasoning for move explanation and auto-solve\n4. Create React UI: state grid, move buttons, solution display\n5. Add session persistence and move history replay\n6. Test with classic puzzle; extend to variants\n\n## Validation Criteria\n- All moves respect constraints (no illegal states reachable)\n- Auto-solver finds solution within 10 moves (classic puzzle)\n- LLM explanations are coherent and reference current state\n- UI reflects state changes immediately; history is reproducible\n- Session recovery works after restart",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 484,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

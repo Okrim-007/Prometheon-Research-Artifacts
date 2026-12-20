@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command dispatcher for the application",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/commands.py",
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration management and application constants",
+      "exports": [
+        "Config"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/commands.py",
+      "purpose": "Command handlers for index, query, and manage operations",
+      "exports": [
+        "IndexCommand",
+        "QueryCommand",
+        "ManageCommand"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/search.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Database schema initialization and connection management",
+      "exports": [
+        "Database",
+        "get_connection"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models for Document, Chunk, Query, and QueryResult entities",
+      "exports": [
+        "Document",
+        "Chunk",
+        "Query",
+        "QueryResult"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Document scanning, chunking, and indexing logic",
+      "exports": [
+        "DocumentIndexer"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/models.py",
+        "src/text_processor.py"
+      ]
+    },
+    {
+      "path": "src/text_processor.py",
+      "purpose": "Text chunking, hash computation, and keyword extraction",
+      "exports": [
+        "TextProcessor"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/search.py",
+      "purpose": "Query processing, chunk retrieval, and relevance ranking",
+      "exports": [
+        "SearchEngine"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/models.py",
+        "src/text_processor.py"
+      ]
+    },
+    {
+      "path": "src/display.py",
+      "purpose": "Result formatting and console output utilities",
+      "exports": [
+        "ResultFormatter"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Uses sqlite3 for all persistence with schema defined in database.py",
+    "Text processing uses standard library only (no external NLP dependencies)",
+    "Keyword-based search using TF-IDF-like scoring without external libraries",
+    "All file I/O assumes Windows paths and UTF-8 encoding",
+    "Single-threaded synchronous execution model",
+    "CLI commands: index <directory>, query <question>, manage [list|remove|rebuild|stats]",
+    "Document hash uses hashlib.sha256 for duplicate detection",
+    "Chunks stored with position for context reconstruction",
+    "Query logging captures all searches for analytics"
+  ],
+  "usage": {
+    "input_tokens": 1481,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 780,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

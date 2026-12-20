@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_execution_trace",
+  "request_id": "52d1f4fca775",
+  "steps": [
+    {
+      "step_name": "request_submit",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T22:36:23Z",
+      "finished_at": "2026-10-08T22:36:23Z",
+      "notes": null
+    },
+    {
+      "step_name": "builder",
+      "role": "builder",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T22:36:23Z",
+      "finished_at": "2026-10-08T22:36:31Z",
+      "notes": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nProcess CSV transaction files, validate against compliance rules, generate audit-trail reports with error logs and processing metadata for regulatory review.\n\n## Minimal Stack\n- **Runtime**: Python 3.11+\n- **CSV Processing**: pandas (bulk load, transform)\n- **Validation**: pydantic (schema enforcement)\n- **Persistence**: SQLite (audit log, transaction records, error registry)\n- **Reporting**: Jinja2 templates + PDF export (reportlab)\n- **CLI**: argparse or Click (file input, output routing)\n\n## Primary Data Model\n```\nTransaction: id, date, amount, account, description, status\nAuditLog: transaction_id, timestamp, action, validator, result, error_msg\nValidationError: record_index, field, rule_violated, severity, details\nProcessingRun: run_id, file_name, start_time, end_time, record_count, error_count\n```\n\n## Required User Flows\n1. **Upload & Parse**: Select CSV → validate structure → load into staging\n2. **Validate**: Run compliance rules (amount limits, account format, date validity, duplicate detection)\n3. **Review Errors**: Filter/sort validation failures by severity\n4. **Generate Report**: Compile audit trail, error summary, processing stats → PDF/HTML export\n5. **Archive**: Store run metadata and logs for regulatory retention\n\n## Minimal Implementation Sequence\n1. Define transaction + audit schemas (pydantic models)\n2. Build CSV parser with error capture at row level\n3. Implement 4-5 core validators (amount range, account format, date format, duplicates, required fields)\n4. Create SQLite schema for audit_log, validation_errors, processing_runs\n5. Build report generator (summary stats + detailed error table + audit trail)\n6. CLI wrapper for file input/output routing\n7. Add PDF export with timestamp/run metadata\n\n## Validation Criteria\n- All rows processed; errors logged without halting\n- Audit trail captures validator name, timestamp, pass/fail per record\n- Report includes: total records, pass/fail counts, error breakdown by type, processing duration\n- Duplicate detection across runs (transaction_id + date + amount)\n- Timestamps in UTC; all dates ISO 8601\n- Error severity levels (critical/warning) determine report highlighting\n- Regulatory retention: logs stored ≥7 years (SQLite backup strategy)"
+    },
+    {
+      "step_name": "researcher",
+      "role": "researcher",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T22:36:31Z",
+      "finished_at": "2026-10-08T22:36:31Z",
+      "notes": "2 knowledge sources retrieved"
+    },
+    {
+      "step_name": "critic",
+      "role": "critic",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": null,
+      "started_at": "2026-10-08T22:36:31Z",
+      "finished_at": "2026-10-08T22:36:34Z",
+      "notes": "The builder direction is generally acceptable, providing a clear, structured approach with appropriate technologies (pandas, pydantic, SQLite, Jinja2, reportlab) and a comprehensive data model. It covers key flows: parsing, validation, error handling, reporting, and archival.\n\nTop risks include: \n1) Potential performance bottlenecks with large CSVs if pandas bulk loading and SQLite inserts are not optimized.\n2) Duplicate detection \"across runs\" may require careful indexing and query design to avoid false positives or misses.\n3) Ensuring all timestamps are consistently UTC and ISO 8601 formatted throughout processing and storage.\n4) Robust error handling to guarantee no row halts processing, especially in CSV parsing and validation phases.\n\nMissing constraints/assumptions:\n- No explicit CSV schema/versioning or handling of malformed CSVs beyond structure validation.\n- No mention of concurrency or multiple simultaneous runs.\n- No detail on backup/retention automation for 7+ years.\n- Severity level definitions and thresholds are not fully specified.\n\nMinimum corrections before execution:\n- Clarify CSV schema expectations and error recovery strategy for malformed inputs.\n- Define exact severity criteria and how they affect report highlighting.\n- Specify duplicate detection logic and indexing strategy.\n- Confirm timestamp handling standards and enforce UTC/ISO 8601 uniformly.\n- Outline backup/retention approach or defer as future enhancement."
+    },
+    {
+      "step_name": "autonomy_plan",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:36:34Z",
+      "finished_at": "2026-10-08T22:37:35Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:37:35Z",
+      "finished_at": "2026-10-08T22:37:35Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:37:35Z",
+      "finished_at": "2026-10-08T22:38:11Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:38:11Z",
+      "finished_at": "2026-10-08T22:38:11Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:38:11Z",
+      "finished_at": "2026-10-08T22:38:46Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "52d1f4fca775",
+      "artifact_dir": "_artifacts/autonomy/52d1f4fca775",
+      "started_at": "2026-10-08T22:38:46Z",
+      "finished_at": "2026-10-08T22:38:46Z",
+      "notes": "Execution proof failed: exit_code=1"
+    }
+  ]
+}

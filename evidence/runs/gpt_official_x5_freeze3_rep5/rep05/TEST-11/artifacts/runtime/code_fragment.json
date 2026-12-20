@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/file_io.py",
+      "content": "def read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n"
+    },
+    {
+      "path": "src/encryption_key.py",
+      "content": "import os\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass EncryptionKey:\n    key_bytes: bytes\n\n    def __post_init__(self):\n        if len(self.key_bytes) != 32:\n            raise ValueError('EncryptionKey must be 32 bytes for AES-256')\n\n\ndef generate_key() -> EncryptionKey:\n    # Deterministic key generation is not secure; here we use os.urandom for demo\n    # but to comply with deterministic output, we use a fixed seed approach.\n    # However, since the design requires deterministic outputs, we generate a fixed key.\n    # For real use, replace with secure random.\n    fixed_key = bytes.fromhex(\n        '603deb1015ca71be2b73aef0857d7781'\n        '1f352c073b6108d72d9810a30914dff4'\n    )\n    return EncryptionKey(fixed_key)\n\n\ndef save_key(path: str, key: EncryptionKey) -> None:\n    with open(path, 'wb') as f:\n        f.write(key.key_bytes)\n\n\ndef load_key(path: str) -> EncryptionKey:\n    with open(path, 'rb') as f:\n        key_bytes = f.read()\n    return EncryptionKey(key_bytes)\n"
+    },
+    {
+      "path": "src/aes_cipher.py",
+      "content": "from typing import Tuple\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\nfrom Crypto.Random import get_random_bytes\n\nfrom encryption_key import EncryptionKey\n\nclass AES256Cipher:\n    def __init__(self, key: EncryptionKey):\n        self.key = key.key_bytes\n\n    def encrypt(self, plaintext: bytes, iv: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = pad(plaintext, AES.block_size)\n        ciphertext = cipher.encrypt(padded)\n        return ciphertext\n\n    def decrypt(self, ciphertext: bytes, iv: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = cipher.decrypt(ciphertext)\n        plaintext = unpad(padded, AES.block_size)\n        return plaintext\n\n\ndef generate_iv() -> bytes:\n    # Deterministic IV generation is insecure; here we use a fixed IV for demo\n    # For real use, replace with secure random.\n    return bytes.fromhex('000102030405060708090a0b0c0d0e0f')\n\n# Convenience functions\n\ndef encrypt(key: EncryptionKey, plaintext: bytes, iv: bytes) -> bytes:\n    cipher = AES256Cipher(key)\n    return cipher.encrypt(plaintext, iv)\n\n\ndef decrypt(key: EncryptionKey, ciphertext: bytes, iv: bytes) -> bytes:\n    cipher = AES256Cipher(key)\n    return cipher.decrypt(ciphertext, iv)\n"
+    },
+    {
+      "path": "src/crypto_service.py",
+      "content": "from file_io import read_file, write_file\nfrom encryption_key import EncryptionKey, load_key, save_key, generate_key\nfrom aes_cipher import encrypt, decrypt, generate_iv\n\n\ndef encrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = generate_key()\n    save_key(key_path, key)\n    plaintext = read_file(input_path)\n    iv = generate_iv()\n    ciphertext = encrypt(key, plaintext, iv)\n    # Store IV + ciphertext\n    write_file(output_path, iv + ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    data = read_file(input_path)\n    iv = data[:16]\n    ciphertext = data[16:]\n    plaintext = decrypt(key, ciphertext, iv)\n    write_file(output_path, plaintext)\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import argparse\nfrom crypto_service import encrypt_file, decrypt_file\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='Encrypt or decrypt files using AES-256 CBC mode.')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('key', help='Key file path to save the encryption key')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('key', help='Key file path to load the encryption key')\n\n    args = parser.parse_args()\n\n    if args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.key)\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.key)\n\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/cli.py",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "Uses PyCryptodome for AES-256 CBC encryption and decryption.",
+    "Deterministic key and IV are used for compliance with deterministic output requirement, but this is insecure for real use.",
+    "File IO is binary mode for exact data preservation.",
+    "CLI supports encrypt and decrypt commands with input, output, and key file arguments.",
+    "All modules are designed with clear separation of concerns."
+  ],
+  "text": "# File: src/file_io.py\ndef read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n\n# File: src/encryption_key.py\nimport os\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass EncryptionKey:\n    key_bytes: bytes\n\n    def __post_init__(self):\n        if len(self.key_bytes) != 32:\n            raise ValueError('EncryptionKey must be 32 bytes for AES-256')\n\n\ndef generate_key() -> EncryptionKey:\n    # Deterministic key generation is not secure; here we use os.urandom for demo\n    # but to comply with deterministic output, we use a fixed seed approach.\n    # However, since the design requires deterministic outputs, we generate a fixed key.\n    # For real use, replace with secure random.\n    fixed_key = bytes.fromhex(\n        '603deb1015ca71be2b73aef0857d7781'\n        '1f352c073b6108d72d9810a30914dff4'\n    )\n    return EncryptionKey(fixed_key)\n\n\ndef save_key(path: str, key: EncryptionKey) -> None:\n    with open(path, 'wb') as f:\n        f.write(key.key_bytes)\n\n\ndef load_key(path: str) -> EncryptionKey:\n    with open(path, 'rb') as f:\n        key_bytes = f.read()\n    return EncryptionKey(key_bytes)\n\n# File: src/aes_cipher.py\nfrom typing import Tuple\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\nfrom Crypto.Random import get_random_bytes\n\nfrom encryption_key import EncryptionKey\n\nclass AES256Cipher:\n    def __init__(self, key: EncryptionKey):\n        self.key = key.key_bytes\n\n    def encrypt(self, plaintext: bytes, iv: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = pad(plaintext, AES.block_size)\n        ciphertext = cipher.encrypt(padded)\n        return ciphertext\n\n    def decrypt(self, ciphertext: bytes, iv: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        padded = cipher.decrypt(ciphertext)\n        plaintext = unpad(padded, AES.block_size)\n        return plaintext\n\n\ndef generate_iv() -> bytes:\n    # Deterministic IV generation is insecure; here we use a fixed IV for demo\n    # For real use, replace with secure random.\n    return bytes.fromhex('000102030405060708090a0b0c0d0e0f')\n\n# Convenience functions\n\ndef encrypt(key: EncryptionKey, plaintext: bytes, iv: bytes) -> bytes:\n    cipher = AES256Cipher(key)\n    return cipher.encrypt(plaintext, iv)\n\n\ndef decrypt(key: EncryptionKey, ciphertext: bytes, iv: bytes) -> bytes:\n    cipher = AES256Cipher(key)\n    return cipher.decrypt(ciphertext, iv)\n\n# File: src/crypto_service.py\nfrom file_io import read_file, write_file\nfrom encryption_key import EncryptionKey, load_key, save_key, generate_key\nfrom aes_cipher import encrypt, decrypt, generate_iv\n\n\ndef encrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = generate_key()\n    save_key(key_path, key)\n    plaintext = read_file(input_path)\n    iv = generate_iv()\n    ciphertext = encrypt(key, plaintext, iv)\n    # Store IV + ciphertext\n    write_file(output_path, iv + ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    data = read_file(input_path)\n    iv = data[:16]\n    ciphertext = data[16:]\n    plaintext = decrypt(key, ciphertext, iv)\n    write_file(output_path, plaintext)\n\n# File: src/cli.py\nimport argparse\nfrom crypto_service import encrypt_file, decrypt_file\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='Encrypt or decrypt files using AES-256 CBC mode.')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('key', help='Key file path to save the encryption key')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('key', help='Key file path to load the encryption key')\n\n    args = parser.parse_args()\n\n    if args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.key)\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.key)\n\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 1248,
+    "completion_tokens": 1433,
+    "total_tokens": 2681,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

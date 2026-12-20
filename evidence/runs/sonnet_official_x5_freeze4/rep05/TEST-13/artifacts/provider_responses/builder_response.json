@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests CSV transaction files, validates data integrity, maintains audit trails, and outputs structured compliance reports with timestamps and error tracking.\n\n## Minimal Stack\n- **Runtime**: Python 3.9+ (csv, datetime, dataclasses stdlib)\n- **Validation**: pydantic for schema enforcement\n- **Storage**: SQLite for audit persistence\n- **Output**: JSON/CSV report generation\n- **Optional**: pandas for complex transformations\n\n## Primary Data Model\n**Transaction**: id, date, amount, account_id, type, description, status\n**AuditLog**: transaction_id, timestamp, action, validator, result, error_message\n**ValidationError**: row_number, field, error_type, value, severity\n\n## Required User Flows\n1. **Ingest**: Load CSV → parse → validate schema\n2. **Process**: Apply business rules → log each validation → flag errors\n3. **Report**: Generate compliance output with pass/fail summary, error details, processing metadata\n4. **Query**: Retrieve audit history for specific transactions\n\n## Minimal Implementation Sequence\n1. Define transaction schema with validation rules (required fields, data types, range checks)\n2. Build CSV parser with row-level error capture\n3. Implement validation engine (format, business logic, cross-field checks)\n4. Create SQLite audit logger with timestamp injection\n5. Build report generator (summary stats, error table, audit trail export)\n6. Add CLI interface with file input/output paths\n\n## Validation Criteria\n- Parse 10k+ rows without memory issues\n- Catch all schema violations (missing fields, type mismatches, invalid dates)\n- Timestamp precision to milliseconds\n- Audit log persists across runs\n- Report includes: total processed, valid count, error breakdown by type, processing duration\n- Idempotent re-processing with audit trail preservation",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 432,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

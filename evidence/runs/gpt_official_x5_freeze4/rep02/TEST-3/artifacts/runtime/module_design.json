@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Note entity data structure and related domain logic.",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/storage.py",
+      "purpose": "Handle all interactions with the SQLite database for persisting and retrieving notes.",
+      "exports": [
+        "NoteStorage"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide the command-line interface for user interaction to create and retrieve notes.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/storage.py",
+        "src/models.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating domain model, persistence, and UI layers.",
+    "Persistence is implemented using SQLite via the standard library sqlite3 module.",
+    "The CLI module handles user input/output and delegates data operations to the storage module.",
+    "The Note entity encapsulates note attributes and any domain-specific validation or logic.",
+    "All modules are designed to be deterministic and suitable for a local single-user Windows environment."
+  ],
+  "usage": {
+    "prompt_tokens": 924,
+    "completion_tokens": 290,
+    "total_tokens": 1214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/indexer.py",
+      "purpose": "Scan folder for text files, read and preprocess content, generate embeddings for text segments, and store embeddings and metadata in the local SQLite database.",
+      "exports": [
+        "index_folder",
+        "TextFile",
+        "Embedding",
+        "Index"
+      ],
+      "dependencies": [
+        "os",
+        "sqlite3",
+        "embedding_generator"
+      ]
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embedding vectors from text segments or query text using a local embedding model or algorithm.",
+      "exports": [
+        "generate_embedding"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Accept user query input, generate embedding vector for the query, search the local embedding index for nearest neighbors, retrieve and rank relevant text segments, and return answers or relevant content.",
+      "exports": [
+        "process_query",
+        "Query"
+      ],
+      "dependencies": [
+        "embedding_generator",
+        "persistence"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manage SQLite database connections and operations for storing and retrieving embeddings, index metadata, and text file information.",
+      "exports": [
+        "DatabaseManager"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provide a command-line interface for user query input and display of query results.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "query_processor"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating indexing, embedding generation, query processing, persistence, and UI layers.",
+    "Persistence uses SQLite for embedding and index metadata storage and local file system for text files.",
+    "All modules are designed for deterministic behavior and comply with WI-METHOD-0041 governance.",
+    "No modification of legacy or Track A components is included.",
+    "The UI is minimal and local, suitable for Windows command-line environment."
+  ],
+  "usage": {
+    "prompt_tokens": 1088,
+    "completion_tokens": 455,
+    "total_tokens": 1543,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

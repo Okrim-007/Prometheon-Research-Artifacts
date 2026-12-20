@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "16de9d7c9b73",
+  "statement": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+  "builder_summary": "# Builder Summary: Minimal Python Standard Library Web Server\n\n## Core Objective\nBuild a lightweight HTTP server using only Python stdlib (http.server module) that serves static HTML and processes GET requests without external dependencies.\n\n## Minimal Stack\n- **Server**: http.server.HTTPServer + BaseHTTPRequestHandler\n- **Routing**: Custom path parsing in do_GET() method\n- **Templates**: String formatting or f-strings for HTML generation\n- **Persistence**: None required (stateless) or optional JSON file via json module\n- **Deployment**: Direct Python execution, no WSGI needed\n\n## Primary Data Model\nNo database required. If state needed:\n- In-memory dict for session data\n- Optional: JSON file read/write for persistence between restarts\n- Request data extracted from self.path and query parameters via urllib.parse\n\n## Required User Flows\n1. **Root access**: GET / returns main HTML page\n2. **Static content**: GET /page returns different HTML content\n3. **Query handling**: GET /api?param=value returns formatted response\n4. **404 handling**: Unknown paths return proper error page\n\n## Minimal Implementation Sequence\n1. Create custom RequestHandler class extending BaseHTTPRequestHandler\n2. Implement do_GET() with path routing logic (if/elif chain)\n3. Build HTML response methods with proper headers (Content-Type, 200/404 status)\n4. Add query parameter parsing using urllib.parse.urlparse/parse_qs\n5. Implement send_response(), send_header(), end_headers() pattern\n6. Instantiate HTTPServer with handler on localhost:8000\n7. Add serve_forever() loop with keyboard interrupt handling\n\n## Validation Criteria\n- Server starts without external imports beyond stdlib\n- Browser loads HTML at http://localhost:8000\n- Different routes return distinct content\n- Query parameters correctly parsed and displayed\n- 404 returns for invalid paths\n- Clean shutdown on Ctrl+C\n- Code under 150 lines\n- Zero pip dependencies\n\n**Key constraint**: No Flask, Django, or external libraries—pure stdlib only.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

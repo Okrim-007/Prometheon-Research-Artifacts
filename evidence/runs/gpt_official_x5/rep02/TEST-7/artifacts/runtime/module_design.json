@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "Handles HTTP requests to the online API and parses the responses.",
+      "exports": [
+        "fetch_api_data"
+      ],
+      "dependencies": [
+        "requests"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Manages local SQLite database operations for caching API data.",
+      "exports": [
+        "init_db",
+        "store_api_data",
+        "retrieve_api_data"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Implements the desktop GUI using Tkinter to display data and handle user interactions.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "tkinter"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Coordinates application flow: user actions, data fetching, caching, and UI updates.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "api_client",
+        "database",
+        "ui"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/app.py:main"
+  ],
+  "notes": [
+    "The application uses a client-server style with REST API consumption.",
+    "Local SQLite database is used for caching to improve performance and offline access.",
+    "Tkinter is chosen for a minimal desktop GUI surface on Windows.",
+    "All modules are designed to be deterministic and comply with governance WI-METHOD-0041."
+  ],
+  "usage": {
+    "prompt_tokens": 848,
+    "completion_tokens": 326,
+    "total_tokens": 1174,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

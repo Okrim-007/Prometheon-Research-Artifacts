@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance bound to localhost:8000, handles startup logging, and coordinates graceful shutdown on SIGINT.",
+      "exports": [
+        "create_server",
+        "run_server"
+      ],
+      "dependencies": [
+        "http.server",
+        "socketserver",
+        "signal",
+        "handler"
+      ]
+    },
+    {
+      "path": "src/handler.py",
+      "purpose": "HTTP request handler for GET requests. Implements do_GET() to receive client requests, validate method, construct HTML responses, and send HTTP status, headers, and body content.",
+      "exports": [
+        "SimpleHTTPRequestHandler"
+      ],
+      "dependencies": [
+        "http.server"
+      ]
+    },
+    {
+      "path": "src/response.py",
+      "purpose": "HTML response generation and formatting. Encapsulates response metadata (status code, content type) and HTML body markup. Provides factory methods for constructing valid HTML5 responses.",
+      "exports": [
+        "HTMLResponse",
+        "create_html_response"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point. Orchestrates server startup, request handling, and shutdown flows. Coordinates modules and manages process lifecycle.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "server",
+        "handler",
+        "response"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-file deployment possible by inlining all modules into main.py if needed",
+    "No external dependencies; uses only Python 3.11 standard library",
+    "Handler module isolates GET request logic from server lifecycle",
+    "Response module separates HTML generation from HTTP protocol handling",
+    "Server module manages socket binding, event loop, and signal handling",
+    "Graceful SIGINT shutdown implemented at server module level"
+  ],
+  "usage": {
+    "input_tokens": 1649,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 565,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

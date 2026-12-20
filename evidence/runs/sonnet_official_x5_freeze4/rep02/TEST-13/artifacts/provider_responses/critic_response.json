@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable, covering core requirements: CSV parsing, validation, audit logging, and compliance reporting with timestamps. The phased approach and chosen stack are appropriate for the problem.\n\nTop risks include: \n1) Performance bottlenecks using Pandas and SQLite for 10K+ records within 5 seconds, especially with complex validation and audit inserts.\n2) Potential schema validation gaps if CSV columns vary or contain unexpected data types.\n3) Duplicate detection logic ambiguity—whether duplicates are within a single file or across multiple runs—and its impact on idempotency.\n4) Audit trail user field is undefined; unclear how user context is captured in CLI runs.\n\nMissing constraints/assumptions:\n- No explicit CSV schema definition or enforcement method detailed.\n- No concurrency or multi-user considerations for audit DB.\n- No error handling strategy for partial failures or corrupt records.\n- Assumes consistent timezone for timestamps but not stated.\n\nMinimum corrections before execution:\n- Define explicit CSV schema and validation rules upfront.\n- Clarify duplicate detection scope and idempotency mechanism.\n- Specify user context capture for audit logs.\n- Include performance benchmarks or optimization plans for large files.\n- State error handling and recovery approach to avoid silent failures.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 573,
+      "completion_tokens": 244,
+      "total_tokens": 817,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

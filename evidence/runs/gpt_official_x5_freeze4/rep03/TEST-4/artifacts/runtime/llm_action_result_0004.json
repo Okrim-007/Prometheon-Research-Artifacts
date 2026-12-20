@@ -1,0 +1,28 @@
+{
+  "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+  "artifact_kind": "llm_action_result",
+  "result": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "model": "builder-model",
+    "provider": "builder-provider",
+    "response_text": "{\"schema_version\": 1, \"kind\": \"code_fragment\", \"source\": \"llm_reasoning\", \"files\": [{\"path\": \"src/server.py\", \"content\": \"import http.server\\nimport socketserver\\nimport os\\n\\nPORT = 8000\\n\\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\\n    def __init__(self, *args, **kwargs):\\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\\n\\n    def do_GET(self):\\n        # Serve index.html for root path or unknown paths to support SPA routing\\n        if self.path == '/' or not self.path.startswith('/static/'):\\n            self.path = '/index.html'\\n        return super().do_GET()\\n\\n\\ndef run_server():\\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\\n        print(f'Serving at http://localhost:{PORT}')\\n        httpd.serve_forever()\\n\\n\\nif __name__ == '__main__':\\n    run_server()\\n\"}, {\"path\": \"src/static/app.js\", \"content\": \"window.addEventListener('DOMContentLoaded', () => {\\n    const inputArea = document.getElementById('inputArea');\\n    const displayArea = document.getElementById('displayArea');\\n\\n    inputArea.addEventListener('input', () => {\\n        displayArea.textContent = inputArea.value;\\n    });\\n});\\n\"}, {\"path\": \"src/static/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta http-equiv=\\\"X-UA-Compatible\\\" content=\\\"IE=edge\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <title>Text Input SPA</title>\\n</head>\\n<body>\\n    <h1>Text Input SPA</h1>\\n    <textarea id=\\\"inputArea\\\" rows=\\\"10\\\" cols=\\\"50\\\" placeholder=\\\"Type here...\\\"></textarea>\\n    <h2>Display</h2>\\n    <pre id=\\\"displayArea\\\" style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px; min-height: 100px;\\\"></pre>\\n\\n    <script src=\\\"app.js\\\"></script>\\n</body>\\n</html>\\n\"}], \"entrypoint\": \"src/server.py\", \"run_command\": \"python src/server.py\", \"notes\": [\"The server serves the SPA from src/static directory on localhost:8000.\", \"Client-side JavaScript captures input events and updates the display dynamically.\", \"No persistent storage is used; all state is in-memory on the client side.\", \"The SPA supports direct navigation to root or any path by serving index.html.\"], \"text\": \"# File: src/server.py\\nimport http.server\\nimport socketserver\\nimport os\\n\\nPORT = 8000\\n\\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\\n    def __init__(self, *args, **kwargs):\\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\\n\\n    def do_GET(self):\\n        # Serve index.html for root path or unknown paths to support SPA routing\\n        if self.path == '/' or not self.path.startswith('/static/'):\\n            self.path = '/index.html'\\n        return super().do_GET()\\n\\n\\ndef run_server():\\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\\n        print(f'Serving at http://localhost:{PORT}')\\n        httpd.serve_forever()\\n\\n\\nif __name__ == '__main__':\\n    run_server()\\n\\n# File: src/static/app.js\\nwindow.addEventListener('DOMContentLoaded', () => {\\n    const inputArea = document.getElementById('inputArea');\\n    const displayArea = document.getElementById('displayArea');\\n\\n    inputArea.addEventListener('input', () => {\\n        displayArea.textContent = inputArea.value;\\n    });\\n});\\n\\n# File: src/static/index.html\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta http-equiv=\\\"X-UA-Compatible\\\" content=\\\"IE=edge\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <title>Text Input SPA</title>\\n</head>\\n<body>\\n    <h1>Text Input SPA</h1>\\n    <textarea id=\\\"inputArea\\\" rows=\\\"10\\\" cols=\\\"50\\\" placeholder=\\\"Type here...\\\"></textarea>\\n    <h2>Display</h2>\\n    <pre id=\\\"displayArea\\\" style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px; min-height: 100px;\\\"></pre>\\n\\n    <script src=\\\"app.js\\\"></script>\\n</body>\\n</html>\", \"usage\": {\"prompt_tokens\": 941, \"completion_tokens\": 658, \"total_tokens\": 1599, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}}",
+    "status": "success",
+    "timestamp": null,
+    "usage": {
+      "completion_tokens": 658,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens": 941,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1599
+    }
+  },
+  "schema_version": 1
+}

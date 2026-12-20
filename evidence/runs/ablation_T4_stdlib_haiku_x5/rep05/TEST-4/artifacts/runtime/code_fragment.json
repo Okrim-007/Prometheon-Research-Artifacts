@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/response.py",
+      "content": "class HTMLResponse:\n    def __init__(self, status_code, content_type, body):\n        self.status_code = status_code\n        self.content_type = content_type\n        self.body = body\n\ndef create_html_response(status_code=200, body=\"\"):\n    return HTMLResponse(status_code, \"text/html; charset=utf-8\", body)\n"
+    },
+    {
+      "path": "src/handler.py",
+      "content": "from http.server import SimpleHTTPRequestHandler\nfrom src.response import create_html_response\n\nclass RequestHandler(SimpleHTTPRequestHandler):\n    def do_GET(self):\n        response = create_html_response(200, \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Prometheon HTTP Server</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }\n        h1 { color: #333; }\n        p { color: #666; line-height: 1.6; }\n    </style>\n</head>\n<body>\n    <h1>Welcome to Prometheon HTTP Server</h1>\n    <p>Server is running and ready to handle requests.</p>\n    <p>Path: {}</p>\n</body>\n</html>\"\"\".format(self.path))\n        \n        self.send_response(response.status_code)\n        self.send_header(\"Content-type\", response.content_type)\n        self.send_header(\"Content-Length\", len(response.body))\n        self.end_headers()\n        self.wfile.write(response.body.encode(\"utf-8\"))\n    \n    def log_message(self, format, *args):\n        print(\"[HTTP] %s\" % (format % args))\n"
+    },
+    {
+      "path": "src/server.py",
+      "content": "import http.server\nimport socketserver\nimport signal\nimport sys\nfrom src.handler import RequestHandler\n\nclass ServerManager:\n    def __init__(self, host=\"localhost\", port=8000):\n        self.host = host\n        self.port = port\n        self.server = None\n        self.running = False\n    \n    def create_server(self):\n        self.server = socketserver.TCPServer((self.host, self.port), RequestHandler)\n        self.server.allow_reuse_address = True\n        print(f\"[SERVER] Created HTTP server on {self.host}:{self.port}\")\n        return self.server\n    \n    def shutdown_handler(self, signum, frame):\n        print(\"\\n[SERVER] Shutdown signal received\")\n        self.running = False\n        if self.server:\n            self.server.shutdown()\n        sys.exit(0)\n    \n    def run_server(self):\n        if not self.server:\n            self.create_server()\n        \n        signal.signal(signal.SIGINT, self.shutdown_handler)\n        self.running = True\n        print(f\"[SERVER] Starting server on {self.host}:{self.port}\")\n        print(\"[SERVER] Press Ctrl+C to shutdown\")\n        \n        try:\n            self.server.serve_forever()\n        except KeyboardInterrupt:\n            print(\"\\n[SERVER] Keyboard interrupt received\")\n        finally:\n            self.server.server_close()\n            print(\"[SERVER] Server closed\")\n\ndef create_server(host=\"localhost\", port=8000):\n    manager = ServerManager(host, port)\n    return manager.create_server()\n\ndef run_server(host=\"localhost\", port=8000):\n    manager = ServerManager(host, port)\n    manager.run_server()\n"
+    },
+    {
+      "path": "src/main.py",
+      "content": "from src.server import run_server\n\ndef main():\n    print(\"[MAIN] Prometheon HTTP Server Starting\")\n    run_server(host=\"localhost\", port=8000)\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    {
+      "path": "src/__init__.py",
+      "content": "\"\"\"\nPrometheon HTTP Server\nA minimal HTTP server implementation using Python 3.11 standard library.\n\"\"\"\n"
+    }
+  ],
+  "entrypoint": "src/main.py",
+  "run_command": "python -m src.main",
+  "notes": [
+    "HTTP server listens on localhost:8000",
+    "Graceful shutdown on SIGINT (Ctrl+C)",
+    "No external dependencies; uses only Python 3.11 standard library",
+    "Handler isolates GET request logic from server lifecycle",
+    "Response module separates HTML generation from HTTP protocol",
+    "Server module manages socket binding and signal handling",
+    "Run from project root directory"
+  ],
+  "text": "# File: src/response.py\nclass HTMLResponse:\n    def __init__(self, status_code, content_type, body):\n        self.status_code = status_code\n        self.content_type = content_type\n        self.body = body\n\ndef create_html_response(status_code=200, body=\"\"):\n    return HTMLResponse(status_code, \"text/html; charset=utf-8\", body)\n\n# File: src/handler.py\nfrom http.server import SimpleHTTPRequestHandler\nfrom src.response import create_html_response\n\nclass RequestHandler(SimpleHTTPRequestHandler):\n    def do_GET(self):\n        response = create_html_response(200, \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Prometheon HTTP Server</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }\n        h1 { color: #333; }\n        p { color: #666; line-height: 1.6; }\n    </style>\n</head>\n<body>\n    <h1>Welcome to Prometheon HTTP Server</h1>\n    <p>Server is running and ready to handle requests.</p>\n    <p>Path: {}</p>\n</body>\n</html>\"\"\".format(self.path))\n        \n        self.send_response(response.status_code)\n        self.send_header(\"Content-type\", response.content_type)\n        self.send_header(\"Content-Length\", len(response.body))\n        self.end_headers()\n        self.wfile.write(response.body.encode(\"utf-8\"))\n    \n    def log_message(self, format, *args):\n        print(\"[HTTP] %s\" % (format % args))\n\n# File: src/server.py\nimport http.server\nimport socketserver\nimport signal\nimport sys\nfrom src.handler import RequestHandler\n\nclass ServerManager:\n    def __init__(self, host=\"localhost\", port=8000):\n        self.host = host\n        self.port = port\n        self.server = None\n        self.running = False\n    \n    def create_server(self):\n        self.server = socketserver.TCPServer((self.host, self.port), RequestHandler)\n        self.server.allow_reuse_address = True\n        print(f\"[SERVER] Created HTTP server on {self.host}:{self.port}\")\n        return self.server\n    \n    def shutdown_handler(self, signum, frame):\n        print(\"\\n[SERVER] Shutdown signal received\")\n        self.running = False\n        if self.server:\n            self.server.shutdown()\n        sys.exit(0)\n    \n    def run_server(self):\n        if not self.server:\n            self.create_server()\n        \n        signal.signal(signal.SIGINT, self.shutdown_handler)\n        self.running = True\n        print(f\"[SERVER] Starting server on {self.host}:{self.port}\")\n        print(\"[SERVER] Press Ctrl+C to shutdown\")\n        \n        try:\n            self.server.serve_forever()\n        except KeyboardInterrupt:\n            print(\"\\n[SERVER] Keyboard interrupt received\")\n        finally:\n            self.server.server_close()\n            print(\"[SERVER] Server closed\")\n\ndef create_server(host=\"localhost\", port=8000):\n    manager = ServerManager(host, port)\n    return manager.create_server()\n\ndef run_server(host=\"localhost\", port=8000):\n    manager = ServerManager(host, port)\n    manager.run_server()\n\n# File: src/main.py\nfrom src.server import run_server\n\ndef main():\n    print(\"[MAIN] Prometheon HTTP Server Starting\")\n    run_server(host=\"localhost\", port=8000)\n\nif __name__ == \"__main__\":\n    main()\n\n# File: src/__init__.py\n\"\"\"\nPrometheon HTTP Server\nA minimal HTTP server implementation using Python 3.11 standard library.\n\"\"\"",
+  "usage": {
+    "input_tokens": 1379,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1400,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

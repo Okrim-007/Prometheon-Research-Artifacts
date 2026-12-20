@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "Core Objective:\nDevelop a secure multi-user authentication system leveraging JWT access tokens, implementing refresh token rotation to enhance security, and maintaining a token blacklist to invalidate compromised or logged-out tokens.\n\nLikely Minimal Stack:\n- Backend: Node.js with Express or Python with FastAPI for REST API\n- Database: PostgreSQL or MongoDB for user and token storage\n- Authentication: JWT (jsonwebtoken or PyJWT)\n- Cache/Blacklist Store: Redis for efficient token blacklisting\n- Optional: ORM (Prisma, TypeORM, or SQLAlchemy)\n\nPrimary Data Model:\n- User: { id, username/email, password_hash, roles/permissions, created_at, updated_at }\n- RefreshToken: { id, user_id, token_hash, created_at, expires_at, revoked (bool), replaced_by_token_id }\n- BlacklistedToken: { token_jti, blacklisted_at, expires_at }\n\nRequired User Flows:\n1. Registration: User signs up with credentials, password hashed and stored.\n2. Login: User authenticates, receives short-lived JWT access token and long-lived refresh token.\n3. Access Protected Resources: Access token used to authorize API calls.\n4. Token Refresh: Client sends refresh token; server validates, revokes old refresh token, issues new access and refresh tokens (rotation).\n5. Logout: Invalidate current refresh token and blacklist access token.\n6. Token Blacklisting: Middleware checks access token jti against blacklist on each request.\n\nMinimal Implementation Sequence:\n1. Setup project skeleton with chosen backend framework.\n2. Implement user registration with secure password hashing.\n3. Implement login endpoint issuing JWT access and refresh tokens.\n4. Design and persist refresh tokens with rotation logic.\n5. Implement middleware to validate access tokens and check blacklist.\n6. Create refresh token endpoint with rotation and revocation.\n7. Implement logout endpoint to revoke refresh tokens and blacklist access tokens.\n8. Integrate Redis or equivalent for token blacklist storage and expiration.\n9. Add security hardening: secure cookie flags (if applicable), HTTPS enforcement.\n10. Write tests covering authentication flows, token rotation, and blacklisting.\n\nLikely Validation Criteria:\n- Correct issuance and validation of JWT access and refresh tokens.\n- Refresh token rotation prevents reuse of old tokens.\n- Blacklisted tokens are rejected on protected endpoints.\n- Secure password storage and no plaintext credentials.\n- Proper token expiration and revocation behavior.\n- Resistance to replay attacks and token theft.\n- Comprehensive automated tests verifying all flows and edge cases.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

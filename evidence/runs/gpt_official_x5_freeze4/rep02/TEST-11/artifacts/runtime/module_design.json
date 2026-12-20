@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle file input and output operations including reading plaintext and encrypted files and writing encrypted and decrypted files to disk.",
+      "exports": [
+        "read_file",
+        "write_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_key.py",
+      "purpose": "Manage AES-256 encryption key generation, loading, and storage, encapsulating key bytes and length.",
+      "exports": [
+        "EncryptionKey",
+        "generate_key",
+        "load_key",
+        "save_key"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/aes256_cipher.py",
+      "purpose": "Provide AES-256 cipher initialization, encryption, and decryption functionality using key, mode, and IV.",
+      "exports": [
+        "AES256Cipher"
+      ],
+      "dependencies": [
+        "encryption_key"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to perform file encryption and decryption operations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_io",
+        "encryption_key",
+        "aes256_cipher"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "File I/O is isolated from cryptographic operations to facilitate testing and maintenance.",
+    "EncryptionKey module abstracts key management details.",
+    "AES256Cipher module encapsulates cryptographic operations using the key and IV.",
+    "CLI module orchestrates user commands and integrates other modules.",
+    "All modules use deterministic operations and local file system persistence as per constraints."
+  ],
+  "usage": {
+    "prompt_tokens": 1032,
+    "completion_tokens": 384,
+    "total_tokens": 1416,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

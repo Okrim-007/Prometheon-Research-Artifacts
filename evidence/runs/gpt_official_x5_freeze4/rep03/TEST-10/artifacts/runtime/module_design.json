@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_scanner.py",
+      "purpose": "Scan a specified folder for text files and read their content into TextFile entities.",
+      "exports": [
+        "scan_folder_for_text_files"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embedding vectors for text segments and queries.",
+      "exports": [
+        "generate_embedding_for_text",
+        "generate_embedding_for_query"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/index_storage.py",
+      "purpose": "Manage SQLite database for storing and retrieving Embedding entities and their references.",
+      "exports": [
+        "store_embedding",
+        "search_embeddings"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Process user queries by generating embeddings, searching the index, ranking results, and returning SearchResult entities.",
+      "exports": [
+        "process_query"
+      ],
+      "dependencies": [
+        "embedding_generator",
+        "index_storage"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command line interface to accept user input for indexing and querying operations and display results.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_scanner",
+        "embedding_generator",
+        "index_storage",
+        "query_processor"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for text files and SQLite for embedding index storage.",
+    "All modules are designed for deterministic behavior in compliance with governance WI-METHOD-0041.",
+    "No legacy work items are modified or mutated.",
+    "The CLI module serves as the single entrypoint for user interaction."
+  ],
+  "usage": {
+    "prompt_tokens": 1016,
+    "completion_tokens": 410,
+    "total_tokens": 1426,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

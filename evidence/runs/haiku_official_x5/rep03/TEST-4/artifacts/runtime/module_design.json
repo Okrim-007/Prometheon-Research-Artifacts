@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/app.py",
+      "purpose": "Flask application entry point; initializes web server, configures routes, manages database initialization",
+      "exports": [
+        "create_app",
+        "init_db"
+      ],
+      "dependencies": [
+        "flask",
+        "sqlite3",
+        "src.database",
+        "src.api"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite database schema definition and connection management; handles TextEntry and UserSession table creation and lifecycle",
+      "exports": [
+        "init_database",
+        "get_db_connection",
+        "close_db_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/api.py",
+      "purpose": "HTTP API endpoints for text submission and retrieval; handles POST requests for text entries and GET requests for history",
+      "exports": [
+        "register_api_routes"
+      ],
+      "dependencies": [
+        "flask",
+        "src.database",
+        "src.models",
+        "json",
+        "uuid"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and business logic for TextEntry and UserSession entities; provides methods for persistence and retrieval",
+      "exports": [
+        "TextEntry",
+        "UserSession",
+        "save_text_entry",
+        "get_entries_by_session",
+        "create_session"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "uuid"
+      ]
+    },
+    {
+      "path": "src/static/index.html",
+      "purpose": "Single-page application HTML structure; provides input field, display area, and submit button",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/style.css",
+      "purpose": "Responsive CSS styling for web interface; styles input field, display area, and layout",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/app.js",
+      "purpose": "Client-side JavaScript; handles real-time input capture, display updates, form submission, and API communication",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application launcher; starts Flask development server on localhost:5000",
+      "exports": [],
+      "dependencies": [
+        "src.app"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "Single-user local application design targeting Windows with Python 3.11",
+    "Flask used for HTTP server; no external dependencies beyond Python standard library and sqlite3",
+    "Database file stored locally as app.db in application root directory",
+    "Session management via browser-side session_id stored in localStorage",
+    "Real-time display updates via JavaScript event listeners on input field",
+    "Text submission via HTTP POST to /api/submit endpoint",
+    "History retrieval via HTTP GET to /api/entries endpoint",
+    "Static files served from src/static directory",
+    "Deterministic module boundaries enforce separation of concerns: database, API, models, and UI layers"
+  ],
+  "usage": {
+    "input_tokens": 1519,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 788,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

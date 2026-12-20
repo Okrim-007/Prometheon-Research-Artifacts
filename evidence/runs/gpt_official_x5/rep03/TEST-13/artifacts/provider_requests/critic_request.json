@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "Core Objective:\nDevelop a CSV processing tool that ingests financial transaction files, validates data integrity, tracks processing metadata, and outputs a compliance report detailing audit trails, validation errors, and timestamps per record.\n\nLikely Minimal Stack:\n- Language: Python (for rapid CSV handling and rich libraries)\n- Libraries: pandas (CSV parsing), datetime (timestamps), json or CSV (report output)\n- Persistence: File-based (input CSVs and output reports), optional lightweight DB (SQLite) if audit trail complexity grows\n- UI: CLI for batch processing; optional minimal web UI or dashboard for report viewing if extended\n\nPrimary Data Model:\n- Transaction Record: {TransactionID, Date, Amount, Account, Description, ...}\n- Processing Metadata: {RecordID, ValidationStatus, ValidationErrors[], ProcessingTimestamp, AuditTrail[]}\n- Compliance Report: Aggregated summary of processed records with error logs and timestamps\n\nRequired User Flows:\n1. Upload/Provide CSV file path for processing\n2. System parses and validates each transaction record\n3. System logs validation errors and audit trail entries per record\n4. System timestamps processing steps per record\n5. System generates and outputs a compliance report summarizing all records\n6. User reviews report for compliance and error resolution\n\nMinimal Implementation Sequence:\n1. Define transaction schema and validation rules\n2. Implement CSV ingestion and parsing module\n3. Build validation logic to check data correctness and completeness\n4. Add audit trail capturing changes and processing steps per record\n5. Integrate timestamping at key processing stages\n6. Develop compliance report generator consolidating all metadata and errors\n7. Create CLI interface for file input and report output\n8. Test end-to-end with sample CSVs covering valid and invalid cases\n\nLikely Validation Criteria:\n- Mandatory fields present and correctly formatted (e.g., date format, numeric amounts)\n- Transaction amounts within expected ranges\n- Unique transaction IDs (no duplicates)\n- Account numbers valid per predefined patterns\n- No missing or malformed data fields\n- Consistency checks (e.g., date not in future)\n- Proper logging of all validation failures and processing steps\n\nThis approach ensures a focused, extensible tool for compliance reporting on financial CSV data with traceability and error transparency.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

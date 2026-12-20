@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that allows users to create, store, and retrieve notes with persistent storage to keep notes saved between runs.",
+  "architecture": {
+    "style": "Layered architecture with separation of concerns",
+    "runtime": "Python 3.11 standard runtime",
+    "ui_surface": "Command-line interface (CLI)",
+    "persistence": "Local file-based storage using SQLite database"
+  },
+  "entities": [
+    {
+      "name": "Note",
+      "fields": [
+        "id",
+        "title",
+        "content",
+        "created_at",
+        "updated_at"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Create Note",
+      "steps": [
+        "User inputs note title and content",
+        "Application validates input",
+        "Application saves note to persistent storage",
+        "Application confirms note creation to user"
+      ]
+    },
+    {
+      "name": "Retrieve Notes",
+      "steps": [
+        "User requests list of notes",
+        "Application queries persistent storage for notes",
+        "Application displays notes to user"
+      ]
+    },
+    {
+      "name": "Update Note",
+      "steps": [
+        "User selects note to update",
+        "User inputs updated content",
+        "Application validates input",
+        "Application updates note in persistent storage",
+        "Application confirms update to user"
+      ]
+    },
+    {
+      "name": "Delete Note",
+      "steps": [
+        "User selects note to delete",
+        "Application removes note from persistent storage",
+        "Application confirms deletion to user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance must be preserved",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1126,
+    "completion_tokens": 428,
+    "total_tokens": 1554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

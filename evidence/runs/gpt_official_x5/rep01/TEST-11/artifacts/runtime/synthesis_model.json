@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A program to encrypt and decrypt files using AES-256 encryption, ensuring secure file confidentiality and integrity.",
+  "architecture": {
+    "style": "Modular layered architecture with clear separation of concerns",
+    "runtime": "Python 3.11 standard runtime environment",
+    "ui_surface": "Command-line interface for user interaction",
+    "persistence": "Local file system for input/output files; no database required"
+  },
+  "entities": [
+    {
+      "name": "File",
+      "fields": [
+        "path",
+        "content",
+        "encrypted_content",
+        "decrypted_content"
+      ]
+    },
+    {
+      "name": "EncryptionKey",
+      "fields": [
+        "key_bytes",
+        "key_length"
+      ]
+    },
+    {
+      "name": "AES256Cipher",
+      "fields": [
+        "key",
+        "iv",
+        "mode"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "EncryptFile",
+      "steps": [
+        "Read plaintext file content from disk",
+        "Generate or retrieve AES-256 encryption key and IV",
+        "Encrypt file content using AES-256 in CBC mode",
+        "Write encrypted content to output file"
+      ]
+    },
+    {
+      "name": "DecryptFile",
+      "steps": [
+        "Read encrypted file content from disk",
+        "Retrieve AES-256 encryption key and IV",
+        "Decrypt file content using AES-256 in CBC mode",
+        "Write decrypted content to output file"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item ID must remain WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 429,
+    "total_tokens": 1575,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

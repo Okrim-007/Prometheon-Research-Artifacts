@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Defines the Note entity data structure and related data validation logic.",
+      "exports": [
+        "Note"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles all interactions with the SQLite database for storing, retrieving, updating, and deleting notes.",
+      "exports": [
+        "NoteRepository"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implements the core application logic for creating, retrieving, updating, and deleting notes, including input validation and coordination with the persistence layer.",
+      "exports": [
+        "NoteService"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user interaction, handling user input and output, and invoking business logic operations.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business_logic.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture with clear separation between UI (cli.py), business logic (business_logic.py), and persistence (persistence.py).",
+    "The Note entity is defined in models.py to centralize data structure and validation.",
+    "Persistence uses SQLite via the standard library sqlite3 module for local file-based storage.",
+    "The CLI module is the application entry point and provides a simple text-based interface.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance and WI-METHOD-0041 constraints."
+  ],
+  "usage": {
+    "prompt_tokens": 1036,
+    "completion_tokens": 393,
+    "total_tokens": 1429,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

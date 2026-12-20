@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight task management application enabling users to add new tasks and view the existing task list efficiently.\n\nLikely Minimal Stack:\n- Frontend: React or Vue for a responsive UI\n- Backend: Node.js with Express for API endpoints (optional if fully client-side)\n- Persistence: LocalStorage for simplicity or lightweight JSON file/db (e.g., lowdb) if backend included\n- Build tools: Vite or Create React App for rapid setup\n\nPrimary Data Model:\nTask {\n  id: string (UUID or timestamp-based unique identifier)\n  description: string (task content)\n  createdAt: timestamp (optional for sorting)\n  completed: boolean (optional for future extension)\n}\n\nRequired User Flows:\n1. Add Task: User inputs task description → submits → task is saved and visible in the list.\n2. List Tasks: On app load or after adding, display all stored tasks in chronological order.\n3. (Optional) Clear or delete tasks for basic management.\n\nMinimal Implementation Sequence:\n1. Setup project scaffold with chosen frontend framework.\n2. Implement UI for task input and task list display.\n3. Define Task data model and in-memory state management.\n4. Integrate persistence layer (LocalStorage or backend API).\n5. Implement add task functionality with state update and persistence.\n6. Implement task listing on app load and after additions.\n7. Add basic input validation (non-empty task).\n8. Test core flows and persistence correctness.\n\nLikely Validation Criteria:\n- Tasks can be added and immediately appear in the list.\n- Task list persists across page reloads.\n- Input validation prevents empty or whitespace-only tasks.\n- UI updates reflect the current state without delay.\n- Minimal latency in adding and displaying tasks.\n- Code is modular and maintainable for potential future features.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Builder Summary: Expense Tracker\n\n## Core Objective\nSingle-user expense tracking application with categorization, filtering, and summary visualization. Users log expenses with amount, category, date, and optional notes; view spending patterns through aggregated summaries.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/Flask for REST API\n- **Frontend**: React with basic state management (Context API)\n- **Database**: SQLite for local persistence (upgrade path to PostgreSQL)\n- **UI**: Tailwind CSS or Material-UI for rapid component assembly\n\n## Primary Data Model\n**Expense Entity**:\n- id (UUID/auto-increment)\n- amount (decimal, 2 places)\n- category (enum: food, transport, utilities, entertainment, other)\n- date (ISO timestamp)\n- description (string, optional, 200 char max)\n- created_at/updated_at\n\n**Summary Views** (computed):\n- Total by category\n- Total by date range\n- Monthly trends\n\n## Required User Flows\n1. **Add Expense**: Form with amount, category dropdown, date picker, description field\n2. **View List**: Paginated table with sort/filter by date and category\n3. **View Summary**: Dashboard showing total spend, category breakdown (pie/bar chart), monthly comparison\n4. **Edit/Delete**: Inline actions on expense list\n\n## Implementation Sequence\n1. Database schema + CRUD API endpoints (2-3 hours)\n2. Basic frontend shell with routing (1 hour)\n3. Add expense form with validation (2 hours)\n4. Expense list with filters (2-3 hours)\n5. Summary dashboard with chart library integration (3 hours)\n6. Edit/delete functionality (1 hour)\n\n## Validation Criteria\n- Successfully create 20+ test expenses across categories\n- Filter by date range returns correct subset\n- Category totals match manual calculation\n- Summary updates immediately after add/edit/delete\n- Form prevents negative amounts and future dates\n- Mobile-responsive layout functions on 375px width\n\n**Total estimated effort**: 12-15 hours for MVP",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 478,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

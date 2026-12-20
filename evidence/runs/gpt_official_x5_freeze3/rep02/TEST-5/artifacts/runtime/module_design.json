@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_puzzle.py",
+      "purpose": "Defines the SudokuPuzzle entity representing the puzzle grid, its state, and optional difficulty level.",
+      "exports": [
+        "SudokuPuzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver_result.py",
+      "purpose": "Defines the SolverResult entity encapsulating the solved grid, solving steps, and success status.",
+      "exports": [
+        "SolverResult"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implements deterministic Sudoku solving algorithms that take a SudokuPuzzle and produce a SolverResult.",
+      "exports": [
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver_result.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles saving and loading Sudoku puzzles to and from local JSON files.",
+      "exports": [
+        "save_puzzle",
+        "load_puzzle"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provides a tkinter-based desktop GUI for user input of Sudoku puzzles, displaying solutions and solving steps.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver.py",
+        "src/persistence.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating UI, solver logic, and persistence.",
+    "All modules are implemented in Python 3.11 targeting a local Windows environment.",
+    "Persistence uses JSON file storage for puzzles to maintain simplicity and determinism.",
+    "The solver module applies deterministic algorithms only, ensuring reproducible results.",
+    "UI module depends on tkinter for desktop GUI and integrates solver and persistence modules.",
+    "Entities are defined in separate modules to clearly separate data representation from logic."
+  ],
+  "usage": {
+    "prompt_tokens": 1066,
+    "completion_tokens": 447,
+    "total_tokens": 1513,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

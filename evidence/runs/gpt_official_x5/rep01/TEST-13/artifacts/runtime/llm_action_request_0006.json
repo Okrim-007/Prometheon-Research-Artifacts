@@ -1,0 +1,146 @@
+{
+  "action": {
+    "action_id": "a8fbda4709f7e6ace0c2da7d2356f57d6384ae91ad2650d7f10867eb6b1bb2c7",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "c48b2aa8549c218414c3d39504ecb5151ab67c7c39dc1232a9044c6acd962dd7",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src.cli.main"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [],
+                "exports": [
+                  "TransactionRecord",
+                  "ComplianceReport",
+                  "AuditTrailEntry"
+                ],
+                "path": "src/entities.py",
+                "purpose": "Define data entities representing domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry."
+              },
+              {
+                "dependencies": [
+                  "src.entities"
+                ],
+                "exports": [
+                  "load_transactions_from_csv"
+                ],
+                "path": "src/csv_loader.py",
+                "purpose": "Load and parse CSV files into TransactionRecord entities."
+              },
+              {
+                "dependencies": [
+                  "src.entities"
+                ],
+                "exports": [
+                  "validate_transaction"
+                ],
+                "path": "src/validator.py",
+                "purpose": "Validate TransactionRecord instances and record validation errors."
+              },
+              {
+                "dependencies": [
+                  "src.entities",
+                  "sqlite3"
+                ],
+                "exports": [
+                  "AuditTrailManager"
+                ],
+                "path": "src/audit.py",
+                "purpose": "Manage audit trail entries including creation and optional persistence to SQLite."
+              },
+              {
+                "dependencies": [
+                  "src.entities",
+                  "src.audit"
+                ],
+                "exports": [
+                  "generate_compliance_report"
+                ],
+                "path": "src/report.py",
+                "purpose": "Aggregate processing results and generate ComplianceReport including audit trail and validation summaries."
+              },
+              {
+                "dependencies": [
+                  "src.csv_loader",
+                  "src.validator",
+                  "src.audit",
+                  "src.report",
+                  "datetime"
+                ],
+                "exports": [
+                  "process_transactions"
+                ],
+                "path": "src/processor.py",
+                "purpose": "Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting."
+              },
+              {
+                "dependencies": [
+                  "src.processor",
+                  "argparse",
+                  "sys"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command line interface for user interaction to trigger processing and output reports."
+              }
+            ],
+            "notes": [
+              "The design follows a modular batch processing style with clear separation of concerns.",
+              "Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.",
+              "All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.",
+              "No modification of Track A components or legacy work items is required.",
+              "ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated."
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null,
+        "recovery_context": {
+          "affected_file": null,
+          "affected_line": null,
+          "attempt": 1,
+          "error_class": "unknown",
+          "error_summary": "C:\\Program Files\\Python311\\python.exe: can't open file 'PRIVATE_REPO_ROOT\\\\generated_apps\\\\52d1f4fca775\\\\src.cli.main': [Errno 2] No such file or directory",
+          "recommendation": "Review full stderr for unclassified error."
+        }
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src.cli.main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"TransactionRecord\",\"ComplianceReport\",\"AuditTrailEntry\"],\"path\":\"src/entities.py\",\"purpose\":\"Define data entities representing domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"load_transactions_from_csv\"],\"path\":\"src/csv_loader.py\",\"purpose\":\"Load and parse CSV files into TransactionRecord entities.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"validate_transaction\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate TransactionRecord instances and record validation errors.\"},{\"dependencies\":[\"src.entities\",\"sqlite3\"],\"exports\":[\"AuditTrailManager\"],\"path\":\"src/audit.py\",\"purpose\":\"Manage audit trail entries including creation and optional persistence to SQLite.\"},{\"dependencies\":[\"src.entities\",\"src.audit\"],\"exports\":[\"generate_compliance_report\"],\"path\":\"src/report.py\",\"purpose\":\"Aggregate processing results and generate ComplianceReport including audit trail and validation summaries.\"},{\"dependencies\":[\"src.csv_loader\",\"src.validator\",\"src.audit\",\"src.report\",\"datetime\"],\"exports\":[\"process_transactions\"],\"path\":\"src/processor.py\",\"purpose\":\"Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting.\"},{\"dependencies\":[\"src.processor\",\"argparse\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command line interface for user interaction to trigger processing and output reports.\"}],\"notes\":[\"The design follows a modular batch processing style with clear separation of concerns.\",\"Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.\",\"All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.\",\"No modification of Track A components or legacy work items is required.\",\"ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src.cli.main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"TransactionRecord\",\"ComplianceReport\",\"AuditTrailEntry\"],\"path\":\"src/entities.py\",\"purpose\":\"Define data entities representing domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"load_transactions_from_csv\"],\"path\":\"src/csv_loader.py\",\"purpose\":\"Load and parse CSV files into TransactionRecord entities.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"validate_transaction\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate TransactionRecord instances and record validation errors.\"},{\"dependencies\":[\"src.entities\",\"sqlite3\"],\"exports\":[\"AuditTrailManager\"],\"path\":\"src/audit.py\",\"purpose\":\"Manage audit trail entries including creation and optional persistence to SQLite.\"},{\"dependencies\":[\"src.entities\",\"src.audit\"],\"exports\":[\"generate_compliance_report\"],\"path\":\"src/report.py\",\"purpose\":\"Aggregate processing results and generate ComplianceReport including audit trail and validation summaries.\"},{\"dependencies\":[\"src.csv_loader\",\"src.validator\",\"src.audit\",\"src.report\",\"datetime\"],\"exports\":[\"process_transactions\"],\"path\":\"src/processor.py\",\"purpose\":\"Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting.\"},{\"dependencies\":[\"src.processor\",\"argparse\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command line interface for user interaction to trigger processing and output reports.\"}],\"notes\":[\"The design follows a modular batch processing style with clear separation of concerns.\",\"Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.\",\"All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.\",\"No modification of Track A components or legacy work items is required.\",\"ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":null,\"affected_line\":null,\"attempt\":1,\"error_class\":\"unknown\",\"error_summary\":\"C:\\\\Program Files\\\\Python311\\\\python.exe: can't open file 'PRIVATE_REPO_ROOT\\\\\\\\generated_apps\\\\\\\\52d1f4fca775\\\\\\\\src.cli.main': [Errno 2] No such file or directory\",\"recommendation\":\"Review full stderr for unclassified error.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src.cli.main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"TransactionRecord\",\"ComplianceReport\",\"AuditTrailEntry\"],\"path\":\"src/entities.py\",\"purpose\":\"Define data entities representing domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"load_transactions_from_csv\"],\"path\":\"src/csv_loader.py\",\"purpose\":\"Load and parse CSV files into TransactionRecord entities.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"validate_transaction\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate TransactionRecord instances and record validation errors.\"},{\"dependencies\":[\"src.entities\",\"sqlite3\"],\"exports\":[\"AuditTrailManager\"],\"path\":\"src/audit.py\",\"purpose\":\"Manage audit trail entries including creation and optional persistence to SQLite.\"},{\"dependencies\":[\"src.entities\",\"src.audit\"],\"exports\":[\"generate_compliance_report\"],\"path\":\"src/report.py\",\"purpose\":\"Aggregate processing results and generate ComplianceReport including audit trail and validation summaries.\"},{\"dependencies\":[\"src.csv_loader\",\"src.validator\",\"src.audit\",\"src.report\",\"datetime\"],\"exports\":[\"process_transactions\"],\"path\":\"src/processor.py\",\"purpose\":\"Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting.\"},{\"dependencies\":[\"src.processor\",\"argparse\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command line interface for user interaction to trigger processing and output reports.\"}],\"notes\":[\"The design follows a modular batch processing style with clear separation of concerns.\",\"Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.\",\"All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.\",\"No modification of Track A components or legacy work items is required.\",\"ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src.cli.main\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"TransactionRecord\",\"ComplianceReport\",\"AuditTrailEntry\"],\"path\":\"src/entities.py\",\"purpose\":\"Define data entities representing domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"load_transactions_from_csv\"],\"path\":\"src/csv_loader.py\",\"purpose\":\"Load and parse CSV files into TransactionRecord entities.\"},{\"dependencies\":[\"src.entities\"],\"exports\":[\"validate_transaction\"],\"path\":\"src/validator.py\",\"purpose\":\"Validate TransactionRecord instances and record validation errors.\"},{\"dependencies\":[\"src.entities\",\"sqlite3\"],\"exports\":[\"AuditTrailManager\"],\"path\":\"src/audit.py\",\"purpose\":\"Manage audit trail entries including creation and optional persistence to SQLite.\"},{\"dependencies\":[\"src.entities\",\"src.audit\"],\"exports\":[\"generate_compliance_report\"],\"path\":\"src/report.py\",\"purpose\":\"Aggregate processing results and generate ComplianceReport including audit trail and validation summaries.\"},{\"dependencies\":[\"src.csv_loader\",\"src.validator\",\"src.audit\",\"src.report\",\"datetime\"],\"exports\":[\"process_transactions\"],\"path\":\"src/processor.py\",\"purpose\":\"Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting.\"},{\"dependencies\":[\"src.processor\",\"argparse\",\"sys\"],\"exports\":[\"main\"],\"path\":\"src/cli.py\",\"purpose\":\"Command line interface for user interaction to trigger processing and output reports.\"}],\"notes\":[\"The design follows a modular batch processing style with clear separation of concerns.\",\"Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.\",\"All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.\",\"No modification of Track A components or legacy work items is required.\",\"ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":null,\"affected_line\":null,\"attempt\":1,\"error_class\":\"unknown\",\"error_summary\":\"C:\\\\Program Files\\\\Python311\\\\python.exe: can't open file 'PRIVATE_REPO_ROOT\\\\\\\\generated_apps\\\\\\\\52d1f4fca775\\\\\\\\src.cli.main': [Errno 2] No such file or directory\",\"recommendation\":\"Review full stderr for unclassified error.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

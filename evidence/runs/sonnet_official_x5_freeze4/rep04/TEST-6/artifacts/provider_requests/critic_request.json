@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Builder Summary: Expense Tracker Application\n\n## Core Objective\nBuild a functional expense tracking system enabling users to record financial transactions and view categorical summaries with date-range filtering.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (REST API)\n- **Database**: SQLite (zero-config, file-based persistence)\n- **Frontend**: React SPA with basic state management\n- **Styling**: Tailwind CSS or minimal CSS framework\n\n## Primary Data Model\n**Expenses Table:**\n- id (primary key)\n- amount (decimal)\n- category (string: food, transport, utilities, entertainment, other)\n- description (text)\n- date (ISO timestamp)\n- created_at (timestamp)\n\n**Optional Categories Table** for extensibility later.\n\n## Required User Flows\n1. **Add Expense**: Form with amount, category dropdown, description, date picker\n2. **View Expenses**: Paginated list with sort/filter by date and category\n3. **Summary Dashboard**: Total spent, breakdown by category (pie/bar chart), date range selector\n4. **Edit/Delete**: Inline actions on expense list items\n\n## Minimal Implementation Sequence\n1. Initialize SQLite schema with expenses table\n2. Build REST endpoints: POST /expenses, GET /expenses, GET /expenses/:id, PUT /expenses/:id, DELETE /expenses/:id, GET /summary\n3. Create React components: ExpenseForm, ExpenseList, SummaryDashboard\n4. Implement basic routing (home → list, add, summary views)\n5. Add date-range filtering and category aggregation logic\n6. Integrate simple charting library (Chart.js or Recharts)\n7. Add form validation and error handling\n\n## Validation Criteria\n- Successfully create, read, update, delete expenses\n- Summary accurately calculates totals per category\n- Date filtering returns correct subsets\n- UI responsive on mobile/desktop\n- Data persists across server restarts\n- Form prevents invalid inputs (negative amounts, future dates)\n\n**Estimated completion**: 2-3 implementation cycles for MVP.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

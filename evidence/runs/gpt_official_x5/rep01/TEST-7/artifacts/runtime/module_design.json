@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "Handles HTTP communication with the online API, including sending requests and parsing responses.",
+      "exports": [
+        "fetch_api_data"
+      ],
+      "dependencies": [
+        "http.client",
+        "json"
+      ]
+    },
+    {
+      "path": "src/data_model.py",
+      "purpose": "Defines the APIData entity and manages local data storage, optionally using SQLite for caching.",
+      "exports": [
+        "APIData",
+        "DataStore"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provides the user interface for displaying data, implemented as a command-line interface.",
+      "exports": [
+        "display_data"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Application entry point coordinating initialization, data fetching, storage, and display.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "api_client",
+        "data_model",
+        "ui"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/app.py:main"
+  ],
+  "notes": [
+    "The design follows a client-server style with REST API consumption.",
+    "Local caching is optional and implemented via SQLite in data_model.py.",
+    "The UI is minimal and command-line based for simplicity and determinism.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 842,
+    "completion_tokens": 330,
+    "total_tokens": 1172,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

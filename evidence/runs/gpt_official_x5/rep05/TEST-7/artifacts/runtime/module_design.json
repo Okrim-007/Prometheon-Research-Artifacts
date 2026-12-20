@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "Handles HTTP requests to the online API and parses responses.",
+      "exports": [
+        "fetch_api_data"
+      ],
+      "dependencies": [
+        "requests"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Manages local SQLite database operations for caching API data.",
+      "exports": [
+        "init_db",
+        "store_api_data",
+        "retrieve_api_data"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Implements the desktop GUI using Tkinter, handles user interactions and displays data.",
+      "exports": [
+        "UserInterface"
+      ],
+      "dependencies": [
+        "tkinter",
+        "threading"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Coordinates application flow: UI events, API calls, data caching, and UI updates.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "api_client",
+        "database",
+        "ui",
+        "threading"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/app.py:main"
+  ],
+  "notes": [
+    "The design preserves Methodology v1 governance and does not modify Track A components or legacy work items.",
+    "All modules are deterministic and use Python 3.11 standard libraries except for 'requests' for HTTP.",
+    "UI updates are performed in the main thread; API calls and database operations run in background threads to keep UI responsive.",
+    "SQLite database is used locally for caching to reduce API calls and improve performance."
+  ],
+  "usage": {
+    "prompt_tokens": 888,
+    "completion_tokens": 359,
+    "total_tokens": 1247,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

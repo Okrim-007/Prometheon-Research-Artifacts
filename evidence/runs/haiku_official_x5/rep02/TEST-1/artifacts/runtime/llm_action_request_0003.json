@@ -1,0 +1,196 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Program executes without errors",
+              "Outputs exactly 10 prime numbers in ascending order",
+              "Numbers printed are mathematically correct primes",
+              "Code is minimal and functional",
+              "Implementation uses Python 3.11 standard library only",
+              "Artifact persists as deterministic JSON output"
+            ],
+            "assumptions": [
+              "Prime number generation uses standard mathematical definition (natural numbers > 1 divisible only by 1 and themselves)",
+              "Output format is simple console printing",
+              "No external dependencies beyond Python 3.11 standard library",
+              "Program execution is deterministic and reproducible",
+              "First 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29"
+            ],
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Single-user local design on Windows preferred",
+              "Minimal but functional implementation"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Synthesize Python 3.11 implementation with prime detection algorithm",
+              "Verify output correctness against mathematical prime definition",
+              "Generate executable artifact ready for runtime deployment",
+              "Persist analysis_summary.json as deterministic work artifact"
+            ],
+            "objective": "Create a program that prints the first 10 prime numbers.",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [],
+                "exports": [
+                  "is_prime"
+                ],
+                "path": "src/primality.py",
+                "purpose": "Implements trial-division primality testing logic"
+              },
+              {
+                "dependencies": [
+                  "src/primality.py"
+                ],
+                "exports": [
+                  "PrimeGenerator",
+                  "generate_first_n_primes"
+                ],
+                "path": "src/generator.py",
+                "purpose": "Implements prime number generation and collection logic"
+              },
+              {
+                "dependencies": [
+                  "src/generator.py"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point; orchestrates prime generation and console output"
+              }
+            ],
+            "notes": [
+              "Deterministic single-threaded execution on Python 3.11",
+              "No persistence layer; all state held in memory during execution",
+              "Console output only via stdout",
+              "Standard library only; no external dependencies",
+              "Trial-division primality test with sqrt optimization",
+              "Generates exactly 10 prime numbers as per WI-METHOD-0041 governance"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple trial-division primality test and iterates through natural numbers until 10 primes are found and displayed.",
+            "architecture": {
+              "persistence": "none",
+              "runtime": "Python 3.11",
+              "style": "procedural",
+              "ui_surface": "console_stdout"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Output exactly 10 prime numbers",
+              "Use standard library only",
+              "Single-threaded execution",
+              "Console output only"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "count: int",
+                  "current_number: int",
+                  "primes_found: list[int]"
+                ],
+                "name": "PrimeGenerator"
+              },
+              {
+                "fields": [
+                  "candidate: int",
+                  "is_prime: bool"
+                ],
+                "name": "PrimalityTest"
+              }
+            ],
+            "flows": [
+              {
+                "name": "main_execution",
+                "steps": [
+                  "Initialize prime counter to 0",
+                  "Initialize current number to 2",
+                  "While prime counter < 10: test current number for primality",
+                  "If current number is prime: increment counter, append to results",
+                  "Increment current number",
+                  "Print all 10 primes to stdout",
+                  "Exit"
+                ]
+              },
+              {
+                "name": "primality_test",
+                "steps": [
+                  "Accept candidate integer",
+                  "If candidate < 2: return false",
+                  "If candidate == 2: return true",
+                  "If candidate is even: return false",
+                  "For divisor from 3 to sqrt(candidate) step 2: if candidate % divisor == 0 return false",
+                  "Return true"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program executes without errors\",\"Outputs exactly 10 prime numbers in ascending order\",\"Numbers printed are mathematically correct primes\",\"Code is minimal and functional\",\"Implementation uses Python 3.11 standard library only\",\"Artifact persists as deterministic JSON output\"],\"assumptions\":[\"Prime number generation uses standard mathematical definition (natural numbers > 1 divisible only by 1 and themselves)\",\"Output format is simple console printing\",\"No external dependencies beyond Python 3.11 standard library\",\"Program execution is deterministic and reproducible\",\"First 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize Python 3.11 implementation with prime detection algorithm\",\"Verify output correctness against mathematical prime definition\",\"Generate executable artifact ready for runtime deployment\",\"Persist analysis_summary.json as deterministic work artifact\"],\"objective\":\"Create a program that prints the first 10 prime numbers.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"is_prime\"],\"path\":\"src/primality.py\",\"purpose\":\"Implements trial-division primality testing logic\"},{\"dependencies\":[\"src/primality.py\"],\"exports\":[\"PrimeGenerator\",\"generate_first_n_primes\"],\"path\":\"src/generator.py\",\"purpose\":\"Implements prime number generation and collection logic\"},{\"dependencies\":[\"src/generator.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point; orchestrates prime generation and console output\"}],\"notes\":[\"Deterministic single-threaded execution on Python 3.11\",\"No persistence layer; all state held in memory during execution\",\"Console output only via stdout\",\"Standard library only; no external dependencies\",\"Trial-division primality test with sqrt optimization\",\"Generates exactly 10 prime numbers as per WI-METHOD-0041 governance\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple trial-division primality test and iterates through natural numbers until 10 primes are found and displayed.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11\",\"style\":\"procedural\",\"ui_surface\":\"console_stdout\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Output exactly 10 prime numbers\",\"Use standard library only\",\"Single-threaded execution\",\"Console output only\"],\"entities\":[{\"fields\":[\"count: int\",\"current_number: int\",\"primes_found: list[int]\"],\"name\":\"PrimeGenerator\"},{\"fields\":[\"candidate: int\",\"is_prime: bool\"],\"name\":\"PrimalityTest\"}],\"flows\":[{\"name\":\"main_execution\",\"steps\":[\"Initialize prime counter to 0\",\"Initialize current number to 2\",\"While prime counter < 10: test current number for primality\",\"If current number is prime: increment counter, append to results\",\"Increment current number\",\"Print all 10 primes to stdout\",\"Exit\"]},{\"name\":\"primality_test\",\"steps\":[\"Accept candidate integer\",\"If candidate < 2: return false\",\"If candidate == 2: return true\",\"If candidate is even: return false\",\"For divisor from 3 to sqrt(candidate) step 2: if candidate % divisor == 0 return false\",\"Return true\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program executes without errors\",\"Outputs exactly 10 prime numbers in ascending order\",\"Numbers printed are mathematically correct primes\",\"Code is minimal and functional\",\"Implementation uses Python 3.11 standard library only\",\"Artifact persists as deterministic JSON output\"],\"assumptions\":[\"Prime number generation uses standard mathematical definition (natural numbers > 1 divisible only by 1 and themselves)\",\"Output format is simple console printing\",\"No external dependencies beyond Python 3.11 standard library\",\"Program execution is deterministic and reproducible\",\"First 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize Python 3.11 implementation with prime detection algorithm\",\"Verify output correctness against mathematical prime definition\",\"Generate executable artifact ready for runtime deployment\",\"Persist analysis_summary.json as deterministic work artifact\"],\"objective\":\"Create a program that prints the first 10 prime numbers.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"is_prime\"],\"path\":\"src/primality.py\",\"purpose\":\"Implements trial-division primality testing logic\"},{\"dependencies\":[\"src/primality.py\"],\"exports\":[\"PrimeGenerator\",\"generate_first_n_primes\"],\"path\":\"src/generator.py\",\"purpose\":\"Implements prime number generation and collection logic\"},{\"dependencies\":[\"src/generator.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point; orchestrates prime generation and console output\"}],\"notes\":[\"Deterministic single-threaded execution on Python 3.11\",\"No persistence layer; all state held in memory during execution\",\"Console output only via stdout\",\"Standard library only; no external dependencies\",\"Trial-division primality test with sqrt optimization\",\"Generates exactly 10 prime numbers as per WI-METHOD-0041 governance\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple trial-division primality test and iterates through natural numbers until 10 primes are found and displayed.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11\",\"style\":\"procedural\",\"ui_surface\":\"console_stdout\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Output exactly 10 prime numbers\",\"Use standard library only\",\"Single-threaded execution\",\"Console output only\"],\"entities\":[{\"fields\":[\"count: int\",\"current_number: int\",\"primes_found: list[int]\"],\"name\":\"PrimeGenerator\"},{\"fields\":[\"candidate: int\",\"is_prime: bool\"],\"name\":\"PrimalityTest\"}],\"flows\":[{\"name\":\"main_execution\",\"steps\":[\"Initialize prime counter to 0\",\"Initialize current number to 2\",\"While prime counter < 10: test current number for primality\",\"If current number is prime: increment counter, append to results\",\"Increment current number\",\"Print all 10 primes to stdout\",\"Exit\"]},{\"name\":\"primality_test\",\"steps\":[\"Accept candidate integer\",\"If candidate < 2: return false\",\"If candidate == 2: return true\",\"If candidate is even: return false\",\"For divisor from 3 to sqrt(candidate) step 2: if candidate % divisor == 0 return false\",\"Return true\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program executes without errors\",\"Outputs exactly 10 prime numbers in ascending order\",\"Numbers printed are mathematically correct primes\",\"Code is minimal and functional\",\"Implementation uses Python 3.11 standard library only\",\"Artifact persists as deterministic JSON output\"],\"assumptions\":[\"Prime number generation uses standard mathematical definition (natural numbers > 1 divisible only by 1 and themselves)\",\"Output format is simple console printing\",\"No external dependencies beyond Python 3.11 standard library\",\"Program execution is deterministic and reproducible\",\"First 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize Python 3.11 implementation with prime detection algorithm\",\"Verify output correctness against mathematical prime definition\",\"Generate executable artifact ready for runtime deployment\",\"Persist analysis_summary.json as deterministic work artifact\"],\"objective\":\"Create a program that prints the first 10 prime numbers.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"is_prime\"],\"path\":\"src/primality.py\",\"purpose\":\"Implements trial-division primality testing logic\"},{\"dependencies\":[\"src/primality.py\"],\"exports\":[\"PrimeGenerator\",\"generate_first_n_primes\"],\"path\":\"src/generator.py\",\"purpose\":\"Implements prime number generation and collection logic\"},{\"dependencies\":[\"src/generator.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point; orchestrates prime generation and console output\"}],\"notes\":[\"Deterministic single-threaded execution on Python 3.11\",\"No persistence layer; all state held in memory during execution\",\"Console output only via stdout\",\"Standard library only; no external dependencies\",\"Trial-division primality test with sqrt optimization\",\"Generates exactly 10 prime numbers as per WI-METHOD-0041 governance\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple trial-division primality test and iterates through natural numbers until 10 primes are found and displayed.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11\",\"style\":\"procedural\",\"ui_surface\":\"console_stdout\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Output exactly 10 prime numbers\",\"Use standard library only\",\"Single-threaded execution\",\"Console output only\"],\"entities\":[{\"fields\":[\"count: int\",\"current_number: int\",\"primes_found: list[int]\"],\"name\":\"PrimeGenerator\"},{\"fields\":[\"candidate: int\",\"is_prime: bool\"],\"name\":\"PrimalityTest\"}],\"flows\":[{\"name\":\"main_execution\",\"steps\":[\"Initialize prime counter to 0\",\"Initialize current number to 2\",\"While prime counter < 10: test current number for primality\",\"If current number is prime: increment counter, append to results\",\"Increment current number\",\"Print all 10 primes to stdout\",\"Exit\"]},{\"name\":\"primality_test\",\"steps\":[\"Accept candidate integer\",\"If candidate < 2: return false\",\"If candidate == 2: return true\",\"If candidate is even: return false\",\"For divisor from 3 to sqrt(candidate) step 2: if candidate % divisor == 0 return false\",\"Return true\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program executes without errors\",\"Outputs exactly 10 prime numbers in ascending order\",\"Numbers printed are mathematically correct primes\",\"Code is minimal and functional\",\"Implementation uses Python 3.11 standard library only\",\"Artifact persists as deterministic JSON output\"],\"assumptions\":[\"Prime number generation uses standard mathematical definition (natural numbers > 1 divisible only by 1 and themselves)\",\"Output format is simple console printing\",\"No external dependencies beyond Python 3.11 standard library\",\"Program execution is deterministic and reproducible\",\"First 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Single-user local design on Windows preferred\",\"Minimal but functional implementation\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize Python 3.11 implementation with prime detection algorithm\",\"Verify output correctness against mathematical prime definition\",\"Generate executable artifact ready for runtime deployment\",\"Persist analysis_summary.json as deterministic work artifact\"],\"objective\":\"Create a program that prints the first 10 prime numbers.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"is_prime\"],\"path\":\"src/primality.py\",\"purpose\":\"Implements trial-division primality testing logic\"},{\"dependencies\":[\"src/primality.py\"],\"exports\":[\"PrimeGenerator\",\"generate_first_n_primes\"],\"path\":\"src/generator.py\",\"purpose\":\"Implements prime number generation and collection logic\"},{\"dependencies\":[\"src/generator.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point; orchestrates prime generation and console output\"}],\"notes\":[\"Deterministic single-threaded execution on Python 3.11\",\"No persistence layer; all state held in memory during execution\",\"Console output only via stdout\",\"Standard library only; no external dependencies\",\"Trial-division primality test with sqrt optimization\",\"Generates exactly 10 prime numbers as per WI-METHOD-0041 governance\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple trial-division primality test and iterates through natural numbers until 10 primes are found and displayed.\",\"architecture\":{\"persistence\":\"none\",\"runtime\":\"Python 3.11\",\"style\":\"procedural\",\"ui_surface\":\"console_stdout\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Output exactly 10 prime numbers\",\"Use standard library only\",\"Single-threaded execution\",\"Console output only\"],\"entities\":[{\"fields\":[\"count: int\",\"current_number: int\",\"primes_found: list[int]\"],\"name\":\"PrimeGenerator\"},{\"fields\":[\"candidate: int\",\"is_prime: bool\"],\"name\":\"PrimalityTest\"}],\"flows\":[{\"name\":\"main_execution\",\"steps\":[\"Initialize prime counter to 0\",\"Initialize current number to 2\",\"While prime counter < 10: test current number for primality\",\"If current number is prime: increment counter, append to results\",\"Increment current number\",\"Print all 10 primes to stdout\",\"Exit\"]},{\"name\":\"primality_test\",\"steps\":[\"Accept candidate integer\",\"If candidate < 2: return false\",\"If candidate == 2: return true\",\"If candidate is even: return false\",\"For divisor from 3 to sqrt(candidate) step 2: if candidate % divisor == 0 return false\",\"Return true\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

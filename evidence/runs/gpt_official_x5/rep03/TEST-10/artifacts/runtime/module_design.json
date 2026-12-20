@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_indexer.py",
+      "purpose": "Scan a folder for text files, read their content, and represent them as TextFile entities.",
+      "exports": [
+        "scan_folder_for_text_files",
+        "read_text_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embedding vectors from text content for both files and queries.",
+      "exports": [
+        "generate_embedding"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/embedding_store.py",
+      "purpose": "Manage persistence of embeddings in a local SQLite database, including storing and searching embeddings.",
+      "exports": [
+        "store_embedding",
+        "search_nearest_embeddings",
+        "initialize_database"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_handler.py",
+      "purpose": "Handle user queries by generating query embeddings, searching the embedding store, retrieving relevant text files, and returning answers.",
+      "exports": [
+        "handle_query"
+      ],
+      "dependencies": [
+        "embedding_generator",
+        "embedding_store",
+        "file_indexer"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide a command-line interface for indexing folders and querying the indexed content.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_indexer",
+        "embedding_generator",
+        "embedding_store",
+        "query_handler"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for text files and SQLite for embedding storage.",
+    "All modules are designed for deterministic behavior and local runtime on Python 3.11.",
+    "The CLI module serves as the single entrypoint for user interaction."
+  ],
+  "usage": {
+    "prompt_tokens": 964,
+    "completion_tokens": 414,
+    "total_tokens": 1378,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

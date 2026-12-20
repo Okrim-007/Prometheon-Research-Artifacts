@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests CSV transaction files, validates data integrity, tracks processing lineage, and outputs structured compliance reports with audit trails and error logs.\n\n## Minimal Stack\n- Python 3.10+ (csv, dataclasses, datetime, pathlib)\n- SQLite for audit persistence\n- Pandas for CSV parsing and validation\n- JSON for report output format\n- argparse for CLI interface\n\n## Primary Data Model\n**Transaction**: id, date, amount, account_id, transaction_type, description, source_file, processed_timestamp\n**ValidationError**: transaction_id, field_name, error_type, error_message, timestamp\n**AuditLog**: record_id, operation, user/system, timestamp, metadata\n\n## Required User Flows\n1. **Ingest**: User provides CSV path → system validates schema → parses records\n2. **Validate**: Apply business rules (amount ranges, date formats, required fields, duplicate detection)\n3. **Report**: Generate compliance output with valid transactions, error summary, processing metadata\n4. **Query**: Retrieve audit trail for specific transaction or file batch\n\n## Minimal Implementation Sequence\n1. CSV reader with schema detection and row-level parsing\n2. Validation engine with configurable rules (non-null, type checking, range validation, format patterns)\n3. SQLite persistence layer for transactions and audit entries\n4. Report generator producing JSON/CSV with sections: summary stats, valid records, validation errors, processing timeline\n5. CLI wrapper with commands: process, report, audit-query\n6. Timestamp injection at ingestion, validation, and persistence stages\n\n## Validation Criteria\n- Handles malformed CSV gracefully with error capture\n- Detects duplicate transactions within and across files\n- Validates date formats (ISO 8601), numeric amounts, required fields\n- Generates complete audit trail linking source file → record → validation → report\n- Processing timestamps accurate to millisecond precision\n- Report includes error rate, record counts, processing duration",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

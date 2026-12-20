@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Builder Summary: Local Text File Q&A System\n\n## Core Objective\nBuild a CLI tool that indexes text files from a specified directory, generates embeddings locally, stores them efficiently, and answers natural language questions by retrieving semantically relevant passages.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model - 80MB, fast, decent quality)\n- numpy for vector operations\n- faiss-cpu for similarity search\n- sqlite3 for metadata persistence\n- Standard library: pathlib, argparse, json\n\n## Primary Data Model\n**Files Table**: file_id, path, last_modified, chunk_count\n**Chunks Table**: chunk_id, file_id, content, start_pos, end_pos\n**Embeddings**: Stored in FAISS index (parallel array to chunks)\n**Mapping**: SQLite stores chunk_id to FAISS index position\n\n## Required User Flows\n1. **Index**: `program index /path/to/docs` - scans directory, chunks files (500 char overlap 100), generates embeddings, builds FAISS index\n2. **Query**: `program query \"question text\"` - embeds question, retrieves top-k chunks (k=5), displays with source file/position\n3. **Refresh**: `program refresh` - checks modified files, re-indexes changed content\n4. **Stats**: `program stats` - shows indexed file count, total chunks, index size\n\n## Implementation Sequence\n1. File scanner + text chunker (handle .txt, .md initially)\n2. Embedding generator with batch processing\n3. FAISS index builder + SQLite schema\n4. Query pipeline: embed → search → rank → format results\n5. Incremental update logic using file mtimes\n6. CLI interface with argparse\n\n## Validation Criteria\n- Index 100 files (1MB total) in <30 seconds\n- Query response <2 seconds\n- Retrieve relevant passages for factual questions\n- Handle file modifications without full re-index\n- Graceful handling of non-text files",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

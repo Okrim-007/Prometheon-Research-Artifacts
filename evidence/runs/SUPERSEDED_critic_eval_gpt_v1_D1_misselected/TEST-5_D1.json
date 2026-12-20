@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/sudoku_puzzle.py",
+      "purpose": "Defines the SudokuPuzzle entity representing the puzzle state and validation logic.",
+      "exports": [
+        "SudokuPuzzle"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implements deterministic Sudoku solving algorithms applying iterative techniques until solved or no progress.",
+      "exports": [
+        "solve_sudoku"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles loading and saving Sudoku puzzles to local text files in a deterministic manner.",
+      "exports": [
+        "load_puzzle",
+        "save_puzzle"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction: inputting/loading puzzles, invoking solver, and displaying results.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/sudoku_puzzle.py",
+        "src/solver.py",
+        "src/persistence.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design respects the modular layered architecture separating UI, solver logic, and persistence.",
+    "All modules and interfaces are deterministic to comply with WI-METHOD-0041 governance.",
+    "The CLI module serves as the single entrypoint for the application.",
+    "Entities are defined in separate modules to encapsulate data structures and related validation."
+  ],
+  "_seeded_removed": "src/solver_result.py"
+}

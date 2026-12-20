@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external LLM API.\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node/Express\n- **External Reasoning**: OpenAI/Anthropic API for constraint solving\n- **Frontend**: Static HTML/JS or React SPA\n- **Deployment**: Single container or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set[Entity],\n  right_bank: Set[Entity],\n  boat_position: \"left\" | \"right\"\n}\n\nMove: {\n  entity: Entity | null,\n  from: Bank,\n  to: Bank\n}\n\nSolution: {\n  initial_state: State,\n  moves: Move[],\n  final_state: State,\n  valid: boolean\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers puzzle solve → system queries LLM with constraints → displays step-by-step solution\n2. **Validation View**: Show each state transition with safety checks (no invalid pairings)\n3. **Custom Scenarios** (optional): User modifies initial conditions\n\n## Implementation Sequence\n1. Define state representation and constraint validation logic\n2. Build LLM prompt template encoding puzzle rules and requesting structured solution\n3. Create API endpoint that sends prompt, parses LLM response into move sequence\n4. Implement state validator to verify solution correctness\n5. Build minimal UI displaying initial state, move sequence, and final state\n6. Add error handling for invalid LLM responses\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No invalid states (wolf+goat or goat+cabbage alone)\n- All moves follow rules (max 1 passenger, farmer always in boat)\n- LLM integration returns parseable structured output\n- UI clearly visualizes state transitions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

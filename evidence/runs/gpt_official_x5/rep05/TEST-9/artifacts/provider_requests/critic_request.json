@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight application that ingests local text documents and provides accurate, context-aware answers to user queries based on the content of those documents.\n\nLikely Minimal Stack:\n- Backend: Python with FastAPI for API endpoints\n- Text processing: LangChain or similar for document ingestion and retrieval\n- Vector database: FAISS or SQLite with embedded vector support for document indexing\n- Frontend: React or simple HTML/JS for user interaction\n- Embedding model: OpenAI embeddings or open-source alternatives (e.g., SentenceTransformers)\n- Hosting: Local or lightweight cloud deployment\n\nPrimary Data Model:\n- Document: {id, filename, raw_text, embedding_vector}\n- Query: {id, text, timestamp}\n- Answer: {query_id, response_text, source_document_ids}\n\nRequired User Flows:\n1. Document Upload: User selects and uploads local text files for ingestion.\n2. Document Processing: System extracts text, generates embeddings, and indexes documents.\n3. Query Submission: User inputs a question.\n4. Answer Retrieval: System retrieves relevant documents via vector similarity, generates an answer.\n5. Answer Display: User views answer with optional source document references.\n\nMinimal Implementation Sequence:\n1. Set up backend API with endpoints for document upload and query submission.\n2. Implement document text extraction and embedding generation pipeline.\n3. Integrate vector store for document indexing and similarity search.\n4. Build query processing logic to retrieve relevant documents and generate answers.\n5. Develop minimal frontend UI for uploading documents and submitting queries.\n6. Connect frontend with backend APIs.\n7. Test end-to-end flow with sample documents and queries.\n\nLikely Validation Criteria:\n- Successful ingestion and indexing of multiple local text documents.\n- Accurate retrieval of relevant documents for user queries.\n- Coherent, contextually relevant answers generated from document content.\n- Responsive UI allowing seamless document upload and query submission.\n- System robustness with various document sizes and query complexities.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

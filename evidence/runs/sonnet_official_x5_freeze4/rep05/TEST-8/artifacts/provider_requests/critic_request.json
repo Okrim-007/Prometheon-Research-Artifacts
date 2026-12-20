@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external AI system (LLM API).\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node.js/Express\n- **External Reasoning**: OpenAI/Anthropic API for puzzle solving\n- **Frontend**: React SPA or simple HTML/JS\n- **Deployment**: Single container (Docker) or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: [entities],\n  right_bank: [entities],\n  boat_position: \"left\"|\"right\"\n}\n\nMove: {\n  entity: \"wolf\"|\"goat\"|\"cabbage\"|null,\n  direction: \"left_to_right\"|\"right_to_left\"\n}\n\nSolution: {\n  initial_state: State,\n  moves: [Move],\n  final_state: State,\n  reasoning: string\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers puzzle solve → system queries LLM with structured prompt → displays step-by-step solution with visual state transitions\n2. **Validation View**: Show each move with before/after states, verify no invalid configurations occur\n\n## Minimal Implementation Sequence\n1. Create state validator (checks invalid pairs: wolf+goat, goat+cabbage)\n2. Build LLM prompt template requesting structured solution format\n3. Implement API endpoint that calls LLM and parses response\n4. Create simple UI showing initial state and solution steps sequentially\n5. Add move validation layer to verify LLM solution correctness\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No invalid states occur (wolf+goat or goat+cabbage alone)\n- All moves are legal (max 1 entity + farmer per trip)\n- LLM reasoning is captured and displayable\n- Solution completes in ≤7 moves (optimal)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

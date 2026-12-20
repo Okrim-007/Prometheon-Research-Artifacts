@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.",
+  "architecture": {
+    "style": "modular_cli",
+    "runtime": "python_3.11",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank",
+        "right_bank",
+        "boat_position",
+        "move_history"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "passenger",
+        "from_bank",
+        "to_bank",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "ReasoningRequest",
+      "fields": [
+        "current_state",
+        "valid_moves",
+        "goal_state"
+      ]
+    },
+    {
+      "name": "ReasoningResponse",
+      "fields": [
+        "recommended_move",
+        "reasoning",
+        "confidence"
+      ]
+    },
+    {
+      "name": "SolutionPath",
+      "fields": [
+        "moves",
+        "final_state",
+        "success"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "solve_puzzle",
+      "steps": [
+        "initialize_puzzle_state",
+        "validate_initial_configuration",
+        "enter_solution_loop",
+        "generate_valid_moves",
+        "prepare_reasoning_request",
+        "query_external_reasoning_system",
+        "parse_reasoning_response",
+        "apply_recommended_move",
+        "update_puzzle_state",
+        "check_goal_condition",
+        "persist_solution_path",
+        "display_solution"
+      ]
+    },
+    {
+      "name": "query_reasoning_system",
+      "steps": [
+        "serialize_puzzle_state",
+        "format_reasoning_prompt",
+        "send_http_request_to_llm",
+        "receive_json_response",
+        "validate_response_schema",
+        "extract_move_recommendation"
+      ]
+    },
+    {
+      "name": "validate_move",
+      "steps": [
+        "check_boat_capacity",
+        "check_entity_availability",
+        "check_safety_constraints",
+        "return_validity_status"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No Track A modification",
+    "No legacy WI mutation",
+    "Deterministic artifacts required",
+    "Governing WI = WI-METHOD-0041",
+    "Python 3.11 standard library preferred",
+    "Single-user local Windows design",
+    "SQLite3 for persistence",
+    "External reasoning system must be queried via HTTP or subprocess",
+    "All puzzle states must be validated before moves",
+    "Solution path must be reproducible and verifiable",
+    "No unsafe states allowed (wolf eats goat, goat eats cabbage)",
+    "Boat can carry at most one passenger plus the farmer"
+  ],
+  "usage": {
+    "input_tokens": 1348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 816,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

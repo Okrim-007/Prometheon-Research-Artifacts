@@ -1,0 +1,192 @@
+{
+  "action": {
+    "action_id": "a8fbda4709f7e6ace0c2da7d2356f57d6384ae91ad2650d7f10867eb6b1bb2c7",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "c48b2aa8549c218414c3d39504ecb5151ab67c7c39dc1232a9044c6acd962dd7",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "threading"
+                ],
+                "exports": [
+                  "init_db",
+                  "get_db_connection",
+                  "create_tables",
+                  "close_db"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables"
+              },
+              {
+                "dependencies": [
+                  "src/database",
+                  "datetime",
+                  "uuid"
+                ],
+                "exports": [
+                  "User",
+                  "RefreshToken",
+                  "TokenBlacklist",
+                  "Session"
+                ],
+                "path": "src/models.py",
+                "purpose": "Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods"
+              },
+              {
+                "dependencies": [
+                  "bcrypt",
+                  "jwt",
+                  "hashlib",
+                  "secrets",
+                  "datetime"
+                ],
+                "exports": [
+                  "hash_password",
+                  "verify_password",
+                  "generate_jwt_token",
+                  "validate_jwt_token",
+                  "hash_token",
+                  "generate_token_string"
+                ],
+                "path": "src/crypto.py",
+                "purpose": "Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing"
+              },
+              {
+                "dependencies": [
+                  "src/models",
+                  "src/crypto",
+                  "src/database",
+                  "datetime"
+                ],
+                "exports": [
+                  "register_user",
+                  "login_user",
+                  "refresh_access_token",
+                  "logout_user",
+                  "validate_token",
+                  "blacklist_token"
+                ],
+                "path": "src/auth_service.py",
+                "purpose": "Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows"
+              },
+              {
+                "dependencies": [
+                  "flask",
+                  "src/auth_service",
+                  "src/crypto",
+                  "json"
+                ],
+                "exports": [
+                  "create_app",
+                  "app"
+                ],
+                "path": "src/api.py",
+                "purpose": "Flask REST API endpoints for authentication operations with request/response handling and error management"
+              },
+              {
+                "dependencies": [
+                  "os"
+                ],
+                "exports": [
+                  "JWT_SECRET",
+                  "JWT_ALGORITHM",
+                  "ACCESS_TOKEN_EXPIRY_MINUTES",
+                  "REFRESH_TOKEN_EXPIRY_DAYS",
+                  "DB_PATH",
+                  "BCRYPT_ROUNDS"
+                ],
+                "path": "src/config.py",
+                "purpose": "Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters"
+              },
+              {
+                "dependencies": [
+                  "flask",
+                  "functools",
+                  "src/crypto"
+                ],
+                "exports": [
+                  "token_required",
+                  "extract_token_from_header"
+                ],
+                "path": "src/middleware.py",
+                "purpose": "Flask middleware for token extraction, validation, and authorization header processing in protected endpoints"
+              },
+              {
+                "dependencies": [
+                  "src/api",
+                  "src/database"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "main.py",
+                "purpose": "Application entry point initializing database, creating Flask app, and starting development server"
+              }
+            ],
+            "notes": [
+              "All database operations use atomic transactions with rollback on error",
+              "JWT tokens use HS256 algorithm with configurable secret key",
+              "Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints",
+              "Password hashing uses bcrypt with configurable rounds",
+              "Token blacklist entries persist until natural token expiry",
+              "Refresh token rotation creates new token and marks old as revoked on each refresh",
+              "Session records track user activity and associated token hashes",
+              "Single-user local SQLite3 design on Windows with thread-safe connection handling",
+              "All modules follow deterministic, reproducible patterns per WI-METHOD-0041",
+              "No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null,
+        "recovery_context": {
+          "affected_file": "src/api.py",
+          "affected_line": 1,
+          "attempt": 1,
+          "error_class": "import_error",
+          "error_summary": "ModuleNotFoundError: No module named 'flask'",
+          "recommendation": "Add missing import or dependency to requirements.txt."
+        }
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"threading\"],\"exports\":[\"init_db\",\"get_db_connection\",\"create_tables\",\"close_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables\"},{\"dependencies\":[\"src/database\",\"datetime\",\"uuid\"],\"exports\":[\"User\",\"RefreshToken\",\"TokenBlacklist\",\"Session\"],\"path\":\"src/models.py\",\"purpose\":\"Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods\"},{\"dependencies\":[\"bcrypt\",\"jwt\",\"hashlib\",\"secrets\",\"datetime\"],\"exports\":[\"hash_password\",\"verify_password\",\"generate_jwt_token\",\"validate_jwt_token\",\"hash_token\",\"generate_token_string\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing\"},{\"dependencies\":[\"src/models\",\"src/crypto\",\"src/database\",\"datetime\"],\"exports\":[\"register_user\",\"login_user\",\"refresh_access_token\",\"logout_user\",\"validate_token\",\"blacklist_token\"],\"path\":\"src/auth_service.py\",\"purpose\":\"Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows\"},{\"dependencies\":[\"flask\",\"src/auth_service\",\"src/crypto\",\"json\"],\"exports\":[\"create_app\",\"app\"],\"path\":\"src/api.py\",\"purpose\":\"Flask REST API endpoints for authentication operations with request/response handling and error management\"},{\"dependencies\":[\"os\"],\"exports\":[\"JWT_SECRET\",\"JWT_ALGORITHM\",\"ACCESS_TOKEN_EXPIRY_MINUTES\",\"REFRESH_TOKEN_EXPIRY_DAYS\",\"DB_PATH\",\"BCRYPT_ROUNDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters\"},{\"dependencies\":[\"flask\",\"functools\",\"src/crypto\"],\"exports\":[\"token_required\",\"extract_token_from_header\"],\"path\":\"src/middleware.py\",\"purpose\":\"Flask middleware for token extraction, validation, and authorization header processing in protected endpoints\"},{\"dependencies\":[\"src/api\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database, creating Flask app, and starting development server\"}],\"notes\":[\"All database operations use atomic transactions with rollback on error\",\"JWT tokens use HS256 algorithm with configurable secret key\",\"Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints\",\"Password hashing uses bcrypt with configurable rounds\",\"Token blacklist entries persist until natural token expiry\",\"Refresh token rotation creates new token and marks old as revoked on each refresh\",\"Session records track user activity and associated token hashes\",\"Single-user local SQLite3 design on Windows with thread-safe connection handling\",\"All modules follow deterministic, reproducible patterns per WI-METHOD-0041\",\"No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"threading\"],\"exports\":[\"init_db\",\"get_db_connection\",\"create_tables\",\"close_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables\"},{\"dependencies\":[\"src/database\",\"datetime\",\"uuid\"],\"exports\":[\"User\",\"RefreshToken\",\"TokenBlacklist\",\"Session\"],\"path\":\"src/models.py\",\"purpose\":\"Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods\"},{\"dependencies\":[\"bcrypt\",\"jwt\",\"hashlib\",\"secrets\",\"datetime\"],\"exports\":[\"hash_password\",\"verify_password\",\"generate_jwt_token\",\"validate_jwt_token\",\"hash_token\",\"generate_token_string\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing\"},{\"dependencies\":[\"src/models\",\"src/crypto\",\"src/database\",\"datetime\"],\"exports\":[\"register_user\",\"login_user\",\"refresh_access_token\",\"logout_user\",\"validate_token\",\"blacklist_token\"],\"path\":\"src/auth_service.py\",\"purpose\":\"Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows\"},{\"dependencies\":[\"flask\",\"src/auth_service\",\"src/crypto\",\"json\"],\"exports\":[\"create_app\",\"app\"],\"path\":\"src/api.py\",\"purpose\":\"Flask REST API endpoints for authentication operations with request/response handling and error management\"},{\"dependencies\":[\"os\"],\"exports\":[\"JWT_SECRET\",\"JWT_ALGORITHM\",\"ACCESS_TOKEN_EXPIRY_MINUTES\",\"REFRESH_TOKEN_EXPIRY_DAYS\",\"DB_PATH\",\"BCRYPT_ROUNDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters\"},{\"dependencies\":[\"flask\",\"functools\",\"src/crypto\"],\"exports\":[\"token_required\",\"extract_token_from_header\"],\"path\":\"src/middleware.py\",\"purpose\":\"Flask middleware for token extraction, validation, and authorization header processing in protected endpoints\"},{\"dependencies\":[\"src/api\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database, creating Flask app, and starting development server\"}],\"notes\":[\"All database operations use atomic transactions with rollback on error\",\"JWT tokens use HS256 algorithm with configurable secret key\",\"Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints\",\"Password hashing uses bcrypt with configurable rounds\",\"Token blacklist entries persist until natural token expiry\",\"Refresh token rotation creates new token and marks old as revoked on each refresh\",\"Session records track user activity and associated token hashes\",\"Single-user local SQLite3 design on Windows with thread-safe connection handling\",\"All modules follow deterministic, reproducible patterns per WI-METHOD-0041\",\"No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":\"src/api.py\",\"affected_line\":1,\"attempt\":1,\"error_class\":\"import_error\",\"error_summary\":\"ModuleNotFoundError: No module named 'flask'\",\"recommendation\":\"Add missing import or dependency to requirements.txt.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"threading\"],\"exports\":[\"init_db\",\"get_db_connection\",\"create_tables\",\"close_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables\"},{\"dependencies\":[\"src/database\",\"datetime\",\"uuid\"],\"exports\":[\"User\",\"RefreshToken\",\"TokenBlacklist\",\"Session\"],\"path\":\"src/models.py\",\"purpose\":\"Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods\"},{\"dependencies\":[\"bcrypt\",\"jwt\",\"hashlib\",\"secrets\",\"datetime\"],\"exports\":[\"hash_password\",\"verify_password\",\"generate_jwt_token\",\"validate_jwt_token\",\"hash_token\",\"generate_token_string\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing\"},{\"dependencies\":[\"src/models\",\"src/crypto\",\"src/database\",\"datetime\"],\"exports\":[\"register_user\",\"login_user\",\"refresh_access_token\",\"logout_user\",\"validate_token\",\"blacklist_token\"],\"path\":\"src/auth_service.py\",\"purpose\":\"Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows\"},{\"dependencies\":[\"flask\",\"src/auth_service\",\"src/crypto\",\"json\"],\"exports\":[\"create_app\",\"app\"],\"path\":\"src/api.py\",\"purpose\":\"Flask REST API endpoints for authentication operations with request/response handling and error management\"},{\"dependencies\":[\"os\"],\"exports\":[\"JWT_SECRET\",\"JWT_ALGORITHM\",\"ACCESS_TOKEN_EXPIRY_MINUTES\",\"REFRESH_TOKEN_EXPIRY_DAYS\",\"DB_PATH\",\"BCRYPT_ROUNDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters\"},{\"dependencies\":[\"flask\",\"functools\",\"src/crypto\"],\"exports\":[\"token_required\",\"extract_token_from_header\"],\"path\":\"src/middleware.py\",\"purpose\":\"Flask middleware for token extraction, validation, and authorization header processing in protected endpoints\"},{\"dependencies\":[\"src/api\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database, creating Flask app, and starting development server\"}],\"notes\":[\"All database operations use atomic transactions with rollback on error\",\"JWT tokens use HS256 algorithm with configurable secret key\",\"Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints\",\"Password hashing uses bcrypt with configurable rounds\",\"Token blacklist entries persist until natural token expiry\",\"Refresh token rotation creates new token and marks old as revoked on each refresh\",\"Session records track user activity and associated token hashes\",\"Single-user local SQLite3 design on Windows with thread-safe connection handling\",\"All modules follow deterministic, reproducible patterns per WI-METHOD-0041\",\"No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"sqlite3\",\"threading\"],\"exports\":[\"init_db\",\"get_db_connection\",\"create_tables\",\"close_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 database initialization, schema management, and connection pooling for users, tokens, sessions, and blacklist tables\"},{\"dependencies\":[\"src/database\",\"datetime\",\"uuid\"],\"exports\":[\"User\",\"RefreshToken\",\"TokenBlacklist\",\"Session\"],\"path\":\"src/models.py\",\"purpose\":\"Data models and ORM-like abstractions for User, RefreshToken, TokenBlacklist, and Session entities with database persistence methods\"},{\"dependencies\":[\"bcrypt\",\"jwt\",\"hashlib\",\"secrets\",\"datetime\"],\"exports\":[\"hash_password\",\"verify_password\",\"generate_jwt_token\",\"validate_jwt_token\",\"hash_token\",\"generate_token_string\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations including password hashing with bcrypt, JWT token generation/validation with HS256, and token hashing\"},{\"dependencies\":[\"src/models\",\"src/crypto\",\"src/database\",\"datetime\"],\"exports\":[\"register_user\",\"login_user\",\"refresh_access_token\",\"logout_user\",\"validate_token\",\"blacklist_token\"],\"path\":\"src/auth_service.py\",\"purpose\":\"Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows\"},{\"dependencies\":[\"flask\",\"src/auth_service\",\"src/crypto\",\"json\"],\"exports\":[\"create_app\",\"app\"],\"path\":\"src/api.py\",\"purpose\":\"Flask REST API endpoints for authentication operations with request/response handling and error management\"},{\"dependencies\":[\"os\"],\"exports\":[\"JWT_SECRET\",\"JWT_ALGORITHM\",\"ACCESS_TOKEN_EXPIRY_MINUTES\",\"REFRESH_TOKEN_EXPIRY_DAYS\",\"DB_PATH\",\"BCRYPT_ROUNDS\"],\"path\":\"src/config.py\",\"purpose\":\"Configuration constants and environment settings for JWT secret, token expiry times, database path, and security parameters\"},{\"dependencies\":[\"flask\",\"functools\",\"src/crypto\"],\"exports\":[\"token_required\",\"extract_token_from_header\"],\"path\":\"src/middleware.py\",\"purpose\":\"Flask middleware for token extraction, validation, and authorization header processing in protected endpoints\"},{\"dependencies\":[\"src/api\",\"src/database\"],\"exports\":[\"main\"],\"path\":\"main.py\",\"purpose\":\"Application entry point initializing database, creating Flask app, and starting development server\"}],\"notes\":[\"All database operations use atomic transactions with rollback on error\",\"JWT tokens use HS256 algorithm with configurable secret key\",\"Access tokens expire in 15 minutes, refresh tokens in 7 days per constraints\",\"Password hashing uses bcrypt with configurable rounds\",\"Token blacklist entries persist until natural token expiry\",\"Refresh token rotation creates new token and marks old as revoked on each refresh\",\"Session records track user activity and associated token hashes\",\"Single-user local SQLite3 design on Windows with thread-safe connection handling\",\"All modules follow deterministic, reproducible patterns per WI-METHOD-0041\",\"No external authentication providers or dependencies beyond standard library and bcrypt/jwt/flask\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":\"src/api.py\",\"affected_line\":1,\"attempt\":1,\"error_class\":\"import_error\",\"error_summary\":\"ModuleNotFoundError: No module named 'flask'\",\"recommendation\":\"Add missing import or dependency to requirements.txt.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

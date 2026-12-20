@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local text file indexing and question-answering system using embeddings. The application indexes a folder of text files, generates embeddings locally, stores them in SQLite, and enables semantic search to answer questions about the content.",
+  "architecture": {
+    "style": "modular_cli",
+    "runtime": "python_3.11",
+    "ui_surface": "command_line",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filepath",
+        "filename",
+        "content",
+        "indexed_at"
+      ]
+    },
+    {
+      "name": "Chunk",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_index",
+        "text",
+        "embedding"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "query_embedding",
+        "timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_folder",
+      "steps": [
+        "Accept folder path as input",
+        "Scan folder for text files recursively",
+        "Read each text file content",
+        "Split content into chunks",
+        "Generate embeddings for each chunk using local model",
+        "Store documents and chunks with embeddings in SQLite",
+        "Report indexing completion"
+      ]
+    },
+    {
+      "name": "answer_question",
+      "steps": [
+        "Accept question text as input",
+        "Generate embedding for question using local model",
+        "Perform similarity search against stored chunk embeddings",
+        "Retrieve top-k most similar chunks",
+        "Return ranked results with source document references",
+        "Display answer context to user"
+      ]
+    },
+    {
+      "name": "initialize_system",
+      "steps": [
+        "Create SQLite database schema if not exists",
+        "Initialize local embedding model",
+        "Verify model availability",
+        "Report system ready"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use local embeddings only, no external API calls",
+    "Must use Python 3.11 standard library where possible",
+    "Must use SQLite for persistence",
+    "Must be single-user, local Windows design",
+    "Must handle text files only",
+    "Must preserve methodology v1 governance",
+    "Must produce deterministic, reproducible results",
+    "Must not modify Track A or legacy WI structures",
+    "Governed by WI-METHOD-0041"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 649,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

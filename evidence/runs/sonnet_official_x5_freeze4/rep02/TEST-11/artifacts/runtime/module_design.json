@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Command-line entry point that parses arguments and dispatches to encryption or decryption operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/cli.py",
+        "src/encryption_service.py",
+        "src/file_handler.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line argument parsing and validation using argparse",
+      "exports": [
+        "parse_arguments",
+        "CommandArgs"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_service.py",
+      "purpose": "AES-256-CBC encryption and decryption operations with PBKDF2 key derivation",
+      "exports": [
+        "EncryptionService"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/file_handler.py",
+      "purpose": "File system operations for reading and writing plaintext and encrypted files with salt and IV handling",
+      "exports": [
+        "FileHandler"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization marker",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "main.py orchestrates the encrypt/decrypt workflow by coordinating cli, encryption_service, and file_handler modules",
+    "cli.py uses argparse to define subcommands 'encrypt' and 'decrypt' with required arguments: input_file, output_file, and password",
+    "encryption_service.py uses cryptography library for AES-256-CBC cipher and PBKDF2 key derivation with configurable iterations",
+    "file_handler.py manages binary file I/O and prepends salt (16 bytes) and IV (16 bytes) to encrypted output for decryption recovery",
+    "All modules use pathlib.Path for Windows-compatible file path handling",
+    "No external configuration files or databases required; all parameters passed via command-line",
+    "Error handling includes file not found, incorrect password detection, and invalid encrypted file format"
+  ],
+  "usage": {
+    "input_tokens": 1541,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 574,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

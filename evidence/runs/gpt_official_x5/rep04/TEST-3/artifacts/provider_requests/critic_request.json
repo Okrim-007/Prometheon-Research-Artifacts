@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight note-taking application that persists user notes across sessions, enabling creation, viewing, editing, and deletion of notes with reliable local storage.\n\nLikely Minimal Stack:\n- Frontend: React or Vue.js for responsive UI\n- Persistence: LocalStorage or IndexedDB for client-side data persistence without backend dependency\n- Build tools: Vite or Create React App for quick setup\n- Optional: TypeScript for type safety\n\nPrimary Data Model:\nNote {\n  id: string (UUID or timestamp-based unique identifier)\n  title: string (optional, for quick reference)\n  content: string (main note body)\n  createdAt: ISO timestamp\n  updatedAt: ISO timestamp\n}\n\nRequired User Flows:\n1. Create Note: User inputs title and content, saves note.\n2. View Notes List: Display all saved notes with titles and timestamps.\n3. Edit Note: Select a note, modify title/content, save changes.\n4. Delete Note: Remove a note from storage with confirmation.\n5. Persistence: Notes remain available after app/browser restart.\n\nMinimal Implementation Sequence:\n1. Scaffold project with chosen frontend framework.\n2. Implement Note data model and in-memory state management.\n3. Build UI for listing notes and creating new notes.\n4. Integrate localStorage or IndexedDB for saving/loading notes.\n5. Add edit and delete functionality with UI controls.\n6. Implement timestamps and update logic.\n7. Test persistence across reloads and basic CRUD flows.\n8. Polish UI/UX for usability and error handling.\n\nLikely Validation Criteria:\n- Notes persist accurately between application restarts.\n- CRUD operations function without data loss or corruption.\n- UI updates reflect data changes immediately.\n- Unique IDs prevent collisions.\n- Application handles empty states gracefully.\n- Data storage size remains within browser limits.\n- Responsive and accessible UI on common devices.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

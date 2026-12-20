@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "Core Objective:\nDevelop a secure multi-user authentication system leveraging JWT access tokens, implementing refresh token rotation for session continuity, and token blacklisting to prevent reuse of invalidated tokens.\n\nLikely Minimal Stack:\n- Backend: Node.js with Express or Python with FastAPI for REST API\n- Database: Relational DB (PostgreSQL) or NoSQL (Redis for token blacklist + primary DB)\n- JWT library for token creation/validation\n- Secure storage for refresh tokens (DB or encrypted cookie)\n- Optional: ORM (Prisma, SQLAlchemy) for data modeling\n\nPrimary Data Model:\n- User: id, username/email, hashed_password, roles/permissions\n- RefreshToken: token_id, user_id, issued_at, expires_at, revoked (boolean), replaced_by_token_id (for rotation chain)\n- BlacklistedToken: token (or token_id), blacklisted_at, reason\n\nRequired User Flows:\n1. Registration: create user with hashed password\n2. Login: validate credentials, issue JWT access token + refresh token\n3. Access protected resources: verify JWT access token validity\n4. Token refresh: accept refresh token, verify not revoked or blacklisted, issue new access + refresh tokens, revoke old refresh token (rotation)\n5. Logout: revoke refresh token and blacklist associated access token(s)\n6. Token revocation: blacklist tokens on logout or suspicious activity\n\nMinimal Implementation Sequence:\n1. Setup user model and registration endpoint with password hashing\n2. Implement login endpoint issuing JWT access + refresh tokens\n3. Middleware for access token validation on protected routes\n4. Refresh token endpoint with rotation logic and revocation tracking\n5. Token blacklisting mechanism integrated with logout and token refresh\n6. Secure storage and cleanup of revoked/blacklisted tokens\n7. Basic role/permission enforcement (optional)\n\nLikely Validation Criteria:\n- Correct issuance and validation of JWT access tokens\n- Refresh tokens rotate on each use, old tokens revoked\n- Blacklisted tokens are rejected on access attempts\n- Secure password storage and authentication flow\n- No reuse of revoked refresh tokens (prevents replay attacks)\n- Proper error handling and status codes for auth failures\n- Scalability of blacklist storage and token lookup\n- Compliance with security best practices (e.g., HTTPS, secure cookies)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

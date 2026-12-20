@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate a program that encrypts and decrypts files using AES-256 encryption.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import os\\nimport sys\\nimport hashlib\\nfrom Crypto.Cipher import AES\\nfrom Crypto.Random import get_random_bytes\\n\\nBLOCK_SIZE = 16  # AES block size in bytes\\n\\n\\ndef pad(data: bytes) -> bytes:\\n    padding_len = BLOCK_SIZE - len(data) % BLOCK_SIZE\\n    return data + bytes([padding_len]) * padding_len\\n\\n\\ndef unpad(data: bytes) -> bytes:\\n    padding_len = data[-1]\\n    if padding_len < 1 or padding_len > BLOCK_SIZE:\\n        raise ValueError(\\\"Invalid padding\\\")\\n    if data[-padding_len:] != bytes([padding_len]) * padding_len:\\n        raise ValueError(\\\"Invalid padding\\\")\\n    return data[:-padding_len]\\n\\n\\ndef derive_key(password: str) -> bytes:\\n    # Derive a 32-byte key from the password using SHA-256\\n    return hashlib.sha256(password.encode('utf-8')).digest()\\n\\n\\ndef encrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    key = derive_key(password)\\n    iv = get_random_bytes(BLOCK_SIZE)\\n    cipher = AES.new(key, AES.MODE_CBC, iv)\\n\\n    with open(input_path, 'rb') as f_in:\\n        plaintext = f_in.read()\\n\\n    padded = pad(plaintext)\\n    ciphertext = cipher.encrypt(padded)\\n\\n    with open(output_path, 'wb') as f_out:\\n        f_out.write(iv + ciphertext)  # prepend IV for use in decryption\\n\\n\\ndef decrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    key = derive_key(password)\\n\\n    with open(input_path, 'rb') as f_in:\\n        iv = f_in.read(BLOCK_SIZE)\\n        ciphertext = f_in.read()\\n\\n    cipher = AES.new(key, AES.MODE_CBC, iv)\\n    padded_plaintext = cipher.decrypt(ciphertext)\\n\\n    plaintext = unpad(padded_plaintext)\\n\\n    with open(output_path, 'wb') as f_out:\\n        f_out.write(plaintext)\\n\\n\\ndef print_usage():\\n    print(\\\"Usage:\\\")\\n    print(\\\"  python main.py encrypt <input_file> <output_file> <password>\\\")\\n    print(\\\"  python main.py decrypt <input_file> <output_file> <password>\\\")\\n\\n\\ndef main():\\n    if len(sys.argv) != 5:\\n        print_usage()\\n        sys.exit(1)\\n\\n    command = sys.argv[1].lower()\\n    input_file = sys.argv[2]\\n    output_file = sys.argv[3]\\n    password = sys.argv[4]\\n\\n    if not os.path.isfile(input_file):\\n        print(f\\\"Error: Input file '{input_file}' does not exist.\\\")\\n        sys.exit(1)\\n\\n    try:\\n        if command == 'encrypt':\\n            encrypt_file(input_file, output_file, password)\\n            print(f\\\"File encrypted successfully to '{output_file}'.\\\")\\n        elif command == 'decrypt':\\n            decrypt_file(input_file, output_file, password)\\n            print(f\\\"File decrypted successfully to '{output_file}'.\\\")\\n        else:\\n            print_usage()\\n            sys.exit(1)\\n    except Exception as e:\\n        print(f\\\"Error: {e}\\\")\\n        sys.exit(1)\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"Uses PyCryptodome for AES-256 CBC encryption and decryption.\",\n    \"Encrypt command: python src/main.py encrypt inputfile outputfile password\",\n    \"Decrypt command: python src/main.py decrypt inputfile outputfile password\",\n    \"The IV is prepended to the ciphertext in the output file.\",\n    \"Password is hashed with SHA-256 to derive a 32-byte AES key.\",\n    \"PKCS#7 padding is used to align plaintext to AES block size.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 277,
+    "completion_tokens": 949,
+    "total_tokens": 1226,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

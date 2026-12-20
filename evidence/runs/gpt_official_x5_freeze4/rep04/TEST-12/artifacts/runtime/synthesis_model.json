@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A multi-user authentication system implementing JWT tokens for stateless authentication, refresh token rotation for session continuity, and token blacklisting to revoke compromised tokens.",
+  "architecture": {
+    "style": "Layered architecture with clear separation of concerns between API, authentication logic, and persistence layers",
+    "runtime": "Python 3.11 runtime with asynchronous support for handling concurrent authentication requests",
+    "ui_surface": "RESTful API endpoints for authentication operations (login, refresh, logout)",
+    "persistence": "Relational database (e.g., SQLite) for user data, refresh tokens, and blacklisted tokens storage"
+  },
+  "entities": [
+    {
+      "name": "User",
+      "fields": [
+        "user_id",
+        "username",
+        "password_hash",
+        "email",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "JWTToken",
+      "fields": [
+        "token",
+        "user_id",
+        "issued_at",
+        "expires_at"
+      ]
+    },
+    {
+      "name": "RefreshToken",
+      "fields": [
+        "token",
+        "user_id",
+        "issued_at",
+        "expires_at",
+        "revoked"
+      ]
+    },
+    {
+      "name": "BlacklistedToken",
+      "fields": [
+        "token",
+        "blacklisted_at",
+        "reason"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "User Login",
+      "steps": [
+        "User submits credentials",
+        "System verifies credentials",
+        "System issues JWT access token and refresh token",
+        "Tokens are returned to user"
+      ]
+    },
+    {
+      "name": "Token Refresh",
+      "steps": [
+        "User submits refresh token",
+        "System verifies refresh token validity and revocation status",
+        "System issues new JWT access token and new refresh token",
+        "Old refresh token is revoked and blacklisted",
+        "New tokens are returned to user"
+      ]
+    },
+    {
+      "name": "Token Blacklisting",
+      "steps": [
+        "System receives token revocation request (e.g., logout or detected compromise)",
+        "Token is added to blacklist with timestamp and reason",
+        "Blacklisted tokens are checked on each authentication attempt"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1166,
+    "completion_tokens": 586,
+    "total_tokens": 1752,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

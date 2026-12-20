@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a note-taking application with persistent storage that survives application restarts. Users create, view, edit, and delete text notes that remain available across sessions.\n\n## Likely Minimal Stack\n- **Runtime**: Node.js or Python (lightweight, file I/O native)\n- **Storage**: JSON flat file or SQLite (zero-config persistence)\n- **Interface**: CLI initially, then simple web UI (HTML/CSS/vanilla JS)\n- **Server** (if web): Express.js or Flask (minimal HTTP layer)\n\n## Primary Data Model\n```\nNote {\n  id: string (UUID/timestamp)\n  title: string\n  content: string (markdown-compatible)\n  created: timestamp\n  modified: timestamp\n}\n```\nStorage: Single JSON file or SQLite table with indexed id field.\n\n## Required User Flows\n1. **Create**: Input title + content → generate ID → persist → confirm\n2. **List**: Display all notes (title, preview, timestamp)\n3. **View**: Select note by ID → display full content\n4. **Edit**: Load existing note → modify → save with updated timestamp\n5. **Delete**: Select note → confirm → remove from storage\n\n## Minimal Implementation Sequence\n1. Storage layer: Read/write JSON file with atomic operations, file locking\n2. Core CRUD functions: create, read, update, delete with validation\n3. CLI interface: Argument parser for all operations\n4. Persistence verification: Load test on startup\n5. Web UI: Single-page app with fetch API to backend endpoints\n6. Error handling: File corruption recovery, validation feedback\n\n## Validation Criteria\n- Notes persist after process termination and restart\n- Concurrent access doesn't corrupt data file\n- All CRUD operations complete successfully\n- UI reflects storage state accurately\n- Handles edge cases: empty notes, special characters, large content\n\nCharacter count: 1797",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

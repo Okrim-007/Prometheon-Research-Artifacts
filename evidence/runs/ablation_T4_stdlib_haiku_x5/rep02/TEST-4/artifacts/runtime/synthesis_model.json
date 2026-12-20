@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "Minimal web application using Python standard library (http.server) that serves a simple HTML page and handles basic GET requests. Single-file implementation with no external dependencies.",
+  "architecture": {
+    "style": "monolithic_http_server",
+    "runtime": "Python 3.11 standard library (http.server, socketserver)",
+    "ui_surface": "HTTP GET endpoint serving static HTML",
+    "persistence": "none"
+  },
+  "entities": [
+    {
+      "name": "HTTPRequestHandler",
+      "fields": [
+        "do_GET() - handles GET requests",
+        "send_response(code) - sends HTTP status",
+        "send_header(keyword, value) - sends response headers",
+        "end_headers() - terminates header section",
+        "wfile - response body writer"
+      ]
+    },
+    {
+      "name": "HTTPServer",
+      "fields": [
+        "host - bind address",
+        "port - listen port",
+        "serve_forever() - main event loop"
+      ]
+    },
+    {
+      "name": "HTMLResponse",
+      "fields": [
+        "status_code - HTTP status (200)",
+        "content_type - text/html",
+        "body - HTML markup string"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "server_startup",
+      "steps": [
+        "Create HTTPServer instance on localhost:8000",
+        "Bind to address and port",
+        "Enter serve_forever() loop"
+      ]
+    },
+    {
+      "name": "handle_get_request",
+      "steps": [
+        "Client sends GET request to /",
+        "HTTPRequestHandler.do_GET() invoked",
+        "Send HTTP 200 response code",
+        "Send Content-Type: text/html header",
+        "Send HTML body",
+        "Close connection"
+      ]
+    },
+    {
+      "name": "shutdown",
+      "steps": [
+        "Receive SIGINT or keyboard interrupt",
+        "Exit serve_forever() loop",
+        "Close server socket"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use only Python 3.11 standard library modules",
+    "No external dependencies or third-party packages",
+    "Single-file implementation",
+    "Listen on localhost:8000",
+    "Serve valid HTML5 markup",
+    "Handle GET requests only",
+    "Deterministic and reproducible behavior",
+    "Governing WI: WI-METHOD-0041",
+    "Methodology v1 governance preserved"
+  ],
+  "usage": {
+    "input_tokens": 1376,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 676,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

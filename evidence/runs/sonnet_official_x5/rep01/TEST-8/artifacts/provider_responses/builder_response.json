@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) and delegates solution-finding to an external reasoning system (likely LLM or constraint solver).\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node.js/Express\n- **Reasoning Integration**: OpenAI API, Anthropic Claude, or local constraint solver (Z3/MiniZinc)\n- **Frontend**: React SPA or simple HTML/JS\n- **Persistence**: SQLite for session/solution caching (optional: Redis for rate limiting)\n\n## Primary Data Model\n```\nState: {bank_left: Set[entities], bank_right: Set[entities], boat_position: enum}\nMove: {entity: string|null, direction: enum}\nSolution: {initial_state, moves: Move[], final_state, reasoning_trace}\nSession: {id, timestamp, prompt_sent, solution_received, cached: bool}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers solve → app constructs puzzle constraints → sends to reasoning system → displays step-by-step solution with visualization\n2. **Solution Playback**: Interactive step-through showing state transitions, highlighting rule violations if user attempts invalid moves\n3. **Constraint Variation** (stretch): Modify entities/rules, re-solve\n\n## Implementation Sequence\n1. Model state representation and validation rules (incompatible pairs)\n2. Build reasoning system prompt template with puzzle rules and output format requirements\n3. Create API endpoint: accept solve request → call external reasoner → parse/validate response\n4. Implement simple UI: trigger button, solution display with ASCII/SVG state diagrams\n5. Add caching layer to avoid redundant API calls\n6. Validation suite for solution correctness\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No invalid states generated (wolf+goat or goat+cabbage alone)\n- External reasoner returns parseable, executable move sequence\n- UI correctly visualizes all state transitions\n- Response time <5s for cached, <15s for new requests",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 511,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

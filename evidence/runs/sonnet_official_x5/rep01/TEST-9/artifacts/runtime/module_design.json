@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entry point and command routing for the document QA application",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/commands.py",
+        "src/db.py"
+      ]
+    },
+    {
+      "path": "src/db.py",
+      "purpose": "Database initialization, schema management, and connection handling for sqlite3",
+      "exports": [
+        "init_db",
+        "get_connection"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data access layer for Document, DocumentChunk, and Query entities with CRUD operations",
+      "exports": [
+        "DocumentModel",
+        "DocumentChunkModel",
+        "QueryModel"
+      ],
+      "dependencies": [
+        "src/db.py"
+      ]
+    },
+    {
+      "path": "src/document_processor.py",
+      "purpose": "Document ingestion, text extraction, content hashing, and chunking logic",
+      "exports": [
+        "process_document",
+        "extract_text",
+        "compute_hash",
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/search.py",
+      "purpose": "TF-IDF based search implementation for querying document chunks without external dependencies",
+      "exports": [
+        "index_chunks",
+        "search_chunks"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/commands.py",
+      "purpose": "Command implementations for index, query, list, and remove operations",
+      "exports": [
+        "index_command",
+        "query_command",
+        "list_command",
+        "remove_command"
+      ],
+      "dependencies": [
+        "src/document_processor.py",
+        "src/search.py",
+        "src/models.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema includes tables for documents, document_chunks, and queries matching synthesis model entities",
+    "TF-IDF search uses standard library collections.Counter and math modules for scoring without external ML libraries",
+    "Text extraction supports .txt and .md natively; PDF support conditional on pypdf availability but not required",
+    "File hashing uses hashlib.sha256 from standard library for duplicate detection",
+    "Chunking strategy uses simple sentence or paragraph boundaries with configurable max chunk size",
+    "CLI uses argparse from standard library for command parsing",
+    "All modules designed for single-user local execution on Windows with no network requirements",
+    "Search index rebuilt in-memory on each query from database to avoid external index persistence complexity"
+  ],
+  "usage": {
+    "input_tokens": 1529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 677,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

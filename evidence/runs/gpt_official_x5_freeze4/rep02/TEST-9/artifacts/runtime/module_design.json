@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/ingestion.py",
+      "purpose": "Handles reading local text documents, parsing them into Document entities, and preparing content for indexing.",
+      "exports": [
+        "ingest_documents",
+        "Document"
+      ],
+      "dependencies": [
+        "os",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/indexing.py",
+      "purpose": "Tokenizes document content, creates IndexEntry entities, and persists index and document metadata into SQLite database.",
+      "exports": [
+        "index_documents",
+        "IndexEntry"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "re",
+        "datetime",
+        "src.ingestion"
+      ]
+    },
+    {
+      "path": "src/query_processing.py",
+      "purpose": "Processes user queries by searching the index, generating Answer entities with relevant snippets and confidence scores.",
+      "exports": [
+        "process_query",
+        "Query",
+        "Answer"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "src.indexing"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Provides a command-line interface for user input of questions and displays answers.",
+      "exports": [
+        "run_ui"
+      ],
+      "dependencies": [
+        "src.query_processing"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Defines data entity classes: Document, IndexEntry, Query, and Answer with their fields.",
+      "exports": [
+        "Document",
+        "IndexEntry",
+        "Query",
+        "Answer"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manages SQLite database connections, schema creation, and persistence operations for entities.",
+      "exports": [
+        "DatabaseManager"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "src.models"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/ui.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture separating ingestion, indexing, query processing, persistence, and UI.",
+    "Persistence uses local file system for documents and SQLite for indexing and metadata.",
+    "All modules are designed for deterministic behavior per WI-METHOD-0041 governance.",
+    "No legacy components are modified; all new code is isolated in the src/ directory."
+  ],
+  "usage": {
+    "prompt_tokens": 1168,
+    "completion_tokens": 482,
+    "total_tokens": 1650,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

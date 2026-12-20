@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# AES-256 File Encryption/Decryption Builder Summary\n\n## Core Objective\nProvide a standalone utility that encrypts and decrypts files using AES-256-GCM, protecting file confidentiality with authenticated encryption. Support arbitrary file types and sizes with secure key derivation.\n\n## Minimal Stack\n- **Runtime**: Python 3.9+ (cryptography library) or Node.js (crypto module)\n- **Crypto**: AES-256-GCM (authenticated encryption, no separate MAC needed)\n- **Key Derivation**: PBKDF2 (password → 256-bit key) or direct 32-byte key input\n- **Persistence**: File I/O (binary read/write), optional JSON metadata sidecar\n- **UI Surface**: CLI with argparse/commander; optional minimal web form (Flask/Express)\n\n## Primary Data Model\n```\nEncryptedFile {\n  salt: bytes(16),           // random, stored in file header\n  nonce: bytes(12),          // random per encryption, stored in header\n  ciphertext: bytes,         // encrypted payload\n  tag: bytes(16)             // GCM authentication tag\n}\nMetadata (optional sidecar):\n  original_filename, timestamp, key_derivation_params\n```\n\n## Required User Flows\n1. **Encrypt**: Select file → enter password → derive key → generate salt/nonce → encrypt → write output file\n2. **Decrypt**: Select encrypted file → enter password → extract salt/nonce → derive key → verify tag → decrypt → write output\n3. **Key Management**: Accept password or raw 256-bit hex key; validate key entropy\n\n## Minimal Implementation Sequence\n1. Core crypto module (encrypt/decrypt functions with GCM)\n2. Key derivation (PBKDF2 from password)\n3. File I/O wrapper (read binary, prepend header, write output)\n4. CLI interface (encrypt/decrypt commands with file paths)\n5. Error handling (invalid password, corrupted file, tag verification failure)\n6. Optional: progress bar for large files, batch operations\n\n## Validation Criteria\n- Decrypt(Encrypt(file, pwd)) == original file\n- Invalid password fails with authentication error (not silent corruption)\n- GCM tag prevents tampering detection\n- Salt/nonce randomness verified (no reuse)\n- Performance: <5s for 100MB file on standard hardware\n- No plaintext leakage in temp files or memory dumps",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

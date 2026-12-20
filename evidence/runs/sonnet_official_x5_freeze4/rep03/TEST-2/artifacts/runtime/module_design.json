@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and main loop orchestration. Handles menu display, user command routing, and application lifecycle.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/task_manager.py",
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/task_manager.py",
+      "purpose": "Business logic for task operations. Implements add_task and list_tasks flows including validation, formatting, and user interaction.",
+      "exports": [
+        "add_task",
+        "list_tasks"
+      ],
+      "dependencies": [
+        "src/database.py"
+      ]
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Data persistence layer using sqlite3. Handles database initialization, task insertion, and task retrieval operations.",
+      "exports": [
+        "initialize_database",
+        "insert_task",
+        "get_all_tasks"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-user local application design for Windows",
+    "Uses Python 3.11 standard library only",
+    "sqlite3 database file will be created in application directory",
+    "Three-module separation: entry point, business logic, persistence",
+    "All modules are deterministic and stateless except for database operations",
+    "Input validation occurs in task_manager before database operations",
+    "Database module handles schema creation on first run"
+  ],
+  "usage": {
+    "input_tokens": 1385,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 399,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

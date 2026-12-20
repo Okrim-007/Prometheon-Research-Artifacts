@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "16de9d7c9b73",
+  "statement": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+  "builder_summary": "# Prometheon Builder Summary – Request 16de9d7c9b73\n\n## Core Objective\nDeliver a zero-dependency web application using Python stdlib that serves static HTML and processes basic GET parameters without external frameworks.\n\n## Minimal Stack\n- **Runtime**: Python 3.8+\n- **Server**: http.server (HTTPServer + BaseHTTPRequestHandler)\n- **Templating**: string.Template or f-strings\n- **Persistence**: None (stateless) or optional file-based log\n- **UI Surface**: Single HTML page with query parameter echo/display\n\n## Primary Data Model\n- Request metadata: method, path, query params (parsed from URL)\n- Response: HTML document with embedded request state\n- Optional: Simple in-memory dict for session-like state or file append for audit log\n\n## Required User Flows\n1. **GET /**: Serve base HTML page with form\n2. **GET /?key=value**: Parse query string, inject values into response HTML\n3. **Error handling**: Return 404 for undefined paths, 400 for malformed queries\n4. **Static asset fallback**: Serve CSS/JS inline or reject gracefully\n\n## Minimal Implementation Sequence\n1. Create HTTPServer subclass with custom request handler\n2. Parse URL and query string using urllib.parse\n3. Build HTML template with placeholder injection\n4. Implement GET handler with parameter extraction\n5. Add basic error responses (404, 400)\n6. Test with curl/browser against localhost:8000\n7. Optional: Add request logging to file\n\n## Validation Criteria\n- Server starts without external dependencies\n- GET / returns valid HTML\n- GET /?name=test injects \"test\" into response\n- Malformed queries handled without crash\n- Server responds within 100ms\n- Code under 150 lines",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

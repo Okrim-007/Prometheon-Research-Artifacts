@@ -1,0 +1,159 @@
+// ============================================================
+//  Prometheon WI-METHOD Governance Demo
+//  ErgoAI 3.0  |  F-logic ABox + HiLog Governance Queries
+//  Appendix A of the Prometheon paper
+// ============================================================
+
+// WI-METHOD-0001 - Methodology Governance Charter
+wi_method_0001 : WorkItem[
+    role       -> governance,
+    status     -> done,
+    has_verify -> \true
+].
+
+// WI-METHOD-0042 - Bootstrap to Autonomous Development Bridge
+wi_method_0042 : WorkItem[
+    role       -> integration,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0042 : WorkItem[ depends_on -> wi_method_0001 ].
+wi_method_0042 : WorkItem[ produces   -> src_contextpackager_prometheon_cli_py ].
+
+// WI-METHOD-0084 - Execution Proof Layer
+wi_method_0084 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0084 : WorkItem[ depends_on -> wi_method_0042 ].
+wi_method_0084 : WorkItem[ produces   -> execution_proof ].
+
+// Recovery Taxonomy (WI-METHOD-0090 contract)
+
+wi_method_0085 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0085 : WorkItem[ depends_on    -> wi_method_0084 ].
+wi_method_0085 : WorkItem[ handles_error -> timeout ].
+wi_method_0085 : WorkItem[ handles_error -> syntax_error ].
+wi_method_0085 : WorkItem[ handles_error -> import_error ].
+wi_method_0085 : WorkItem[ handles_error -> runtime_error ].
+
+wi_method_0088 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0088 : WorkItem[ depends_on    -> wi_method_0084 ].
+wi_method_0088 : WorkItem[ handles_error -> structure_mismatch ].
+
+wi_method_0089 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0089 : WorkItem[ depends_on    -> wi_method_0088 ].
+wi_method_0089 : WorkItem[ handles_error -> module_design_mismatch ].
+
+wi_method_0097 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0097 : WorkItem[ depends_on    -> wi_method_0084 ].
+wi_method_0097 : WorkItem[ handles_error -> entrypoint_not_invocable ].
+
+wi_method_0099 : WorkItem[
+    role       -> verification,
+    status     -> done,
+    has_verify -> \true
+].
+wi_method_0099 : WorkItem[ depends_on    -> wi_method_0095 ].
+wi_method_0099 : WorkItem[ handles_error -> environment_not_built ].
+
+// HiLog Rules
+
+wi_complete(?WI) :-
+    ?WI : WorkItem[status -> done, has_verify -> \true].
+
+transitive_dep(?WI, ?Ancestor) :-
+    ?WI : WorkItem[ depends_on -> ?Ancestor ].
+transitive_dep(?WI, ?Ancestor) :-
+    ?WI : WorkItem[ depends_on -> ?Mid ],
+    transitive_dep(?Mid, ?Ancestor).
+
+error_class_covered(?Class) :-
+    ?WI : WorkItem[ role -> verification, status -> done, has_verify -> \true ],
+    ?WI : WorkItem[ handles_error -> ?Class ].
+
+required_error_class(timeout).
+required_error_class(syntax_error).
+required_error_class(import_error).
+required_error_class(runtime_error).
+required_error_class(structure_mismatch).
+required_error_class(module_design_mismatch).
+required_error_class(entrypoint_not_invocable).
+required_error_class(environment_not_built).
+
+// Q1: Status verification
+
+?- nl@\io,
+   write('--- Q1: wi_complete (DONE + has_verify) ---')@\io, nl@\io.
+
+?- wi_complete(wi_method_0001),
+   write('  ok: wi_method_0001')@\io, nl@\io.
+
+?- wi_complete(wi_method_0042),
+   write('  ok: wi_method_0042')@\io, nl@\io.
+
+?- wi_complete(wi_method_0084),
+   write('  ok: wi_method_0084')@\io, nl@\io.
+
+// Q2: Transitive dependency chain
+
+?- nl@\io,
+   write('--- Q2: transitive dependency chain ---')@\io, nl@\io.
+
+?- transitive_dep(wi_method_0084, ?Ancestor),
+   write('  wi_method_0084 depends_on* ')@\io,
+   write(?Ancestor)@\io, nl@\io.
+
+// Q3: Role classification
+
+?- nl@\io,
+   write('--- Q3: role classification ---')@\io, nl@\io.
+
+?- wi_method_0001 : WorkItem[ role -> ?R ],
+   write('  wi_method_0001 -> role: ')@\io, write(?R)@\io, nl@\io.
+
+?- wi_method_0042 : WorkItem[ role -> ?R ],
+   write('  wi_method_0042 -> role: ')@\io, write(?R)@\io, nl@\io.
+
+?- wi_method_0084 : WorkItem[ role -> ?R ],
+   write('  wi_method_0084 -> role: ')@\io, write(?R)@\io, nl@\io.
+
+// Q4: Semantic completeness
+
+?- nl@\io,
+   write('--- Q4: recovery taxonomy completeness ---')@\io, nl@\io.
+
+?- required_error_class(?Class),
+   error_class_covered(?Class),
+   write('  COVERED: ')@\io, write(?Class)@\io, nl@\io.
+
+?- required_error_class(?Class),
+   \naf error_class_covered(?Class),
+   write('  GAP: ')@\io, write(?Class)@\io, nl@\io.
+
+?- \naf (required_error_class(?C), \naf error_class_covered(?C)),
+   write('  RESULT: recovery taxonomy is COMPLETE')@\io, nl@\io.
+
+?- nl@\io,
+   write('============================================================')@\io, nl@\io,
+   write('  Demo complete.')@\io, nl@\io,
+   write('============================================================')@\io, nl@\io.
+
+?- halt.

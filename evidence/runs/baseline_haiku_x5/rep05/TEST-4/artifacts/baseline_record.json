@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that allows a user to input text and see it displayed on a web page.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "```json\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import http.server\\nimport socketserver\\nimport urllib.parse\\nimport json\\nfrom pathlib import Path\\n\\nPORT = 8000\\nSTORAGE_FILE = Path('text_storage.json')\\n\\ndef load_texts():\\n    if STORAGE_FILE.exists():\\n        with open(STORAGE_FILE, 'r') as f:\\n            return json.load(f)\\n    return []\\n\\ndef save_texts(texts):\\n    with open(STORAGE_FILE, 'w') as f:\\n        json.dump(texts, f)\\n\\ndef get_html():\\n    texts = load_texts()\\n    text_items = ''.join(f'<li>{text}</li>' for text in texts)\\n    return f'''<!DOCTYPE html>\\n<html>\\n<head>\\n    <title>Text Display App</title>\\n    <style>\\n        body {{\\n            font-family: Arial, sans-serif;\\n            max-width: 600px;\\n            margin: 50px auto;\\n            padding: 20px;\\n        }}\\n        input {{\\n            width: 100%;\\n            padding: 10px;\\n            font-size: 16px;\\n            box-sizing: border-box;\\n        }}\\n        button {{\\n            padding: 10px 20px;\\n            font-size: 16px;\\n            cursor: pointer;\\n            margin-top: 10px;\\n        }}\\n        ul {{\\n            margin-top: 30px;\\n            list-style-type: none;\\n            padding: 0;\\n        }}\\n        li {{\\n            background: #f0f0f0;\\n            padding: 10px;\\n            margin: 5px 0;\\n            border-radius: 4px;\\n        }}\\n    </style>\\n</head>\\n<body>\\n    <h1>Text Display App</h1>\\n    <form method=\\\"POST\\\">\\n        <input type=\\\"text\\\" name=\\\"text\\\" placeholder=\\\"Enter text here\\\" required>\\n        <button type=\\\"submit\\\">Add Text</button>\\n    </form>\\n    <h2>Submitted Texts:</h2>\\n    <ul>\\n        {text_items}\\n    </ul>\\n</body>\\n</html>'''\\n\\nclass TextHandler(http.server.SimpleHTTPRequestHandler):\\n    def do_GET(self):\\n        if self.path == '/':\\n            self.send_response(200)\\n            self.send_header('Content-type', 'text/html')\\n            self.end_headers()\\n            self.wfile.write(get_html().encode())\\n        else:\\n            self.send_response(404)\\n            self.end_headers()\\n\\n    def do_POST(self):\\n        content_length = int(self.headers.get('Content-Length', 0))\\n        body = self.rfile.read(content_length).decode()\\n        params = urllib.parse.parse_qs(body)\\n        \\n        if 'text' in params:\\n            text = params['text'][0]\\n            if text.strip():\\n                texts = load_texts()\\n                texts.append(text)\\n                save_texts(texts)\\n        \\n        self.send_response(303)\\n        self.send_header('Location', '/')\\n        self.end_headers()\\n\\n    def log_message(self, format, *args):\\n        print(f'[{self.log_date_time_string()}] {format % args}')\\n\\nif __name__ == '__main__':\\n    with socketserver.TCPServer(('', PORT), TextHandler) as httpd:\\n        print(f'Server running at http://localhost:{PORT}/')\\n        print('Press Ctrl+C to stop')\\n        httpd.serve_forever()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"Web server runs on http://localhost:8000\",\n    \"Text entries are persisted in text_storage.json\",\n    \"Submit text via form to add to the list\",\n    \"Press Ctrl+C to stop the server\",\n    \"No external dependencies required\"\n  ]\n}\n```",
+  "usage": {
+    "input_tokens": 323,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1127,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

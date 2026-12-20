@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Prometheon Builder Summary – Request 8131daba3aa9\n\n## Core Objective\nEnable users to input arbitrary text via form and render it persistently on a web page with minimal latency and infrastructure.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python Flask) for HTTP routing and state management\n- **Frontend**: HTML5 + vanilla JS (no framework required at this scale)\n- **Persistence**: SQLite or PostgreSQL for text storage; file-based JSON acceptable for MVP\n- **Deployment**: Single container (Docker) or serverless function\n\n## Primary Data Model\n```\nTextEntry {\n  id: UUID\n  content: string (max 10KB)\n  created_at: timestamp\n  updated_at: timestamp\n}\n```\nSingle table; no relational complexity required.\n\n## Required User Flows\n1. **Input Flow**: User submits text via form → backend validates → stores → returns confirmation\n2. **Display Flow**: Page load → fetch all entries → render chronologically or paginated\n3. **Optional Refresh**: Real-time updates via polling (1s interval) or WebSocket if concurrent users expected\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Static HTML form + Express POST endpoint + in-memory array storage\n2. **Phase 2**: Swap in-memory for SQLite persistence\n3. **Phase 3**: Add GET endpoint returning JSON; render via DOM manipulation\n4. **Phase 4**: Deploy containerized; add basic CSS for UX polish\n5. **Phase 5**: Optional—add edit/delete, pagination, or real-time sync\n\n## Validation Criteria\n- Form submission succeeds and displays text within 500ms\n- Text persists across page reloads\n- Handles 100+ concurrent requests without data loss\n- No XSS vulnerabilities (sanitize input)\n- Mobile-responsive layout\n- Graceful error messaging for invalid input (empty, oversized)\n\n**Estimated MVP delivery**: 2–4 hours; full feature set: 1 day.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

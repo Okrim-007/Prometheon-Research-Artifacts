@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a note-taking application with persistent storage that survives application restarts. Users create, view, edit, and delete text notes that remain available across sessions.\n\n## Likely Minimal Stack\n- **Runtime**: Node.js or Python (lightweight, file I/O native)\n- **Storage**: JSON flat file or SQLite (zero-config persistence)\n- **Interface**: CLI initially (fastest validation) or simple web UI (HTML/CSS/vanilla JS with Express/Flask)\n- **No external dependencies** for MVP beyond standard library + minimal web framework if web-based\n\n## Primary Data Model\n```\nNote {\n  id: string (UUID or timestamp-based)\n  title: string\n  content: string (multiline text)\n  created: timestamp\n  modified: timestamp\n}\n```\nStorage: Single JSON file (`notes.json`) or SQLite table with above schema.\n\n## Required User Flows\n1. **Create**: Add new note with title and content\n2. **List**: Display all notes (titles + preview/timestamps)\n3. **View**: Show full note content by ID\n4. **Edit**: Modify existing note title/content\n5. **Delete**: Remove note by ID\n6. **Persistence verification**: Restart app, confirm notes remain\n\n## Minimal Implementation Sequence\n1. Storage layer: Read/write JSON file with atomic operations\n2. Core CRUD functions: create, read, update, delete operations\n3. CLI commands or HTTP endpoints for each operation\n4. Input validation (non-empty titles, ID existence checks)\n5. Startup routine: Load existing notes or initialize empty store\n6. Basic error handling for file corruption/missing files\n\n## Validation Criteria\n- Create 3 notes, restart app, verify all 3 persist\n- Edit note, restart, confirm changes saved\n- Delete note, restart, confirm deletion persisted\n- Handle empty state (no notes file exists initially)\n- Concurrent operation safety (file locking or atomic writes)\n\n**First milestone**: CLI that passes all validation criteria with JSON storage.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

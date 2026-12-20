@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_deliberation",
+  "request_id": "518cf0e573f1",
+  "provider_config": {
+    "builder": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "critic": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    }
+  },
+  "builder": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "builder",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "# Builder Summary: Local Document Q&A System\n\n## Core Objective\nBuild a retrieval-augmented generation (RAG) application that ingests local text documents, indexes their content, and answers user questions by retrieving relevant passages and synthesizing responses.\n\n## Likely Minimal Stack\n- **Backend**: Python with FastAPI for API layer\n- **Embedding/Vector Store**: sentence-transformers for embeddings, FAISS or ChromaDB for vector similarity search\n- **LLM Integration**: OpenAI API or local model via llama.cpp/Ollama\n- **Document Processing**: pypdf, python-docx, markdown parsers\n- **Frontend**: Simple HTML/JS interface or Streamlit for rapid prototyping\n- **Persistence**: SQLite for document metadata, vector store for embeddings\n\n## Primary Data Model\n- **Documents**: id, filepath, filename, content_hash, upload_timestamp, chunk_count\n- **Chunks**: id, document_id, text_content, embedding_vector, chunk_index, token_count\n- **Queries**: id, query_text, timestamp, retrieved_chunk_ids, response_text\n\n## Required User Flows\n1. **Document Upload**: Select/drag files → parse → chunk → embed → store\n2. **Query Submission**: Enter question → embed query → retrieve top-k similar chunks → generate answer with context → display response with source citations\n3. **Document Management**: List uploaded documents, view details, delete documents\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (parse, chunk, embed)\n2. Vector store setup and similarity search\n3. Basic retrieval logic with top-k selection\n4. LLM integration for answer generation with prompt template\n5. Simple web interface for upload and query\n6. Source attribution linking answers to document chunks\n\n## Validation Criteria\n- Successfully ingests PDF, TXT, DOCX formats\n- Returns relevant answers with <3s latency for typical queries\n- Cites source documents/passages accurately\n- Handles 100+ documents without degradation",
+    "metadata": {
+      "role": "builder",
+      "model": "claude-sonnet-4-5",
+      "usage": {
+        "input_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 460,
+        "service_tier": "standard",
+        "inference_geo": "not_available"
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "builder",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+          "timeout_sec": 120
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+      "timeout_sec": 120
+    }
+  },
+  "researcher": {
+    "status": "succeeded",
+    "summary": "2 knowledge sources retrieved",
+    "sources_count": 2
+  },
+  "critic": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "critic",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "The proposed direction is acceptable and aligns well with standard RAG architectures for local document QA. Top risks include: (1) document parsing variability—handling diverse formats (PDF, DOCX, markdown) robustly can be complex; (2) chunking strategy—ineffective chunk size or overlap may degrade retrieval quality; (3) embedding consistency—embedding model choice and vector store integration must ensure fast, accurate similarity search; (4) latency—maintaining <3s response with 100+ documents requires efficient indexing and caching; (5) source attribution—accurate linking of answers to chunks demands careful metadata management.\n\nMissing constraints include: document size limits, update/reindexing policies after document deletion, concurrency/load handling, and security/privacy considerations for uploaded files and queries.\n\nMinimum corrections before execution: explicitly define chunking parameters and overlap strategy; specify embedding model and vector store choice with performance benchmarks; clarify document update lifecycle and metadata consistency; add basic security assumptions for file handling; and outline concurrency expectations to ensure latency targets. Addressing these will reduce implementation risks and improve robustness.",
+    "metadata": {
+      "role": "critic",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 217,
+        "total_tokens": 776,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "critic",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+          "timeout_sec": 60
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  },
+  "decision": {
+    "status": "ready",
+    "next_action": "autonomy_plan"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and aligns well with best practices for multi-user JWT authentication with refresh token rotation and blacklisting. Top risks include: (1) complexity in securely implementing refresh token rotation and ensuring single-use enforcement without race conditions, (2) potential synchronization issues between PostgreSQL and Redis for token state, risking stale blacklists or token reuse, (3) secure storage and hashing of refresh tokens to prevent leakage, and (4) ensuring proper TTL management in Redis to avoid token persistence beyond expiry.\n\nMissing constraints include explicit handling of token JTI uniqueness and collision, clear strategies for concurrent session management (e.g., max sessions per user), and detailed error handling for token validation failures. Assumptions about secure HTTPS transport, secure cookie flags if cookies are used, and CSRF protection are not stated.\n\nMinimum corrections before execution: explicitly define JTI generation and uniqueness, clarify refresh token hashing and storage approach, specify concurrency controls for token rotation to prevent replay, and add assumptions on transport security and session limits. Addressing these will reduce security risks and implementation ambiguity.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 571,
+      "completion_tokens": 214,
+      "total_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

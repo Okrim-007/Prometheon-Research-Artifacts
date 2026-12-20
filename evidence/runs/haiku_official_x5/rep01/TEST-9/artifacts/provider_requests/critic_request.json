@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Prometheon Builder Summary – Document Q&A Application\n\n## Core Objective\nBuild a local-first question-answering system that ingests text documents, indexes their content, and retrieves contextually relevant passages to answer user queries without external API dependencies.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for document processing and retrieval logic\n- **Embedding/Search**: Local vector store (Chroma, FAISS, or SQLite FTS) for semantic search; optional lightweight LLM (Ollama, llama.cpp) for answer generation\n- **Frontend**: React or vanilla JS with fetch API; single-page app\n- **Persistence**: SQLite or file-based vector store; document metadata in JSON/CSV\n\n## Primary Data Model\n- **Documents**: id, filename, content, upload_timestamp, chunk_id\n- **Chunks**: id, document_id, text, embedding_vector, char_offset\n- **Queries**: id, question, retrieved_chunk_ids, answer, timestamp\n\n## Required User Flows\n1. **Upload**: Drag-drop or file picker → chunking → embedding → storage\n2. **Query**: Text input → semantic search → retrieve top-k chunks → generate/display answer\n3. **Browse**: List uploaded documents, view chunk preview, delete documents\n4. **Settings**: Toggle local LLM vs. retrieval-only mode\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (file read, text chunking, metadata storage)\n2. Vector embedding and local storage (Chroma/FAISS setup)\n3. Semantic search endpoint (query embedding → similarity ranking)\n4. Basic retrieval-only UI (question input, ranked results display)\n5. Optional: Local LLM integration for answer synthesis\n6. Document management UI (upload, delete, list)\n\n## Validation Criteria\n- Documents successfully chunked and searchable within 2s\n- Semantic relevance of top-3 retrieved chunks (manual spot-check)\n- UI responsiveness under 100 documents\n- No external API calls required\n- Answer accuracy against known Q&A pairs from test documents",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

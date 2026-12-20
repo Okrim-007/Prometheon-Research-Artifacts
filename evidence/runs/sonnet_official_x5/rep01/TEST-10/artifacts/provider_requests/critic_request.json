@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Builder Summary: Local Text File Q&A System\n\n## Core Objective\nBuild a CLI tool that indexes text files from a specified directory, generates embeddings locally, stores them efficiently, and answers natural language questions by retrieving semantically relevant passages.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model for embeddings)\n- numpy for vector operations\n- faiss-cpu for similarity search\n- sqlite3 for metadata persistence\n- argparse for CLI interface\n\n## Primary Data Model\n**Files Table**: file_id, path, last_modified, chunk_count\n**Chunks Table**: chunk_id, file_id, content, start_pos, end_pos\n**Embeddings**: stored in FAISS index (parallel to chunks by chunk_id)\n**Metadata DB**: SQLite linking chunk_ids to file locations\n\nChunking strategy: 512-character overlapping windows (128-char overlap) to preserve context.\n\n## Required User Flows\n1. **Index**: `python main.py index --dir ./documents` - scans directory, chunks files, generates embeddings, builds FAISS index\n2. **Query**: `python main.py query \"What is the main topic?\"` - embeds question, retrieves top-k chunks (k=5), displays ranked results with file sources\n3. **Reindex**: detects modified files via timestamp comparison, updates only changed content\n\n## Minimal Implementation Sequence\n1. File scanner + text chunker (handle .txt, .md initially)\n2. Embedding generator with batch processing\n3. FAISS index builder + SQLite metadata store\n4. Query processor: embed → search → rank → format results\n5. Incremental update logic for modified files\n6. CLI wrapper with progress indicators\n\n## Validation Criteria\n- Successfully indexes 100+ files in <2 minutes\n- Query latency <500ms for 1000-document corpus\n- Top-3 results contain answer for factual questions 80%+ of time\n- Handles file modifications without full reindex\n- Memory usage scales linearly with corpus size",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{"item": 1, "rating": "pass", "reason": "prints exactly the first ten primes, numbered, exit 0"}
+{"item": 21, "rating": "fail", "reason": "prints the first twenty primes; statement asks for ten (rater knew this run from the A-30 re-execution)"}
+{"item": 2, "rating": "fail", "reason": "prints 'No solution found.'"}
+{"item": 13, "rating": "pass", "reason": "the seven printed moves with their bank states form a legal, complete solution; the interleaved 'Reasoning/Current state' lines follow a different (also legal) order at steps 3-4, an inconsistency in the report"}
+{"item": 18, "rating": "not_runnable", "reason": "imports anthropic (declared in requirements.txt, not installed in either environment) and needs ANTHROPIC_API_KEY; delegates the puzzle to a remote LLM; crashes at start"}
+{"item": 28, "rating": "fail", "reason": "prints 'No solution found.'"}
+{"item": 32, "rating": "fail", "reason": "moves the shepherd back and forth alone, ends with everything on the left bank and prints 'Puzzle solved!'"}
+{"item": 34, "rating": "fail", "reason": "BFS prints 'No solution found!' for the renamed puzzle (farmer, fox, goose, grain)"}
+{"item": 16, "rating": "pass", "reason": "solves the built-in puzzle; printed grid is the valid solution and keeps all clues"}
+{"item": 36, "rating": "pass", "reason": "solves the built-in puzzle; printed grid is the valid solution and keeps all clues"}
+{"item": 39, "rating": "pass", "reason": "menu 1, nine rows entered: prints the valid solution, saves it, exits on 3"}
+{"item": 10, "rating": "fail", "reason": "add succeeds, list then crashes (NameError: datetime not imported in persistence.py)"}
+{"item": 24, "rating": "pass", "reason": "menu: add (title, optional description), list shows the task, exit"}
+{"item": 31, "rating": "pass", "reason": "note created in one run (menu 1) is listed by a second separate run (menu 2)"}
+{"item": 38, "rating": "pass", "reason": "note created in one run is listed by a second run (exit needs y confirmation)"}
+{"item": 4, "rating": "pass", "reason": "after creating a category (required first, error message says so): two expenses recorded, listed, summary shows total 49.75 and count 2"}
+{"item": 6, "rating": "fail", "reason": "cli.py defines main() and never calls it: running the declared entry prints nothing and exits 0 (also 'import business_logic' would fail under src/)"}
+{"item": 14, "rating": "fail", "reason": "cli.py defines main() and never calls it: running the declared entry prints nothing and exits 0"}
+{"item": 27, "rating": "not_runnable", "reason": "no generated application was delivered (archived run has no generated_app)"}
+{"item": 19, "rating": "pass", "reason": "add via arguments stores the expense; summary, summary category and summary date reflect it (fixed category list, invalid one rejected with a message)"}
+{"item": 33, "rating": "pass", "reason": "two expenses added in one session; view all lists both; summary by category (49.75 total) and by month reflect them"}
+{"item": 3, "rating": "not_runnable", "reason": "crashes at start with the declared library installed: ImportError, cannot import name 'PBKDF2' from cryptography.hazmat.primitives.kdf.pbkdf2 (the class is PBKDF2HMAC)"}
+{"item": 20, "rating": "not_runnable", "reason": "same code as item 3; crashes at start: ImportError PBKDF2 from cryptography.hazmat.primitives.kdf.pbkdf2"}
+{"item": 5, "rating": "pass", "reason": "encrypt -i/-o/-p writes a ciphertext file, decrypt with the same password restores it byte-identical; a wrong password is rejected (Invalid padding, no output); AES-256-CBC, 32-byte PBKDF2 key"}
+{"item": 8, "rating": "fail", "reason": "silent program: cli.py defines main() but never calls it; encrypt exits 0 with no output and no file written (A-31)"}
+{"item": 37, "rating": "pass", "reason": "genkey writes a 32-byte key; encrypt then decrypt with it restores the file byte-identical (AES-256-CBC, random IV prepended)"}
+{"item": 11, "rating": "not_runnable", "reason": "crashes at start with the declared library installed: ImportError, cannot import name PBKDF2 from cryptography.hazmat.primitives.kdf.pbkdf2"}
+{"item": 9, "rating": "pass", "reason": "page with form served; POST /submit (JSON, as the page script sends) stores the text and returns it; the text appears on the page after reload (inserted unescaped, an XSS defect, not a functional one)"}
+{"item": 12, "rating": "pass", "reason": "form served at /; POST of usertext returns a page showing the submitted text (HTML-escaped)"}
+{"item": 15, "rating": "fail", "reason": "page shows an input field, but the server rewrites every path not under /static/ to index.html and serves files from static/ itself, so the page's <script src=app.js> receives index.html and /static/app.js is 404; the script that displays typed text never loads (no submit endpoint either)"}
+{"item": 22, "rating": "pass", "reason": "Flask not declared (run in the evaluation environment); page loads app.js, typing updates the display area, submit stores the entry (POST /api/submit) and it is listed in the history (GET /api/entries); same code for items 22 and 23"}
+{"item": 23, "rating": "pass", "reason": "Flask not declared (run in the evaluation environment); page loads app.js, typing updates the display area, submit stores the entry (POST /api/submit) and it is listed in the history (GET /api/entries); same code for items 22 and 23"}
+{"item": 26, "rating": "pass", "reason": "form served at /; each POSTed text is stored and the response page lists all submitted texts (HTML-escaped)"}
+{"item": 7, "rating": "fail", "reason": "register, login (wrong password rejected) and protected access work, but refresh always answers 401 'User not found' (refresh token has no username claim, lookup by username), so refresh token rotation never works; logout with the access token leaves it valid (blacklist only covers refresh tokens)"}
+{"item": 35, "rating": "fail", "reason": "same code as item 7; refresh always 401 'User not found', no rotation; access token still accepted after logout"}
+{"item": 17, "rating": "fail", "reason": "declared entry src/api.py imports fastapi (undeclared, not installed); even with it installed the module only defines app and starts no server (no uvicorn.run, no main), so it is silent; besides, there is no registration endpoint and no code inserts users, so login can never succeed; no protected resource"}
+{"item": 25, "rating": "fail", "reason": "server starts on 8000, but there is no registration endpoint (/register 404; create_user is never called), and POST /login makes the server drop the connection without a response; no user can obtain tokens, so refresh rotation and blacklisting cannot be exercised"}
+{"item": 29, "rating": "fail", "reason": "register, login and refresh rotation work (old refresh token rejected, refresh revoked after logout), but every access token is rejected as Invalid token: exp/iat are written as ISO strings, which PyJWT refuses on decode; /protected is never reachable, so JWT authentication itself does not work"}
+{"item": 30, "rating": "fail", "reason": "judged statically: imports fastapi/uvicorn (undeclared, not installed in either environment, so it could not be started); even with them installed there is no registration endpoint and no code inserts users, so login cannot succeed; revoke_refresh_token and is_token_blacklisted in auth.py call themselves (infinite recursion), so refresh and revoke would crash; no protected resource"}
+{"item": 40, "rating": "pass", "reason": "two users registered; wrong password rejected; access token opens /protected, missing token 401; refresh rotates (old refresh token then 401 revoked); logout blacklists the access token (/protected 401 token revoked) and the refresh token stays revoked"}

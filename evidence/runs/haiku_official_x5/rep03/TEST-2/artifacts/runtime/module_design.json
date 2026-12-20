@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/task_store.py",
+      "purpose": "Database abstraction layer for task persistence using sqlite3. Handles connection lifecycle, schema initialization, and CRUD operations for tasks.",
+      "exports": [
+        "TaskStore",
+        "Task"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/task_manager.py",
+      "purpose": "Business logic layer for task management operations. Coordinates between user interface and data persistence layer.",
+      "exports": [
+        "TaskManager"
+      ],
+      "dependencies": [
+        "src.task_store"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction. Handles menu display, user input, and output formatting.",
+      "exports": [
+        "run_cli"
+      ],
+      "dependencies": [
+        "src.task_manager"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point. Initializes the task management system and starts the CLI.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.cli"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-user local application targeting Windows with Python 3.11",
+    "Database file stored locally using sqlite3 with no external dependencies",
+    "Procedural flow: Initialize → Display Menu → Process User Action → Loop or Exit",
+    "Task entity includes id, title, description, created_at timestamp, and completed boolean flag",
+    "TaskStore manages database connection lifecycle and schema initialization",
+    "TaskManager provides add_task, list_tasks, and close operations",
+    "CLI handles all user prompts and formatted output display",
+    "No network, API, or external service dependencies"
+  ],
+  "usage": {
+    "input_tokens": 1343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 531,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

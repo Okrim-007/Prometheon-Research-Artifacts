@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/prime_generator.py",
+      "purpose": "Provides functionality to generate a specified count of prime numbers using procedural logic.",
+      "exports": [
+        "PrimeNumberGenerator",
+        "is_prime",
+        "generate_primes"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Entry point module that initializes prime number generation and prints the first 10 prime numbers to the console.",
+      "exports": [],
+      "dependencies": [
+        "src/prime_generator.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The design follows a procedural style with separation of concerns between prime number generation and CLI interaction.",
+    "No persistence layer is included as per stateless execution constraint.",
+    "All modules are deterministic and comply with WI-METHOD-0041 governance.",
+    "The PrimeNumberGenerator entity is implemented as a procedural data structure within prime_generator.py."
+  ],
+  "usage": {
+    "prompt_tokens": 940,
+    "completion_tokens": 233,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

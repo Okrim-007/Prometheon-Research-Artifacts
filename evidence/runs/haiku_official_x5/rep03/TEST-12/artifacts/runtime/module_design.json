@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, connection management, and schema creation for users, refresh tokens, token blacklist, and sessions",
+      "exports": [
+        "init_db",
+        "get_db_connection",
+        "create_tables"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and database access layer for User, RefreshToken, TokenBlacklist, and Session entities with parameterized queries",
+      "exports": [
+        "UserModel",
+        "RefreshTokenModel",
+        "TokenBlacklistModel",
+        "SessionModel"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/crypto.py",
+      "purpose": "Cryptographic operations including password hashing with bcrypt, JWT token generation and validation using HS256, and token hashing",
+      "exports": [
+        "hash_password",
+        "verify_password",
+        "generate_access_token",
+        "generate_refresh_token",
+        "verify_token",
+        "hash_token"
+      ],
+      "dependencies": [
+        "bcrypt",
+        "jwt",
+        "datetime",
+        "hashlib",
+        "secrets"
+      ]
+    },
+    {
+      "path": "src/auth_service.py",
+      "purpose": "Core authentication business logic orchestrating user registration, login, token refresh, logout, and token validation workflows",
+      "exports": [
+        "register_user",
+        "login_user",
+        "refresh_access_token",
+        "logout_user",
+        "validate_token"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.crypto",
+        "src.database",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/api.py",
+      "purpose": "Flask REST API endpoints for authentication operations with request validation, error handling, and HTTP response formatting",
+      "exports": [
+        "create_app",
+        "register_endpoint",
+        "login_endpoint",
+        "refresh_endpoint",
+        "logout_endpoint",
+        "protected_endpoint"
+      ],
+      "dependencies": [
+        "flask",
+        "src.auth_service",
+        "src.crypto",
+        "functools"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration management for JWT secret key, token expiry times, bcrypt rounds, database path, and environment settings",
+      "exports": [
+        "JWT_SECRET_KEY",
+        "ACCESS_TOKEN_EXPIRY_MINUTES",
+        "REFRESH_TOKEN_EXPIRY_DAYS",
+        "BCRYPT_ROUNDS",
+        "DB_PATH"
+      ],
+      "dependencies": [
+        "os",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point initializing database, creating Flask app, and starting the development server",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.api",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "All database operations use parameterized queries to prevent SQL injection",
+    "JWT tokens use HS256 algorithm with secure secret key from config",
+    "Access tokens expire in 15 minutes, refresh tokens in 7 days",
+    "Passwords hashed with bcrypt minimum 12 rounds",
+    "Token blacklist entries persist until natural token expiry",
+    "Refresh token rotation mandatory on each refresh operation",
+    "Session tracking maintained for security audit trail",
+    "HTTPS required in production; development uses HTTP",
+    "Single-user local SQLite3 database on Windows",
+    "Stateless JWT authentication with token validation middleware"
+  ],
+  "usage": {
+    "input_tokens": 2045,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1061,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

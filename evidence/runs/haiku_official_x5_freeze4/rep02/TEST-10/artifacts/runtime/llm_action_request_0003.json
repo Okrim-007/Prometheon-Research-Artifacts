@@ -1,0 +1,297 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Program successfully indexes all text files in specified folder",
+              "Embeddings are generated locally without external API calls",
+              "Question-answering system returns relevant answers based on indexed content",
+              "Implementation respects WI-METHOD-0041 governance constraints",
+              "Deterministic execution produces reproducible results",
+              "Analysis summary artifact is valid JSON matching schema_version 1"
+            ],
+            "assumptions": [
+              "Text files are in a single accessible folder",
+              "Local embedding model can be loaded and executed on target system",
+              "Question-answering operates on indexed content without external services",
+              "Implementation follows Python 3.11 standard library preference",
+              "Artifact payloads are authoritative project inputs",
+              "Downstream execution will consume this analysis for implementation planning"
+            ],
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Local embeddings only (no external API dependencies)",
+              "Single-user local execution model"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Define technical architecture for embedding model selection and local execution",
+              "Specify indexing data structure and storage mechanism",
+              "Design question-answering pipeline with relevance ranking",
+              "Establish file I/O patterns for folder traversal and text extraction",
+              "Create implementation specification artifact",
+              "Prepare execution-ready code synthesis inputs"
+            ],
+            "objective": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "src.database",
+                  "src.indexer",
+                  "src.query_engine"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point and interactive session orchestration"
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "json"
+                ],
+                "exports": [
+                  "Database",
+                  "init_db",
+                  "get_db"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite persistence layer for documents, embeddings, indexes, and queries"
+              },
+              {
+                "dependencies": [
+                  "hashlib",
+                  "math"
+                ],
+                "exports": [
+                  "Embedder",
+                  "generate_embedding",
+                  "compute_similarity"
+                ],
+                "path": "src/embedder.py",
+                "purpose": "Local embedding generation using deterministic hash-based vectors without external dependencies"
+              },
+              {
+                "dependencies": [
+                  "re"
+                ],
+                "exports": [
+                  "chunk_text",
+                  "split_sentences"
+                ],
+                "path": "src/chunker.py",
+                "purpose": "Text chunking into semantic units for embedding and indexing"
+              },
+              {
+                "dependencies": [
+                  "src.database",
+                  "src.embedder",
+                  "src.chunker",
+                  "pathlib",
+                  "os"
+                ],
+                "exports": [
+                  "Indexer",
+                  "index_folder",
+                  "get_index_status"
+                ],
+                "path": "src/indexer.py",
+                "purpose": "Document scanning, reading, chunking, and embedding storage workflow"
+              },
+              {
+                "dependencies": [
+                  "src.database",
+                  "src.embedder"
+                ],
+                "exports": [
+                  "QueryEngine",
+                  "answer_question",
+                  "retrieve_relevant_chunks"
+                ],
+                "path": "src/query_engine.py",
+                "purpose": "Query embedding, similarity search, and answer synthesis from indexed content"
+              },
+              {
+                "dependencies": [
+                  "src.indexer",
+                  "src.query_engine",
+                  "src.database"
+                ],
+                "exports": [
+                  "run_interactive_session",
+                  "prompt_user"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface and interactive query loop management"
+              }
+            ],
+            "notes": [
+              "Embedder uses deterministic hash-based vectors (no external ML frameworks) for local-only operation",
+              "Database module manages all SQLite operations with schema initialization on first run",
+              "Chunker implements sentence-level splitting with configurable chunk size for semantic units",
+              "Indexer orchestrates folder scanning, file reading, chunking, and embedding storage",
+              "QueryEngine performs cosine similarity search and result ranking without external APIs",
+              "CLI provides interactive loop with user prompts and formatted result display",
+              "All modules use Python 3.11 standard library only; no external dependencies required",
+              "Windows single-user local execution model with local database file persistence"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.",
+            "architecture": {
+              "persistence": "sqlite3 database for indexed documents and embeddings",
+              "runtime": "Python 3.11 standard library with local embedding inference",
+              "style": "modular_pipeline",
+              "ui_surface": "command_line_interface with interactive query loop"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No external API calls; all embeddings generated locally",
+              "Single-user local execution on Windows",
+              "Deterministic artifact generation required",
+              "sqlite3 persistence layer mandatory",
+              "Python 3.11 standard library preferred",
+              "Minimal functional implementation without external ML frameworks",
+              "Text file format support required (.txt, .md, .log minimum)"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "filename",
+                  "filepath",
+                  "content",
+                  "indexed_at"
+                ],
+                "name": "Document"
+              },
+              {
+                "fields": [
+                  "id",
+                  "document_id",
+                  "chunk_text",
+                  "embedding_vector",
+                  "chunk_index"
+                ],
+                "name": "Embedding"
+              },
+              {
+                "fields": [
+                  "id",
+                  "folder_path",
+                  "document_count",
+                  "created_at",
+                  "last_updated"
+                ],
+                "name": "Index"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_text",
+                  "query_embedding",
+                  "results",
+                  "timestamp"
+                ],
+                "name": "Query"
+              }
+            ],
+            "flows": [
+              {
+                "name": "index_folder",
+                "steps": [
+                  "scan target folder for text files",
+                  "read each file content",
+                  "chunk content into semantic units",
+                  "generate embeddings for each chunk using local model",
+                  "store documents and embeddings in sqlite database",
+                  "create index metadata record"
+                ]
+              },
+              {
+                "name": "answer_question",
+                "steps": [
+                  "accept user query input",
+                  "generate embedding for query using same local model",
+                  "compute similarity scores against indexed embeddings",
+                  "retrieve top-k most relevant chunks",
+                  "synthesize answer from relevant chunks",
+                  "return answer with source references"
+                ]
+              },
+              {
+                "name": "interactive_session",
+                "steps": [
+                  "initialize index from database or create new",
+                  "enter query loop",
+                  "prompt user for question",
+                  "execute answer_question flow",
+                  "display results",
+                  "repeat until exit command"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully indexes all text files in specified folder\",\"Embeddings are generated locally without external API calls\",\"Question-answering system returns relevant answers based on indexed content\",\"Implementation respects WI-METHOD-0041 governance constraints\",\"Deterministic execution produces reproducible results\",\"Analysis summary artifact is valid JSON matching schema_version 1\"],\"assumptions\":[\"Text files are in a single accessible folder\",\"Local embedding model can be loaded and executed on target system\",\"Question-answering operates on indexed content without external services\",\"Implementation follows Python 3.11 standard library preference\",\"Artifact payloads are authoritative project inputs\",\"Downstream execution will consume this analysis for implementation planning\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Local embeddings only (no external API dependencies)\",\"Single-user local execution model\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define technical architecture for embedding model selection and local execution\",\"Specify indexing data structure and storage mechanism\",\"Design question-answering pipeline with relevance ranking\",\"Establish file I/O patterns for folder traversal and text extraction\",\"Create implementation specification artifact\",\"Prepare execution-ready code synthesis inputs\"],\"objective\":\"Create a program that indexes a folder of text files and answers questions about their content using local embeddings.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.indexer\",\"src.query_engine\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and interactive session orchestration\"},{\"dependencies\":[\"sqlite3\",\"json\"],\"exports\":[\"Database\",\"init_db\",\"get_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite persistence layer for documents, embeddings, indexes, and queries\"},{\"dependencies\":[\"hashlib\",\"math\"],\"exports\":[\"Embedder\",\"generate_embedding\",\"compute_similarity\"],\"path\":\"src/embedder.py\",\"purpose\":\"Local embedding generation using deterministic hash-based vectors without external dependencies\"},{\"dependencies\":[\"re\"],\"exports\":[\"chunk_text\",\"split_sentences\"],\"path\":\"src/chunker.py\",\"purpose\":\"Text chunking into semantic units for embedding and indexing\"},{\"dependencies\":[\"src.database\",\"src.embedder\",\"src.chunker\",\"pathlib\",\"os\"],\"exports\":[\"Indexer\",\"index_folder\",\"get_index_status\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document scanning, reading, chunking, and embedding storage workflow\"},{\"dependencies\":[\"src.database\",\"src.embedder\"],\"exports\":[\"QueryEngine\",\"answer_question\",\"retrieve_relevant_chunks\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query embedding, similarity search, and answer synthesis from indexed content\"},{\"dependencies\":[\"src.indexer\",\"src.query_engine\",\"src.database\"],\"exports\":[\"run_interactive_session\",\"prompt_user\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface and interactive query loop management\"}],\"notes\":[\"Embedder uses deterministic hash-based vectors (no external ML frameworks) for local-only operation\",\"Database module manages all SQLite operations with schema initialization on first run\",\"Chunker implements sentence-level splitting with configurable chunk size for semantic units\",\"Indexer orchestrates folder scanning, file reading, chunking, and embedding storage\",\"QueryEngine performs cosine similarity search and result ranking without external APIs\",\"CLI provides interactive loop with user prompts and formatted result display\",\"All modules use Python 3.11 standard library only; no external dependencies required\",\"Windows single-user local execution model with local database file persistence\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully indexes all text files in specified folder\",\"Embeddings are generated locally without external API calls\",\"Question-answering system returns relevant answers based on indexed content\",\"Implementation respects WI-METHOD-0041 governance constraints\",\"Deterministic execution produces reproducible results\",\"Analysis summary artifact is valid JSON matching schema_version 1\"],\"assumptions\":[\"Text files are in a single accessible folder\",\"Local embedding model can be loaded and executed on target system\",\"Question-answering operates on indexed content without external services\",\"Implementation follows Python 3.11 standard library preference\",\"Artifact payloads are authoritative project inputs\",\"Downstream execution will consume this analysis for implementation planning\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Local embeddings only (no external API dependencies)\",\"Single-user local execution model\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define technical architecture for embedding model selection and local execution\",\"Specify indexing data structure and storage mechanism\",\"Design question-answering pipeline with relevance ranking\",\"Establish file I/O patterns for folder traversal and text extraction\",\"Create implementation specification artifact\",\"Prepare execution-ready code synthesis inputs\"],\"objective\":\"Create a program that indexes a folder of text files and answers questions about their content using local embeddings.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.indexer\",\"src.query_engine\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and interactive session orchestration\"},{\"dependencies\":[\"sqlite3\",\"json\"],\"exports\":[\"Database\",\"init_db\",\"get_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite persistence layer for documents, embeddings, indexes, and queries\"},{\"dependencies\":[\"hashlib\",\"math\"],\"exports\":[\"Embedder\",\"generate_embedding\",\"compute_similarity\"],\"path\":\"src/embedder.py\",\"purpose\":\"Local embedding generation using deterministic hash-based vectors without external dependencies\"},{\"dependencies\":[\"re\"],\"exports\":[\"chunk_text\",\"split_sentences\"],\"path\":\"src/chunker.py\",\"purpose\":\"Text chunking into semantic units for embedding and indexing\"},{\"dependencies\":[\"src.database\",\"src.embedder\",\"src.chunker\",\"pathlib\",\"os\"],\"exports\":[\"Indexer\",\"index_folder\",\"get_index_status\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document scanning, reading, chunking, and embedding storage workflow\"},{\"dependencies\":[\"src.database\",\"src.embedder\"],\"exports\":[\"QueryEngine\",\"answer_question\",\"retrieve_relevant_chunks\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query embedding, similarity search, and answer synthesis from indexed content\"},{\"dependencies\":[\"src.indexer\",\"src.query_engine\",\"src.database\"],\"exports\":[\"run_interactive_session\",\"prompt_user\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface and interactive query loop management\"}],\"notes\":[\"Embedder uses deterministic hash-based vectors (no external ML frameworks) for local-only operation\",\"Database module manages all SQLite operations with schema initialization on first run\",\"Chunker implements sentence-level splitting with configurable chunk size for semantic units\",\"Indexer orchestrates folder scanning, file reading, chunking, and embedding storage\",\"QueryEngine performs cosine similarity search and result ranking without external APIs\",\"CLI provides interactive loop with user prompts and formatted result display\",\"All modules use Python 3.11 standard library only; no external dependencies required\",\"Windows single-user local execution model with local database file persistence\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully indexes all text files in specified folder\",\"Embeddings are generated locally without external API calls\",\"Question-answering system returns relevant answers based on indexed content\",\"Implementation respects WI-METHOD-0041 governance constraints\",\"Deterministic execution produces reproducible results\",\"Analysis summary artifact is valid JSON matching schema_version 1\"],\"assumptions\":[\"Text files are in a single accessible folder\",\"Local embedding model can be loaded and executed on target system\",\"Question-answering operates on indexed content without external services\",\"Implementation follows Python 3.11 standard library preference\",\"Artifact payloads are authoritative project inputs\",\"Downstream execution will consume this analysis for implementation planning\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Local embeddings only (no external API dependencies)\",\"Single-user local execution model\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define technical architecture for embedding model selection and local execution\",\"Specify indexing data structure and storage mechanism\",\"Design question-answering pipeline with relevance ranking\",\"Establish file I/O patterns for folder traversal and text extraction\",\"Create implementation specification artifact\",\"Prepare execution-ready code synthesis inputs\"],\"objective\":\"Create a program that indexes a folder of text files and answers questions about their content using local embeddings.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.indexer\",\"src.query_engine\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and interactive session orchestration\"},{\"dependencies\":[\"sqlite3\",\"json\"],\"exports\":[\"Database\",\"init_db\",\"get_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite persistence layer for documents, embeddings, indexes, and queries\"},{\"dependencies\":[\"hashlib\",\"math\"],\"exports\":[\"Embedder\",\"generate_embedding\",\"compute_similarity\"],\"path\":\"src/embedder.py\",\"purpose\":\"Local embedding generation using deterministic hash-based vectors without external dependencies\"},{\"dependencies\":[\"re\"],\"exports\":[\"chunk_text\",\"split_sentences\"],\"path\":\"src/chunker.py\",\"purpose\":\"Text chunking into semantic units for embedding and indexing\"},{\"dependencies\":[\"src.database\",\"src.embedder\",\"src.chunker\",\"pathlib\",\"os\"],\"exports\":[\"Indexer\",\"index_folder\",\"get_index_status\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document scanning, reading, chunking, and embedding storage workflow\"},{\"dependencies\":[\"src.database\",\"src.embedder\"],\"exports\":[\"QueryEngine\",\"answer_question\",\"retrieve_relevant_chunks\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query embedding, similarity search, and answer synthesis from indexed content\"},{\"dependencies\":[\"src.indexer\",\"src.query_engine\",\"src.database\"],\"exports\":[\"run_interactive_session\",\"prompt_user\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface and interactive query loop management\"}],\"notes\":[\"Embedder uses deterministic hash-based vectors (no external ML frameworks) for local-only operation\",\"Database module manages all SQLite operations with schema initialization on first run\",\"Chunker implements sentence-level splitting with configurable chunk size for semantic units\",\"Indexer orchestrates folder scanning, file reading, chunking, and embedding storage\",\"QueryEngine performs cosine similarity search and result ranking without external APIs\",\"CLI provides interactive loop with user prompts and formatted result display\",\"All modules use Python 3.11 standard library only; no external dependencies required\",\"Windows single-user local execution model with local database file persistence\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Program successfully indexes all text files in specified folder\",\"Embeddings are generated locally without external API calls\",\"Question-answering system returns relevant answers based on indexed content\",\"Implementation respects WI-METHOD-0041 governance constraints\",\"Deterministic execution produces reproducible results\",\"Analysis summary artifact is valid JSON matching schema_version 1\"],\"assumptions\":[\"Text files are in a single accessible folder\",\"Local embedding model can be loaded and executed on target system\",\"Question-answering operates on indexed content without external services\",\"Implementation follows Python 3.11 standard library preference\",\"Artifact payloads are authoritative project inputs\",\"Downstream execution will consume this analysis for implementation planning\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Local embeddings only (no external API dependencies)\",\"Single-user local execution model\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Define technical architecture for embedding model selection and local execution\",\"Specify indexing data structure and storage mechanism\",\"Design question-answering pipeline with relevance ranking\",\"Establish file I/O patterns for folder traversal and text extraction\",\"Create implementation specification artifact\",\"Prepare execution-ready code synthesis inputs\"],\"objective\":\"Create a program that indexes a folder of text files and answers questions about their content using local embeddings.\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.indexer\",\"src.query_engine\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and interactive session orchestration\"},{\"dependencies\":[\"sqlite3\",\"json\"],\"exports\":[\"Database\",\"init_db\",\"get_db\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite persistence layer for documents, embeddings, indexes, and queries\"},{\"dependencies\":[\"hashlib\",\"math\"],\"exports\":[\"Embedder\",\"generate_embedding\",\"compute_similarity\"],\"path\":\"src/embedder.py\",\"purpose\":\"Local embedding generation using deterministic hash-based vectors without external dependencies\"},{\"dependencies\":[\"re\"],\"exports\":[\"chunk_text\",\"split_sentences\"],\"path\":\"src/chunker.py\",\"purpose\":\"Text chunking into semantic units for embedding and indexing\"},{\"dependencies\":[\"src.database\",\"src.embedder\",\"src.chunker\",\"pathlib\",\"os\"],\"exports\":[\"Indexer\",\"index_folder\",\"get_index_status\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document scanning, reading, chunking, and embedding storage workflow\"},{\"dependencies\":[\"src.database\",\"src.embedder\"],\"exports\":[\"QueryEngine\",\"answer_question\",\"retrieve_relevant_chunks\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query embedding, similarity search, and answer synthesis from indexed content\"},{\"dependencies\":[\"src.indexer\",\"src.query_engine\",\"src.database\"],\"exports\":[\"run_interactive_session\",\"prompt_user\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface and interactive query loop management\"}],\"notes\":[\"Embedder uses deterministic hash-based vectors (no external ML frameworks) for local-only operation\",\"Database module manages all SQLite operations with schema initialization on first run\",\"Chunker implements sentence-level splitting with configurable chunk size for semantic units\",\"Indexer orchestrates folder scanning, file reading, chunking, and embedding storage\",\"QueryEngine performs cosine similarity search and result ranking without external APIs\",\"CLI provides interactive loop with user prompts and formatted result display\",\"All modules use Python 3.11 standard library only; no external dependencies required\",\"Windows single-user local execution model with local database file persistence\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.\",\"architecture\":{\"persistence\":\"sqlite3 database for indexed documents and embeddings\",\"runtime\":\"Python 3.11 standard library with local embedding inference\",\"style\":\"modular_pipeline\",\"ui_surface\":\"command_line_interface with interactive query loop\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No external API calls; all embeddings generated locally\",\"Single-user local execution on Windows\",\"Deterministic artifact generation required\",\"sqlite3 persistence layer mandatory\",\"Python 3.11 standard library preferred\",\"Minimal functional implementation without external ML frameworks\",\"Text file format support required (.txt, .md, .log minimum)\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"filepath\",\"content\",\"indexed_at\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_text\",\"embedding_vector\",\"chunk_index\"],\"name\":\"Embedding\"},{\"fields\":[\"id\",\"folder_path\",\"document_count\",\"created_at\",\"last_updated\"],\"name\":\"Index\"},{\"fields\":[\"id\",\"query_text\",\"query_embedding\",\"results\",\"timestamp\"],\"name\":\"Query\"}],\"flows\":[{\"name\":\"index_folder\",\"steps\":[\"scan target folder for text files\",\"read each file content\",\"chunk content into semantic units\",\"generate embeddings for each chunk using local model\",\"store documents and embeddings in sqlite database\",\"create index metadata record\"]},{\"name\":\"answer_question\",\"steps\":[\"accept user query input\",\"generate embedding for query using same local model\",\"compute similarity scores against indexed embeddings\",\"retrieve top-k most relevant chunks\",\"synthesize answer from relevant chunks\",\"return answer with source references\"]},{\"name\":\"interactive_session\",\"steps\":[\"initialize index from database or create new\",\"enter query loop\",\"prompt user for question\",\"execute answer_question flow\",\"display results\",\"repeat until exit command\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

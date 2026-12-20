@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/api_client.py",
+      "purpose": "Handles HTTP communication with the REST API endpoint using urllib from standard library",
+      "exports": [
+        "ApiClient"
+      ],
+      "dependencies": [
+        "urllib.request",
+        "urllib.error",
+        "json"
+      ]
+    },
+    {
+      "path": "src/data_display.py",
+      "purpose": "Formats and displays JSON data in a readable console format",
+      "exports": [
+        "DataDisplay"
+      ],
+      "dependencies": [
+        "json"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Entry point that orchestrates API fetching and data display with error handling",
+      "exports": [],
+      "dependencies": [
+        "src.api_client",
+        "src.data_display",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Uses only Python 3.11 standard library (urllib, json, sys)",
+    "ApiClient encapsulates HTTP GET requests with configurable timeout and headers",
+    "DataDisplay provides formatted console output for JSON data",
+    "Main module coordinates fetch_and_display and error_handling flows",
+    "All network and parsing errors are caught and displayed with user-friendly messages",
+    "No external dependencies required beyond Python 3.11 standard library",
+    "Designed for single-user local execution on Windows",
+    "Default API endpoint can be configured at runtime or via constant"
+  ],
+  "usage": {
+    "input_tokens": 1169,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 396,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

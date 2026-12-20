@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A command-line program that computes and prints the first 10 prime numbers to standard output.",
+  "architecture": {
+    "style": "procedural_script",
+    "runtime": "python_3.11",
+    "ui_surface": "console_output",
+    "persistence": "none"
+  },
+  "entities": [
+    {
+      "name": "PrimeGenerator",
+      "fields": [
+        "current_candidate",
+        "primes_found",
+        "target_count"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "generate_primes",
+      "steps": [
+        "initialize prime counter to 0",
+        "initialize candidate number to 2",
+        "while primes found < 10",
+        "check if candidate is prime",
+        "if prime, add to collection and increment counter",
+        "increment candidate",
+        "print all collected primes"
+      ]
+    },
+    {
+      "name": "is_prime_check",
+      "steps": [
+        "receive candidate number",
+        "if candidate < 2, return false",
+        "if candidate == 2, return true",
+        "for divisor from 2 to sqrt(candidate)",
+        "if candidate divisible by divisor, return false",
+        "return true"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Python 3.11 standard library only",
+    "Must output exactly 10 prime numbers",
+    "Must be deterministic and reproducible",
+    "Must run on Windows without external dependencies",
+    "Must use console output only",
+    "No persistence layer required",
+    "Governed by WI-METHOD-0041",
+    "No Track A modification permitted",
+    "Single-file implementation preferred"
+  ],
+  "usage": {
+    "input_tokens": 1310,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 473,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

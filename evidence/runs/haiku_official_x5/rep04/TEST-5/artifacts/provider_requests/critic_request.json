@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver Application – Builder Summary\n\n## Core Objective\nProvide a fast, reliable Sudoku puzzle solver with visual feedback. Accept puzzle input (empty grid or partial solution), compute valid solution using constraint propagation and backtracking, display result with step-by-step solving trace option.\n\n## Minimal Stack\n- **Backend**: Python (constraint solver logic, fast computation)\n- **Frontend**: React or vanilla JS (grid UI, real-time rendering)\n- **Persistence**: JSON file or SQLite (store puzzle history, user solutions)\n- **No external APIs required**\n\n## Primary Data Model\n- **Puzzle**: 9×9 grid (81 cells), each cell: value (1–9 or empty), candidates (possible values), locked status\n- **Solution**: solved grid + metadata (solve time, steps taken, difficulty rating)\n- **History**: timestamp, input puzzle, solution, solver method used\n\n## Required User Flows\n1. **Input**: Manual grid entry or paste puzzle string (81 chars)\n2. **Solve**: Trigger solver, display solution with optional step-by-step animation\n3. **Validate**: Check puzzle legality (no duplicates per row/col/box)\n4. **Clear/Reset**: Wipe grid or restore original puzzle\n5. **Save/Load**: Persist puzzles and solutions locally\n\n## Minimal Implementation Sequence\n1. Core solver engine (constraint propagation + backtracking)\n2. Grid data structure and validation logic\n3. Basic CLI interface (test solver)\n4. Web UI (grid input, solve button, result display)\n5. Persistence layer (localStorage or file-based)\n6. Step-by-step visualization (optional enhancement)\n\n## Validation Criteria\n- Solver produces correct, unique solutions for valid puzzles\n- Rejects invalid inputs (duplicates, malformed grids)\n- Solves hard puzzles in <2 seconds\n- UI renders 9×9 grid clearly, accepts keyboard/mouse input\n- Persisted puzzles load without data loss\n- Handles edge cases (empty grid, already-solved, unsolvable puzzles)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

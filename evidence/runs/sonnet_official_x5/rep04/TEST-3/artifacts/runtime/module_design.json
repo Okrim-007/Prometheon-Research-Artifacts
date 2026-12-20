@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Manages sqlite3 database connection, initialization, and all persistence operations for notes",
+      "exports": [
+        "init_database",
+        "create_note",
+        "get_all_notes",
+        "get_note_by_id"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Handles all terminal CLI interactions including user prompts, input collection, and output display",
+      "exports": [
+        "display_menu",
+        "prompt_for_title",
+        "prompt_for_content",
+        "prompt_for_note_id",
+        "display_notes_list",
+        "display_note_details",
+        "display_confirmation"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/flows.py",
+      "purpose": "Orchestrates application flows by coordinating database operations and UI interactions",
+      "exports": [
+        "flow_create_note",
+        "flow_list_notes",
+        "flow_view_note",
+        "flow_initialize_application"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.ui"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entrypoint that initializes the database and runs the main CLI loop",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.flows"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-file application style decomposed into minimal modules per recovery recommendation",
+    "Database module encapsulates all sqlite3 operations and schema management",
+    "UI module isolates all terminal interaction logic for clean separation",
+    "Flows module implements the four flows from synthesis_model: create_note, list_notes, view_note, initialize_application",
+    "Main module provides CLI loop and delegates to flow handlers",
+    "All modules use Python 3.11 standard library only",
+    "Database file will be created in application directory on first run",
+    "Design satisfies minimum 3 module requirement with 4 distinct concerns addressed"
+  ],
+  "usage": {
+    "input_tokens": 1343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 623,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

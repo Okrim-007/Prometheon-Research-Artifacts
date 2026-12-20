@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Builder Summary: Local Document Q&A Application\n\n## Core Objective\nBuild a retrieval-augmented generation (RAG) system that ingests local text documents, indexes their content, and answers user questions by retrieving relevant passages and synthesizing responses.\n\n## Likely Minimal Stack\n- **Backend**: Python with FastAPI for API layer\n- **Embedding/Vector Store**: Sentence-transformers for embeddings + FAISS or ChromaDB for vector similarity search\n- **LLM Integration**: OpenAI API or local model via llama.cpp/Ollama\n- **Frontend**: Simple web UI using vanilla JS or React\n- **Document Processing**: PyPDF2/pdfplumber for PDFs, python-docx for Word docs, plain text parser\n\n## Primary Data Model\n- **Documents**: id, filename, filepath, upload_timestamp, content_hash\n- **Chunks**: id, document_id, text_content, chunk_index, embedding_vector\n- **Queries**: id, query_text, timestamp, retrieved_chunks[], generated_answer\n\n## Required User Flows\n1. **Document Upload**: Select/drag files → parse → chunk → embed → store\n2. **Query Submission**: Enter question → embed query → retrieve top-k similar chunks → generate answer with context → display response with source citations\n3. **Document Management**: List uploaded documents, view content, delete documents\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (parse, chunk 500-token segments with overlap)\n2. Embedding generation and vector store integration\n3. Semantic search endpoint (query → retrieve top 5 chunks)\n4. Answer generation endpoint (chunks + query → LLM prompt → response)\n5. Basic web interface with upload and query forms\n6. Source attribution (link answers to originating documents/chunks)\n\n## Validation Criteria\n- Successfully ingests PDF, TXT, DOCX formats\n- Returns relevant answers with <3s latency for queries\n- Citations trace back to correct source documents\n- Handles 100+ document corpus without degradation\n- Answers demonstrate context from multiple documents when relevant",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

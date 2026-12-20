@@ -1,0 +1,151 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "Financial transaction CSV processor that validates records, generates compliance reports with audit trails, data validation error logs, and processing timestamps for regulatory compliance and audit purposes.",
+            "architecture": {
+              "persistence": "SQLite3 local database for audit trail and validation results",
+              "runtime": "Python 3.11 standard library",
+              "style": "procedural_pipeline",
+              "ui_surface": "CLI with file input/output"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No Track A modification allowed",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Single-user local Windows design",
+              "All timestamps must be UTC ISO 8601 format",
+              "Audit trail must be immutable once written",
+              "Validation errors must include error type, message, and severity level",
+              "Report must include processing timestamp for each record",
+              "CSV input encoding must be UTF-8"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "date",
+                  "amount",
+                  "account_id",
+                  "description",
+                  "validation_status"
+                ],
+                "name": "Transaction"
+              },
+              {
+                "fields": [
+                  "error_id",
+                  "transaction_id",
+                  "error_type",
+                  "error_message",
+                  "severity"
+                ],
+                "name": "ValidationError"
+              },
+              {
+                "fields": [
+                  "audit_id",
+                  "timestamp",
+                  "action",
+                  "record_count",
+                  "status",
+                  "processing_duration_ms"
+                ],
+                "name": "AuditEntry"
+              },
+              {
+                "fields": [
+                  "report_id",
+                  "generated_at",
+                  "total_records",
+                  "valid_records",
+                  "error_records",
+                  "audit_trail_id"
+                ],
+                "name": "ComplianceReport"
+              }
+            ],
+            "flows": [
+              {
+                "name": "CSV_Processing_Pipeline",
+                "steps": [
+                  "Read CSV file from input path",
+                  "Parse CSV rows into transaction records",
+                  "Validate each transaction against compliance rules",
+                  "Log validation errors to ValidationError entity",
+                  "Record processing metadata with timestamp",
+                  "Generate audit trail entry",
+                  "Persist validated transactions to database",
+                  "Generate compliance report with summary statistics",
+                  "Write report to output file"
+                ]
+              },
+              {
+                "name": "Data_Validation_Flow",
+                "steps": [
+                  "Check required fields present",
+                  "Validate date format and range",
+                  "Validate amount is numeric and positive",
+                  "Validate account_id format",
+                  "Cross-reference against known accounts",
+                  "Flag validation failures with error type and message"
+                ]
+              },
+              {
+                "name": "Audit_Trail_Generation",
+                "steps": [
+                  "Capture processing start timestamp",
+                  "Record input file metadata",
+                  "Track record count processed",
+                  "Log validation summary statistics",
+                  "Capture processing end timestamp",
+                  "Calculate processing duration",
+                  "Persist audit entry to database"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Financial transaction CSV processor that validates records, generates compliance reports with audit trails, data validation error logs, and processing timestamps for regulatory compliance and audit purposes.\",\"architecture\":{\"persistence\":\"SQLite3 local database for audit trail and validation results\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"procedural_pipeline\",\"ui_surface\":\"CLI with file input/output\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local Windows design\",\"All timestamps must be UTC ISO 8601 format\",\"Audit trail must be immutable once written\",\"Validation errors must include error type, message, and severity level\",\"Report must include processing timestamp for each record\",\"CSV input encoding must be UTF-8\"],\"entities\":[{\"fields\":[\"id\",\"date\",\"amount\",\"account_id\",\"description\",\"validation_status\"],\"name\":\"Transaction\"},{\"fields\":[\"error_id\",\"transaction_id\",\"error_type\",\"error_message\",\"severity\"],\"name\":\"ValidationError\"},{\"fields\":[\"audit_id\",\"timestamp\",\"action\",\"record_count\",\"status\",\"processing_duration_ms\"],\"name\":\"AuditEntry\"},{\"fields\":[\"report_id\",\"generated_at\",\"total_records\",\"valid_records\",\"error_records\",\"audit_trail_id\"],\"name\":\"ComplianceReport\"}],\"flows\":[{\"name\":\"CSV_Processing_Pipeline\",\"steps\":[\"Read CSV file from input path\",\"Parse CSV rows into transaction records\",\"Validate each transaction against compliance rules\",\"Log validation errors to ValidationError entity\",\"Record processing metadata with timestamp\",\"Generate audit trail entry\",\"Persist validated transactions to database\",\"Generate compliance report with summary statistics\",\"Write report to output file\"]},{\"name\":\"Data_Validation_Flow\",\"steps\":[\"Check required fields present\",\"Validate date format and range\",\"Validate amount is numeric and positive\",\"Validate account_id format\",\"Cross-reference against known accounts\",\"Flag validation failures with error type and message\"]},{\"name\":\"Audit_Trail_Generation\",\"steps\":[\"Capture processing start timestamp\",\"Record input file metadata\",\"Track record count processed\",\"Log validation summary statistics\",\"Capture processing end timestamp\",\"Calculate processing duration\",\"Persist audit entry to database\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Financial transaction CSV processor that validates records, generates compliance reports with audit trails, data validation error logs, and processing timestamps for regulatory compliance and audit purposes.\",\"architecture\":{\"persistence\":\"SQLite3 local database for audit trail and validation results\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"procedural_pipeline\",\"ui_surface\":\"CLI with file input/output\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local Windows design\",\"All timestamps must be UTC ISO 8601 format\",\"Audit trail must be immutable once written\",\"Validation errors must include error type, message, and severity level\",\"Report must include processing timestamp for each record\",\"CSV input encoding must be UTF-8\"],\"entities\":[{\"fields\":[\"id\",\"date\",\"amount\",\"account_id\",\"description\",\"validation_status\"],\"name\":\"Transaction\"},{\"fields\":[\"error_id\",\"transaction_id\",\"error_type\",\"error_message\",\"severity\"],\"name\":\"ValidationError\"},{\"fields\":[\"audit_id\",\"timestamp\",\"action\",\"record_count\",\"status\",\"processing_duration_ms\"],\"name\":\"AuditEntry\"},{\"fields\":[\"report_id\",\"generated_at\",\"total_records\",\"valid_records\",\"error_records\",\"audit_trail_id\"],\"name\":\"ComplianceReport\"}],\"flows\":[{\"name\":\"CSV_Processing_Pipeline\",\"steps\":[\"Read CSV file from input path\",\"Parse CSV rows into transaction records\",\"Validate each transaction against compliance rules\",\"Log validation errors to ValidationError entity\",\"Record processing metadata with timestamp\",\"Generate audit trail entry\",\"Persist validated transactions to database\",\"Generate compliance report with summary statistics\",\"Write report to output file\"]},{\"name\":\"Data_Validation_Flow\",\"steps\":[\"Check required fields present\",\"Validate date format and range\",\"Validate amount is numeric and positive\",\"Validate account_id format\",\"Cross-reference against known accounts\",\"Flag validation failures with error type and message\"]},{\"name\":\"Audit_Trail_Generation\",\"steps\":[\"Capture processing start timestamp\",\"Record input file metadata\",\"Track record count processed\",\"Log validation summary statistics\",\"Capture processing end timestamp\",\"Calculate processing duration\",\"Persist audit entry to database\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Financial transaction CSV processor that validates records, generates compliance reports with audit trails, data validation error logs, and processing timestamps for regulatory compliance and audit purposes.\",\"architecture\":{\"persistence\":\"SQLite3 local database for audit trail and validation results\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"procedural_pipeline\",\"ui_surface\":\"CLI with file input/output\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local Windows design\",\"All timestamps must be UTC ISO 8601 format\",\"Audit trail must be immutable once written\",\"Validation errors must include error type, message, and severity level\",\"Report must include processing timestamp for each record\",\"CSV input encoding must be UTF-8\"],\"entities\":[{\"fields\":[\"id\",\"date\",\"amount\",\"account_id\",\"description\",\"validation_status\"],\"name\":\"Transaction\"},{\"fields\":[\"error_id\",\"transaction_id\",\"error_type\",\"error_message\",\"severity\"],\"name\":\"ValidationError\"},{\"fields\":[\"audit_id\",\"timestamp\",\"action\",\"record_count\",\"status\",\"processing_duration_ms\"],\"name\":\"AuditEntry\"},{\"fields\":[\"report_id\",\"generated_at\",\"total_records\",\"valid_records\",\"error_records\",\"audit_trail_id\"],\"name\":\"ComplianceReport\"}],\"flows\":[{\"name\":\"CSV_Processing_Pipeline\",\"steps\":[\"Read CSV file from input path\",\"Parse CSV rows into transaction records\",\"Validate each transaction against compliance rules\",\"Log validation errors to ValidationError entity\",\"Record processing metadata with timestamp\",\"Generate audit trail entry\",\"Persist validated transactions to database\",\"Generate compliance report with summary statistics\",\"Write report to output file\"]},{\"name\":\"Data_Validation_Flow\",\"steps\":[\"Check required fields present\",\"Validate date format and range\",\"Validate amount is numeric and positive\",\"Validate account_id format\",\"Cross-reference against known accounts\",\"Flag validation failures with error type and message\"]},{\"name\":\"Audit_Trail_Generation\",\"steps\":[\"Capture processing start timestamp\",\"Record input file metadata\",\"Track record count processed\",\"Log validation summary statistics\",\"Capture processing end timestamp\",\"Calculate processing duration\",\"Persist audit entry to database\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Financial transaction CSV processor that validates records, generates compliance reports with audit trails, data validation error logs, and processing timestamps for regulatory compliance and audit purposes.\",\"architecture\":{\"persistence\":\"SQLite3 local database for audit trail and validation results\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"procedural_pipeline\",\"ui_surface\":\"CLI with file input/output\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local Windows design\",\"All timestamps must be UTC ISO 8601 format\",\"Audit trail must be immutable once written\",\"Validation errors must include error type, message, and severity level\",\"Report must include processing timestamp for each record\",\"CSV input encoding must be UTF-8\"],\"entities\":[{\"fields\":[\"id\",\"date\",\"amount\",\"account_id\",\"description\",\"validation_status\"],\"name\":\"Transaction\"},{\"fields\":[\"error_id\",\"transaction_id\",\"error_type\",\"error_message\",\"severity\"],\"name\":\"ValidationError\"},{\"fields\":[\"audit_id\",\"timestamp\",\"action\",\"record_count\",\"status\",\"processing_duration_ms\"],\"name\":\"AuditEntry\"},{\"fields\":[\"report_id\",\"generated_at\",\"total_records\",\"valid_records\",\"error_records\",\"audit_trail_id\"],\"name\":\"ComplianceReport\"}],\"flows\":[{\"name\":\"CSV_Processing_Pipeline\",\"steps\":[\"Read CSV file from input path\",\"Parse CSV rows into transaction records\",\"Validate each transaction against compliance rules\",\"Log validation errors to ValidationError entity\",\"Record processing metadata with timestamp\",\"Generate audit trail entry\",\"Persist validated transactions to database\",\"Generate compliance report with summary statistics\",\"Write report to output file\"]},{\"name\":\"Data_Validation_Flow\",\"steps\":[\"Check required fields present\",\"Validate date format and range\",\"Validate amount is numeric and positive\",\"Validate account_id format\",\"Cross-reference against known accounts\",\"Flag validation failures with error type and message\"]},{\"name\":\"Audit_Trail_Generation\",\"steps\":[\"Capture processing start timestamp\",\"Record input file metadata\",\"Track record count processed\",\"Log validation summary statistics\",\"Capture processing end timestamp\",\"Calculate processing duration\",\"Persist audit entry to database\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

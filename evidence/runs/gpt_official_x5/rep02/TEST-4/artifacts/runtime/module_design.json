@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Implements a minimal HTTP server using Python 3.11 built-in libraries to serve the SPA and handle real-time text input display via in-memory state.",
+      "exports": [
+        "run_server"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/index.html",
+      "purpose": "Provides the SPA HTML structure with an input field and a display area for real-time text updates.",
+      "exports": [],
+      "dependencies": []
+    },
+    {
+      "path": "src/static/app.js",
+      "purpose": "Client-side JavaScript to capture user input events, update the display dynamically, and optionally communicate with the server if needed.",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/server.py"
+  ],
+  "notes": [
+    "The design uses in-memory runtime state only, no persistent storage.",
+    "The client-server SPA architecture is implemented with a minimal Python HTTP server and static files.",
+    "All components are deterministic and comply with WI-METHOD-0041 governance.",
+    "No legacy components are modified or mutated."
+  ],
+  "usage": {
+    "prompt_tokens": 922,
+    "completion_tokens": 276,
+    "total_tokens": 1198,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

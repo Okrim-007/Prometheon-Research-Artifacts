@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Builder Summary: Text Display Web Application\n\n## Core Objective\nSingle-page web application enabling users to input text via form and display it immediately on the same page. No persistence required for MVP.\n\n## Minimal Stack\n- **Frontend**: Vanilla HTML5 + CSS3 + JavaScript (no framework overhead)\n- **Server**: None required (pure client-side)\n- **Deployment**: Static hosting (GitHub Pages, Netlify, or local file)\n\n## Primary Data Model\n```\nTextEntry {\n  content: string\n  timestamp: number (optional for display ordering)\n}\n```\nIn-memory array storage; no database needed for bootstrap phase.\n\n## Required User Flows\n1. **Input Flow**: User types/pastes text into textarea → clicks submit/presses enter → text appears in display area\n2. **Display Flow**: Submitted text renders below input form, newest first or appended to list\n3. **Clear Flow** (optional): Button to reset display area\n\n## Minimal Implementation Sequence\n**Phase 1** (30 min): HTML skeleton with textarea, submit button, display container\n**Phase 2** (20 min): CSS styling for readable layout and basic responsiveness\n**Phase 3** (40 min): JavaScript event handling - capture input, validate non-empty, render to DOM\n**Phase 4** (20 min): Add clear functionality and basic input sanitization (escape HTML)\n**Phase 5** (10 min): Polish UX - focus management, enter-key submission, character counter\n\n## Validation Criteria\n- [ ] Text input accepts minimum 1 character\n- [ ] Submit displays text in designated area within 100ms\n- [ ] Multiple submissions accumulate correctly\n- [ ] HTML/script injection prevented (text escaped)\n- [ ] Works in Chrome, Firefox, Safari\n- [ ] Mobile-responsive (320px+ width)\n- [ ] Clear button resets display state\n- [ ] Empty submissions rejected with visual feedback\n\n**Total estimated effort**: 2 hours for functional MVP",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

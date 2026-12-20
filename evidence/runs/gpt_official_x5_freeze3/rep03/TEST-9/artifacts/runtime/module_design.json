@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_ingestion.py",
+      "purpose": "Handles reading, parsing, and storing local text documents including metadata and content.",
+      "exports": [
+        "ingest_documents",
+        "Document"
+      ],
+      "dependencies": [
+        "os",
+        "datetime",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/indexing.py",
+      "purpose": "Generates content vectors for documents and manages storing and retrieving index entries linked to documents.",
+      "exports": [
+        "generate_content_vector",
+        "store_index_entry",
+        "Index"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "hashlib"
+      ]
+    },
+    {
+      "path": "src/query_processing.py",
+      "purpose": "Processes user queries, searches indexed documents, retrieves relevant content, and generates answers.",
+      "exports": [
+        "process_query",
+        "Query"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "indexing",
+        "document_ingestion"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to input questions and display answers.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "query_processing"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Defines data entity classes for Document, Index, and Query with their fields.",
+      "exports": [
+        "Document",
+        "Index",
+        "Query"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/storage.py",
+      "purpose": "Manages persistence layer including local file system storage for documents and SQLite database for metadata and indexes.",
+      "exports": [
+        "save_document",
+        "load_documents",
+        "save_index",
+        "load_index",
+        "save_query",
+        "load_queries"
+      ],
+      "dependencies": [
+        "os",
+        "sqlite3",
+        "models"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for document content and SQLite for metadata and indexes.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+    "No modification of Track A components or legacy work items is allowed.",
+    "The CLI module serves as the single user interface entrypoint."
+  ],
+  "usage": {
+    "prompt_tokens": 1054,
+    "completion_tokens": 500,
+    "total_tokens": 1554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

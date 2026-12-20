@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is generally acceptable, outlining a solid plan for AES-256 file encryption/decryption with appropriate key derivation, metadata handling, and user flows. Top risks include: insecure IV reuse or improper IV handling (must be unique per encryption), potential metadata format ambiguity leading to decryption errors, and insufficient memory sanitization risking key/password leakage. Also, error handling for corrupted or tampered files must clearly distinguish authentication failures (especially if using AEAD mode like GCM). Missing constraints include explicit choice of AES mode (CBC vs GCM) with preference for AEAD (GCM) to ensure integrity, clear file format specification for storing salt, IV, and auth tag, and password complexity or minimum length assumptions. Minimum corrections before execution: specify and enforce use of an AEAD mode (e.g., AES-GCM), define a robust encrypted file format embedding all necessary metadata, and clarify secure memory handling and error reporting policies. This will reduce cryptographic and usability risks and ensure correctness.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 648,
+      "completion_tokens": 200,
+      "total_tokens": 848,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

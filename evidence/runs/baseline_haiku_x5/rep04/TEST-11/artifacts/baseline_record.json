@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate a program that encrypts and decrypts files using AES-256 encryption.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "```json\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import os\\nimport sys\\nimport base64\\nfrom cryptography.fernet import Fernet\\nfrom cryptography.hazmat.primitives import hashes\\nfrom cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2\\nfrom cryptography.hazmat.backends import default_backend\\n\\ndef derive_key(password: str, salt: bytes) -> bytes:\\n    \\\"\\\"\\\"Derive a Fernet-compatible key from password and salt.\\\"\\\"\\\"\\n    kdf = PBKDF2(\\n        algorithm=hashes.SHA256(),\\n        length=32,\\n        salt=salt,\\n        iterations=100000,\\n        backend=default_backend()\\n    )\\n    key = base64.urlsafe_b64encode(kdf.derive(password.encode()))\\n    return key\\n\\ndef encrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    \\\"\\\"\\\"Encrypt a file using AES-256 via Fernet.\\\"\\\"\\\"\\n    if not os.path.exists(input_path):\\n        print(f\\\"Error: Input file '{input_path}' not found.\\\")\\n        return\\n    \\n    salt = os.urandom(16)\\n    key = derive_key(password, salt)\\n    cipher = Fernet(key)\\n    \\n    with open(input_path, 'rb') as f:\\n        plaintext = f.read()\\n    \\n    ciphertext = cipher.encrypt(plaintext)\\n    \\n    with open(output_path, 'wb') as f:\\n        f.write(salt + ciphertext)\\n    \\n    print(f\\\"File encrypted successfully: {output_path}\\\")\\n\\ndef decrypt_file(input_path: str, output_path: str, password: str) -> None:\\n    \\\"\\\"\\\"Decrypt a file using AES-256 via Fernet.\\\"\\\"\\\"\\n    if not os.path.exists(input_path):\\n        print(f\\\"Error: Input file '{input_path}' not found.\\\")\\n        return\\n    \\n    with open(input_path, 'rb') as f:\\n        data = f.read()\\n    \\n    salt = data[:16]\\n    ciphertext = data[16:]\\n    \\n    key = derive_key(password, salt)\\n    cipher = Fernet(key)\\n    \\n    try:\\n        plaintext = cipher.decrypt(ciphertext)\\n        with open(output_path, 'wb') as f:\\n            f.write(plaintext)\\n        print(f\\\"File decrypted successfully: {output_path}\\\")\\n    except Exception as e:\\n        print(f\\\"Error: Decryption failed. Invalid password or corrupted file. {e}\\\")\\n\\ndef main():\\n    if len(sys.argv) < 4:\\n        print(\\\"Usage: python main.py <encrypt|decrypt> <input_file> <output_file> [password]\\\")\\n        print(\\\"Example: python main.py encrypt secret.txt secret.txt.enc mypassword\\\")\\n        sys.exit(1)\\n    \\n    mode = sys.argv[1].lower()\\n    input_file = sys.argv[2]\\n    output_file = sys.argv[3]\\n    \\n    if len(sys.argv) >= 5:\\n        password = sys.argv[4]\\n    else:\\n        import getpass\\n        password = getpass.getpass(\\\"Enter password: \\\")\\n    \\n    if mode == 'encrypt':\\n        encrypt_file(input_file, output_file, password)\\n    elif mode == 'decrypt':\\n        decrypt_file(input_file, output_file, password)\\n    else:\\n        print(f\\\"Error: Unknown mode '{mode}'. Use 'encrypt' or 'decrypt'.\\\")\\n        sys.exit(1)\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"main\",\n  \"run_command\": \"python src/main.py encrypt input.txt output.txt.enc mypassword\",\n  \"notes\": [\n    \"Uses cryptography library for AES-256 encryption via Fernet (authenticated encryption)\",\n    \"Derives encryption key from password using PBKDF2 with SHA256 and 100,000 iterations\",\n    \"Stores salt with encrypted data for key derivation during decryption\",\n    \"Supports command-line password or interactive password prompt via getpass\",\n    \"Install cryptography: pip install cryptography\",\n    \"Example encrypt: python src/main.py encrypt secret.txt secret.txt.enc mypassword\",\n    \"Example decrypt: python src/main.py decrypt secret.txt.enc secret.txt mypassword\"\n  ]\n}\n```",
+  "usage": {
+    "input_tokens": 323,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1251,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

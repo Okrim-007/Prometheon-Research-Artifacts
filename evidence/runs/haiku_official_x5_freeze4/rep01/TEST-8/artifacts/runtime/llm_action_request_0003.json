@@ -1,0 +1,301 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Application successfully solves the wolf-goat-cabbage puzzle and returns valid solution path",
+              "External reasoning system integration is functional and produces deterministic outputs",
+              "All artifacts conform to schema_version 1 specifications",
+              "Implementation preserves methodology v1 governance boundaries",
+              "Code is minimal, functional, and executable without external dependencies beyond Python stdlib",
+              "Solution demonstrates proper state management and constraint validation"
+            ],
+            "assumptions": [
+              "External reasoning system refers to an LLM or constraint-solving component capable of state-space search",
+              "Wolf-goat-cabbage puzzle is the classic river-crossing problem with three items and capacity constraints",
+              "Application should demonstrate state transitions and solution path discovery",
+              "Deterministic execution implies reproducible results given identical inputs",
+              "Source context from WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER provides governance framework"
+            ],
+            "constraints": [
+              "Methodology v1 governance must be preserved",
+              "No Track A modification permitted",
+              "No legacy WI mutation allowed",
+              "Deterministic artifacts required for all outputs",
+              "Governing WI = WI-METHOD-0041 must be maintained",
+              "Single-user local design on Windows preferred unless explicitly overridden",
+              "Minimal but functional implementation using Python 3.11 and standard library"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Synthesize implementation artifact defining the puzzle solver architecture and external reasoning integration",
+              "Generate executable Python application code implementing state-space search with constraint validation",
+              "Create verification artifact validating solution correctness against puzzle constraints",
+              "Document external reasoning system interface and integration points",
+              "Prepare execution summary confirming governance compliance and artifact determinism"
+            ],
+            "objective": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "src.database",
+                  "src.puzzle_state",
+                  "src.solver",
+                  "src.validator",
+                  "src.presenter"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "Application entry point and orchestration layer. Coordinates initialization, puzzle solving, validation, and result presentation."
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "hashlib"
+                ],
+                "exports": [
+                  "Database",
+                  "init_database",
+                  "get_connection"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite3 persistence layer for puzzle states, moves, solution paths, and constraint rules. Manages schema initialization and CRUD operations."
+              },
+              {
+                "dependencies": [
+                  "hashlib"
+                ],
+                "exports": [
+                  "PuzzleState",
+                  "INITIAL_STATE",
+                  "GOAL_STATE"
+                ],
+                "path": "src/puzzle_state.py",
+                "purpose": "Core domain model representing puzzle state: bank contents, boat location, move history, and state hashing for cycle detection."
+              },
+              {
+                "dependencies": [
+                  "src.puzzle_state"
+                ],
+                "exports": [
+                  "ConstraintRule",
+                  "validate_state",
+                  "get_all_constraints"
+                ],
+                "path": "src/constraints.py",
+                "purpose": "Constraint rule definitions and validation logic. Enforces wolf-goat, goat-cabbage, and boat capacity constraints."
+              },
+              {
+                "dependencies": [
+                  "src.puzzle_state",
+                  "src.constraints",
+                  "src.database"
+                ],
+                "exports": [
+                  "solve_puzzle",
+                  "generate_moves",
+                  "is_valid_move"
+                ],
+                "path": "src/solver.py",
+                "purpose": "Breadth-first search solver using constraint-based reasoning. Generates valid moves, filters by constraints, tracks visited states, and finds shortest solution path."
+              },
+              {
+                "dependencies": [
+                  "src.puzzle_state",
+                  "src.constraints"
+                ],
+                "exports": [
+                  "validate_solution",
+                  "replay_moves"
+                ],
+                "path": "src/validator.py",
+                "purpose": "Solution validation by replaying move sequence from initial state, verifying constraint compliance at each step, and confirming goal state achievement."
+              },
+              {
+                "dependencies": [
+                  "src.puzzle_state"
+                ],
+                "exports": [
+                  "present_results",
+                  "format_state",
+                  "format_move"
+                ],
+                "path": "src/presenter.py",
+                "purpose": "Command-line interface for displaying initial state, move sequence with transitions, final state, and solution statistics."
+              }
+            ],
+            "notes": [
+              "Layered deterministic architecture: domain model (puzzle_state) -> constraints -> solver -> validator -> presenter",
+              "All state transitions are deterministic and reproducible via state hashing",
+              "SQLite3 provides persistent audit trail of all states, moves, and solution paths",
+              "Breadth-first search guarantees shortest solution path discovery",
+              "Constraint validation occurs at move generation and state evaluation stages",
+              "Single-user local execution on Windows with no external dependencies beyond Python 3.11 standard library",
+              "External reasoning system integration point: solver module accepts constraint rules and applies them deterministically"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.",
+            "architecture": {
+              "persistence": "sqlite3_local_single_user",
+              "runtime": "Python 3.11 standard library",
+              "style": "layered_deterministic",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No Track A modification allowed",
+              "No legacy WI mutation permitted",
+              "All artifacts must be deterministic and reproducible",
+              "Wolf and goat cannot be left alone on same bank without boat",
+              "Goat and cabbage cannot be left alone on same bank without boat",
+              "Boat can carry at most one item plus the ferryman",
+              "Boat must be present to transport items across river",
+              "Solution must reach goal state: all items on right bank with boat",
+              "Application must use external reasoning system for state exploration",
+              "Single-user local execution on Windows platform",
+              "Persistent state storage via sqlite3"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "left_bank_contents",
+                  "right_bank_contents",
+                  "boat_location",
+                  "move_sequence",
+                  "state_hash"
+                ],
+                "name": "PuzzleState"
+              },
+              {
+                "fields": [
+                  "move_id",
+                  "from_bank",
+                  "to_bank",
+                  "cargo_item",
+                  "timestamp",
+                  "valid_flag"
+                ],
+                "name": "Move"
+              },
+              {
+                "fields": [
+                  "path_id",
+                  "move_sequence",
+                  "total_moves",
+                  "is_valid",
+                  "discovered_at"
+                ],
+                "name": "SolutionPath"
+              },
+              {
+                "fields": [
+                  "rule_id",
+                  "rule_type",
+                  "description",
+                  "enforcement_level"
+                ],
+                "name": "ConstraintRule"
+              }
+            ],
+            "flows": [
+              {
+                "name": "initialize_puzzle",
+                "steps": [
+                  "Load initial state: wolf, goat, cabbage on left bank; boat on left bank",
+                  "Define goal state: all items on right bank; boat on right bank",
+                  "Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone",
+                  "Initialize state database"
+                ]
+              },
+              {
+                "name": "solve_puzzle",
+                "steps": [
+                  "Generate all possible moves from current state",
+                  "Filter moves against constraint rules",
+                  "Evaluate each valid move for state validity",
+                  "Track visited states to prevent cycles",
+                  "Apply breadth-first search to find shortest solution path",
+                  "Return solution sequence or report unsolvable"
+                ]
+              },
+              {
+                "name": "validate_solution",
+                "steps": [
+                  "Replay move sequence from initial state",
+                  "Verify each move respects all constraints",
+                  "Confirm final state matches goal state",
+                  "Record solution validity and move count"
+                ]
+              },
+              {
+                "name": "present_results",
+                "steps": [
+                  "Display initial state",
+                  "Output each move in sequence with state transitions",
+                  "Show final state",
+                  "Report total moves and solution validity"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully solves the wolf-goat-cabbage puzzle and returns valid solution path\",\"External reasoning system integration is functional and produces deterministic outputs\",\"All artifacts conform to schema_version 1 specifications\",\"Implementation preserves methodology v1 governance boundaries\",\"Code is minimal, functional, and executable without external dependencies beyond Python stdlib\",\"Solution demonstrates proper state management and constraint validation\"],\"assumptions\":[\"External reasoning system refers to an LLM or constraint-solving component capable of state-space search\",\"Wolf-goat-cabbage puzzle is the classic river-crossing problem with three items and capacity constraints\",\"Application should demonstrate state transitions and solution path discovery\",\"Deterministic execution implies reproducible results given identical inputs\",\"Source context from WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER provides governance framework\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No Track A modification permitted\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required for all outputs\",\"Governing WI = WI-METHOD-0041 must be maintained\",\"Single-user local design on Windows preferred unless explicitly overridden\",\"Minimal but functional implementation using Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact defining the puzzle solver architecture and external reasoning integration\",\"Generate executable Python application code implementing state-space search with constraint validation\",\"Create verification artifact validating solution correctness against puzzle constraints\",\"Document external reasoning system interface and integration points\",\"Prepare execution summary confirming governance compliance and artifact determinism\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.puzzle_state\",\"src.solver\",\"src.validator\",\"src.presenter\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration layer. Coordinates initialization, puzzle solving, validation, and result presentation.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"Database\",\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for puzzle states, moves, solution paths, and constraint rules. Manages schema initialization and CRUD operations.\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"PuzzleState\",\"INITIAL_STATE\",\"GOAL_STATE\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Core domain model representing puzzle state: bank contents, boat location, move history, and state hashing for cycle detection.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"ConstraintRule\",\"validate_state\",\"get_all_constraints\"],\"path\":\"src/constraints.py\",\"purpose\":\"Constraint rule definitions and validation logic. Enforces wolf-goat, goat-cabbage, and boat capacity constraints.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\",\"src.database\"],\"exports\":[\"solve_puzzle\",\"generate_moves\",\"is_valid_move\"],\"path\":\"src/solver.py\",\"purpose\":\"Breadth-first search solver using constraint-based reasoning. Generates valid moves, filters by constraints, tracks visited states, and finds shortest solution path.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\"],\"exports\":[\"validate_solution\",\"replay_moves\"],\"path\":\"src/validator.py\",\"purpose\":\"Solution validation by replaying move sequence from initial state, verifying constraint compliance at each step, and confirming goal state achievement.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"present_results\",\"format_state\",\"format_move\"],\"path\":\"src/presenter.py\",\"purpose\":\"Command-line interface for displaying initial state, move sequence with transitions, final state, and solution statistics.\"}],\"notes\":[\"Layered deterministic architecture: domain model (puzzle_state) -> constraints -> solver -> validator -> presenter\",\"All state transitions are deterministic and reproducible via state hashing\",\"SQLite3 provides persistent audit trail of all states, moves, and solution paths\",\"Breadth-first search guarantees shortest solution path discovery\",\"Constraint validation occurs at move generation and state evaluation stages\",\"Single-user local execution on Windows with no external dependencies beyond Python 3.11 standard library\",\"External reasoning system integration point: solver module accepts constraint rules and applies them deterministically\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"layered_deterministic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Wolf and goat cannot be left alone on same bank without boat\",\"Goat and cabbage cannot be left alone on same bank without boat\",\"Boat can carry at most one item plus the ferryman\",\"Boat must be present to transport items across river\",\"Solution must reach goal state: all items on right bank with boat\",\"Application must use external reasoning system for state exploration\",\"Single-user local execution on Windows platform\",\"Persistent state storage via sqlite3\"],\"entities\":[{\"fields\":[\"left_bank_contents\",\"right_bank_contents\",\"boat_location\",\"move_sequence\",\"state_hash\"],\"name\":\"PuzzleState\"},{\"fields\":[\"move_id\",\"from_bank\",\"to_bank\",\"cargo_item\",\"timestamp\",\"valid_flag\"],\"name\":\"Move\"},{\"fields\":[\"path_id\",\"move_sequence\",\"total_moves\",\"is_valid\",\"discovered_at\"],\"name\":\"SolutionPath\"},{\"fields\":[\"rule_id\",\"rule_type\",\"description\",\"enforcement_level\"],\"name\":\"ConstraintRule\"}],\"flows\":[{\"name\":\"initialize_puzzle\",\"steps\":[\"Load initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Define goal state: all items on right bank; boat on right bank\",\"Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone\",\"Initialize state database\"]},{\"name\":\"solve_puzzle\",\"steps\":[\"Generate all possible moves from current state\",\"Filter moves against constraint rules\",\"Evaluate each valid move for state validity\",\"Track visited states to prevent cycles\",\"Apply breadth-first search to find shortest solution path\",\"Return solution sequence or report unsolvable\"]},{\"name\":\"validate_solution\",\"steps\":[\"Replay move sequence from initial state\",\"Verify each move respects all constraints\",\"Confirm final state matches goal state\",\"Record solution validity and move count\"]},{\"name\":\"present_results\",\"steps\":[\"Display initial state\",\"Output each move in sequence with state transitions\",\"Show final state\",\"Report total moves and solution validity\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully solves the wolf-goat-cabbage puzzle and returns valid solution path\",\"External reasoning system integration is functional and produces deterministic outputs\",\"All artifacts conform to schema_version 1 specifications\",\"Implementation preserves methodology v1 governance boundaries\",\"Code is minimal, functional, and executable without external dependencies beyond Python stdlib\",\"Solution demonstrates proper state management and constraint validation\"],\"assumptions\":[\"External reasoning system refers to an LLM or constraint-solving component capable of state-space search\",\"Wolf-goat-cabbage puzzle is the classic river-crossing problem with three items and capacity constraints\",\"Application should demonstrate state transitions and solution path discovery\",\"Deterministic execution implies reproducible results given identical inputs\",\"Source context from WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER provides governance framework\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No Track A modification permitted\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required for all outputs\",\"Governing WI = WI-METHOD-0041 must be maintained\",\"Single-user local design on Windows preferred unless explicitly overridden\",\"Minimal but functional implementation using Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact defining the puzzle solver architecture and external reasoning integration\",\"Generate executable Python application code implementing state-space search with constraint validation\",\"Create verification artifact validating solution correctness against puzzle constraints\",\"Document external reasoning system interface and integration points\",\"Prepare execution summary confirming governance compliance and artifact determinism\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.puzzle_state\",\"src.solver\",\"src.validator\",\"src.presenter\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration layer. Coordinates initialization, puzzle solving, validation, and result presentation.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"Database\",\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for puzzle states, moves, solution paths, and constraint rules. Manages schema initialization and CRUD operations.\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"PuzzleState\",\"INITIAL_STATE\",\"GOAL_STATE\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Core domain model representing puzzle state: bank contents, boat location, move history, and state hashing for cycle detection.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"ConstraintRule\",\"validate_state\",\"get_all_constraints\"],\"path\":\"src/constraints.py\",\"purpose\":\"Constraint rule definitions and validation logic. Enforces wolf-goat, goat-cabbage, and boat capacity constraints.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\",\"src.database\"],\"exports\":[\"solve_puzzle\",\"generate_moves\",\"is_valid_move\"],\"path\":\"src/solver.py\",\"purpose\":\"Breadth-first search solver using constraint-based reasoning. Generates valid moves, filters by constraints, tracks visited states, and finds shortest solution path.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\"],\"exports\":[\"validate_solution\",\"replay_moves\"],\"path\":\"src/validator.py\",\"purpose\":\"Solution validation by replaying move sequence from initial state, verifying constraint compliance at each step, and confirming goal state achievement.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"present_results\",\"format_state\",\"format_move\"],\"path\":\"src/presenter.py\",\"purpose\":\"Command-line interface for displaying initial state, move sequence with transitions, final state, and solution statistics.\"}],\"notes\":[\"Layered deterministic architecture: domain model (puzzle_state) -> constraints -> solver -> validator -> presenter\",\"All state transitions are deterministic and reproducible via state hashing\",\"SQLite3 provides persistent audit trail of all states, moves, and solution paths\",\"Breadth-first search guarantees shortest solution path discovery\",\"Constraint validation occurs at move generation and state evaluation stages\",\"Single-user local execution on Windows with no external dependencies beyond Python 3.11 standard library\",\"External reasoning system integration point: solver module accepts constraint rules and applies them deterministically\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"layered_deterministic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Wolf and goat cannot be left alone on same bank without boat\",\"Goat and cabbage cannot be left alone on same bank without boat\",\"Boat can carry at most one item plus the ferryman\",\"Boat must be present to transport items across river\",\"Solution must reach goal state: all items on right bank with boat\",\"Application must use external reasoning system for state exploration\",\"Single-user local execution on Windows platform\",\"Persistent state storage via sqlite3\"],\"entities\":[{\"fields\":[\"left_bank_contents\",\"right_bank_contents\",\"boat_location\",\"move_sequence\",\"state_hash\"],\"name\":\"PuzzleState\"},{\"fields\":[\"move_id\",\"from_bank\",\"to_bank\",\"cargo_item\",\"timestamp\",\"valid_flag\"],\"name\":\"Move\"},{\"fields\":[\"path_id\",\"move_sequence\",\"total_moves\",\"is_valid\",\"discovered_at\"],\"name\":\"SolutionPath\"},{\"fields\":[\"rule_id\",\"rule_type\",\"description\",\"enforcement_level\"],\"name\":\"ConstraintRule\"}],\"flows\":[{\"name\":\"initialize_puzzle\",\"steps\":[\"Load initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Define goal state: all items on right bank; boat on right bank\",\"Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone\",\"Initialize state database\"]},{\"name\":\"solve_puzzle\",\"steps\":[\"Generate all possible moves from current state\",\"Filter moves against constraint rules\",\"Evaluate each valid move for state validity\",\"Track visited states to prevent cycles\",\"Apply breadth-first search to find shortest solution path\",\"Return solution sequence or report unsolvable\"]},{\"name\":\"validate_solution\",\"steps\":[\"Replay move sequence from initial state\",\"Verify each move respects all constraints\",\"Confirm final state matches goal state\",\"Record solution validity and move count\"]},{\"name\":\"present_results\",\"steps\":[\"Display initial state\",\"Output each move in sequence with state transitions\",\"Show final state\",\"Report total moves and solution validity\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully solves the wolf-goat-cabbage puzzle and returns valid solution path\",\"External reasoning system integration is functional and produces deterministic outputs\",\"All artifacts conform to schema_version 1 specifications\",\"Implementation preserves methodology v1 governance boundaries\",\"Code is minimal, functional, and executable without external dependencies beyond Python stdlib\",\"Solution demonstrates proper state management and constraint validation\"],\"assumptions\":[\"External reasoning system refers to an LLM or constraint-solving component capable of state-space search\",\"Wolf-goat-cabbage puzzle is the classic river-crossing problem with three items and capacity constraints\",\"Application should demonstrate state transitions and solution path discovery\",\"Deterministic execution implies reproducible results given identical inputs\",\"Source context from WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER provides governance framework\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No Track A modification permitted\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required for all outputs\",\"Governing WI = WI-METHOD-0041 must be maintained\",\"Single-user local design on Windows preferred unless explicitly overridden\",\"Minimal but functional implementation using Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact defining the puzzle solver architecture and external reasoning integration\",\"Generate executable Python application code implementing state-space search with constraint validation\",\"Create verification artifact validating solution correctness against puzzle constraints\",\"Document external reasoning system interface and integration points\",\"Prepare execution summary confirming governance compliance and artifact determinism\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.puzzle_state\",\"src.solver\",\"src.validator\",\"src.presenter\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration layer. Coordinates initialization, puzzle solving, validation, and result presentation.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"Database\",\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for puzzle states, moves, solution paths, and constraint rules. Manages schema initialization and CRUD operations.\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"PuzzleState\",\"INITIAL_STATE\",\"GOAL_STATE\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Core domain model representing puzzle state: bank contents, boat location, move history, and state hashing for cycle detection.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"ConstraintRule\",\"validate_state\",\"get_all_constraints\"],\"path\":\"src/constraints.py\",\"purpose\":\"Constraint rule definitions and validation logic. Enforces wolf-goat, goat-cabbage, and boat capacity constraints.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\",\"src.database\"],\"exports\":[\"solve_puzzle\",\"generate_moves\",\"is_valid_move\"],\"path\":\"src/solver.py\",\"purpose\":\"Breadth-first search solver using constraint-based reasoning. Generates valid moves, filters by constraints, tracks visited states, and finds shortest solution path.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\"],\"exports\":[\"validate_solution\",\"replay_moves\"],\"path\":\"src/validator.py\",\"purpose\":\"Solution validation by replaying move sequence from initial state, verifying constraint compliance at each step, and confirming goal state achievement.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"present_results\",\"format_state\",\"format_move\"],\"path\":\"src/presenter.py\",\"purpose\":\"Command-line interface for displaying initial state, move sequence with transitions, final state, and solution statistics.\"}],\"notes\":[\"Layered deterministic architecture: domain model (puzzle_state) -> constraints -> solver -> validator -> presenter\",\"All state transitions are deterministic and reproducible via state hashing\",\"SQLite3 provides persistent audit trail of all states, moves, and solution paths\",\"Breadth-first search guarantees shortest solution path discovery\",\"Constraint validation occurs at move generation and state evaluation stages\",\"Single-user local execution on Windows with no external dependencies beyond Python 3.11 standard library\",\"External reasoning system integration point: solver module accepts constraint rules and applies them deterministically\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"layered_deterministic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Wolf and goat cannot be left alone on same bank without boat\",\"Goat and cabbage cannot be left alone on same bank without boat\",\"Boat can carry at most one item plus the ferryman\",\"Boat must be present to transport items across river\",\"Solution must reach goal state: all items on right bank with boat\",\"Application must use external reasoning system for state exploration\",\"Single-user local execution on Windows platform\",\"Persistent state storage via sqlite3\"],\"entities\":[{\"fields\":[\"left_bank_contents\",\"right_bank_contents\",\"boat_location\",\"move_sequence\",\"state_hash\"],\"name\":\"PuzzleState\"},{\"fields\":[\"move_id\",\"from_bank\",\"to_bank\",\"cargo_item\",\"timestamp\",\"valid_flag\"],\"name\":\"Move\"},{\"fields\":[\"path_id\",\"move_sequence\",\"total_moves\",\"is_valid\",\"discovered_at\"],\"name\":\"SolutionPath\"},{\"fields\":[\"rule_id\",\"rule_type\",\"description\",\"enforcement_level\"],\"name\":\"ConstraintRule\"}],\"flows\":[{\"name\":\"initialize_puzzle\",\"steps\":[\"Load initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Define goal state: all items on right bank; boat on right bank\",\"Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone\",\"Initialize state database\"]},{\"name\":\"solve_puzzle\",\"steps\":[\"Generate all possible moves from current state\",\"Filter moves against constraint rules\",\"Evaluate each valid move for state validity\",\"Track visited states to prevent cycles\",\"Apply breadth-first search to find shortest solution path\",\"Return solution sequence or report unsolvable\"]},{\"name\":\"validate_solution\",\"steps\":[\"Replay move sequence from initial state\",\"Verify each move respects all constraints\",\"Confirm final state matches goal state\",\"Record solution validity and move count\"]},{\"name\":\"present_results\",\"steps\":[\"Display initial state\",\"Output each move in sequence with state transitions\",\"Show final state\",\"Report total moves and solution validity\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully solves the wolf-goat-cabbage puzzle and returns valid solution path\",\"External reasoning system integration is functional and produces deterministic outputs\",\"All artifacts conform to schema_version 1 specifications\",\"Implementation preserves methodology v1 governance boundaries\",\"Code is minimal, functional, and executable without external dependencies beyond Python stdlib\",\"Solution demonstrates proper state management and constraint validation\"],\"assumptions\":[\"External reasoning system refers to an LLM or constraint-solving component capable of state-space search\",\"Wolf-goat-cabbage puzzle is the classic river-crossing problem with three items and capacity constraints\",\"Application should demonstrate state transitions and solution path discovery\",\"Deterministic execution implies reproducible results given identical inputs\",\"Source context from WI-METHOD-0041 and PROMETHEON_BOOTSTRAP_LAYER provides governance framework\"],\"constraints\":[\"Methodology v1 governance must be preserved\",\"No Track A modification permitted\",\"No legacy WI mutation allowed\",\"Deterministic artifacts required for all outputs\",\"Governing WI = WI-METHOD-0041 must be maintained\",\"Single-user local design on Windows preferred unless explicitly overridden\",\"Minimal but functional implementation using Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Synthesize implementation artifact defining the puzzle solver architecture and external reasoning integration\",\"Generate executable Python application code implementing state-space search with constraint validation\",\"Create verification artifact validating solution correctness against puzzle constraints\",\"Document external reasoning system interface and integration points\",\"Prepare execution summary confirming governance compliance and artifact determinism\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.database\",\"src.puzzle_state\",\"src.solver\",\"src.validator\",\"src.presenter\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"Application entry point and orchestration layer. Coordinates initialization, puzzle solving, validation, and result presentation.\"},{\"dependencies\":[\"sqlite3\",\"hashlib\"],\"exports\":[\"Database\",\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for puzzle states, moves, solution paths, and constraint rules. Manages schema initialization and CRUD operations.\"},{\"dependencies\":[\"hashlib\"],\"exports\":[\"PuzzleState\",\"INITIAL_STATE\",\"GOAL_STATE\"],\"path\":\"src/puzzle_state.py\",\"purpose\":\"Core domain model representing puzzle state: bank contents, boat location, move history, and state hashing for cycle detection.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"ConstraintRule\",\"validate_state\",\"get_all_constraints\"],\"path\":\"src/constraints.py\",\"purpose\":\"Constraint rule definitions and validation logic. Enforces wolf-goat, goat-cabbage, and boat capacity constraints.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\",\"src.database\"],\"exports\":[\"solve_puzzle\",\"generate_moves\",\"is_valid_move\"],\"path\":\"src/solver.py\",\"purpose\":\"Breadth-first search solver using constraint-based reasoning. Generates valid moves, filters by constraints, tracks visited states, and finds shortest solution path.\"},{\"dependencies\":[\"src.puzzle_state\",\"src.constraints\"],\"exports\":[\"validate_solution\",\"replay_moves\"],\"path\":\"src/validator.py\",\"purpose\":\"Solution validation by replaying move sequence from initial state, verifying constraint compliance at each step, and confirming goal state achievement.\"},{\"dependencies\":[\"src.puzzle_state\"],\"exports\":[\"present_results\",\"format_state\",\"format_move\"],\"path\":\"src/presenter.py\",\"purpose\":\"Command-line interface for displaying initial state, move sequence with transitions, final state, and solution statistics.\"}],\"notes\":[\"Layered deterministic architecture: domain model (puzzle_state) -> constraints -> solver -> validator -> presenter\",\"All state transitions are deterministic and reproducible via state hashing\",\"SQLite3 provides persistent audit trail of all states, moves, and solution paths\",\"Breadth-first search guarantees shortest solution path discovery\",\"Constraint validation occurs at move generation and state evaluation stages\",\"Single-user local execution on Windows with no external dependencies beyond Python 3.11 standard library\",\"External reasoning system integration point: solver module accepts constraint rules and applies them deterministically\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A deterministic puzzle solver application that addresses the classic wolf-goat-cabbage river crossing problem using an external reasoning system. The application models the puzzle state space, applies constraint-based reasoning to find valid solution paths, and presents results through a command-line interface.\",\"architecture\":{\"persistence\":\"sqlite3_local_single_user\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"layered_deterministic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Wolf and goat cannot be left alone on same bank without boat\",\"Goat and cabbage cannot be left alone on same bank without boat\",\"Boat can carry at most one item plus the ferryman\",\"Boat must be present to transport items across river\",\"Solution must reach goal state: all items on right bank with boat\",\"Application must use external reasoning system for state exploration\",\"Single-user local execution on Windows platform\",\"Persistent state storage via sqlite3\"],\"entities\":[{\"fields\":[\"left_bank_contents\",\"right_bank_contents\",\"boat_location\",\"move_sequence\",\"state_hash\"],\"name\":\"PuzzleState\"},{\"fields\":[\"move_id\",\"from_bank\",\"to_bank\",\"cargo_item\",\"timestamp\",\"valid_flag\"],\"name\":\"Move\"},{\"fields\":[\"path_id\",\"move_sequence\",\"total_moves\",\"is_valid\",\"discovered_at\"],\"name\":\"SolutionPath\"},{\"fields\":[\"rule_id\",\"rule_type\",\"description\",\"enforcement_level\"],\"name\":\"ConstraintRule\"}],\"flows\":[{\"name\":\"initialize_puzzle\",\"steps\":[\"Load initial state: wolf, goat, cabbage on left bank; boat on left bank\",\"Define goal state: all items on right bank; boat on right bank\",\"Register constraint rules: wolf and goat cannot be alone; goat and cabbage cannot be alone\",\"Initialize state database\"]},{\"name\":\"solve_puzzle\",\"steps\":[\"Generate all possible moves from current state\",\"Filter moves against constraint rules\",\"Evaluate each valid move for state validity\",\"Track visited states to prevent cycles\",\"Apply breadth-first search to find shortest solution path\",\"Return solution sequence or report unsolvable\"]},{\"name\":\"validate_solution\",\"steps\":[\"Replay move sequence from initial state\",\"Verify each move respects all constraints\",\"Confirm final state matches goal state\",\"Record solution validity and move count\"]},{\"name\":\"present_results\",\"steps\":[\"Display initial state\",\"Output each move in sequence with state transitions\",\"Show final state\",\"Report total moves and solution validity\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

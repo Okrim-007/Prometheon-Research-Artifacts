@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/api_client.py",
+      "content": "import http.client\nimport json\n\n\ndef fetch_api_data(host: str, path: str) -> dict:\n    \"\"\"Fetch data from the given API endpoint and return parsed JSON.\"\"\"\n    conn = http.client.HTTPSConnection(host)\n    conn.request(\"GET\", path)\n    response = conn.getresponse()\n    if response.status != 200:\n        raise RuntimeError(f\"API request failed with status {response.status} {response.reason}\")\n    data_bytes = response.read()\n    conn.close()\n    data_str = data_bytes.decode('utf-8')\n    return json.loads(data_str)\n"
+    },
+    {
+      "path": "src/data_model.py",
+      "content": "import sqlite3\nfrom datetime import datetime\nfrom typing import Optional, List\n\n\nclass APIData:\n    def __init__(self, id: int, content: str, timestamp: datetime):\n        self.id = id\n        self.content = content\n        self.timestamp = timestamp\n\n\nclass DataStore:\n    def __init__(self, db_path: str = \"data_cache.db\"):\n        self.db_path = db_path\n        self._conn = sqlite3.connect(self.db_path)\n        self._conn.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS api_data (\n                id INTEGER PRIMARY KEY,\n                content TEXT NOT NULL,\n                timestamp TEXT NOT NULL\n            )\n        \"\"\")\n        self._conn.commit()\n\n    def close(self) -> None:\n        self._conn.close()\n\n    def save_data(self, data: APIData) -> None:\n        self._conn.execute(\n            \"INSERT OR REPLACE INTO api_data (id, content, timestamp) VALUES (?, ?, ?)\",\n            (data.id, data.content, data.timestamp.isoformat())\n        )\n        self._conn.commit()\n\n    def load_data(self, id: int) -> Optional[APIData]:\n        cursor = self._conn.execute(\n            \"SELECT id, content, timestamp FROM api_data WHERE id = ?\",\n            (id,)\n        )\n        row = cursor.fetchone()\n        if row is None:\n            return None\n        id_, content, timestamp_str = row\n        timestamp = datetime.fromisoformat(timestamp_str)\n        return APIData(id_, content, timestamp)\n\n    def load_all_data(self) -> List[APIData]:\n        cursor = self._conn.execute(\n            \"SELECT id, content, timestamp FROM api_data ORDER BY timestamp DESC\"\n        )\n        results = []\n        for row in cursor:\n            id_, content, timestamp_str = row\n            timestamp = datetime.fromisoformat(timestamp_str)\n            results.append(APIData(id_, content, timestamp))\n        return results\n"
+    },
+    {
+      "path": "src/ui.py",
+      "content": "def display_data(data_list):\n    \"\"\"Display a list of APIData objects in a simple CLI format.\"\"\"\n    if not data_list:\n        print(\"No data available to display.\")\n        return\n    print(f\"Displaying {len(data_list)} data entries:\")\n    for data in data_list:\n        print(f\"ID: {data.id}\")\n        print(f\"Timestamp: {data.timestamp}\")\n        print(f\"Content: {data.content}\")\n        print(\"-\" * 40)\n"
+    },
+    {
+      "path": "src/app.py",
+      "content": "from api_client import fetch_api_data\nfrom data_model import APIData, DataStore\nfrom ui import display_data\nfrom datetime import datetime\nimport sys\n\n\ndef main():\n    # Example API details (can be changed as needed)\n    api_host = \"jsonplaceholder.typicode.com\"\n    api_path = \"/todos/1\"\n\n    # Initialize data store\n    store = DataStore()\n\n    try:\n        # Fetch data from API\n        raw_data = fetch_api_data(api_host, api_path)\n\n        # Convert raw data to string for storage\n        content_str = str(raw_data)\n\n        # Create APIData instance\n        data = APIData(id=raw_data.get('id', 0), content=content_str, timestamp=datetime.utcnow())\n\n        # Save to local cache\n        store.save_data(data)\n\n        # Load all cached data\n        all_data = store.load_all_data()\n\n        # Display data\n        display_data(all_data)\n\n    except Exception as e:\n        print(f\"Error occurred: {e}\", file=sys.stderr)\n    finally:\n        store.close()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/app.py:main",
+  "run_command": "python src/app.py",
+  "notes": [
+    "The application fetches JSON data from a REST API endpoint, caches it locally in SQLite, and displays cached entries in the CLI.",
+    "The API client uses http.client and json from the standard library.",
+    "Data model uses sqlite3 and datetime for local caching and timestamping.",
+    "UI is a simple command-line interface printing data entries.",
+    "The main app coordinates fetching, caching, and displaying data."
+  ],
+  "text": "# File: src/api_client.py\nimport http.client\nimport json\n\n\ndef fetch_api_data(host: str, path: str) -> dict:\n    \"\"\"Fetch data from the given API endpoint and return parsed JSON.\"\"\"\n    conn = http.client.HTTPSConnection(host)\n    conn.request(\"GET\", path)\n    response = conn.getresponse()\n    if response.status != 200:\n        raise RuntimeError(f\"API request failed with status {response.status} {response.reason}\")\n    data_bytes = response.read()\n    conn.close()\n    data_str = data_bytes.decode('utf-8')\n    return json.loads(data_str)\n\n# File: src/data_model.py\nimport sqlite3\nfrom datetime import datetime\nfrom typing import Optional, List\n\n\nclass APIData:\n    def __init__(self, id: int, content: str, timestamp: datetime):\n        self.id = id\n        self.content = content\n        self.timestamp = timestamp\n\n\nclass DataStore:\n    def __init__(self, db_path: str = \"data_cache.db\"):\n        self.db_path = db_path\n        self._conn = sqlite3.connect(self.db_path)\n        self._conn.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS api_data (\n                id INTEGER PRIMARY KEY,\n                content TEXT NOT NULL,\n                timestamp TEXT NOT NULL\n            )\n        \"\"\")\n        self._conn.commit()\n\n    def close(self) -> None:\n        self._conn.close()\n\n    def save_data(self, data: APIData) -> None:\n        self._conn.execute(\n            \"INSERT OR REPLACE INTO api_data (id, content, timestamp) VALUES (?, ?, ?)\",\n            (data.id, data.content, data.timestamp.isoformat())\n        )\n        self._conn.commit()\n\n    def load_data(self, id: int) -> Optional[APIData]:\n        cursor = self._conn.execute(\n            \"SELECT id, content, timestamp FROM api_data WHERE id = ?\",\n            (id,)\n        )\n        row = cursor.fetchone()\n        if row is None:\n            return None\n        id_, content, timestamp_str = row\n        timestamp = datetime.fromisoformat(timestamp_str)\n        return APIData(id_, content, timestamp)\n\n    def load_all_data(self) -> List[APIData]:\n        cursor = self._conn.execute(\n            \"SELECT id, content, timestamp FROM api_data ORDER BY timestamp DESC\"\n        )\n        results = []\n        for row in cursor:\n            id_, content, timestamp_str = row\n            timestamp = datetime.fromisoformat(timestamp_str)\n            results.append(APIData(id_, content, timestamp))\n        return results\n\n# File: src/ui.py\ndef display_data(data_list):\n    \"\"\"Display a list of APIData objects in a simple CLI format.\"\"\"\n    if not data_list:\n        print(\"No data available to display.\")\n        return\n    print(f\"Displaying {len(data_list)} data entries:\")\n    for data in data_list:\n        print(f\"ID: {data.id}\")\n        print(f\"Timestamp: {data.timestamp}\")\n        print(f\"Content: {data.content}\")\n        print(\"-\" * 40)\n\n# File: src/app.py\nfrom api_client import fetch_api_data\nfrom data_model import APIData, DataStore\nfrom ui import display_data\nfrom datetime import datetime\nimport sys\n\n\ndef main():\n    # Example API details (can be changed as needed)\n    api_host = \"jsonplaceholder.typicode.com\"\n    api_path = \"/todos/1\"\n\n    # Initialize data store\n    store = DataStore()\n\n    try:\n        # Fetch data from API\n        raw_data = fetch_api_data(api_host, api_path)\n\n        # Convert raw data to string for storage\n        content_str = str(raw_data)\n\n        # Create APIData instance\n        data = APIData(id=raw_data.get('id', 0), content=content_str, timestamp=datetime.utcnow())\n\n        # Save to local cache\n        store.save_data(data)\n\n        # Load all cached data\n        all_data = store.load_all_data()\n\n        # Display data\n        display_data(all_data)\n\n    except Exception as e:\n        print(f\"Error occurred: {e}\", file=sys.stderr)\n    finally:\n        store.close()\n\n\nif __name__ == \"__main__\":\n    main()",
+  "usage": {
+    "prompt_tokens": 995,
+    "completion_tokens": 1214,
+    "total_tokens": 2209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

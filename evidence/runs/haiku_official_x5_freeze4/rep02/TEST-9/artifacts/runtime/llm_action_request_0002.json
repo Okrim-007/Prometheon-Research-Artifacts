@@ -1,0 +1,159 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.",
+            "architecture": {
+              "persistence": "sqlite3 local database for documents, embeddings, and query history",
+              "runtime": "Python 3.11 standard library with sqlite3",
+              "style": "layered_monolithic",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No Track A modification allowed",
+              "No legacy WI mutation permitted",
+              "All artifacts must be deterministic and reproducible",
+              "Single-user local execution on Windows",
+              "No external API dependencies required",
+              "Text similarity matching must use standard library only",
+              "Persistent storage via sqlite3 only",
+              "Document chunks must be deterministically sized and indexed",
+              "Query results must include source document references"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id",
+                  "filename",
+                  "content",
+                  "upload_timestamp",
+                  "file_hash"
+                ],
+                "name": "Document"
+              },
+              {
+                "fields": [
+                  "id",
+                  "document_id",
+                  "chunk_index",
+                  "text_content",
+                  "chunk_hash"
+                ],
+                "name": "DocumentChunk"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_text",
+                  "query_timestamp",
+                  "answer_text",
+                  "source_document_ids"
+                ],
+                "name": "Query"
+              },
+              {
+                "fields": [
+                  "id",
+                  "query_id",
+                  "document_id",
+                  "relevance_score",
+                  "matched_chunk_text"
+                ],
+                "name": "QueryResult"
+              }
+            ],
+            "flows": [
+              {
+                "name": "document_ingestion",
+                "steps": [
+                  "user_selects_local_text_file",
+                  "application_reads_file_content",
+                  "application_computes_file_hash",
+                  "application_checks_duplicate_by_hash",
+                  "application_chunks_document_into_segments",
+                  "application_stores_document_record_in_database",
+                  "application_stores_chunk_records_in_database",
+                  "application_confirms_ingestion_to_user"
+                ]
+              },
+              {
+                "name": "query_answering",
+                "steps": [
+                  "user_enters_question",
+                  "application_tokenizes_query",
+                  "application_searches_document_chunks_by_text_similarity",
+                  "application_ranks_matching_chunks_by_relevance",
+                  "application_retrieves_top_k_chunks",
+                  "application_constructs_context_from_chunks",
+                  "application_generates_answer_from_context",
+                  "application_stores_query_and_results_in_database",
+                  "application_displays_answer_and_source_references_to_user"
+                ]
+              },
+              {
+                "name": "document_management",
+                "steps": [
+                  "user_requests_document_list",
+                  "application_queries_all_documents_from_database",
+                  "application_displays_document_metadata",
+                  "user_selects_document_to_delete",
+                  "application_removes_document_and_associated_chunks",
+                  "application_confirms_deletion"
+                ]
+              },
+              {
+                "name": "query_history",
+                "steps": [
+                  "user_requests_query_history",
+                  "application_retrieves_all_queries_from_database",
+                  "application_displays_query_text_and_timestamp",
+                  "user_selects_previous_query",
+                  "application_displays_stored_answer_and_sources"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.\",\"architecture\":{\"persistence\":\"sqlite3 local database for documents, embeddings, and query history\",\"runtime\":\"Python 3.11 standard library with sqlite3\",\"style\":\"layered_monolithic\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation permitted\",\"All artifacts must be deterministic and reproducible\",\"Single-user local execution on Windows\",\"No external API dependencies required\",\"Text similarity matching must use standard library only\",\"Persistent storage via sqlite3 only\",\"Document chunks must be deterministically sized and indexed\",\"Query results must include source document references\"],\"entities\":[{\"fields\":[\"id\",\"filename\",\"content\",\"upload_timestamp\",\"file_hash\"],\"name\":\"Document\"},{\"fields\":[\"id\",\"document_id\",\"chunk_index\",\"text_content\",\"chunk_hash\"],\"name\":\"DocumentChunk\"},{\"fields\":[\"id\",\"query_text\",\"query_timestamp\",\"answer_text\",\"source_document_ids\"],\"name\":\"Query\"},{\"fields\":[\"id\",\"query_id\",\"document_id\",\"relevance_score\",\"matched_chunk_text\"],\"name\":\"QueryResult\"}],\"flows\":[{\"name\":\"document_ingestion\",\"steps\":[\"user_selects_local_text_file\",\"application_reads_file_content\",\"application_computes_file_hash\",\"application_checks_duplicate_by_hash\",\"application_chunks_document_into_segments\",\"application_stores_document_record_in_database\",\"application_stores_chunk_records_in_database\",\"application_confirms_ingestion_to_user\"]},{\"name\":\"query_answering\",\"steps\":[\"user_enters_question\",\"application_tokenizes_query\",\"application_searches_document_chunks_by_text_similarity\",\"application_ranks_matching_chunks_by_relevance\",\"application_retrieves_top_k_chunks\",\"application_constructs_context_from_chunks\",\"application_generates_answer_from_context\",\"application_stores_query_and_results_in_database\",\"application_displays_answer_and_source_references_to_user\"]},{\"name\":\"document_management\",\"steps\":[\"user_requests_document_list\",\"application_queries_all_documents_from_database\",\"application_displays_document_metadata\",\"user_selects_document_to_delete\",\"application_removes_document_and_associated_chunks\",\"application_confirms_deletion\"]},{\"name\":\"query_history\",\"steps\":[\"user_requests_query_history\",\"application_retrieves_all_queries_from_database\",\"application_displays_query_text_and_timestamp\",\"user_selects_previous_query\",\"application_displays_stored_answer_and_sources\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

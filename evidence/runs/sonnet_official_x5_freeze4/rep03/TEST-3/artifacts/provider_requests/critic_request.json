@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a note-taking application with persistent storage that survives application restarts. Users create, view, edit, and delete text notes that remain available across sessions.\n\n## Likely Minimal Stack\n- **Runtime**: Node.js or Python\n- **Storage**: SQLite (single-file, zero-config, ACID-compliant)\n- **UI**: Terminal-based CLI initially (readline/inquirer) or simple web interface (Express + vanilla JS)\n- **No external services required** - fully local operation\n\n## Primary Data Model\nSingle `notes` table:\n- `id` (primary key, auto-increment)\n- `title` (string, indexed)\n- `content` (text)\n- `created_at` (timestamp)\n- `updated_at` (timestamp)\n\n## Required User Flows\n1. **Create**: Input title and content, persist to database\n2. **List**: Display all notes with ID and title\n3. **View**: Show full note content by ID\n4. **Edit**: Update existing note title/content\n5. **Delete**: Remove note by ID\n6. **Exit**: Graceful shutdown ensuring data integrity\n\n## Minimal Implementation Sequence\n1. Initialize SQLite database with schema on first run\n2. Implement CRUD operations as discrete functions\n3. Build basic CLI menu loop or REST endpoints\n4. Add input validation (non-empty titles, valid IDs)\n5. Test persistence across multiple runs\n6. Handle edge cases (empty database, invalid operations)\n\n## Validation Criteria\n- Notes persist after application restart\n- All CRUD operations function correctly\n- Database file created automatically if missing\n- No data loss during normal operation\n- User receives clear feedback for all actions\n- Application handles invalid input gracefully\n\n**First milestone**: Create note + list notes + application restart verification.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

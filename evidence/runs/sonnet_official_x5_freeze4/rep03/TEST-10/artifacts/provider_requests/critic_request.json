@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Local Document Q&A System - Builder Summary\n\n## Core Objective\nBuild a CLI tool that indexes text files from a specified folder, generates embeddings locally, stores them efficiently, and answers natural language questions by retrieving relevant document chunks via semantic similarity search.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model for local embeddings)\n- numpy for vector operations\n- faiss-cpu for efficient similarity search\n- SQLite for metadata persistence\n- argparse for CLI interface\n\n## Primary Data Model\n**Documents Table**: id, filepath, filename, last_modified, chunk_count\n**Chunks Table**: id, doc_id, content, chunk_index, embedding_vector (stored as blob)\n**Index**: FAISS flat index mapping chunk IDs to vector positions\n\n## Required User Flows\n1. **Index**: `python main.py index --path ./documents` - scans folder, chunks files, generates embeddings, builds FAISS index\n2. **Query**: `python main.py query \"What is the main topic?\"` - embeds question, retrieves top-k similar chunks, displays ranked results with source files\n3. **Reindex**: Detects file changes via timestamp comparison, updates only modified documents\n\n## Minimal Implementation Sequence\n1. File scanner with recursive directory traversal and .txt filter\n2. Text chunker (500-char overlapping windows, 50-char overlap)\n3. Embedding generator with batch processing\n4. SQLite schema setup and CRUD operations\n5. FAISS index builder and persister\n6. Query processor with cosine similarity ranking\n7. CLI argument parser and command router\n8. Result formatter showing context snippets and source attribution\n\n## Validation Criteria\n- Indexes 100 documents in <60 seconds\n- Query response in <2 seconds\n- Top-3 results contain answer for factual questions\n- Handles file additions/deletions on reindex\n- Persists index across sessions",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

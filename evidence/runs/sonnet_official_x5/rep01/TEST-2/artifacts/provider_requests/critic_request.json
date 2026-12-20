@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nBuild a minimal task management application enabling users to persist, add, and view tasks with basic CRUD operations.\n\n## Likely Minimal Stack\n- **Backend**: Node.js with Express (lightweight REST API)\n- **Frontend**: Vanilla JavaScript or React (single-page interface)\n- **Persistence**: SQLite (file-based, zero-config) or JSON file storage\n- **No authentication required** for MVP\n\n## Primary Data Model\n**Task Entity:**\n- `id`: unique identifier (UUID or auto-increment)\n- `title`: string (required, max 200 chars)\n- `description`: string (optional, max 1000 chars)\n- `status`: enum (pending/completed)\n- `created_at`: timestamp\n- `updated_at`: timestamp\n\n## Required User Flows\n1. **View Tasks**: Display all tasks in list format with status indicators\n2. **Add Task**: Form submission with title/description, immediate list update\n3. **Mark Complete**: Toggle task status (optional enhancement)\n4. **Persist State**: All changes survive application restart\n\n## Minimal Implementation Sequence\n1. **Data Layer** (Day 1): Implement storage interface with in-memory fallback, add CRUD operations, write basic persistence tests\n2. **API Layer** (Day 1-2): Create GET /tasks and POST /tasks endpoints, add request validation, implement error handling\n3. **UI Layer** (Day 2): Build task list component, create add-task form, wire API integration\n4. **Integration** (Day 3): End-to-end flow testing, persistence verification, edge case handling\n\n## Validation Criteria\n- Tasks persist across server restarts\n- Add task form validates required fields\n- Task list renders within 100ms for <1000 tasks\n- API returns proper HTTP status codes\n- No data loss on concurrent operations\n- Clean error messages for user-facing failures\n\n**Estimated completion: 2-3 days for functional MVP**",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

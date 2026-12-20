@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# BUILDER SUMMARY: Prime Number Generator\n\n## Core Objective\nGenerate and display the first 10 prime numbers to stdout with minimal overhead.\n\n## Minimal Stack\n- Language: Python (or compiled equivalent for performance)\n- Runtime: Standard library only\n- Persistence: None required\n- UI: CLI output (formatted list)\n\n## Primary Data Model\n- Input: None (hardcoded target: 10 primes)\n- Output: Ordered list of integers [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n- State: Counter (primes found), candidate number, primality test results\n\n## Required User Flows\n1. **Execute**: User runs program → system generates primes → output prints to console\n2. **Verify**: User visually confirms 10 numbers appear, all prime, in ascending order\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Implement trial-division primality test (divisibility check up to √n)\n2. **Phase 2**: Iterate from 2, test each candidate, accumulate primes until count=10\n3. **Phase 3**: Format output (one per line or comma-separated)\n4. **Phase 4**: Execute and validate\n\n## Validation Criteria\n- Output contains exactly 10 numbers\n- All numbers are prime (no composite numbers)\n- Numbers are in ascending order\n- First number is 2, last is 29\n- Execution completes in <100ms\n- No external dependencies\n\n**Estimated LOC**: 15–25 lines",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 161,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 362,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

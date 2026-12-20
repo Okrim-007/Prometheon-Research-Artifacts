@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/model.py",
+      "content": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass UserInput:\n    text: str\n\n_storage: list[UserInput] = []\n\ndef store_user_input(text: str) -> None:\n    user_input = UserInput(text=text)\n    _storage.append(user_input)\n\ndef get_last_user_input() -> Optional[UserInput]:\n    if _storage:\n        return _storage[-1]\n    return None\n"
+    },
+    {
+      "path": "src/ui.py",
+      "content": "from typing import Optional\nfrom src.model import UserInput\n\ndef render_input_form() -> str:\n    return (\"\"\"\n<!DOCTYPE html>\n<html lang=\\\"en\\\">\n<head><meta charset=\\\"UTF-8\\\"><title>User Input</title></head>\n<body>\n  <h1>Enter Text</h1>\n  <form method=\\\"post\\\">\n    <textarea name=\\\"user_text\\\" rows=\\\"4\\\" cols=\\\"50\\\"></textarea><br>\n    <input type=\\\"submit\\\" value=\\\"Submit\\\">\n  </form>\n</body>\n</html>\n\"\"\")\n\ndef render_display_page(user_input: Optional[UserInput]) -> str:\n    text_display = user_input.text if user_input else \"<i>No input submitted yet.</i>\"\n    return f\"\"\"\n<!DOCTYPE html>\n<html lang=\\\"en\\\">\n<head><meta charset=\\\"UTF-8\\\"><title>Display Input</title></head>\n<body>\n  <h1>Submitted Text</h1>\n  <div style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px;\\\">{text_display}</div>\n  <a href=\\\"/\\\">Back to input form</a>\n</body>\n</html>\n\"\"\"\n"
+    },
+    {
+      "path": "src/server.py",
+      "content": "from http.server import HTTPServer, BaseHTTPRequestHandler\nfrom urllib.parse import parse_qs\nfrom src.ui import render_input_form, render_display_page\nfrom src.model import store_user_input, get_last_user_input\n\nclass SimpleHTTPRequestHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == '/':\n            self.send_response(200)\n            self.send_header('Content-type', 'text/html; charset=utf-8')\n            self.end_headers()\n            html = render_input_form()\n            self.wfile.write(html.encode('utf-8'))\n        else:\n            self.send_error(404, 'Not Found')\n\n    def do_POST(self):\n        if self.path == '/':\n            content_length = int(self.headers.get('Content-Length', 0))\n            post_data = self.rfile.read(content_length).decode('utf-8')\n            params = parse_qs(post_data)\n            user_text = params.get('user_text', [''])[0]\n            store_user_input(user_text)\n\n            self.send_response(200)\n            self.send_header('Content-type', 'text/html; charset=utf-8')\n            self.end_headers()\n            last_input = get_last_user_input()\n            html = render_display_page(last_input)\n            self.wfile.write(html.encode('utf-8'))\n        else:\n            self.send_error(404, 'Not Found')\n\ndef run_server(host: str = 'localhost', port: int = 8000) -> None:\n    server_address = (host, port)\n    httpd = HTTPServer(server_address, SimpleHTTPRequestHandler)\n    print(f\"Serving HTTP on {host} port {port} (http://{host}:{port}/) ...\")\n    try:\n        httpd.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nServer stopped by user.\")\n    finally:\n        httpd.server_close()\n\nif __name__ == '__main__':\n    run_server()\n"
+    }
+  ],
+  "entrypoint": "src.server.run_server",
+  "run_command": "python src/server.py",
+  "notes": [
+    "The server runs a simple HTTP server on localhost:8000.",
+    "GET / serves the input form.",
+    "POST / accepts user text, stores it in memory, and displays the submitted text.",
+    "In-memory storage is handled in src.model without external persistence.",
+    "The UI module provides HTML rendering functions.",
+    "The server module ties UI and model together and runs the HTTP server."
+  ],
+  "text": "# File: src/model.py\nfrom dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass UserInput:\n    text: str\n\n_storage: list[UserInput] = []\n\ndef store_user_input(text: str) -> None:\n    user_input = UserInput(text=text)\n    _storage.append(user_input)\n\ndef get_last_user_input() -> Optional[UserInput]:\n    if _storage:\n        return _storage[-1]\n    return None\n\n# File: src/ui.py\nfrom typing import Optional\nfrom src.model import UserInput\n\ndef render_input_form() -> str:\n    return (\"\"\"\n<!DOCTYPE html>\n<html lang=\\\"en\\\">\n<head><meta charset=\\\"UTF-8\\\"><title>User Input</title></head>\n<body>\n  <h1>Enter Text</h1>\n  <form method=\\\"post\\\">\n    <textarea name=\\\"user_text\\\" rows=\\\"4\\\" cols=\\\"50\\\"></textarea><br>\n    <input type=\\\"submit\\\" value=\\\"Submit\\\">\n  </form>\n</body>\n</html>\n\"\"\")\n\ndef render_display_page(user_input: Optional[UserInput]) -> str:\n    text_display = user_input.text if user_input else \"<i>No input submitted yet.</i>\"\n    return f\"\"\"\n<!DOCTYPE html>\n<html lang=\\\"en\\\">\n<head><meta charset=\\\"UTF-8\\\"><title>Display Input</title></head>\n<body>\n  <h1>Submitted Text</h1>\n  <div style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px;\\\">{text_display}</div>\n  <a href=\\\"/\\\">Back to input form</a>\n</body>\n</html>\n\"\"\"\n\n# File: src/server.py\nfrom http.server import HTTPServer, BaseHTTPRequestHandler\nfrom urllib.parse import parse_qs\nfrom src.ui import render_input_form, render_display_page\nfrom src.model import store_user_input, get_last_user_input\n\nclass SimpleHTTPRequestHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == '/':\n            self.send_response(200)\n            self.send_header('Content-type', 'text/html; charset=utf-8')\n            self.end_headers()\n            html = render_input_form()\n            self.wfile.write(html.encode('utf-8'))\n        else:\n            self.send_error(404, 'Not Found')\n\n    def do_POST(self):\n        if self.path == '/':\n            content_length = int(self.headers.get('Content-Length', 0))\n            post_data = self.rfile.read(content_length).decode('utf-8')\n            params = parse_qs(post_data)\n            user_text = params.get('user_text', [''])[0]\n            store_user_input(user_text)\n\n            self.send_response(200)\n            self.send_header('Content-type', 'text/html; charset=utf-8')\n            self.end_headers()\n            last_input = get_last_user_input()\n            html = render_display_page(last_input)\n            self.wfile.write(html.encode('utf-8'))\n        else:\n            self.send_error(404, 'Not Found')\n\ndef run_server(host: str = 'localhost', port: int = 8000) -> None:\n    server_address = (host, port)\n    httpd = HTTPServer(server_address, SimpleHTTPRequestHandler)\n    print(f\"Serving HTTP on {host} port {port} (http://{host}:{port}/) ...\")\n    try:\n        httpd.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nServer stopped by user.\")\n    finally:\n        httpd.server_close()\n\nif __name__ == '__main__':\n    run_server()",
+  "usage": {
+    "prompt_tokens": 1033,
+    "completion_tokens": 1077,
+    "total_tokens": 2110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

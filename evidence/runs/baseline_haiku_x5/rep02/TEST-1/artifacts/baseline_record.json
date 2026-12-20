@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate a program that prints the first 10 prime numbers.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "```json\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"def is_prime(n):\\n    if n < 2:\\n        return False\\n    if n == 2:\\n        return True\\n    if n % 2 == 0:\\n        return False\\n    for i in range(3, int(n**0.5) + 1, 2):\\n        if n % i == 0:\\n            return False\\n    return True\\n\\ndef get_first_n_primes(n):\\n    primes = []\\n    candidate = 2\\n    while len(primes) < n:\\n        if is_prime(candidate):\\n            primes.append(candidate)\\n        candidate += 1\\n    return primes\\n\\nif __name__ == \\\"__main__\\\":\\n    primes = get_first_n_primes(10)\\n    print(\\\"The first 10 prime numbers are:\\\")\\n    for i, prime in enumerate(primes, 1):\\n        print(f\\\"{i}. {prime}\\\")\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"Generates the first 10 prime numbers using trial division\",\n    \"is_prime() function checks divisibility up to sqrt(n) for efficiency\",\n    \"Output displays each prime with its ordinal position\"\n  ]\n}\n```",
+  "usage": {
+    "input_tokens": 317,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 410,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and CLI orchestration for puzzle solver",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.persistence",
+        "src.puzzle",
+        "src.solver",
+        "src.ui"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "SQLite3 database layer for puzzle states, entities, moves, and solutions",
+      "exports": [
+        "PersistenceLayer",
+        "init_database",
+        "save_state",
+        "load_state",
+        "save_solution",
+        "load_solution"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "json"
+      ]
+    },
+    {
+      "path": "src/puzzle.py",
+      "purpose": "Core puzzle domain model: entities, states, constraints, and validation",
+      "exports": [
+        "Entity",
+        "PuzzleState",
+        "Move",
+        "Solution",
+        "validate_state",
+        "apply_constraints"
+      ],
+      "dependencies": [
+        "dataclasses",
+        "typing",
+        "enum"
+      ]
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Search algorithm implementation using BFS to find valid solution path",
+      "exports": [
+        "PuzzleSolver",
+        "find_solution",
+        "generate_valid_moves"
+      ],
+      "dependencies": [
+        "src.puzzle",
+        "collections",
+        "typing"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "CLI interface for displaying states, moves, and interactive puzzle execution",
+      "exports": [
+        "display_state",
+        "display_move",
+        "display_solution",
+        "prompt_user"
+      ],
+      "dependencies": [
+        "src.puzzle"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration constants and puzzle initialization parameters",
+      "exports": [
+        "DB_PATH",
+        "INITIAL_CONFIG",
+        "ENTITY_TYPES",
+        "CONSTRAINTS"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py::main"
+  ],
+  "notes": [
+    "Layered deterministic architecture: config → puzzle domain → persistence → solver → ui",
+    "All puzzle state transitions are deterministic and reproducible via BFS search",
+    "SQLite3 provides local single-user persistence on Windows without external dependencies",
+    "Constraint validation occurs at state generation and move application stages",
+    "Solution reconstruction via parent_state_id chain from goal state to initial state",
+    "No external API calls; all reasoning contained within application modules",
+    "CLI interactive surface displays state transitions and solution sequence step-by-step"
+  ],
+  "usage": {
+    "input_tokens": 1803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 661,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Prometheon Builder Summary – Task Manager (66ea8526fc95)\n\n## Core Objective\nMinimal task persistence and retrieval system. Users add tasks with optional metadata, retrieve full list, mark completion state. No authentication, no collaboration.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python Flask) – single process, no clustering\n- **Persistence**: SQLite (file-based, zero ops) or JSON file with fs module\n- **Frontend**: HTML + vanilla JS or lightweight template (EJS/Handlebars)\n- **Transport**: REST API (GET /tasks, POST /tasks)\n\n## Primary Data Model\n```\nTask {\n  id: uuid or auto-increment\n  title: string (required, max 255 chars)\n  description: string (optional, max 1000 chars)\n  completed: boolean (default false)\n  created_at: timestamp\n  updated_at: timestamp\n}\n```\n\n## Required User Flows\n1. **Add Task**: Form input → POST /tasks → persist → redirect to list\n2. **List Tasks**: GET /tasks → render table/cards with title, status, timestamps\n3. **Toggle Complete**: PATCH /tasks/:id → flip completed flag → refresh view\n4. **Delete Task** (optional): DELETE /tasks/:id → remove → refresh\n\n## Minimal Implementation Sequence\n1. Initialize project, install dependencies (express, sqlite3 or fs)\n2. Define schema and create DB/file structure\n3. Build POST /tasks endpoint with validation\n4. Build GET /tasks endpoint with sorting/filtering\n5. Build PATCH /tasks/:id for completion toggle\n6. Create single-page HTML form + task list view\n7. Wire frontend to API with fetch()\n8. Test add → list → toggle flow end-to-end\n\n## Validation Criteria\n- ✓ Task title required, non-empty, ≤255 chars\n- ✓ Duplicate prevention (optional: warn on identical titles within 1 hour)\n- ✓ Persistence survives app restart\n- ✓ List displays all tasks with correct state\n- ✓ Toggle completion updates immediately in UI\n- ✓ Timestamps accurate and readable\n- ✓ No unhandled errors on malformed input\n\n**Estimated scope**: 2–4 hours (backend + frontend + basic styling).",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

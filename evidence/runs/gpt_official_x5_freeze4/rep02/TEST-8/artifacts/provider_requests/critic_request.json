@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "Core Objective:\nDevelop an application that solves the classic wolf-goat-cabbage river crossing puzzle by leveraging an external reasoning engine (e.g., Prolog, SMT solver) to compute valid move sequences, presenting solutions interactively.\n\nLikely Minimal Stack:\n- Frontend: React or lightweight SPA framework for UI\n- Backend: Node.js/Express or Python Flask for API orchestration\n- External Reasoning System: Prolog engine (SWI-Prolog) or SMT solver accessible via API or subprocess\n- Persistence: Minimal or none; optionally lightweight DB (SQLite) to store user sessions or solution logs\n- Communication: REST or RPC between backend and reasoning engine\n\nPrimary Data Model:\n- Puzzle State: Representation of positions (left/right bank) of wolf, goat, cabbage, and boat\n- Move: Transition from one state to another (which entity crosses)\n- Solution Path: Ordered list of valid moves leading from initial to goal state\n- User Session: Tracks current puzzle state and solution progress (optional)\n\nRequired User Flows:\n1. User accesses puzzle interface showing initial state.\n2. User requests solution generation; backend invokes reasoning engine.\n3. System returns solution steps; UI displays step-by-step moves.\n4. User can step through solution or reset puzzle.\n5. Optional: User attempts manual moves with validation feedback.\n\nMinimal Implementation Sequence:\n1. Define puzzle state and rules formally in reasoning system.\n2. Implement backend integration to query reasoning engine for solution paths.\n3. Build frontend UI to visualize puzzle state and solution steps.\n4. Connect frontend to backend API for solution retrieval.\n5. Add user controls for stepping through or resetting puzzle.\n6. Optional: Implement manual move validation and feedback.\n\nLikely Validation Criteria:\n- Correctness: Returned solution sequences must satisfy puzzle constraints (no illegal states).\n- Completeness: Solution covers full path from initial to goal state.\n- Responsiveness: Solution generation and UI updates occur within acceptable latency (<2s).\n- Usability: UI clearly represents puzzle state and solution steps.\n- Robustness: Handles invalid user inputs gracefully if manual moves allowed.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

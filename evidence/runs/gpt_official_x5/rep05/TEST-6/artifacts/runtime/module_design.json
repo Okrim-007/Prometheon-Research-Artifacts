@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/data_access.py",
+      "purpose": "Handle all interactions with the SQLite database, including creating tables, inserting expense records, and querying expenses for reports.",
+      "exports": [
+        "init_db",
+        "add_expense",
+        "get_expenses",
+        "get_expense_summary"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implement business rules such as validating expense data and processing data aggregation for summary reports.",
+      "exports": [
+        "validate_expense_data",
+        "aggregate_expenses_by_category",
+        "aggregate_expenses_by_date"
+      ],
+      "dependencies": [
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide the command-line interface for user interaction, including input prompts for adding expenses and commands to view summary reports.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "business_logic",
+        "data_access",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The layered architecture separates UI (cli.py), business logic (business_logic.py), and data persistence (data_access.py).",
+    "SQLite is used as a local database for persistence with a simple schema for Expense records.",
+    "The CLI module is the single entrypoint for user interaction.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance constraints."
+  ],
+  "usage": {
+    "prompt_tokens": 948,
+    "completion_tokens": 341,
+    "total_tokens": 1289,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

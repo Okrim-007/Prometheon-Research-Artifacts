@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A deterministic program that identifies and prints the first 10 prime numbers. The application uses a simple primality test algorithm to iterate through integers, test each for primality, and accumulate results until 10 primes are found.",
+  "architecture": {
+    "style": "procedural_functional",
+    "runtime": "Python 3.11 standard library",
+    "ui_surface": "console_stdout",
+    "persistence": "none"
+  },
+  "entities": [
+    {
+      "name": "PrimeGenerator",
+      "fields": [
+        "count: int (accumulated prime count)",
+        "candidate: int (current number being tested)",
+        "primes: list[int] (collected prime numbers)"
+      ]
+    },
+    {
+      "name": "PrimalityTest",
+      "fields": [
+        "number: int (value to test)",
+        "is_prime: bool (result)"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "main_execution",
+      "steps": [
+        "Initialize prime collection list and candidate counter at 2",
+        "While prime count < 10: test candidate for primality",
+        "If candidate is prime: add to collection, increment count",
+        "Increment candidate",
+        "Output all 10 primes to stdout",
+        "Terminate"
+      ]
+    },
+    {
+      "name": "primality_test",
+      "steps": [
+        "Accept integer candidate",
+        "If candidate < 2: return false",
+        "If candidate == 2: return true",
+        "If candidate is even: return false",
+        "Test divisibility from 3 to sqrt(candidate) by odd numbers only",
+        "If any divisor found: return false",
+        "Return true"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation",
+    "Deterministic artifact output required",
+    "Program must output exactly 10 prime numbers",
+    "Output must be to console stdout",
+    "No external dependencies beyond Python 3.11 standard library",
+    "Single-user local execution model",
+    "Windows-compatible implementation"
+  ],
+  "usage": {
+    "input_tokens": 1310,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 600,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

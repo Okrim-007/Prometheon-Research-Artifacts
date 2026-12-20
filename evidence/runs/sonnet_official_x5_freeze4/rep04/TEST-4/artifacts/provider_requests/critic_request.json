@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Builder Summary: Text Display Web Application\n\n## Core Objective\nSingle-page web application enabling users to input text via form and display it immediately on the same page. No persistence required for MVP.\n\n## Minimal Stack\n- **Frontend**: Vanilla HTML5 + CSS3 + JavaScript (no framework overhead)\n- **Server**: None required (pure client-side)\n- **Deployment**: Static file hosting (GitHub Pages, Netlify, or local file)\n\n## Primary Data Model\n```\nTextEntry {\n  content: string\n  timestamp: number (optional for display ordering)\n}\n```\nIn-memory array storage; no database needed for bootstrap phase.\n\n## Required User Flows\n1. **Input Flow**: User types/pastes text into textarea → clicks submit button\n2. **Display Flow**: Text appears in designated display area below input\n3. **Clear Flow** (optional): Reset button clears display area\n\n## Minimal Implementation Sequence\n**Phase 1** (30 min): HTML skeleton with textarea, submit button, display div\n\n**Phase 2** (20 min): CSS styling for readable layout and visual hierarchy\n\n**Phase 3** (40 min): JavaScript event handling\n- Capture form submission\n- Prevent page reload\n- Extract input value\n- Inject into DOM display area\n- Clear input field after submission\n\n**Phase 4** (20 min): Enhancement - display multiple entries as list with timestamps\n\n**Phase 5** (10 min): Basic validation (empty input prevention, character limit warning)\n\n## Validation Criteria\n- Text input accepts minimum 1 character\n- Submit displays text within 100ms\n- Display persists until page refresh\n- Works in Chrome, Firefox, Safari\n- Responsive on mobile viewport\n- No console errors\n- Accessible via keyboard navigation\n\nTotal estimated implementation: 2 hours for production-ready MVP.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

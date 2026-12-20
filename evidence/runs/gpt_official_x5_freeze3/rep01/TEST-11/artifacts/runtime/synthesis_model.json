@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A program to encrypt and decrypt files using AES-256 encryption, ensuring secure file confidentiality and integrity.",
+  "architecture": {
+    "style": "modular layered architecture",
+    "runtime": "Python 3.11 standard runtime",
+    "ui_surface": "command-line interface (CLI)",
+    "persistence": "local file system for input/output files"
+  },
+  "entities": [
+    {
+      "name": "FileData",
+      "fields": [
+        "filepath",
+        "content_bytes"
+      ]
+    },
+    {
+      "name": "EncryptionKey",
+      "fields": [
+        "key_bytes"
+      ]
+    },
+    {
+      "name": "CipherConfig",
+      "fields": [
+        "algorithm",
+        "mode",
+        "iv"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "EncryptFile",
+      "steps": [
+        "Read input file bytes",
+        "Generate or receive AES-256 key",
+        "Generate initialization vector (IV)",
+        "Encrypt file bytes using AES-256 in CBC mode with PKCS7 padding",
+        "Write encrypted bytes and IV to output file"
+      ]
+    },
+    {
+      "name": "DecryptFile",
+      "steps": [
+        "Read encrypted file bytes and IV",
+        "Receive AES-256 key",
+        "Decrypt bytes using AES-256 in CBC mode with PKCS7 padding",
+        "Write decrypted bytes to output file"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item ID must remain WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 412,
+    "total_tokens": 1558,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

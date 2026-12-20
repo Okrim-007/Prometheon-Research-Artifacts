@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Command-line entry point that parses arguments and orchestrates encryption/decryption operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "argparse",
+        "sys",
+        "src.cli",
+        "src.file_handler",
+        "src.encryption_service"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface configuration and argument parsing logic",
+      "exports": [
+        "parse_arguments",
+        "validate_arguments"
+      ],
+      "dependencies": [
+        "argparse",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/encryption_service.py",
+      "purpose": "AES-256-CBC encryption and decryption operations with PBKDF2 key derivation",
+      "exports": [
+        "EncryptionService"
+      ],
+      "dependencies": [
+        "cryptography.hazmat.primitives.ciphers",
+        "cryptography.hazmat.primitives.kdf.pbkdf2",
+        "cryptography.hazmat.primitives.hashes",
+        "cryptography.hazmat.backends",
+        "os",
+        "secrets"
+      ]
+    },
+    {
+      "path": "src/file_handler.py",
+      "purpose": "File I/O operations for reading plaintext, writing encrypted data, and reading encrypted files",
+      "exports": [
+        "FileHandler"
+      ],
+      "dependencies": [
+        "pathlib",
+        "struct"
+      ]
+    },
+    {
+      "path": "src/exceptions.py",
+      "purpose": "Custom exception classes for encryption, decryption, and file handling errors",
+      "exports": [
+        "EncryptionError",
+        "DecryptionError",
+        "FileHandlerError"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The cryptography library is the only external dependency required for AES-256 and PBKDF2",
+    "File format: [32-byte salt][16-byte IV][encrypted data]",
+    "PBKDF2 uses SHA-256 with 600000 iterations for key derivation",
+    "AES-256-CBC mode requires PKCS7 padding handled by cryptography library",
+    "All file operations use binary mode to support arbitrary file types",
+    "Error handling includes file not found, permission errors, and decryption failures",
+    "CLI supports encrypt and decrypt subcommands with input, output, and password arguments"
+  ],
+  "usage": {
+    "input_tokens": 1535,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 634,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

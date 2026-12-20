@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_execution_trace",
+  "request_id": "518cf0e573f1",
+  "steps": [
+    {
+      "step_name": "request_submit",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:07:13Z",
+      "finished_at": "2026-10-09T13:07:13Z",
+      "notes": null
+    },
+    {
+      "step_name": "builder",
+      "role": "builder",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:07:13Z",
+      "finished_at": "2026-10-09T13:07:20Z",
+      "notes": "# Prometheon Builder Summary – Request 518cf0e573f1\n\n## Core Objective\nBuild a local document Q&A system that ingests text files, indexes them, and answers user queries with source attribution. No cloud dependencies; all processing on-device.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for API + document processing\n- **Indexing**: SQLite + full-text search OR simple in-memory vector embeddings (sentence-transformers)\n- **Frontend**: Web UI (HTML/JS) or CLI\n- **LLM Integration**: Local model (Ollama/LLaMA.cpp) or API fallback (OpenAI)\n\n## Primary Data Model\n- **Documents table**: id, filename, content, upload_timestamp, indexed_status\n- **Chunks table**: id, doc_id, text, embedding (if vector search), position\n- **Queries table**: id, query_text, response, sources, timestamp\n\n## Required User Flows\n1. **Upload**: Drag-drop or file picker → parse .txt/.pdf → chunk → index\n2. **Query**: Text input → retrieve relevant chunks → generate answer → display with source links\n3. **Management**: View indexed docs, delete, re-index\n\n## Minimal Implementation Sequence\n1. Document ingestion + chunking (512-token windows, overlap)\n2. Full-text search indexing (SQLite FTS5)\n3. Basic retrieval + ranking (BM25 or TF-IDF)\n4. LLM prompt wrapper (context + query → answer)\n5. Web UI (query form + results display)\n6. Source attribution (chunk → document mapping)\n\n## Validation Criteria\n- ✓ Answers grounded in uploaded documents\n- ✓ Source citations accurate and clickable\n- ✓ Sub-2s query latency on 10MB corpus\n- ✓ Handles 50+ documents without degradation\n- ✓ No external API calls required (offline-capable)"
+    },
+    {
+      "step_name": "researcher",
+      "role": "researcher",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:07:20Z",
+      "finished_at": "2026-10-09T13:07:20Z",
+      "notes": "2 knowledge sources retrieved"
+    },
+    {
+      "step_name": "critic",
+      "role": "critic",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:07:20Z",
+      "finished_at": "2026-10-09T13:07:23Z",
+      "notes": "The builder direction is acceptable and aligns well with the core objective of an offline local document Q&A system with source attribution. The chosen stack and data model are appropriate for the scope.\n\nTop risks include: \n1) Chunking strategy—512-token windows with overlap may cause context fragmentation or excessive redundancy, impacting retrieval quality and latency.\n2) Indexing approach—SQLite FTS5 may struggle with semantic search compared to vector embeddings, potentially reducing answer relevance.\n3) LLM integration—local models (Ollama/LLaMA.cpp) may have limited capacity or require significant resources, risking latency and answer quality.\n4) Source attribution accuracy depends on precise chunk-to-document mapping, which can be complex with overlapping chunks.\n\nMissing constraints/assumptions:\n- No explicit document size limits or max corpus size beyond 50 docs/10MB.\n- No mention of PDF parsing robustness or OCR for scanned PDFs.\n- Assumes local LLM availability and hardware capacity.\n- No fallback or error handling strategy if local LLM fails.\n\nMinimum corrections before execution:\n- Clarify document size limits and PDF parsing capabilities.\n- Define fallback mechanisms for LLM and indexing methods.\n- Validate chunking parameters to balance context and performance.\n- Specify hardware assumptions to ensure offline local model feasibility."
+    },
+    {
+      "step_name": "autonomy_plan",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-09T13:07:23Z",
+      "finished_at": "2026-10-09T13:08:21Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "skipped",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": "_artifacts/autonomy/518cf0e573f1",
+      "started_at": "2026-10-09T13:08:21Z",
+      "finished_at": "2026-10-09T13:08:21Z",
+      "notes": "code_fragment detected — skipping execute_work_plan"
+    },
+    {
+      "step_name": "decision_policy",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "518cf0e573f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:08:41Z",
+      "finished_at": "2026-10-09T13:08:41Z",
+      "notes": "continue"
+    }
+  ]
+}

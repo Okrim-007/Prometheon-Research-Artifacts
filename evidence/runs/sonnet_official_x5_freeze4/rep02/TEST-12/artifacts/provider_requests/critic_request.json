@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "416d5f7775f1",
+  "statement": "Create a multi-user authentication system with JWT tokens, refresh token rotation, and token blacklisting.",
+  "builder_summary": "# Multi-User JWT Authentication System - Builder Summary\n\n## Core Objective\nSecure stateless authentication with JWT access/refresh tokens, automatic rotation, and revocation capability via blacklist.\n\n## Minimal Stack\n- **Runtime**: Node.js + Express (or Python + FastAPI)\n- **Database**: PostgreSQL for users/refresh tokens, Redis for blacklist\n- **Auth**: bcrypt for passwords, jsonwebtoken library\n- **Transport**: HTTP-only cookies for refresh tokens, Authorization header for access tokens\n\n## Primary Data Model\n**Users**: id, email, password_hash, created_at, updated_at\n**RefreshTokens**: id, user_id, token_hash, expires_at, created_at, revoked_at\n**Blacklist** (Redis): access_token_jti → expiry_timestamp\n\n## Required User Flows\n1. **Register**: email/password → hash password → create user → return tokens\n2. **Login**: validate credentials → generate access (15min) + refresh (7d) tokens → store refresh token hash\n3. **Refresh**: validate refresh token → check not revoked → rotate (issue new pair, revoke old) → return new tokens\n4. **Logout**: blacklist current access token JTI → revoke refresh token\n5. **Protected Route**: verify access token → check blacklist → allow/deny\n\n## Minimal Implementation Sequence\n1. Database schema + migrations (users, refresh_tokens tables)\n2. User registration endpoint with password hashing\n3. Login endpoint generating token pair (JWT with JTI claim)\n4. Auth middleware validating access tokens + blacklist check\n5. Refresh endpoint with rotation logic\n6. Logout endpoint (blacklist + revoke)\n7. Redis integration for blacklist with TTL\n\n## Validation Criteria\n- Cannot access protected routes with expired/invalid tokens\n- Refresh token single-use enforced (old token fails after rotation)\n- Logged-out tokens rejected within 30 seconds\n- Concurrent sessions supported per user\n- Token expiry times configurable via environment",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

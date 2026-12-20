@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/crypto_service.py",
+      "purpose": "Provides encryption and decryption operations using AES-256-CBC with PBKDF2 key derivation",
+      "exports": [
+        "encrypt_data",
+        "decrypt_data",
+        "derive_key"
+      ],
+      "dependencies": [
+        "cryptography.hazmat.primitives.ciphers",
+        "cryptography.hazmat.primitives.kdf.pbkdf2",
+        "cryptography.hazmat.primitives.hashes",
+        "os",
+        "secrets"
+      ]
+    },
+    {
+      "path": "src/file_handler.py",
+      "purpose": "Handles file I/O operations for reading and writing binary data with error handling",
+      "exports": [
+        "read_file_binary",
+        "write_file_binary",
+        "validate_file_path"
+      ],
+      "dependencies": [
+        "pathlib",
+        "os"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface using argparse for encrypt and decrypt operations",
+      "exports": [
+        "main",
+        "parse_arguments"
+      ],
+      "dependencies": [
+        "argparse",
+        "sys",
+        "getpass",
+        "src.crypto_service",
+        "src.file_handler"
+      ]
+    },
+    {
+      "path": "src/__init__.py",
+      "purpose": "Package initialization marker",
+      "exports": [],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "crypto_service.py implements AES-256-CBC encryption with PBKDF2-HMAC-SHA256 key derivation using 600000 iterations",
+    "Salt (32 bytes) and IV (16 bytes) are prepended to encrypted file output",
+    "file_handler.py provides safe file operations with proper error handling for missing files and permission errors",
+    "cli.py uses argparse with subcommands 'encrypt' and 'decrypt', prompting for password via getpass for security",
+    "Requires cryptography library installation: pip install cryptography",
+    "All modules use type hints for Python 3.11 compatibility",
+    "Error messages are user-friendly and directed to stderr",
+    "Encrypted files use .enc extension by default if output path not specified"
+  ],
+  "usage": {
+    "input_tokens": 1549,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 656,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

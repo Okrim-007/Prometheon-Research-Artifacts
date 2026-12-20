@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "518cf0e573f1",
+  "statement": "Create an application that answers questions based on a set of local text documents.",
+  "builder_summary": "# Prometheon Builder Summary – Document QA System\n\n## Core Objective\nBuild a local-first question-answering system that ingests text documents and retrieves contextually relevant answers without external API dependencies.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for document processing and query handling\n- **Embedding/Retrieval**: Local embedding model (sentence-transformers) + vector store (FAISS or Chroma)\n- **LLM**: Local inference engine (Ollama, llama.cpp, or similar) for answer generation\n- **Frontend**: Single-page app (React/Vue) or CLI interface\n- **Persistence**: SQLite for metadata; vector DB for embeddings\n\n## Primary Data Model\n- **Documents**: id, filename, content, upload_timestamp, chunk_id\n- **Embeddings**: chunk_id, vector, source_doc_id\n- **Queries**: id, question, retrieved_chunks, answer, timestamp\n\n## Required User Flows\n1. **Document Upload**: Accept .txt/.pdf files → chunk → embed → persist\n2. **Query Submission**: User question → embed → semantic search → LLM context assembly → answer generation\n3. **Result Display**: Show answer + source citations (document name, chunk reference)\n4. **Document Management**: List, delete, re-index documents\n\n## Minimal Implementation Sequence\n1. Document ingestion pipeline (chunking, embedding, storage)\n2. Vector similarity search endpoint\n3. LLM integration for answer synthesis\n4. Basic web UI or CLI for interaction\n5. Citation/provenance tracking\n6. Error handling and edge cases\n\n## Validation Criteria\n- Answers grounded in uploaded documents (no hallucination outside corpus)\n- Sub-second query latency for <100MB document sets\n- Accurate source attribution\n- Graceful handling of out-of-domain questions\n- Reproducible results across identical queries",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

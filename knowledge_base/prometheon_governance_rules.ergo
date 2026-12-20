@@ -1,0 +1,94 @@
+// ============================================================
+// Prometheon WI-METHOD Corpus -- HiLog Governance Rules
+// File: prometheon_governance_rules.ergo
+// ErgoAI 3.0 (F-logic + HiLog)
+//
+// Rules only, no facts and no queries. Included by
+//   prometheon_governance_full.ergo   (validation of the corpus)
+//   governance_rules_test.ergo        (seeded-violation tests, WI-METHOD-0096)
+// ============================================================
+
+// Rule 1: wi_complete
+// Every DONE WI must have a verify pointer.
+wi_complete(?WI) :-
+    ?WI : WorkItem[status -> done],
+    ?WI : WorkItem[has_verify -> \true].
+
+// Rule 2: chain_gap  (defined here since WI-METHOD-0096; before, the query
+// referred to a predicate that was not loaded and could never report a gap)
+// WI depends on Dep, but Dep declares no produced artifact.
+chain_gap(?WI, ?Dep) :-
+    ?WI : WorkItem[depends_on -> ?Dep],
+    \naf ?Dep : WorkItem[produces -> ?_].
+
+// Rule 2b: gap_target -- each depended-on WI without declared product, once.
+gap_target(?Dep) :-
+    chain_gap(?_WI, ?Dep).
+
+// Rule 3: transitive_dep (recursive)
+// Transitive closure of depends_on.
+transitive_dep(?WI, ?Ancestor) :-
+    ?WI : WorkItem[depends_on -> ?Ancestor].
+transitive_dep(?WI, ?Ancestor) :-
+    ?WI : WorkItem[depends_on -> ?Mid],
+    transitive_dep(?Mid, ?Ancestor).
+
+// Rule 4: role_present
+// Roles that occur in the corpus.
+role_present(?Role) :-
+    ?_ : WorkItem[role -> ?Role].
+
+// Rule 5: deep_chain
+// DONE WI with at least 10 transitive ancestors.
+deep_chain(?WI, ?Depth) :-
+    ?WI : WorkItem[status -> done],
+    ?Depth = countdistinct{?A | transitive_dep(?WI, ?A), ?A : WorkItem[]},
+    ?Depth >= 10.
+
+// Rule 6: role_count
+// Number of WIs per role.
+role_count(?Role, ?Count) :-
+    role_present(?Role),
+    ?Count = countdistinct{?WI | ?WI : MethodologyWI[role -> ?Role]}.
+
+// Rule 7: wi_with_role (HiLog, WI-METHOD-0100)
+// One parameterized view per role: wi_with_role(governance)(?WI) and so on.
+// The predicate name is a term; it replaces one hand-written rule per role.
+wi_with_role(?Role)(?WI) :-
+    ?WI : WorkItem[role -> ?Role].
+
+// Rule 8: orphan_wi
+// DONE WI with no depends_on and no produces.
+orphan_wi(?WI) :-
+    ?WI : WorkItem[status -> done],
+    \naf ?WI : WorkItem[depends_on -> ?_],
+    \naf ?WI : WorkItem[produces   -> ?_].
+
+// ---- Invariants as data (HiLog, WI-METHOD-0100) --------------------------
+// An invariant names the class it ranges over and the predicate that must
+// hold for every member. One generic rule checks all of them: the predicate
+// is a variable (?P(?X)). A new invariant is one fact, not a new query.
+
+// Rule 9: deps_declare_products -- every dependency of the WI declares a product
+deps_declare_products(?WI) :-
+    ?WI : WorkItem,
+    \naf chain_gap(?WI, ?_).
+
+// Rule 10: linked -- the WI has a dependency or a product (not an orphan)
+linked(?WI) :-
+    ?WI : WorkItem,
+    \naf orphan_wi(?WI).
+
+invariant(complete_with_evidence,  MethodologyWI, wi_complete).
+invariant(dependencies_productive, MethodologyWI, deps_declare_products).
+invariant(linked_to_corpus,        MethodologyWI, linked).
+
+// declared exceptions (for example legitimate roots); facts in the including file
+exempt(none, none).
+
+// Rule 11: violates (HiLog: the invariant's predicate is applied as ?P(?X))
+violates(?Inv, ?X) :-
+    invariant(?Inv, ?Class, ?P),
+    ?X : ?Class,
+    \naf ?P(?X),
+    \naf exempt(?Inv, ?X).

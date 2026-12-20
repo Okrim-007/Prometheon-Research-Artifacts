@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests. The application uses http.server module to create a lightweight HTTP server capable of serving static HTML content without external dependencies.",
+  "architecture": {
+    "style": "single_file_server",
+    "runtime": "python_3.11_stdlib",
+    "ui_surface": "html_browser",
+    "persistence": "none"
+  },
+  "entities": [
+    {
+      "name": "HTTPRequestHandler",
+      "fields": [
+        "path",
+        "command",
+        "headers"
+      ]
+    },
+    {
+      "name": "HTMLPage",
+      "fields": [
+        "title",
+        "content",
+        "status_code"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "serve_html_page",
+      "steps": [
+        "Start HTTP server on localhost",
+        "Listen for incoming GET requests",
+        "Parse request path",
+        "Generate or retrieve HTML content",
+        "Send HTTP response with HTML payload",
+        "Log request to console"
+      ]
+    },
+    {
+      "name": "handle_get_request",
+      "steps": [
+        "Receive GET request",
+        "Determine requested resource path",
+        "Return HTML page with 200 status",
+        "Handle 404 for unknown paths"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use only Python 3.11 standard library",
+    "No external dependencies or pip packages",
+    "Single file implementation preferred",
+    "Must handle basic GET requests",
+    "Must serve at least one HTML page",
+    "Localhost binding only",
+    "Deterministic behavior required",
+    "Governed by WI-METHOD-0041",
+    "No Track A modification",
+    "No legacy WI mutation"
+  ],
+  "usage": {
+    "input_tokens": 1376,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 484,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

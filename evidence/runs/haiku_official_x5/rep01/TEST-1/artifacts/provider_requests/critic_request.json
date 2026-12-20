@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "fc997e04080a",
+  "statement": "Create a program that prints the first 10 prime numbers.",
+  "builder_summary": "# Prometheon Builder Summary: Prime Number Generator\n\n## Core Objective\nGenerate and display the first 10 prime numbers to stdout with minimal overhead.\n\n## Minimal Stack\n- Single-file executable (Python, Go, or compiled C)\n- No external dependencies\n- No persistence layer required\n- No UI framework (console output only)\n\n## Primary Data Model\n- Integer sequence: primes[] array/list\n- Counter: candidate number (starting 2)\n- Counter: prime count (0–10)\n- Boolean: primality test result\n\n## Required User Flows\n1. **Initialization**: Set candidate=2, primes=[], count=0\n2. **Primality Check**: Test if candidate divisible by any prime ≤ √candidate\n3. **Accumulation**: If prime, append to primes[], increment count\n4. **Iteration**: Increment candidate, repeat until count=10\n5. **Output**: Print primes[] in order\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Core primality function (trial division against known primes)\n2. **Phase 2**: Main loop with accumulator (candidate iteration, count tracking)\n3. **Phase 3**: Output formatting (newline-separated or comma-delimited)\n4. **Phase 4**: Execution & verification\n\n## Likely Validation Criteria\n- Output matches [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n- No duplicates\n- Strictly ascending order\n- Execution completes in <100ms\n- No runtime errors or undefined behavior\n\n**Estimated LOC**: 15–25 lines (core logic)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

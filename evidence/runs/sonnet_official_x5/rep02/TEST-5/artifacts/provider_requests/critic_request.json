@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver - Builder Summary\n\n## Core Objective\nBuild an application that accepts incomplete 9x9 Sudoku grids and returns valid solutions using constraint propagation and backtracking algorithms.\n\n## Minimal Stack\n- **Backend**: Python with Flask/FastAPI for REST API\n- **Algorithm**: Backtracking with constraint propagation (naked singles, hidden singles)\n- **Frontend**: React SPA with grid input component\n- **Persistence**: SQLite for puzzle storage (optional initial phase)\n- **Deployment**: Docker container, single-instance deployment\n\n## Primary Data Model\n```\nPuzzle:\n- id (uuid)\n- grid (81-char string, 0 for empty cells)\n- solution (81-char string)\n- difficulty (enum: easy/medium/hard)\n- created_at\n\nValidation rules stored as constants:\n- Row constraints (9 sets)\n- Column constraints (9 sets)\n- Box constraints (9 sets)\n```\n\n## Required User Flows\n1. **Input puzzle**: 9x9 grid interface, click cells to enter 1-9 or clear\n2. **Solve**: Submit grid → backend validates → returns solution with step visualization\n3. **Validate input**: Real-time feedback on rule violations before solving\n4. **View solution**: Display solved grid with original cells highlighted differently\n\n## Implementation Sequence\n1. Core solver algorithm (backtracking + constraint propagation) - CLI version\n2. Input validation module (check initial grid validity)\n3. REST API endpoint: POST /solve with grid array\n4. React grid component with state management\n5. API integration and error handling\n6. Solution display with visual differentiation\n7. Optional: puzzle generation, difficulty rating, persistence layer\n\n## Validation Criteria\n- Solves valid puzzles in <2 seconds for hard difficulty\n- Correctly identifies unsolvable/invalid inputs\n- Returns unique solution when exists\n- UI prevents invalid manual entries (duplicates in row/col/box)\n- 100% accuracy on benchmark puzzle set (50+ samples across difficulties)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

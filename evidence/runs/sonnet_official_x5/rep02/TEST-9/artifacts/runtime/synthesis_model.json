@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local document question-answering application that indexes text documents, processes user queries, and retrieves relevant answers using semantic search and text analysis. Single-user Windows application with local persistence.",
+  "architecture": {
+    "style": "modular_cli_with_indexing",
+    "runtime": "python_3.11",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filepath",
+        "filename",
+        "content",
+        "indexed_at",
+        "hash"
+      ]
+    },
+    {
+      "name": "Chunk",
+      "fields": [
+        "id",
+        "document_id",
+        "content",
+        "position",
+        "embedding_vector"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "timestamp",
+        "result_count"
+      ]
+    },
+    {
+      "name": "QueryResult",
+      "fields": [
+        "id",
+        "query_id",
+        "chunk_id",
+        "relevance_score"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_documents",
+      "steps": [
+        "scan_directory_for_text_files",
+        "read_document_content",
+        "compute_document_hash",
+        "check_if_already_indexed",
+        "split_into_chunks",
+        "generate_embeddings_or_keywords",
+        "store_document_and_chunks_in_database"
+      ]
+    },
+    {
+      "name": "answer_question",
+      "steps": [
+        "receive_user_query",
+        "process_query_text",
+        "generate_query_embedding_or_keywords",
+        "search_indexed_chunks",
+        "rank_results_by_relevance",
+        "retrieve_top_matching_chunks",
+        "format_and_return_answer"
+      ]
+    },
+    {
+      "name": "manage_index",
+      "steps": [
+        "list_indexed_documents",
+        "remove_document_from_index",
+        "rebuild_index",
+        "show_index_statistics"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No Track A modification",
+    "No legacy WI mutation",
+    "Deterministic artifacts required",
+    "Governing WI = WI-METHOD-0041",
+    "Local single-user design on Windows",
+    "Use Python 3.11 standard library where possible",
+    "Use sqlite3 for persistence",
+    "Minimal but functional implementation",
+    "No external API dependencies for core functionality",
+    "Text-based interface only"
+  ],
+  "usage": {
+    "input_tokens": 1324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 708,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

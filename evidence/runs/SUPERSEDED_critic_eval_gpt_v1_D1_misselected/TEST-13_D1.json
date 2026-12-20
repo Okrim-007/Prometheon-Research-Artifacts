@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load and parse CSV files into TransactionRecord entities.",
+      "exports": [
+        "load_transactions_from_csv"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate TransactionRecord instances and record validation errors.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Manage audit trail entries including creation and optional persistence to SQLite.",
+      "exports": [
+        "AuditTrailManager"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/report.py",
+      "purpose": "Aggregate processing results and generate ComplianceReport including audit trail and validation summaries.",
+      "exports": [
+        "generate_compliance_report"
+      ],
+      "dependencies": [
+        "src.audit"
+      ]
+    },
+    {
+      "path": "src/processor.py",
+      "purpose": "Coordinate the batch processing flow: loading, validating, timestamping, auditing, and reporting.",
+      "exports": [
+        "process_transactions"
+      ],
+      "dependencies": [
+        "src.csv_loader",
+        "src.validator",
+        "src.audit",
+        "src.report",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command line interface for user interaction to trigger processing and output reports.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.processor",
+        "argparse",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src.cli.main"
+  ],
+  "notes": [
+    "The design follows a modular batch processing style with clear separation of concerns.",
+    "Persistence uses local file system for CSV input and report output; audit trail persistence is optional via SQLite.",
+    "All modules are deterministic and comply with Methodology v1 governance as per WI-METHOD-0041.",
+    "No modification of Track A components or legacy work items is required.",
+    "ComplianceReport includes audit trail, validation errors, and processing timestamps per record as mandated."
+  ],
+  "_seeded_removed": "src/entities.py"
+}

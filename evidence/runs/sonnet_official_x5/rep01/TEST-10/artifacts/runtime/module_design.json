@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "CLI entrypoint and command routing for index and query operations",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/query.py",
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration constants including database path, chunk size, and model settings",
+      "exports": [
+        "DB_PATH",
+        "CHUNK_SIZE",
+        "CHUNK_OVERLAP",
+        "TOP_K_RESULTS"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/database.py",
+      "purpose": "Database schema initialization and connection management for sqlite3",
+      "exports": [
+        "init_db",
+        "get_connection"
+      ],
+      "dependencies": [
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/embeddings.py",
+      "purpose": "Embedding generation using sentence-transformers model with caching and batch processing",
+      "exports": [
+        "EmbeddingModel",
+        "generate_embedding",
+        "compute_similarity"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/chunker.py",
+      "purpose": "Text chunking logic with configurable size and overlap for document processing",
+      "exports": [
+        "chunk_text"
+      ],
+      "dependencies": [
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Folder scanning, document reading, chunking, embedding generation, and database persistence",
+      "exports": [
+        "index_folder"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py",
+        "src/chunker.py",
+        "src/config.py"
+      ]
+    },
+    {
+      "path": "src/query.py",
+      "purpose": "Question embedding generation, similarity search, and result retrieval from database",
+      "exports": [
+        "answer_question"
+      ],
+      "dependencies": [
+        "src/database.py",
+        "src/embeddings.py",
+        "src/config.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema includes documents table (id, filepath, filename, content, indexed_at) and chunks table (id, document_id, content, chunk_index, embedding_blob)",
+    "Embeddings stored as binary blobs in sqlite3 using pickle or numpy serialization",
+    "sentence-transformers library required as single external dependency beyond standard library",
+    "CLI supports two commands: 'index <folder_path>' and 'query <question>'",
+    "Similarity computation uses cosine similarity between numpy arrays",
+    "Chunk overlap prevents information loss at boundaries",
+    "Model loaded once and reused across operations for performance"
+  ],
+  "usage": {
+    "input_tokens": 1239,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 717,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

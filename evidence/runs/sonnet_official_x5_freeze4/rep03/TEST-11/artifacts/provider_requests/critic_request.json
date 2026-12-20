@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# File Encryption Tool - Builder Summary\n\n## Core Objective\nCommand-line utility for AES-256-GCM file encryption/decryption with key derivation from user passwords, supporting arbitrary file types with integrity verification.\n\n## Minimal Stack\n- Python 3.9+ with cryptography library (Fernet or AES-GCM primitives)\n- PBKDF2-HMAC-SHA256 for key derivation from passwords\n- argparse for CLI interface\n- No external dependencies beyond cryptography package\n\n## Primary Data Model\n**Encrypted File Structure:**\n- Salt (16 bytes) - for key derivation\n- Nonce/IV (12-16 bytes) - initialization vector\n- Ciphertext (variable) - encrypted file content\n- Authentication tag (16 bytes) - GCM integrity tag\n\n**In-Memory:**\n- Derived key (32 bytes from password + salt)\n- Plaintext/ciphertext buffers for streaming large files\n\n## Required User Flows\n1. **Encrypt**: `encrypt --input file.txt --output file.enc --password`\n2. **Decrypt**: `decrypt --input file.enc --output file.txt --password`\n3. **Error handling**: Wrong password, corrupted file, missing file\n\n## Minimal Implementation Sequence\n1. CLI argument parser (encrypt/decrypt modes, file paths, password input)\n2. Key derivation function (PBKDF2 with configurable iterations ~100k)\n3. Encryption function (generate salt/nonce, encrypt, prepend metadata)\n4. Decryption function (extract metadata, derive key, decrypt, verify tag)\n5. File I/O with chunked streaming for memory efficiency\n6. Error handling and user feedback\n\n## Validation Criteria\n- Encrypt then decrypt produces identical file (byte-perfect)\n- Wrong password fails decryption with clear error\n- Modified ciphertext fails authentication\n- Handles files 1KB to 1GB+ without memory issues\n- Same password produces different ciphertexts (unique salts/nonces)\n- Cross-platform compatibility (Windows/Linux/Mac)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_deliberation",
+  "request_id": "b95f40fb6285",
+  "provider_config": {
+    "builder": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "critic": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    }
+  },
+  "builder": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "builder",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external LLM API.\n\n## Minimal Stack\n- **Backend**: Python/Flask or Node/Express for API orchestration\n- **External Reasoning**: OpenAI/Anthropic API for puzzle-solving logic\n- **Frontend**: Static HTML/JS or React SPA\n- **Deployment**: Single container or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: [entities],\n  right_bank: [entities],\n  boat_position: \"left\"|\"right\"\n}\n\nMove: {\n  entity: \"wolf\"|\"goat\"|\"cabbage\"|null,\n  direction: \"left_to_right\"|\"right_to_left\"\n}\n\nSolution: {\n  initial_state: State,\n  moves: [Move],\n  final_state: State,\n  reasoning: string\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers puzzle solve → system queries LLM with structured prompt → displays step-by-step solution with state transitions\n2. **Validation View**: Show each move with before/after states, highlight constraint violations if any\n3. **Reset/Retry**: Allow re-solving with different LLM parameters or prompts\n\n## Implementation Sequence\n1. Create state representation and validation logic (constraint checking)\n2. Build LLM prompt template requesting structured solution output\n3. Implement API endpoint that sends prompt, parses LLM response into Move sequence\n4. Add solution validator that verifies no illegal states occur\n5. Build minimal UI displaying initial state, move sequence, and final state\n6. Add error handling for LLM failures/invalid responses\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No illegal states (wolf+goat or goat+cabbage alone)\n- All moves are valid (boat capacity, entity availability)\n- LLM reasoning is captured and displayable\n- Handles LLM API errors gracefully",
+    "metadata": {
+      "role": "builder",
+      "model": "claude-sonnet-4-5",
+      "usage": {
+        "input_tokens": 168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 508,
+        "service_tier": "standard",
+        "inference_geo": "not_available"
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "builder",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+          "timeout_sec": 120
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+      "timeout_sec": 120
+    }
+  },
+  "researcher": {
+    "status": "succeeded",
+    "summary": "2 knowledge sources retrieved",
+    "sources_count": 2
+  },
+  "critic": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_result",
+    "role": "critic",
+    "provider": "command",
+    "status": "succeeded",
+    "summary": "The builder direction is generally acceptable, providing a clear architecture and data model for integrating an external LLM to solve the wolf-goat-cabbage puzzle. However, key risks include over-reliance on the LLM for generating fully valid, constraint-respecting solutions without fallback logic, and potential parsing errors from unstructured or inconsistent LLM outputs. The plan lacks explicit handling of boat capacity constraints beyond single-entity moves and does not clarify how to enforce or verify move legality before accepting LLM responses. Assumptions about LLM reliability and prompt engineering robustness are implicit but not addressed. Minimum corrections needed: explicitly define boat capacity and move constraints in validation logic; implement strict schema validation for LLM responses; add fallback or correction mechanisms if LLM outputs invalid moves; clarify error handling for partial or malformed LLM answers; and ensure the prompt template enforces structured, machine-parseable output to reduce parsing risk before execution.",
+    "metadata": {
+      "role": "critic",
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 587,
+        "completion_tokens": 186,
+        "total_tokens": 773,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "provider_config": {
+        "schema_version": 1,
+        "kind": "prometheon_provider_config",
+        "role": "critic",
+        "provider": "command",
+        "params": {
+          "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+          "timeout_sec": 60
+        }
+      },
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  },
+  "decision": {
+    "status": "ready",
+    "next_action": "autonomy_plan"
+  }
+}

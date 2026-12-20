@@ -1,0 +1,161 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src/main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "src/commands.py",
+                  "src/database.py"
+                ],
+                "exports": [
+                  "main"
+                ],
+                "path": "src/main.py",
+                "purpose": "CLI entrypoint and command routing for document indexing and querying operations"
+              },
+              {
+                "dependencies": [
+                  "src/indexer.py",
+                  "src/query_engine.py",
+                  "src/database.py"
+                ],
+                "exports": [
+                  "index_command",
+                  "query_command",
+                  "list_command",
+                  "remove_command",
+                  "clear_command",
+                  "stats_command"
+                ],
+                "path": "src/commands.py",
+                "purpose": "Command handlers for index, query, list, remove, clear, and stats operations"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "init_database",
+                  "get_connection"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite database initialization, schema management, and connection handling"
+              },
+              {
+                "dependencies": [
+                  "src/database.py"
+                ],
+                "exports": [
+                  "DocumentModel",
+                  "DocumentChunkModel",
+                  "QueryModel"
+                ],
+                "path": "src/models.py",
+                "purpose": "Data access layer for Document, DocumentChunk, and Query entities with CRUD operations"
+              },
+              {
+                "dependencies": [
+                  "src/models.py",
+                  "src/text_processor.py",
+                  "src/hash_utils.py"
+                ],
+                "exports": [
+                  "index_file",
+                  "index_directory"
+                ],
+                "path": "src/indexer.py",
+                "purpose": "Document ingestion, text extraction, chunking, hash computation, and storage orchestration"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "extract_text",
+                  "chunk_text"
+                ],
+                "path": "src/text_processor.py",
+                "purpose": "Text extraction from supported formats (txt, md) and content chunking logic"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "compute_file_hash"
+                ],
+                "path": "src/hash_utils.py",
+                "purpose": "File hash computation for duplicate detection using SHA-256"
+              },
+              {
+                "dependencies": [
+                  "src/models.py",
+                  "src/ranking.py"
+                ],
+                "exports": [
+                  "execute_query"
+                ],
+                "path": "src/query_engine.py",
+                "purpose": "Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "rank_chunks"
+                ],
+                "path": "src/ranking.py",
+                "purpose": "Relevance scoring for document chunks using TF-IDF or simple keyword overlap"
+              }
+            ],
+            "notes": [
+              "Uses sqlite3 from Python standard library for all persistence",
+              "Text extraction limited to txt and md formats using standard library to avoid external dependencies",
+              "Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance",
+              "Single-user local design with database file stored in application directory",
+              "All modules use Python 3.11 standard library except where explicitly noted",
+              "Error handling included for file I/O, database operations, and invalid inputs",
+              "CLI uses argparse from standard library for command parsing",
+              "Deterministic behavior ensured through consistent hashing and reproducible chunking"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/commands.py\",\"src/database.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"CLI entrypoint and command routing for document indexing and querying operations\"},{\"dependencies\":[\"src/indexer.py\",\"src/query_engine.py\",\"src/database.py\"],\"exports\":[\"index_command\",\"query_command\",\"list_command\",\"remove_command\",\"clear_command\",\"stats_command\"],\"path\":\"src/commands.py\",\"purpose\":\"Command handlers for index, query, list, remove, clear, and stats operations\"},{\"dependencies\":[],\"exports\":[\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite database initialization, schema management, and connection handling\"},{\"dependencies\":[\"src/database.py\"],\"exports\":[\"DocumentModel\",\"DocumentChunkModel\",\"QueryModel\"],\"path\":\"src/models.py\",\"purpose\":\"Data access layer for Document, DocumentChunk, and Query entities with CRUD operations\"},{\"dependencies\":[\"src/models.py\",\"src/text_processor.py\",\"src/hash_utils.py\"],\"exports\":[\"index_file\",\"index_directory\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document ingestion, text extraction, chunking, hash computation, and storage orchestration\"},{\"dependencies\":[],\"exports\":[\"extract_text\",\"chunk_text\"],\"path\":\"src/text_processor.py\",\"purpose\":\"Text extraction from supported formats (txt, md) and content chunking logic\"},{\"dependencies\":[],\"exports\":[\"compute_file_hash\"],\"path\":\"src/hash_utils.py\",\"purpose\":\"File hash computation for duplicate detection using SHA-256\"},{\"dependencies\":[\"src/models.py\",\"src/ranking.py\"],\"exports\":[\"execute_query\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting\"},{\"dependencies\":[],\"exports\":[\"rank_chunks\"],\"path\":\"src/ranking.py\",\"purpose\":\"Relevance scoring for document chunks using TF-IDF or simple keyword overlap\"}],\"notes\":[\"Uses sqlite3 from Python standard library for all persistence\",\"Text extraction limited to txt and md formats using standard library to avoid external dependencies\",\"Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance\",\"Single-user local design with database file stored in application directory\",\"All modules use Python 3.11 standard library except where explicitly noted\",\"Error handling included for file I/O, database operations, and invalid inputs\",\"CLI uses argparse from standard library for command parsing\",\"Deterministic behavior ensured through consistent hashing and reproducible chunking\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/commands.py\",\"src/database.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"CLI entrypoint and command routing for document indexing and querying operations\"},{\"dependencies\":[\"src/indexer.py\",\"src/query_engine.py\",\"src/database.py\"],\"exports\":[\"index_command\",\"query_command\",\"list_command\",\"remove_command\",\"clear_command\",\"stats_command\"],\"path\":\"src/commands.py\",\"purpose\":\"Command handlers for index, query, list, remove, clear, and stats operations\"},{\"dependencies\":[],\"exports\":[\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite database initialization, schema management, and connection handling\"},{\"dependencies\":[\"src/database.py\"],\"exports\":[\"DocumentModel\",\"DocumentChunkModel\",\"QueryModel\"],\"path\":\"src/models.py\",\"purpose\":\"Data access layer for Document, DocumentChunk, and Query entities with CRUD operations\"},{\"dependencies\":[\"src/models.py\",\"src/text_processor.py\",\"src/hash_utils.py\"],\"exports\":[\"index_file\",\"index_directory\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document ingestion, text extraction, chunking, hash computation, and storage orchestration\"},{\"dependencies\":[],\"exports\":[\"extract_text\",\"chunk_text\"],\"path\":\"src/text_processor.py\",\"purpose\":\"Text extraction from supported formats (txt, md) and content chunking logic\"},{\"dependencies\":[],\"exports\":[\"compute_file_hash\"],\"path\":\"src/hash_utils.py\",\"purpose\":\"File hash computation for duplicate detection using SHA-256\"},{\"dependencies\":[\"src/models.py\",\"src/ranking.py\"],\"exports\":[\"execute_query\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting\"},{\"dependencies\":[],\"exports\":[\"rank_chunks\"],\"path\":\"src/ranking.py\",\"purpose\":\"Relevance scoring for document chunks using TF-IDF or simple keyword overlap\"}],\"notes\":[\"Uses sqlite3 from Python standard library for all persistence\",\"Text extraction limited to txt and md formats using standard library to avoid external dependencies\",\"Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance\",\"Single-user local design with database file stored in application directory\",\"All modules use Python 3.11 standard library except where explicitly noted\",\"Error handling included for file I/O, database operations, and invalid inputs\",\"CLI uses argparse from standard library for command parsing\",\"Deterministic behavior ensured through consistent hashing and reproducible chunking\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/commands.py\",\"src/database.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"CLI entrypoint and command routing for document indexing and querying operations\"},{\"dependencies\":[\"src/indexer.py\",\"src/query_engine.py\",\"src/database.py\"],\"exports\":[\"index_command\",\"query_command\",\"list_command\",\"remove_command\",\"clear_command\",\"stats_command\"],\"path\":\"src/commands.py\",\"purpose\":\"Command handlers for index, query, list, remove, clear, and stats operations\"},{\"dependencies\":[],\"exports\":[\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite database initialization, schema management, and connection handling\"},{\"dependencies\":[\"src/database.py\"],\"exports\":[\"DocumentModel\",\"DocumentChunkModel\",\"QueryModel\"],\"path\":\"src/models.py\",\"purpose\":\"Data access layer for Document, DocumentChunk, and Query entities with CRUD operations\"},{\"dependencies\":[\"src/models.py\",\"src/text_processor.py\",\"src/hash_utils.py\"],\"exports\":[\"index_file\",\"index_directory\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document ingestion, text extraction, chunking, hash computation, and storage orchestration\"},{\"dependencies\":[],\"exports\":[\"extract_text\",\"chunk_text\"],\"path\":\"src/text_processor.py\",\"purpose\":\"Text extraction from supported formats (txt, md) and content chunking logic\"},{\"dependencies\":[],\"exports\":[\"compute_file_hash\"],\"path\":\"src/hash_utils.py\",\"purpose\":\"File hash computation for duplicate detection using SHA-256\"},{\"dependencies\":[\"src/models.py\",\"src/ranking.py\"],\"exports\":[\"execute_query\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting\"},{\"dependencies\":[],\"exports\":[\"rank_chunks\"],\"path\":\"src/ranking.py\",\"purpose\":\"Relevance scoring for document chunks using TF-IDF or simple keyword overlap\"}],\"notes\":[\"Uses sqlite3 from Python standard library for all persistence\",\"Text extraction limited to txt and md formats using standard library to avoid external dependencies\",\"Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance\",\"Single-user local design with database file stored in application directory\",\"All modules use Python 3.11 standard library except where explicitly noted\",\"Error handling included for file I/O, database operations, and invalid inputs\",\"CLI uses argparse from standard library for command parsing\",\"Deterministic behavior ensured through consistent hashing and reproducible chunking\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src/commands.py\",\"src/database.py\"],\"exports\":[\"main\"],\"path\":\"src/main.py\",\"purpose\":\"CLI entrypoint and command routing for document indexing and querying operations\"},{\"dependencies\":[\"src/indexer.py\",\"src/query_engine.py\",\"src/database.py\"],\"exports\":[\"index_command\",\"query_command\",\"list_command\",\"remove_command\",\"clear_command\",\"stats_command\"],\"path\":\"src/commands.py\",\"purpose\":\"Command handlers for index, query, list, remove, clear, and stats operations\"},{\"dependencies\":[],\"exports\":[\"init_database\",\"get_connection\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite database initialization, schema management, and connection handling\"},{\"dependencies\":[\"src/database.py\"],\"exports\":[\"DocumentModel\",\"DocumentChunkModel\",\"QueryModel\"],\"path\":\"src/models.py\",\"purpose\":\"Data access layer for Document, DocumentChunk, and Query entities with CRUD operations\"},{\"dependencies\":[\"src/models.py\",\"src/text_processor.py\",\"src/hash_utils.py\"],\"exports\":[\"index_file\",\"index_directory\"],\"path\":\"src/indexer.py\",\"purpose\":\"Document ingestion, text extraction, chunking, hash computation, and storage orchestration\"},{\"dependencies\":[],\"exports\":[\"extract_text\",\"chunk_text\"],\"path\":\"src/text_processor.py\",\"purpose\":\"Text extraction from supported formats (txt, md) and content chunking logic\"},{\"dependencies\":[],\"exports\":[\"compute_file_hash\"],\"path\":\"src/hash_utils.py\",\"purpose\":\"File hash computation for duplicate detection using SHA-256\"},{\"dependencies\":[\"src/models.py\",\"src/ranking.py\"],\"exports\":[\"execute_query\"],\"path\":\"src/query_engine.py\",\"purpose\":\"Query processing, chunk retrieval, relevance ranking using keyword matching, and result formatting\"},{\"dependencies\":[],\"exports\":[\"rank_chunks\"],\"path\":\"src/ranking.py\",\"purpose\":\"Relevance scoring for document chunks using TF-IDF or simple keyword overlap\"}],\"notes\":[\"Uses sqlite3 from Python standard library for all persistence\",\"Text extraction limited to txt and md formats using standard library to avoid external dependencies\",\"Embedding vectors in DocumentChunk schema are stored but not computed; ranking uses keyword-based relevance\",\"Single-user local design with database file stored in application directory\",\"All modules use Python 3.11 standard library except where explicitly noted\",\"Error handling included for file I/O, database operations, and invalid inputs\",\"CLI uses argparse from standard library for command parsing\",\"Deterministic behavior ensured through consistent hashing and reproducible chunking\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, connection management, and schema creation for persistent note storage",
+      "exports": [
+        "Database",
+        "init_database",
+        "get_connection"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and database operations for Note entity including CRUD operations",
+      "exports": [
+        "Note",
+        "create_note",
+        "get_all_notes",
+        "get_note_by_id",
+        "update_note",
+        "delete_note"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "src.database"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Command-line user interface with menu-driven interaction for all application flows",
+      "exports": [
+        "display_main_menu",
+        "display_notes_list",
+        "prompt_note_input",
+        "prompt_selection",
+        "display_note",
+        "confirm_action",
+        "display_message"
+      ],
+      "dependencies": [
+        "src.models"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Application orchestration and main event loop coordinating database, models, and UI",
+      "exports": [
+        "Application",
+        "run"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.models",
+        "src.ui"
+      ]
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point and startup handler",
+      "exports": [],
+      "dependencies": [
+        "src.app"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "Database module handles SQLite3 connection lifecycle and schema initialization on startup",
+    "Models module provides data access layer with CRUD operations for Note entity",
+    "UI module encapsulates all user interaction and menu display logic",
+    "App module coordinates flows between database, models, and UI components",
+    "Single-user local application design with Windows compatibility",
+    "All persistence handled through SQLite3 without external dependencies",
+    "Deterministic module boundaries enable independent testing and maintenance"
+  ],
+  "usage": {
+    "input_tokens": 1621,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 656,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

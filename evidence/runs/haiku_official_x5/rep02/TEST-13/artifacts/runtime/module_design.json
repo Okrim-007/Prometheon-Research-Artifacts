@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, schema management, and persistence layer for transactions, validation errors, audit entries, and compliance reports",
+      "exports": [
+        "init_database",
+        "get_connection",
+        "insert_transaction",
+        "insert_validation_error",
+        "insert_audit_entry",
+        "insert_compliance_report",
+        "get_audit_entries",
+        "get_validation_errors"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Transaction validation logic implementing compliance rules for required fields, date format, amount validation, and account_id format checking",
+      "exports": [
+        "validate_transaction",
+        "ValidationResult",
+        "ValidationError"
+      ],
+      "dependencies": [
+        "datetime",
+        "re"
+      ]
+    },
+    {
+      "path": "src/csv_processor.py",
+      "purpose": "CSV file reading, parsing, and row-by-row transaction extraction with UTF-8 encoding enforcement",
+      "exports": [
+        "read_csv_file",
+        "parse_transaction_row"
+      ],
+      "dependencies": [
+        "csv",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/audit_trail.py",
+      "purpose": "Audit trail generation capturing processing metadata, timestamps, record counts, and processing duration in UTC ISO 8601 format",
+      "exports": [
+        "create_audit_entry",
+        "AuditEntry"
+      ],
+      "dependencies": [
+        "datetime",
+        "time"
+      ]
+    },
+    {
+      "path": "src/report_generator.py",
+      "purpose": "Compliance report generation with summary statistics, validation results, and audit trail linkage; writes formatted output to file",
+      "exports": [
+        "generate_compliance_report",
+        "write_report_to_file"
+      ],
+      "dependencies": [
+        "datetime",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/pipeline.py",
+      "purpose": "Main processing pipeline orchestrating CSV reading, validation, error logging, audit trail generation, database persistence, and report output",
+      "exports": [
+        "run_processing_pipeline"
+      ],
+      "dependencies": [
+        "src.csv_processor",
+        "src.validator",
+        "src.database",
+        "src.audit_trail",
+        "src.report_generator",
+        "datetime",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for accepting input CSV path and output report path; invokes processing pipeline and handles user interaction",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.pipeline",
+        "sys",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point; initializes database and invokes CLI",
+      "exports": [],
+      "dependencies": [
+        "src.cli",
+        "src.database"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "All timestamps must be UTC ISO 8601 format per constraint WI-METHOD-0041",
+    "Audit trail entries are immutable once written to database",
+    "Validation errors must include error_type, error_message, and severity fields",
+    "CSV input must be UTF-8 encoded",
+    "Single-user local Windows design with SQLite3 local database",
+    "Procedural pipeline style with deterministic artifact generation",
+    "Database schema created on first run if not present",
+    "Processing duration calculated in milliseconds"
+  ],
+  "usage": {
+    "input_tokens": 1599,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1010,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "bae5c95de674",
+  "statement": "Create an application that stores notes and keeps them saved between runs.",
+  "builder_summary": "# Prometheon Builder Summary: Persistent Notes Application\n\n## Core Objective\nBuild a lightweight note-taking application with automatic persistence across sessions. Users create, read, update, and delete notes; all changes survive application restart.\n\n## Minimal Stack\n- **Runtime**: Node.js or Python (CLI) / Browser (web)\n- **Storage**: JSON file (local) or SQLite (structured queries)\n- **UI**: Terminal UI (Blessed/Ink) or simple HTML/CSS/vanilla JS\n- **No external dependencies** beyond runtime stdlib where feasible\n\n## Primary Data Model\n```\nNote {\n  id: UUID or timestamp\n  title: string (required, max 200 chars)\n  content: string (required)\n  created_at: ISO timestamp\n  updated_at: ISO timestamp\n  tags: string[] (optional)\n}\n\nStorage: Array<Note> persisted to disk\n```\n\n## Required User Flows\n1. **Create**: Input title + content → auto-save to disk\n2. **List**: Display all notes (title, preview, timestamp)\n3. **Read**: Open note, display full content\n4. **Update**: Edit title/content → persist changes\n5. **Delete**: Remove note with confirmation\n6. **Search**: Filter by title or tag (optional v1)\n\n## Minimal Implementation Sequence\n1. Define Note schema + file I/O layer (read/write JSON)\n2. Build in-memory note collection with CRUD operations\n3. Implement basic CLI or web UI with input forms\n4. Add list/detail views with navigation\n5. Integrate auto-save on every mutation\n6. Add error handling (file locks, corrupted data recovery)\n7. Polish UX (timestamps, sorting, confirmation dialogs)\n\n## Validation Criteria\n- Notes persist after app close/reopen\n- No data loss on concurrent writes (file locking or atomic writes)\n- CRUD operations complete within 100ms\n- UI responsive to user input\n- Graceful handling of missing/corrupted storage file\n- All notes retrievable and editable",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

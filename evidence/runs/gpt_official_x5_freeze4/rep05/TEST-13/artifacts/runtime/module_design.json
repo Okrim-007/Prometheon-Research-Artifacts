@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load CSV files containing financial transactions and parse rows into TransactionRecord entities.",
+      "exports": [
+        "load_transactions"
+      ],
+      "dependencies": [
+        "csv",
+        "datetime",
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/validation.py",
+      "purpose": "Validate TransactionRecord entities and record validation errors.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": [
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Log audit trail entries for each processing step and manage audit trail data.",
+      "exports": [
+        "AuditTrailLogger"
+      ],
+      "dependencies": [
+        "datetime",
+        "src.entities"
+      ]
+    },
+    {
+      "path": "src/report.py",
+      "purpose": "Aggregate validation errors and processing results to generate ComplianceReport and output it to file.",
+      "exports": [
+        "generate_compliance_report",
+        "save_report"
+      ],
+      "dependencies": [
+        "datetime",
+        "json",
+        "src.entities",
+        "src.audit"
+      ]
+    },
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data entities: TransactionRecord, ComplianceReport, and AuditTrailEntry.",
+      "exports": [
+        "TransactionRecord",
+        "ComplianceReport",
+        "AuditTrailEntry"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Command line interface entry point to orchestrate CSV processing and compliance reporting workflow.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "argparse",
+        "src.csv_loader",
+        "src.validation",
+        "src.audit",
+        "src.report",
+        "datetime"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "The design follows a modular batch processing style with clear separation of concerns.",
+    "All modules are deterministic and use local file system for input/output as per constraints.",
+    "The main.py module serves as the CLI entrypoint coordinating the processing flow.",
+    "Entities module centralizes data structure definitions for consistency across modules.",
+    "Audit trail logging is encapsulated in its own module to maintain governance and traceability."
+  ],
+  "usage": {
+    "prompt_tokens": 1040,
+    "completion_tokens": 478,
+    "total_tokens": 1518,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

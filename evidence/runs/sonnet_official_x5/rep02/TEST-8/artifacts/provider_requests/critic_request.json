@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle where a farmer must transport wolf, goat, and cabbage across a river without leaving incompatible pairs alone. Delegate reasoning to an external LLM system to find valid solution paths.\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node.js/Express\n- **External Reasoning**: OpenAI API, Anthropic Claude, or local LLM\n- **Frontend**: React SPA or simple HTML/JS\n- **No database required** (stateless puzzle solving)\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set[wolf, goat, cabbage, farmer],\n  right_bank: Set[],\n  move_history: Array[Move]\n}\n\nMove: {\n  item: string | null,\n  from: 'left' | 'right',\n  to: 'left' | 'right'\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User clicks \"Solve Puzzle\" → system queries LLM with puzzle rules → displays step-by-step solution\n2. **Interactive Mode**: User makes moves manually → system validates legality → shows win/loss state\n3. **Solution Visualization**: Animate or display each crossing step with current bank states\n\n## Implementation Sequence\n1. Create state validator (check illegal configurations: wolf+goat, goat+cabbage without farmer)\n2. Build LLM prompt template with puzzle rules and state representation\n3. Implement API endpoint that sends puzzle to LLM and parses solution steps\n4. Create frontend displaying current state and move sequence\n5. Add move validation for interactive mode\n6. Implement solution animator/stepper\n\n## Validation Criteria\n- Solver produces valid 7-move solution consistently\n- All intermediate states are legal (no forbidden pairs alone)\n- Interactive mode rejects illegal moves\n- Solution clearly shows farmer+passenger each trip\n- System handles LLM parsing errors gracefully",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

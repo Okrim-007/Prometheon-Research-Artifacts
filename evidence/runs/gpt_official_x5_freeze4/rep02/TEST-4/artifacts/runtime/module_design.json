@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Implements the HTTP server handling user requests, processing submitted text, storing it in memory, and generating HTML responses displaying the submitted text.",
+      "exports": [
+        "run_server"
+      ],
+      "dependencies": [
+        "http.server",
+        "urllib.parse"
+      ]
+    },
+    {
+      "path": "src/storage.py",
+      "purpose": "Provides in-memory session storage for user-submitted text during the server runtime.",
+      "exports": [
+        "store_text",
+        "get_text"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/html_template.py",
+      "purpose": "Generates HTML content for the web page including the text input form and displaying submitted text.",
+      "exports": [
+        "render_form",
+        "render_display"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/server.py:run_server"
+  ],
+  "notes": [
+    "The application uses Python 3.11 built-in HTTP server for simplicity and local execution on Windows.",
+    "In-memory storage is used to hold user input without any database dependency.",
+    "The UI is a simple HTML form served and rendered by the server.",
+    "All modules are designed to be minimal and deterministic, preserving Methodology v1 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 880,
+    "completion_tokens": 297,
+    "total_tokens": 1177,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "action": {
+    "action_id": "e6d15e1b5258a52d88865c8f5ea257d1cdf8e0a635dfe9efd68560aacf9f8d4d",
+    "expected_output_kind": "critique",
+    "frame_id": "c8254b6173037c06365d3f33ce2a67846d6019bcd0af6818e394ee5442757ccc",
+    "input_artifacts": [
+      "module_design.json",
+      "analysis_summary.json"
+    ],
+    "max_tokens": 1024,
+    "metadata": {
+      "development_action_type": "critique_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "analysis_summary.json": {
+            "acceptance_criteria": [
+              "Application successfully invokes external reasoning system",
+              "External system generates valid solution to wolf goat cabbage puzzle",
+              "Solution path is displayed to user in readable format",
+              "Application handles API errors gracefully",
+              "Code is minimal, functional, and can actually run",
+              "Implementation uses Python 3.11 with standard library where possible",
+              "No modification to existing Track A or legacy WI artifacts"
+            ],
+            "assumptions": [
+              "External reasoning system means LLM or similar AI service accessible via API",
+              "Application should be standalone and executable",
+              "Wolf goat cabbage puzzle refers to the classic river crossing problem",
+              "Solution should demonstrate integration with external reasoning rather than implementing puzzle logic internally",
+              "Local execution environment has network access for external API calls",
+              "User will provide necessary API credentials or configuration"
+            ],
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Must use external reasoning system (not hardcoded solution)",
+              "Single-user local design on Windows",
+              "Prefer Python 3.11 and standard library"
+            ],
+            "kind": "analysis_summary",
+            "next_steps": [
+              "Design application architecture with external API integration",
+              "Select appropriate external reasoning API (OpenAI, Anthropic, or similar)",
+              "Implement puzzle problem statement formatter for API consumption",
+              "Create API client with error handling",
+              "Implement solution parser and display logic",
+              "Add configuration mechanism for API credentials",
+              "Test with actual external reasoning system",
+              "Document usage and requirements"
+            ],
+            "objective": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "module_design.json": {
+            "entrypoints": [
+              "main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [],
+                "exports": [
+                  "PuzzleState",
+                  "Move",
+                  "Solution",
+                  "ReasoningRequest",
+                  "ReasoningResponse"
+                ],
+                "path": "src/models.py",
+                "purpose": "Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses"
+              },
+              {
+                "dependencies": [
+                  "src/models.py"
+                ],
+                "exports": [
+                  "initialize_puzzle",
+                  "generate_valid_moves",
+                  "apply_move",
+                  "validate_state_safety",
+                  "is_goal_state"
+                ],
+                "path": "src/puzzle_engine.py",
+                "purpose": "Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation"
+              },
+              {
+                "dependencies": [
+                  "src/models.py"
+                ],
+                "exports": [
+                  "query_reasoning_system",
+                  "construct_reasoning_request",
+                  "parse_reasoning_response"
+                ],
+                "path": "src/reasoning_client.py",
+                "purpose": "Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations"
+              },
+              {
+                "dependencies": [
+                  "src/models.py"
+                ],
+                "exports": [
+                  "initialize_database",
+                  "persist_solution",
+                  "persist_move",
+                  "get_solution_history"
+                ],
+                "path": "src/persistence.py",
+                "purpose": "SQLite3 database operations: schema initialization, solution trace persistence, and query utilities"
+              },
+              {
+                "dependencies": [
+                  "src/models.py",
+                  "src/puzzle_engine.py",
+                  "src/reasoning_client.py",
+                  "src/persistence.py"
+                ],
+                "exports": [
+                  "solve_puzzle"
+                ],
+                "path": "src/solver.py",
+                "purpose": "Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion"
+              },
+              {
+                "dependencies": [
+                  "src/models.py",
+                  "src/solver.py",
+                  "src/persistence.py"
+                ],
+                "exports": [
+                  "main",
+                  "display_solution",
+                  "format_state"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface: parse arguments, display solution steps, format output, and handle user interaction"
+              },
+              {
+                "dependencies": [],
+                "exports": [],
+                "path": "src/__init__.py",
+                "purpose": "Package initialization marker"
+              },
+              {
+                "dependencies": [
+                  "src/cli.py"
+                ],
+                "exports": [],
+                "path": "main.py",
+                "purpose": "Application entry point that invokes CLI main function"
+              }
+            ],
+            "notes": [
+              "Models module uses Python 3.11 dataclasses for entity definitions",
+              "Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)",
+              "Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing",
+              "Persistence module creates SQLite database in local application directory",
+              "Solver coordinates the main solution loop and integrates all components",
+              "CLI provides clear step-by-step output of solution path",
+              "All modules use standard library where possible (dataclasses, sqlite3, json, typing)",
+              "Design supports single-user local execution on Windows",
+              "External reasoning system interface designed for future HTTP/API integration"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          },
+          "synthesis_model.json": {
+            "application_overview": "A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.",
+            "architecture": {
+              "persistence": "sqlite3",
+              "runtime": "python_3.11",
+              "style": "modular_cli",
+              "ui_surface": "command_line_interface"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved",
+              "No Track A modification",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Governing WI = WI-METHOD-0041",
+              "Must use external reasoning system for move selection",
+              "Must validate all puzzle states for safety (wolf cannot be alone with goat, goat cannot be alone with cabbage)",
+              "Must persist solution trace to sqlite3 database",
+              "Must run on Windows as single-user local application",
+              "Must use Python 3.11 standard library where possible",
+              "Must provide clear command-line output of solution steps"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "left_bank",
+                  "right_bank",
+                  "boat_position",
+                  "move_number"
+                ],
+                "name": "PuzzleState"
+              },
+              {
+                "fields": [
+                  "item_moved",
+                  "from_bank",
+                  "to_bank",
+                  "resulting_state"
+                ],
+                "name": "Move"
+              },
+              {
+                "fields": [
+                  "moves",
+                  "final_state",
+                  "is_valid",
+                  "reasoning_trace"
+                ],
+                "name": "Solution"
+              },
+              {
+                "fields": [
+                  "current_state",
+                  "goal_state",
+                  "constraints",
+                  "request_id"
+                ],
+                "name": "ReasoningRequest"
+              },
+              {
+                "fields": [
+                  "suggested_move",
+                  "rationale",
+                  "confidence",
+                  "request_id"
+                ],
+                "name": "ReasoningResponse"
+              }
+            ],
+            "flows": [
+              {
+                "name": "solve_puzzle",
+                "steps": [
+                  "initialize_puzzle_state",
+                  "validate_initial_configuration",
+                  "enter_solution_loop",
+                  "generate_valid_moves",
+                  "query_external_reasoning_system",
+                  "apply_suggested_move",
+                  "validate_state_safety",
+                  "check_goal_condition",
+                  "persist_solution_trace",
+                  "display_solution"
+                ]
+              },
+              {
+                "name": "query_reasoning_system",
+                "steps": [
+                  "serialize_current_state",
+                  "construct_reasoning_request",
+                  "send_request_to_external_system",
+                  "receive_reasoning_response",
+                  "parse_suggested_action",
+                  "return_move_recommendation"
+                ]
+              },
+              {
+                "name": "validate_move",
+                "steps": [
+                  "check_move_legality",
+                  "apply_move_to_state",
+                  "check_safety_constraints",
+                  "return_validation_result"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "critique_module_design",
+        "frame_expected_output_kind": "critique",
+        "frame_input_artifacts": [
+          "module_design.json",
+          "analysis_summary.json",
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "critique.json",
+      "scheduler_provider_name": "critic-provider",
+      "scheduler_reasoning_scope": "Design critique and conflict analysis.",
+      "scheduler_role_id": "critic"
+    },
+    "model": "critic-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully invokes external reasoning system\",\"External system generates valid solution to wolf goat cabbage puzzle\",\"Solution path is displayed to user in readable format\",\"Application handles API errors gracefully\",\"Code is minimal, functional, and can actually run\",\"Implementation uses Python 3.11 with standard library where possible\",\"No modification to existing Track A or legacy WI artifacts\"],\"assumptions\":[\"External reasoning system means LLM or similar AI service accessible via API\",\"Application should be standalone and executable\",\"Wolf goat cabbage puzzle refers to the classic river crossing problem\",\"Solution should demonstrate integration with external reasoning rather than implementing puzzle logic internally\",\"Local execution environment has network access for external API calls\",\"User will provide necessary API credentials or configuration\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system (not hardcoded solution)\",\"Single-user local design on Windows\",\"Prefer Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Design application architecture with external API integration\",\"Select appropriate external reasoning API (OpenAI, Anthropic, or similar)\",\"Implement puzzle problem statement formatter for API consumption\",\"Create API client with error handling\",\"Implement solution parser and display logic\",\"Add configuration mechanism for API credentials\",\"Test with actual external reasoning system\",\"Document usage and requirements\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_puzzle\",\"generate_valid_moves\",\"apply_move\",\"validate_state_safety\",\"is_goal_state\"],\"path\":\"src/puzzle_engine.py\",\"purpose\":\"Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"query_reasoning_system\",\"construct_reasoning_request\",\"parse_reasoning_response\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_database\",\"persist_solution\",\"persist_move\",\"get_solution_history\"],\"path\":\"src/persistence.py\",\"purpose\":\"SQLite3 database operations: schema initialization, solution trace persistence, and query utilities\"},{\"dependencies\":[\"src/models.py\",\"src/puzzle_engine.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion\"},{\"dependencies\":[\"src/models.py\",\"src/solver.py\",\"src/persistence.py\"],\"exports\":[\"main\",\"display_solution\",\"format_state\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: parse arguments, display solution steps, format output, and handle user interaction\"},{\"dependencies\":[],\"exports\":[],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization marker\"},{\"dependencies\":[\"src/cli.py\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point that invokes CLI main function\"}],\"notes\":[\"Models module uses Python 3.11 dataclasses for entity definitions\",\"Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)\",\"Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing\",\"Persistence module creates SQLite database in local application directory\",\"Solver coordinates the main solution loop and integrates all components\",\"CLI provides clear step-by-step output of solution path\",\"All modules use standard library where possible (dataclasses, sqlite3, json, typing)\",\"Design supports single-user local execution on Windows\",\"External reasoning system interface designed for future HTTP/API integration\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.\",\"architecture\":{\"persistence\":\"sqlite3\",\"runtime\":\"python_3.11\",\"style\":\"modular_cli\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system for move selection\",\"Must validate all puzzle states for safety (wolf cannot be alone with goat, goat cannot be alone with cabbage)\",\"Must persist solution trace to sqlite3 database\",\"Must run on Windows as single-user local application\",\"Must use Python 3.11 standard library where possible\",\"Must provide clear command-line output of solution steps\"],\"entities\":[{\"fields\":[\"left_bank\",\"right_bank\",\"boat_position\",\"move_number\"],\"name\":\"PuzzleState\"},{\"fields\":[\"item_moved\",\"from_bank\",\"to_bank\",\"resulting_state\"],\"name\":\"Move\"},{\"fields\":[\"moves\",\"final_state\",\"is_valid\",\"reasoning_trace\"],\"name\":\"Solution\"},{\"fields\":[\"current_state\",\"goal_state\",\"constraints\",\"request_id\"],\"name\":\"ReasoningRequest\"},{\"fields\":[\"suggested_move\",\"rationale\",\"confidence\",\"request_id\"],\"name\":\"ReasoningResponse\"}],\"flows\":[{\"name\":\"solve_puzzle\",\"steps\":[\"initialize_puzzle_state\",\"validate_initial_configuration\",\"enter_solution_loop\",\"generate_valid_moves\",\"query_external_reasoning_system\",\"apply_suggested_move\",\"validate_state_safety\",\"check_goal_condition\",\"persist_solution_trace\",\"display_solution\"]},{\"name\":\"query_reasoning_system\",\"steps\":[\"serialize_current_state\",\"construct_reasoning_request\",\"send_request_to_external_system\",\"receive_reasoning_response\",\"parse_suggested_action\",\"return_move_recommendation\"]},{\"name\":\"validate_move\",\"steps\":[\"check_move_legality\",\"apply_move_to_state\",\"check_safety_constraints\",\"return_validation_result\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully invokes external reasoning system\",\"External system generates valid solution to wolf goat cabbage puzzle\",\"Solution path is displayed to user in readable format\",\"Application handles API errors gracefully\",\"Code is minimal, functional, and can actually run\",\"Implementation uses Python 3.11 with standard library where possible\",\"No modification to existing Track A or legacy WI artifacts\"],\"assumptions\":[\"External reasoning system means LLM or similar AI service accessible via API\",\"Application should be standalone and executable\",\"Wolf goat cabbage puzzle refers to the classic river crossing problem\",\"Solution should demonstrate integration with external reasoning rather than implementing puzzle logic internally\",\"Local execution environment has network access for external API calls\",\"User will provide necessary API credentials or configuration\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system (not hardcoded solution)\",\"Single-user local design on Windows\",\"Prefer Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Design application architecture with external API integration\",\"Select appropriate external reasoning API (OpenAI, Anthropic, or similar)\",\"Implement puzzle problem statement formatter for API consumption\",\"Create API client with error handling\",\"Implement solution parser and display logic\",\"Add configuration mechanism for API credentials\",\"Test with actual external reasoning system\",\"Document usage and requirements\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_puzzle\",\"generate_valid_moves\",\"apply_move\",\"validate_state_safety\",\"is_goal_state\"],\"path\":\"src/puzzle_engine.py\",\"purpose\":\"Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"query_reasoning_system\",\"construct_reasoning_request\",\"parse_reasoning_response\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_database\",\"persist_solution\",\"persist_move\",\"get_solution_history\"],\"path\":\"src/persistence.py\",\"purpose\":\"SQLite3 database operations: schema initialization, solution trace persistence, and query utilities\"},{\"dependencies\":[\"src/models.py\",\"src/puzzle_engine.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion\"},{\"dependencies\":[\"src/models.py\",\"src/solver.py\",\"src/persistence.py\"],\"exports\":[\"main\",\"display_solution\",\"format_state\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: parse arguments, display solution steps, format output, and handle user interaction\"},{\"dependencies\":[],\"exports\":[],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization marker\"},{\"dependencies\":[\"src/cli.py\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point that invokes CLI main function\"}],\"notes\":[\"Models module uses Python 3.11 dataclasses for entity definitions\",\"Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)\",\"Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing\",\"Persistence module creates SQLite database in local application directory\",\"Solver coordinates the main solution loop and integrates all components\",\"CLI provides clear step-by-step output of solution path\",\"All modules use standard library where possible (dataclasses, sqlite3, json, typing)\",\"Design supports single-user local execution on Windows\",\"External reasoning system interface designed for future HTTP/API integration\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.\",\"architecture\":{\"persistence\":\"sqlite3\",\"runtime\":\"python_3.11\",\"style\":\"modular_cli\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system for move selection\",\"Must validate all puzzle states for safety (wolf cannot be alone with goat, goat cannot be alone with cabbage)\",\"Must persist solution trace to sqlite3 database\",\"Must run on Windows as single-user local application\",\"Must use Python 3.11 standard library where possible\",\"Must provide clear command-line output of solution steps\"],\"entities\":[{\"fields\":[\"left_bank\",\"right_bank\",\"boat_position\",\"move_number\"],\"name\":\"PuzzleState\"},{\"fields\":[\"item_moved\",\"from_bank\",\"to_bank\",\"resulting_state\"],\"name\":\"Move\"},{\"fields\":[\"moves\",\"final_state\",\"is_valid\",\"reasoning_trace\"],\"name\":\"Solution\"},{\"fields\":[\"current_state\",\"goal_state\",\"constraints\",\"request_id\"],\"name\":\"ReasoningRequest\"},{\"fields\":[\"suggested_move\",\"rationale\",\"confidence\",\"request_id\"],\"name\":\"ReasoningResponse\"}],\"flows\":[{\"name\":\"solve_puzzle\",\"steps\":[\"initialize_puzzle_state\",\"validate_initial_configuration\",\"enter_solution_loop\",\"generate_valid_moves\",\"query_external_reasoning_system\",\"apply_suggested_move\",\"validate_state_safety\",\"check_goal_condition\",\"persist_solution_trace\",\"display_solution\"]},{\"name\":\"query_reasoning_system\",\"steps\":[\"serialize_current_state\",\"construct_reasoning_request\",\"send_request_to_external_system\",\"receive_reasoning_response\",\"parse_suggested_action\",\"return_move_recommendation\"]},{\"name\":\"validate_move\",\"steps\":[\"check_move_legality\",\"apply_move_to_state\",\"check_safety_constraints\",\"return_validation_result\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0", "chars": 140, "utf8_bytes": 140},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-critique_module_design_v1", "commitment": "hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc", "chars": 305, "utf8_bytes": 305}
+    },
+    "prompt_template": "critique_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: critique_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:2585f8d1c25e85756a8f918654518f93c37aa6563e93156ed908718f25c2c4cc chars=305 utf8_bytes=305]\n\nARTIFACT CONTEXT\n{\"action_type\":\"critique_module_design\",\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully invokes external reasoning system\",\"External system generates valid solution to wolf goat cabbage puzzle\",\"Solution path is displayed to user in readable format\",\"Application handles API errors gracefully\",\"Code is minimal, functional, and can actually run\",\"Implementation uses Python 3.11 with standard library where possible\",\"No modification to existing Track A or legacy WI artifacts\"],\"assumptions\":[\"External reasoning system means LLM or similar AI service accessible via API\",\"Application should be standalone and executable\",\"Wolf goat cabbage puzzle refers to the classic river crossing problem\",\"Solution should demonstrate integration with external reasoning rather than implementing puzzle logic internally\",\"Local execution environment has network access for external API calls\",\"User will provide necessary API credentials or configuration\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system (not hardcoded solution)\",\"Single-user local design on Windows\",\"Prefer Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Design application architecture with external API integration\",\"Select appropriate external reasoning API (OpenAI, Anthropic, or similar)\",\"Implement puzzle problem statement formatter for API consumption\",\"Create API client with error handling\",\"Implement solution parser and display logic\",\"Add configuration mechanism for API credentials\",\"Test with actual external reasoning system\",\"Document usage and requirements\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_puzzle\",\"generate_valid_moves\",\"apply_move\",\"validate_state_safety\",\"is_goal_state\"],\"path\":\"src/puzzle_engine.py\",\"purpose\":\"Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"query_reasoning_system\",\"construct_reasoning_request\",\"parse_reasoning_response\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_database\",\"persist_solution\",\"persist_move\",\"get_solution_history\"],\"path\":\"src/persistence.py\",\"purpose\":\"SQLite3 database operations: schema initialization, solution trace persistence, and query utilities\"},{\"dependencies\":[\"src/models.py\",\"src/puzzle_engine.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion\"},{\"dependencies\":[\"src/models.py\",\"src/solver.py\",\"src/persistence.py\"],\"exports\":[\"main\",\"display_solution\",\"format_state\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: parse arguments, display solution steps, format output, and handle user interaction\"},{\"dependencies\":[],\"exports\":[],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization marker\"},{\"dependencies\":[\"src/cli.py\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point that invokes CLI main function\"}],\"notes\":[\"Models module uses Python 3.11 dataclasses for entity definitions\",\"Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)\",\"Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing\",\"Persistence module creates SQLite database in local application directory\",\"Solver coordinates the main solution loop and integrates all components\",\"CLI provides clear step-by-step output of solution path\",\"All modules use standard library where possible (dataclasses, sqlite3, json, typing)\",\"Design supports single-user local execution on Windows\",\"External reasoning system interface designed for future HTTP/API integration\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.\",\"architecture\":{\"persistence\":\"sqlite3\",\"runtime\":\"python_3.11\",\"style\":\"modular_cli\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system for move selection\",\"Must validate all puzzle states for safety (wolf cannot be alone with goat, goat cannot be alone with cabbage)\",\"Must persist solution trace to sqlite3 database\",\"Must run on Windows as single-user local application\",\"Must use Python 3.11 standard library where possible\",\"Must provide clear command-line output of solution steps\"],\"entities\":[{\"fields\":[\"left_bank\",\"right_bank\",\"boat_position\",\"move_number\"],\"name\":\"PuzzleState\"},{\"fields\":[\"item_moved\",\"from_bank\",\"to_bank\",\"resulting_state\"],\"name\":\"Move\"},{\"fields\":[\"moves\",\"final_state\",\"is_valid\",\"reasoning_trace\"],\"name\":\"Solution\"},{\"fields\":[\"current_state\",\"goal_state\",\"constraints\",\"request_id\"],\"name\":\"ReasoningRequest\"},{\"fields\":[\"suggested_move\",\"rationale\",\"confidence\",\"request_id\"],\"name\":\"ReasoningResponse\"}],\"flows\":[{\"name\":\"solve_puzzle\",\"steps\":[\"initialize_puzzle_state\",\"validate_initial_configuration\",\"enter_solution_loop\",\"generate_valid_moves\",\"query_external_reasoning_system\",\"apply_suggested_move\",\"validate_state_safety\",\"check_goal_condition\",\"persist_solution_trace\",\"display_solution\"]},{\"name\":\"query_reasoning_system\",\"steps\":[\"serialize_current_state\",\"construct_reasoning_request\",\"send_request_to_external_system\",\"receive_reasoning_response\",\"parse_suggested_action\",\"return_move_recommendation\"]},{\"name\":\"validate_move\",\"steps\":[\"check_move_legality\",\"apply_move_to_state\",\"check_safety_constraints\",\"return_validation_result\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"artifact_payloads\":{\"analysis_summary.json\":{\"acceptance_criteria\":[\"Application successfully invokes external reasoning system\",\"External system generates valid solution to wolf goat cabbage puzzle\",\"Solution path is displayed to user in readable format\",\"Application handles API errors gracefully\",\"Code is minimal, functional, and can actually run\",\"Implementation uses Python 3.11 with standard library where possible\",\"No modification to existing Track A or legacy WI artifacts\"],\"assumptions\":[\"External reasoning system means LLM or similar AI service accessible via API\",\"Application should be standalone and executable\",\"Wolf goat cabbage puzzle refers to the classic river crossing problem\",\"Solution should demonstrate integration with external reasoning rather than implementing puzzle logic internally\",\"Local execution environment has network access for external API calls\",\"User will provide necessary API credentials or configuration\"],\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system (not hardcoded solution)\",\"Single-user local design on Windows\",\"Prefer Python 3.11 and standard library\"],\"kind\":\"analysis_summary\",\"next_steps\":[\"Design application architecture with external API integration\",\"Select appropriate external reasoning API (OpenAI, Anthropic, or similar)\",\"Implement puzzle problem statement formatter for API consumption\",\"Create API client with error handling\",\"Implement solution parser and display logic\",\"Add configuration mechanism for API credentials\",\"Test with actual external reasoning system\",\"Document usage and requirements\"],\"objective\":\"Create an application that solves the wolf goat cabbage puzzle using an external reasoning system\",\"schema_version\":1,\"source\":\"llm_reasoning\"},\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[],\"exports\":[\"PuzzleState\",\"Move\",\"Solution\",\"ReasoningRequest\",\"ReasoningResponse\"],\"path\":\"src/models.py\",\"purpose\":\"Define data models for PuzzleState, Move, Solution, ReasoningRequest, and ReasoningResponse using dataclasses\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_puzzle\",\"generate_valid_moves\",\"apply_move\",\"validate_state_safety\",\"is_goal_state\"],\"path\":\"src/puzzle_engine.py\",\"purpose\":\"Core puzzle logic: state initialization, move generation, move validation, safety constraint checking, and goal condition evaluation\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"query_reasoning_system\",\"construct_reasoning_request\",\"parse_reasoning_response\"],\"path\":\"src/reasoning_client.py\",\"purpose\":\"Interface to external LLM-based reasoning system: construct requests, send queries, parse responses, and return move recommendations\"},{\"dependencies\":[\"src/models.py\"],\"exports\":[\"initialize_database\",\"persist_solution\",\"persist_move\",\"get_solution_history\"],\"path\":\"src/persistence.py\",\"purpose\":\"SQLite3 database operations: schema initialization, solution trace persistence, and query utilities\"},{\"dependencies\":[\"src/models.py\",\"src/puzzle_engine.py\",\"src/reasoning_client.py\",\"src/persistence.py\"],\"exports\":[\"solve_puzzle\"],\"path\":\"src/solver.py\",\"purpose\":\"Main solution orchestration: coordinate puzzle solving loop, integrate reasoning system queries, manage state transitions, and drive solution to completion\"},{\"dependencies\":[\"src/models.py\",\"src/solver.py\",\"src/persistence.py\"],\"exports\":[\"main\",\"display_solution\",\"format_state\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface: parse arguments, display solution steps, format output, and handle user interaction\"},{\"dependencies\":[],\"exports\":[],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization marker\"},{\"dependencies\":[\"src/cli.py\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point that invokes CLI main function\"}],\"notes\":[\"Models module uses Python 3.11 dataclasses for entity definitions\",\"Puzzle engine implements all safety constraints (wolf-goat, goat-cabbage separation rules)\",\"Reasoning client abstracts external LLM communication; initial implementation may use mock/stub for testing\",\"Persistence module creates SQLite database in local application directory\",\"Solver coordinates the main solution loop and integrates all components\",\"CLI provides clear step-by-step output of solution path\",\"All modules use standard library where possible (dataclasses, sqlite3, json, typing)\",\"Design supports single-user local execution on Windows\",\"External reasoning system interface designed for future HTTP/API integration\"],\"schema_version\":1,\"source\":\"llm_reasoning\"},\"synthesis_model.json\":{\"application_overview\":\"A Python application that solves the classic wolf-goat-cabbage river crossing puzzle by delegating reasoning to an external LLM-based reasoning system. The application models the puzzle state, generates valid moves, queries the external reasoning system for solution guidance, and presents the solution path to the user.\",\"architecture\":{\"persistence\":\"sqlite3\",\"runtime\":\"python_3.11\",\"style\":\"modular_cli\",\"ui_surface\":\"command_line_interface\"},\"constraints\":[\"Methodology v1 governance preserved\",\"No Track A modification\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Governing WI = WI-METHOD-0041\",\"Must use external reasoning system for move selection\",\"Must validate all puzzle states for safety (wolf cannot be alone with goat, goat cannot be alone with cabbage)\",\"Must persist solution trace to sqlite3 database\",\"Must run on Windows as single-user local application\",\"Must use Python 3.11 standard library where possible\",\"Must provide clear command-line output of solution steps\"],\"entities\":[{\"fields\":[\"left_bank\",\"right_bank\",\"boat_position\",\"move_number\"],\"name\":\"PuzzleState\"},{\"fields\":[\"item_moved\",\"from_bank\",\"to_bank\",\"resulting_state\"],\"name\":\"Move\"},{\"fields\":[\"moves\",\"final_state\",\"is_valid\",\"reasoning_trace\"],\"name\":\"Solution\"},{\"fields\":[\"current_state\",\"goal_state\",\"constraints\",\"request_id\"],\"name\":\"ReasoningRequest\"},{\"fields\":[\"suggested_move\",\"rationale\",\"confidence\",\"request_id\"],\"name\":\"ReasoningResponse\"}],\"flows\":[{\"name\":\"solve_puzzle\",\"steps\":[\"initialize_puzzle_state\",\"validate_initial_configuration\",\"enter_solution_loop\",\"generate_valid_moves\",\"query_external_reasoning_system\",\"apply_suggested_move\",\"validate_state_safety\",\"check_goal_condition\",\"persist_solution_trace\",\"display_solution\"]},{\"name\":\"query_reasoning_system\",\"steps\":[\"serialize_current_state\",\"construct_reasoning_request\",\"send_request_to_external_system\",\"receive_reasoning_response\",\"parse_suggested_action\",\"return_move_recommendation\"]},{\"name\":\"validate_move\",\"steps\":[\"check_move_legality\",\"apply_move_to_state\",\"check_safety_constraints\",\"return_validation_result\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"critique_module_design\",\"frame_expected_output_kind\":\"critique\",\"frame_input_artifacts\":[\"module_design.json\",\"analysis_summary.json\",\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"critique.json\",\"input_artifacts\":[\"module_design.json\",\"analysis_summary.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-critique_module_design_v1 commitment=hmac-sha256:K2:template-text:8943367a9fd25247fa3b9ce67b9aff00f801ad590415efa70e888df7c23dc8d0 chars=140 utf8_bytes=140]",
+  "schema_version": 1
+}

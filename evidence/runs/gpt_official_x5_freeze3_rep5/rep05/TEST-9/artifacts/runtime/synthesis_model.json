@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that answers questions based on a set of local text documents by ingesting, indexing, and querying the documents to provide relevant answers.",
+  "architecture": {
+    "style": "Modular layered architecture with ingestion, indexing, query processing, and UI layers",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command line interface or simple GUI for user question input and answer display",
+    "persistence": "Local file system storage for documents and a lightweight embedded database (e.g., SQLite) for indexing"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "file_path",
+        "content",
+        "metadata"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "id",
+        "document_id",
+        "index_data"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "response"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Document Ingestion and Indexing",
+      "steps": [
+        "Load local text documents from specified directory",
+        "Parse and extract content and metadata from each document",
+        "Store documents in persistence layer",
+        "Create and store index entries for efficient querying"
+      ]
+    },
+    {
+      "name": "Question Answering",
+      "steps": [
+        "Accept user question input via UI surface",
+        "Process query against indexed documents",
+        "Retrieve relevant document content",
+        "Generate and return answer to user"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1140,
+    "completion_tokens": 447,
+    "total_tokens": 1587,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

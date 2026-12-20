@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests CSV transaction files, validates data integrity, maintains audit trails, and outputs structured compliance reports with timestamps and error tracking.\n\n## Minimal Stack\n- **Runtime**: Python 3.9+ (csv, datetime, dataclasses stdlib)\n- **Validation**: pydantic for schema enforcement\n- **Storage**: SQLite for audit persistence\n- **Output**: JSON/CSV report generation\n- **Optional**: pandas for complex transformations\n\n## Primary Data Model\n```\nTransaction: id, date, amount, account, type, description, status\nAuditLog: transaction_id, timestamp, action, user, validation_status\nValidationError: transaction_id, field, error_type, message, severity\nComplianceReport: run_id, timestamp, total_records, valid_count, error_summary\n```\n\n## Required User Flows\n1. **Ingest**: Load CSV → parse → validate schema\n2. **Process**: Apply business rules → flag anomalies → log actions\n3. **Report**: Generate compliance summary → export errors → timestamp all operations\n4. **Query**: Retrieve audit trail for specific transactions\n\n## Minimal Implementation Sequence\n1. CSV parser with configurable column mapping\n2. Transaction validator (required fields, data types, range checks, format patterns)\n3. SQLite audit logger with atomic writes\n4. Error collector with severity classification\n5. Report generator (summary stats + detailed error list)\n6. CLI interface with file input/output paths\n7. Timestamp injection at ingestion, validation, and output stages\n\n## Validation Criteria\n- Parse 10K+ records under 5 seconds\n- Detect missing/malformed fields (nulls, type mismatches, invalid dates)\n- Flag duplicate transaction IDs\n- Verify amount ranges and account format patterns\n- Maintain complete audit trail (who/what/when for each record)\n- Generate human-readable error reports\n- Ensure idempotent processing with run identifiers",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-sonnet-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 455,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

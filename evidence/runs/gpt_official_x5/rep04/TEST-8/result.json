@@ -1,0 +1,116 @@
+{
+  "rep": 4,
+  "test_id": "TEST-8",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "paper_status": "FAIL",
+  "fail_reason": null,
+  "file_count": 5,
+  "request_id": "b95f40fb6285",
+  "pipeline": {
+    "pipeline_exit": 3,
+    "execution_proof_valid": false,
+    "execution_proof_exit_code": 2,
+    "execution_proof_timeout": false,
+    "execution_retry_count": 2,
+    "max_execution_retries": 2,
+    "module_design_retry_count": 0,
+    "max_module_design_retries": 2,
+    "critique_severity": "ok",
+    "recovery_exhausted": true,
+    "dispatch_cycles": 7
+  },
+  "usage": {
+    "usd": 0.014297,
+    "per_model": {
+      "gpt-4.1-mini": {
+        "input_tokens": 10823,
+        "output_tokens": 6230,
+        "calls": 9,
+        "usd": 0.014297200000000003
+      }
+    }
+  },
+  "seconds": 62.0,
+  "paper_evidence": {
+    "test_id": "TEST-8",
+    "status": "FAIL",
+    "request_id": "b95f40fb6285",
+    "artifact_dir": "PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285",
+    "generated_app_path": "PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285",
+    "validation": {
+      "artifacts_path_exists": true,
+      "app_path_exists": true,
+      "artifacts_path": "PRIVATE_REPO_ROOT\\_artifacts\\prometheon\\b95f40fb6285",
+      "file_count": 5,
+      "files_min_required": 2
+    },
+    "execution": {
+      "prometheon_stdout": "Autonomous planning completed.\nrequest_id: b95f40fb6285\nartifact_dir: PRIVATE_REPO_ROOT/_artifacts/autonomy/b95f40fb6285\nERROR: recovery exhausted\nExecution recovery exhausted after 2 attempt(s). Last error: [unknown] C:\\Program Files\\Python311\\python.exe: can't open file 'PRIVATE_REPO_ROOT\\\\generated_apps\\\\b95f40fb6285\\\\src.main': [Errno 2] No such file or directory\n",
+      "prometheon_stderr": "",
+      "prometheon_exit_code": 3,
+      "app": {
+        "executed": true,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285\\src\\main.py\", line 14, in <module>\n    main()\n  File \"PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285\\src\\main.py\", line 7, in main\n    state_manager = PuzzleStateManager(log_file=\"puzzle_state.log\")\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"PRIVATE_REPO_ROOT\\generated_apps\\b95f40fb6285\\src\\puzzle_state_manager.py\", line 11, in __init__\n    os.makedirs(os.path.dirname(self.log_file), exist_ok=True)\n  File \"<frozen os>\", line 225, in makedirs\nFileNotFoundError: [WinError 3] The system cannot find the path specified: ''",
+        "timeout": false
+      }
+    }
+  },
+  "calls": [
+    {
+      "call": "deliberation_builder",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 158,
+      "output_tokens": 447
+    },
+    {
+      "call": "deliberation_critic",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 587,
+      "output_tokens": 210
+    },
+    {
+      "call": "llm_action_result_0000",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1095,
+      "output_tokens": 342
+    },
+    {
+      "call": "llm_action_result_0001",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1146,
+      "output_tokens": 498
+    },
+    {
+      "call": "llm_action_result_0002",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1194,
+      "output_tokens": 476
+    },
+    {
+      "call": "llm_action_result_0003",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 2698,
+      "output_tokens": 55
+    },
+    {
+      "call": "llm_action_result_0004",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1257,
+      "output_tokens": 1385
+    },
+    {
+      "call": "llm_action_result_0006",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1344,
+      "output_tokens": 1399
+    },
+    {
+      "call": "llm_action_result_0008",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 1344,
+      "output_tokens": 1418
+    }
+  ]
+}

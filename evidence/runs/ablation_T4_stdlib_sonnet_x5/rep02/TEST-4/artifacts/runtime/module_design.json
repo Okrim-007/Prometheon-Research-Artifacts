@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "Main HTTP server implementation using http.server from stdlib. Handles GET requests, serves HTML pages, and manages routing logic.",
+      "exports": [
+        "SimpleHTMLHandler",
+        "run_server"
+      ],
+      "dependencies": [
+        "http.server",
+        "socketserver",
+        "urllib.parse",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/pages.py",
+      "purpose": "HTML page generation module. Provides functions to generate HTML content for different routes with consistent structure.",
+      "exports": [
+        "generate_home_page",
+        "generate_404_page",
+        "build_html_document"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/server.py"
+  ],
+  "notes": [
+    "Single-file implementation is possible by merging pages.py into server.py",
+    "No external dependencies required - uses only Python 3.11 standard library",
+    "Server binds to localhost only for security",
+    "Request logging to console via print statements",
+    "GET requests only - no POST/PUT/DELETE handling",
+    "Static HTML generation at request time",
+    "404 handling for unknown paths",
+    "Default port 8000 unless specified",
+    "Deterministic response generation",
+    "No state persistence between requests"
+  ],
+  "usage": {
+    "input_tokens": 1185,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 369,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

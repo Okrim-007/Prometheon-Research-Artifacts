@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models and solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external LLM API.\n\n## Minimal Stack\n- **Backend**: Python/Flask or Node/Express for API orchestration\n- **External Reasoning**: OpenAI/Anthropic API for puzzle-solving logic\n- **Frontend**: Static HTML/JS or React SPA\n- **Deployment**: Single container or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: [entities],\n  right_bank: [entities],\n  boat_position: \"left\"|\"right\"\n}\n\nMove: {\n  entity: \"wolf\"|\"goat\"|\"cabbage\"|null,\n  direction: \"left_to_right\"|\"right_to_left\"\n}\n\nSolution: {\n  initial_state: State,\n  moves: [Move],\n  final_state: State,\n  reasoning: string\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers puzzle solve → system queries LLM with structured prompt → displays step-by-step solution with state transitions\n2. **Validation View**: Show each move with before/after states, highlight constraint violations if any\n3. **Reset/Retry**: Allow re-solving with different LLM parameters or prompts\n\n## Implementation Sequence\n1. Create state representation and validation logic (constraint checking)\n2. Build LLM prompt template requesting structured solution output\n3. Implement API endpoint that sends prompt, parses LLM response into Move sequence\n4. Add solution validator that verifies no illegal states occur\n5. Build minimal UI displaying initial state, move sequence, and final state\n6. Add error handling for LLM failures/invalid responses\n\n## Validation Criteria\n- Solution reaches goal state (all entities on right bank)\n- No illegal states (wolf+goat or goat+cabbage alone)\n- All moves are valid (boat capacity, entity availability)\n- LLM reasoning is captured and displayable\n- Handles LLM API errors gracefully",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

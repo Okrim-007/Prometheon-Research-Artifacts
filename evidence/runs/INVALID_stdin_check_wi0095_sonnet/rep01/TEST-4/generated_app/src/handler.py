@@ -1,0 +1,45 @@
+from http.server import BaseHTTPRequestHandler
+from urllib.parse import parse_qs
+from templates import generate_page_html
+
+
+class TextDisplayHandler(BaseHTTPRequestHandler):
+    """Request handler that processes form submissions and generates HTML responses."""
+    
+    def do_GET(self):
+        """Handle GET requests - display the form."""
+        if self.path == '/':
+            self.send_response(200)
+            self.send_header('Content-type', 'text/html; charset=utf-8')
+            self.end_headers()
+            html = generate_page_html()
+            self.wfile.write(html.encode('utf-8'))
+        else:
+            self.send_response(404)
+            self.send_header('Content-type', 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(b'<html><body><h1>404 Not Found</h1></body></html>')
+    
+    def do_POST(self):
+        """Handle POST requests - process form submission and display result."""
+        if self.path == '/':
+            content_length = int(self.headers.get('Content-Length', 0))
+            post_data = self.rfile.read(content_length).decode('utf-8')
+            
+            parsed_data = parse_qs(post_data)
+            submitted_text = parsed_data.get('text_input', [''])[0]
+            
+            self.send_response(200)
+            self.send_header('Content-type', 'text/html; charset=utf-8')
+            self.end_headers()
+            html = generate_page_html(submitted_text)
+            self.wfile.write(html.encode('utf-8'))
+        else:
+            self.send_response(404)
+            self.send_header('Content-type', 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(b'<html><body><h1>404 Not Found</h1></body></html>')
+    
+    def log_message(self, format, *args):
+        """Log HTTP requests to console."""
+        print(f"{self.address_string()} - [{self.log_date_time_string()}] {format % args}")

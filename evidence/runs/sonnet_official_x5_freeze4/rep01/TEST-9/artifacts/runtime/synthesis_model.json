@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local document question-answering application that indexes text documents and provides natural language query capabilities against the indexed content. The system will support document ingestion, text extraction, semantic search, and answer generation based on retrieved document passages.",
+  "architecture": {
+    "style": "modular_cli_with_persistence",
+    "runtime": "python_3.11",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filepath",
+        "filename",
+        "content",
+        "indexed_at",
+        "file_hash"
+      ]
+    },
+    {
+      "name": "DocumentChunk",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_index",
+        "text",
+        "embedding_vector"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "timestamp",
+        "result_count"
+      ]
+    },
+    {
+      "name": "QueryResult",
+      "fields": [
+        "id",
+        "query_id",
+        "document_id",
+        "chunk_id",
+        "relevance_score",
+        "answer_text"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_documents",
+      "steps": [
+        "Accept directory path or file paths as input",
+        "Read and extract text content from documents",
+        "Compute file hash to detect duplicates",
+        "Split document content into manageable chunks",
+        "Generate embeddings for each chunk using local model or simple TF-IDF",
+        "Store document metadata and chunks in SQLite database",
+        "Return indexing summary with document count and status"
+      ]
+    },
+    {
+      "name": "query_documents",
+      "steps": [
+        "Accept natural language question from user",
+        "Generate query embedding or keyword extraction",
+        "Search indexed chunks using similarity matching",
+        "Retrieve top-k most relevant document chunks",
+        "Synthesize answer from retrieved chunks",
+        "Store query and results in database",
+        "Return formatted answer with source references"
+      ]
+    },
+    {
+      "name": "manage_index",
+      "steps": [
+        "List all indexed documents with metadata",
+        "Remove specific documents from index by ID or path",
+        "Clear entire index if requested",
+        "Display index statistics and storage usage"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must run locally on Windows without external service dependencies",
+    "Must use Python 3.11 standard library where possible",
+    "Must use SQLite3 for all persistence needs",
+    "Must support common text formats (txt, md, pdf if library available)",
+    "Must be single-user design with no authentication required",
+    "Must provide deterministic and reproducible indexing behavior",
+    "Must handle file system paths using pathlib for cross-platform compatibility",
+    "Must implement minimal but functional embedding strategy (TF-IDF or simple bag-of-words if no ML library)",
+    "Must provide clear command-line interface with help documentation",
+    "Must gracefully handle missing files and corrupted documents",
+    "Governed by WI-METHOD-0041",
+    "No modification to Track A methodology artifacts",
+    "All outputs must be deterministic artifacts"
+  ],
+  "usage": {
+    "input_tokens": 1324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 830,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

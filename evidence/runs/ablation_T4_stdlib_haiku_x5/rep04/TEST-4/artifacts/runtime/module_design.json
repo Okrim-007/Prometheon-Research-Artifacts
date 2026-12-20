@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/server.py",
+      "purpose": "HTTP server initialization and lifecycle management. Creates and manages the HTTPServer instance, binds to localhost:8000, and handles the main event loop.",
+      "exports": [
+        "start_server",
+        "HTTPServer"
+      ],
+      "dependencies": [
+        "http.server",
+        "socketserver",
+        "src.handler"
+      ]
+    },
+    {
+      "path": "src/handler.py",
+      "purpose": "HTTP request handler for GET requests. Implements do_GET() to process incoming requests, send HTTP responses with appropriate status codes and headers, and serve HTML content.",
+      "exports": [
+        "RequestHandler"
+      ],
+      "dependencies": [
+        "http.server"
+      ]
+    },
+    {
+      "path": "src/response.py",
+      "purpose": "HTML response generation and content management. Defines the HTML5 document structure, status codes, content types, and response body construction.",
+      "exports": [
+        "HTMLResponse",
+        "get_html_body"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point. Orchestrates server startup, handles keyboard interrupts, and manages graceful shutdown.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.server"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Single-file execution possible by importing main() from src.main",
+    "No external dependencies; uses only Python 3.11 standard library",
+    "Server binds to 127.0.0.1:8000",
+    "Handles GET requests to root path (/) with HTTP 200 response",
+    "Graceful shutdown on SIGINT (Ctrl+C)",
+    "Deterministic and reproducible execution across Windows environments"
+  ],
+  "usage": {
+    "input_tokens": 1563,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 533,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

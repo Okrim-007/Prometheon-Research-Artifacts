@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Expense Tracker – Builder Summary\n\n## Core Objective\nLightweight expense logging and categorized summary dashboard enabling users to record daily spending, view totals by category/period, and identify spending patterns without complexity.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) with local state management\n- **Backend**: Node.js/Express or Python/Flask (stateless REST API)\n- **Database**: PostgreSQL or SQLite (schema: users, expenses, categories)\n- **Deployment**: Docker + cloud run or simple VPS\n\n## Primary Data Model\n```\nUsers: id, email, password_hash, created_at\nCategories: id, user_id, name, color\nExpenses: id, user_id, category_id, amount, date, description, created_at\n```\n\n## Required User Flows\n1. **Auth**: Register/login with email\n2. **Log Expense**: Quick form (amount, category, date, optional note)\n3. **View Dashboard**: Month/week totals by category, trend sparkline\n4. **Manage Categories**: CRUD custom categories\n5. **Export**: CSV download of date range\n\n## Minimal Implementation Sequence\n1. Database schema + migrations\n2. Auth endpoints (register, login, JWT)\n3. Expense CRUD endpoints\n4. Category management endpoints\n5. Summary/aggregation queries (group by category, date range)\n6. React dashboard with forms and charts (Chart.js or Recharts)\n7. Mobile-responsive CSS\n8. Deployment pipeline\n\n## Validation Criteria\n- Expenses persist across sessions\n- Category filtering works correctly\n- Summary totals match manual calculation\n- Auth prevents unauthorized access\n- UI responsive on mobile (375px+)\n- Load time <2s for typical user dataset (1000 expenses)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

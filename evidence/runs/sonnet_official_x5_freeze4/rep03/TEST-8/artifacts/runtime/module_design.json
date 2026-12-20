@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and orchestration of the puzzle solving flow",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/puzzle_state.py",
+        "src/solver.py",
+        "src/persistence.py",
+        "src/display.py"
+      ]
+    },
+    {
+      "path": "src/puzzle_state.py",
+      "purpose": "Models puzzle state, entities, and move validation logic",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "validate_move",
+        "is_goal_state",
+        "generate_valid_moves"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/solver.py",
+      "purpose": "Implements solution loop and coordinates reasoning system queries",
+      "exports": [
+        "solve_puzzle",
+        "SolutionPath"
+      ],
+      "dependencies": [
+        "src/puzzle_state.py",
+        "src/reasoning_client.py"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Handles communication with external LLM reasoning system via HTTP",
+      "exports": [
+        "ReasoningRequest",
+        "ReasoningResponse",
+        "query_reasoning_system"
+      ],
+      "dependencies": [
+        "src/puzzle_state.py"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manages SQLite3 database operations for solution path storage",
+      "exports": [
+        "init_database",
+        "persist_solution",
+        "load_solution"
+      ],
+      "dependencies": [
+        "src/puzzle_state.py",
+        "src/solver.py"
+      ]
+    },
+    {
+      "path": "src/display.py",
+      "purpose": "Formats and displays puzzle state and solution path to CLI",
+      "exports": [
+        "display_state",
+        "display_solution",
+        "display_move"
+      ],
+      "dependencies": [
+        "src/puzzle_state.py",
+        "src/solver.py"
+      ]
+    },
+    {
+      "path": "src/config.py",
+      "purpose": "Configuration management for reasoning system endpoint and application settings",
+      "exports": [
+        "Config",
+        "load_config"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "PuzzleState tracks left_bank, right_bank, boat_position as sets of entities (wolf, goat, cabbage)",
+    "Move records passenger, from_bank, to_bank, timestamp",
+    "validate_move checks boat capacity (1 passenger + farmer), entity availability, and safety constraints",
+    "Safety constraints: wolf cannot be alone with goat, goat cannot be alone with cabbage",
+    "ReasoningRequest serializes current_state, valid_moves, goal_state to JSON",
+    "ReasoningResponse contains recommended_move, reasoning text, confidence score",
+    "query_reasoning_system uses urllib.request for HTTP POST to external LLM endpoint",
+    "SolutionPath aggregates moves list, final_state, success boolean",
+    "SQLite3 schema stores solution_id, move_sequence, timestamp, success_flag",
+    "Config loads reasoning system URL from environment variable or config file",
+    "All modules use Python 3.11 standard library only except HTTP client",
+    "Display module uses simple text formatting for CLI output on Windows",
+    "Solver implements iterative solution loop with max iteration limit for safety"
+  ],
+  "usage": {
+    "input_tokens": 1651,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 853,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  }
+}

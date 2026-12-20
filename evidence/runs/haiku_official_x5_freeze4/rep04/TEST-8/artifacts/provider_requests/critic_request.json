@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system finds optimal solution path and explains reasoning.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for state management and API\n- **Reasoning Layer**: OpenAI API or local LLM (Claude/Llama) for move validation and planning\n- **Frontend**: React SPA or vanilla JS with canvas/SVG for river visualization\n- **Persistence**: SQLite for session history; no auth required initially\n- **Deployment**: Docker container, single-instance\n\n## Primary Data Model\n```\nState: {boat_side, wolf_pos, goat_pos, cabbage_pos, moves_count, move_history}\nMove: {from_state, action, to_state, reasoning}\nSession: {id, initial_state, solution_path, reasoning_log, timestamp}\n```\n\n## Required User Flows\n1. **Initialize**: Select puzzle variant (classic or custom constraints)\n2. **Solve**: Request solution; display step-by-step moves with LLM reasoning\n3. **Manual Play**: User makes moves; system validates legality via reasoning engine\n4. **Review**: Inspect solution path, reasoning per move, optimality metrics\n\n## Minimal Implementation Sequence\n1. State representation and legal-move validator (no LLM)\n2. Integrate reasoning API for move explanation and planning\n3. REST endpoints: `/solve`, `/validate-move`, `/session`\n4. Frontend: state visualization, move controls, reasoning display\n5. Session persistence and replay\n6. Optimization: memoization, constraint propagation hints\n\n## Validation Criteria\n- Solver finds optimal 7-move solution consistently\n- Reasoning explanations are coherent and reference constraints\n- Manual moves rejected when violating rules (wolf+goat, goat+cabbage alone)\n- Solution reproducible across sessions\n- Sub-500ms response for solve requests",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

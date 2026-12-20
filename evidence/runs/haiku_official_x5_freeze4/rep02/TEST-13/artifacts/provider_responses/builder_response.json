@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Financial Compliance Report Generator\n\n## Core Objective\nParse CSV transaction files, validate against compliance rules, track processing lineage, and generate audit-ready reports with error logs and timestamps.\n\n## Minimal Stack\n- **Runtime**: Python 3.11+\n- **CSV Processing**: pandas (vectorized parsing, type coercion)\n- **Validation**: pydantic (schema enforcement, error collection)\n- **Persistence**: SQLite (audit trail, transaction records, error logs)\n- **Reporting**: Jinja2 templates + HTML/PDF export\n- **CLI**: argparse or Click (file input, output routing)\n\n## Primary Data Model\n```\nTransaction (id, date, amount, account, counterparty, type, status)\nValidationError (transaction_id, field, rule, message, timestamp)\nAuditLog (record_id, action, validator, result, processed_at, file_hash)\nComplianceReport (generated_at, file_name, total_records, valid_count, error_count, warnings)\n```\n\n## Required User Flows\n1. **Upload & Parse**: Select CSV → detect schema → stream-parse rows\n2. **Validate**: Apply rule set (amount limits, date ranges, account codes, duplicates) → collect errors per record\n3. **Audit Trail**: Log each validation step with timestamp, rule ID, outcome\n4. **Report Generation**: Aggregate results → render HTML summary + error detail table + processing stats\n5. **Export**: Download report + error CSV for remediation\n\n## Minimal Implementation Sequence\n1. Define transaction schema + validation rules (pydantic models)\n2. Build CSV reader with error handling + row-level timestamp capture\n3. Implement SQLite schema (transactions, errors, audit_log tables)\n4. Create validation engine (rule executor, error collector)\n5. Build report template (summary stats, error table, audit trail excerpt)\n6. Wire CLI: file input → parse → validate → persist → generate report\n7. Add HTML export with inline CSS\n\n## Validation Criteria\n- All rows processed with timestamp recorded\n- Validation errors captured with field, rule, and record reference\n- Audit trail shows who/what/when for each decision\n- Report includes: total records, pass/fail counts, error distribution by field\n- Duplicate detection (composite key: date + amount + account)\n- Amount range checks, date format validation, required field presence\n- Processing time < 5s for 10K records\n- Report reproducible from stored audit log",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 571,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

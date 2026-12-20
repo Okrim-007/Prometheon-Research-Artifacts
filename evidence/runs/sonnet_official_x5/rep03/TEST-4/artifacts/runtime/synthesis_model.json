@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A web application that allows a user to input text into a form field and displays the submitted text on the same page. The application uses a minimal Python web server with HTML templating to provide a simple, single-user interface for text input and display.",
+  "architecture": {
+    "style": "monolithic_web_application",
+    "runtime": "python_3.11_http_server",
+    "ui_surface": "html_form_based_web_interface",
+    "persistence": "sqlite3_local_database"
+  },
+  "entities": [
+    {
+      "name": "TextEntry",
+      "fields": [
+        "id",
+        "content",
+        "timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "display_input_form",
+      "steps": [
+        "user_navigates_to_root_url",
+        "server_renders_html_page_with_form_and_previous_entries",
+        "browser_displays_page"
+      ]
+    },
+    {
+      "name": "submit_text",
+      "steps": [
+        "user_enters_text_in_form_field",
+        "user_clicks_submit_button",
+        "browser_sends_post_request_to_server",
+        "server_validates_input",
+        "server_stores_text_entry_in_database",
+        "server_redirects_to_display_page"
+      ]
+    },
+    {
+      "name": "display_submitted_text",
+      "steps": [
+        "server_queries_database_for_text_entries",
+        "server_renders_html_with_entries",
+        "browser_displays_submitted_text_on_page"
+      ]
+    }
+  ],
+  "constraints": [
+    "methodology_v1_governance_preserved",
+    "no_track_a_modification",
+    "no_legacy_wi_mutation",
+    "deterministic_artifacts_required",
+    "governing_wi_WI-METHOD-0041",
+    "single_user_local_deployment",
+    "windows_compatible",
+    "python_3.11_standard_library_preferred",
+    "sqlite3_for_persistence",
+    "minimal_functional_implementation"
+  ],
+  "usage": {
+    "input_tokens": 1348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 582,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

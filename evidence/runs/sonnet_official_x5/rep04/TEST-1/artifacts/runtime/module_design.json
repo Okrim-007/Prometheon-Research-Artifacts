@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/primes.py",
+      "purpose": "Single-file procedural script that computes and prints the first 10 prime numbers using Python 3.11 standard library only",
+      "exports": [
+        "is_prime",
+        "generate_primes",
+        "main"
+      ],
+      "dependencies": []
+    }
+  ],
+  "entrypoints": [
+    "src/primes.py"
+  ],
+  "notes": [
+    "Single-file implementation as specified in constraints",
+    "No external dependencies - uses only Python 3.11 standard library",
+    "is_prime function implements primality test with edge case handling and divisibility check up to sqrt(n)",
+    "generate_primes function iterates through candidates starting from 2, collecting primes until target count reached",
+    "main function serves as entry point, calls generate_primes with target=10 and prints results to stdout",
+    "Deterministic ascending order output guaranteed by sequential candidate iteration",
+    "No persistence layer required - pure computation and console output",
+    "Executable directly via 'python src/primes.py' on Windows",
+    "Governed by WI-METHOD-0041"
+  ],
+  "usage": {
+    "input_tokens": 1155,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 339,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

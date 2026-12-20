@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild an application that models the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) and delegates solution-finding to an external reasoning system (likely LLM or constraint solver).\n\n## Minimal Stack\n- **Backend**: Python/FastAPI or Node.js/Express\n- **Reasoning Integration**: OpenAI API, Anthropic Claude, or local LLM via Ollama\n- **Frontend**: React SPA or simple HTML/JS\n- **Deployment**: Single container (Docker) or serverless function\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set[entities],\n  right_bank: Set[entities],\n  boat_position: \"left\"|\"right\"\n}\n\nMove: {\n  entity: \"wolf\"|\"goat\"|\"cabbage\"|null,\n  direction: \"left_to_right\"|\"right_to_left\"\n}\n\nSolution: {\n  initial_state: State,\n  moves: Move[],\n  final_state: State,\n  reasoning_trace: string\n}\n```\n\n## Required User Flows\n1. **Solve Request**: User triggers puzzle solve → system queries reasoning API → displays step-by-step solution with visual state transitions\n2. **Validation View**: Show each move with safety checks (no invalid states)\n3. **Reasoning Inspection**: Display LLM's logical explanation for move sequence\n\n## Implementation Sequence\n1. **State validator** (15% effort): Encode rules, detect invalid configurations\n2. **Reasoning integration** (35%): Craft prompt with puzzle rules, parse structured response\n3. **Solution parser** (20%): Extract move sequence from LLM output, validate completeness\n4. **API endpoint** (15%): POST /solve returns solution JSON\n5. **Basic UI** (15%): Display animated state transitions\n\n## Validation Criteria\n- Produces valid 7-move solution\n- Rejects invalid states (wolf+goat, goat+cabbage alone)\n- Reasoning system explains each move\n- Solution verifiable by state validator\n- Response time <5s",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A Python command-line application that processes CSV files containing financial transactions and generates a compliance report. The application validates transaction data, maintains an audit trail, logs validation errors, and timestamps all processing activities. Output is a structured compliance report suitable for regulatory review.",
+  "architecture": {
+    "style": "single-file CLI application with modular functions",
+    "runtime": "Python 3.11",
+    "ui_surface": "command-line interface",
+    "persistence": "SQLite database for audit trail and validation errors"
+  },
+  "entities": [
+    {
+      "name": "Transaction",
+      "fields": [
+        "transaction_id",
+        "date",
+        "amount",
+        "account",
+        "description",
+        "category"
+      ]
+    },
+    {
+      "name": "AuditEntry",
+      "fields": [
+        "entry_id",
+        "transaction_id",
+        "timestamp",
+        "action",
+        "status"
+      ]
+    },
+    {
+      "name": "ValidationError",
+      "fields": [
+        "error_id",
+        "transaction_id",
+        "field_name",
+        "error_message",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "ComplianceReport",
+      "fields": [
+        "report_id",
+        "generation_timestamp",
+        "total_transactions",
+        "valid_transactions",
+        "error_count",
+        "audit_entries"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "process_csv_file",
+      "steps": [
+        "Accept CSV file path as command-line argument",
+        "Initialize SQLite database for audit trail and errors",
+        "Read CSV file and parse transaction records",
+        "Validate each transaction record",
+        "Log validation errors to database",
+        "Create audit entry for each processed transaction",
+        "Generate compliance report with summary statistics",
+        "Write compliance report to output file",
+        "Return processing status"
+      ]
+    },
+    {
+      "name": "validate_transaction",
+      "steps": [
+        "Check required fields are present",
+        "Validate date format",
+        "Validate amount is numeric and non-negative",
+        "Validate account identifier format",
+        "Record validation errors if any",
+        "Return validation status"
+      ]
+    },
+    {
+      "name": "generate_compliance_report",
+      "steps": [
+        "Query audit trail from database",
+        "Query validation errors from database",
+        "Calculate summary statistics",
+        "Format report with timestamps",
+        "Include all audit entries",
+        "Include all validation errors",
+        "Write report to JSON or text format"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Python 3.11 standard library only",
+    "Must use SQLite for persistence",
+    "Must timestamp all processing activities",
+    "Must validate all transaction fields",
+    "Must maintain complete audit trail",
+    "Must generate deterministic output",
+    "Must handle missing or malformed CSV data gracefully",
+    "Must be single-user local application on Windows",
+    "Must not modify input CSV files",
+    "Must produce compliance report in structured format"
+  ],
+  "usage": {
+    "input_tokens": 1440,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 765,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

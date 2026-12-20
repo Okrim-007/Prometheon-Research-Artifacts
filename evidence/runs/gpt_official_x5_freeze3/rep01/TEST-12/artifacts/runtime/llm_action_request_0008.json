@@ -1,0 +1,145 @@
+{
+  "action": {
+    "action_id": "c83803bf64d9bfeb822b37302353a5500bbac6a1388c66ff8cd8e15a22934baf",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "3ee9e70b0f070c60db15f1eba195ff3e2269e147c877f887e1cb915300bc049a",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "src/api.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "src.auth",
+                  "src.persistence",
+                  "fastapi",
+                  "pydantic"
+                ],
+                "exports": [
+                  "login_endpoint",
+                  "refresh_token_endpoint",
+                  "revoke_token_endpoint"
+                ],
+                "path": "src/api.py",
+                "purpose": "Defines RESTful API endpoints for user authentication, token refresh, and token revocation."
+              },
+              {
+                "dependencies": [
+                  "src.persistence",
+                  "jwt",
+                  "datetime",
+                  "hashlib",
+                  "hmac"
+                ],
+                "exports": [
+                  "authenticate_user",
+                  "issue_access_token",
+                  "issue_refresh_token",
+                  "verify_refresh_token",
+                  "revoke_refresh_token",
+                  "is_token_blacklisted"
+                ],
+                "path": "src/auth.py",
+                "purpose": "Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting checks."
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "dataclasses",
+                  "typing"
+                ],
+                "exports": [
+                  "get_user_by_username",
+                  "store_refresh_token",
+                  "revoke_refresh_token",
+                  "add_blacklisted_token",
+                  "is_token_blacklisted",
+                  "initialize_database"
+                ],
+                "path": "src/persistence.py",
+                "purpose": "Handles database interactions for users, access tokens, refresh tokens, and blacklisted tokens using SQLite with synchronous or asynchronous support."
+              },
+              {
+                "dependencies": [
+                  "dataclasses",
+                  "datetime"
+                ],
+                "exports": [
+                  "User",
+                  "AccessToken",
+                  "RefreshToken",
+                  "BlacklistedToken"
+                ],
+                "path": "src/models.py",
+                "purpose": "Defines data models and schemas for User, AccessToken, RefreshToken, and BlacklistedToken entities."
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "JWT_SECRET",
+                  "ACCESS_TOKEN_EXPIRY_SECONDS",
+                  "REFRESH_TOKEN_EXPIRY_SECONDS",
+                  "DATABASE_PATH"
+                ],
+                "path": "src/config.py",
+                "purpose": "Holds configuration constants such as JWT secret keys, token expiration durations, and database connection strings."
+              }
+            ],
+            "notes": [
+              "The layered architecture separates API, authentication logic, and persistence for maintainability and testability.",
+              "JWT tokens are stateless and signed using a secret key defined in config.py.",
+              "Refresh tokens are stored and rotated securely in the database to maintain session continuity.",
+              "Blacklisted tokens are checked on each authentication attempt to prevent usage of revoked tokens.",
+              "SQLite is used as the relational database for simplicity and local deployment on Windows.",
+              "All modules use synchronous APIs for simplicity but can be extended to async if needed."
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null,
+        "recovery_context": {
+          "affected_file": "src/api.py",
+          "affected_line": 1,
+          "attempt": 2,
+          "error_class": "import_error",
+          "error_summary": "ModuleNotFoundError: No module named 'fastapi'",
+          "recommendation": "Add missing import or dependency to requirements.txt."
+        }
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/api.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.auth\",\"src.persistence\",\"fastapi\",\"pydantic\"],\"exports\":[\"login_endpoint\",\"refresh_token_endpoint\",\"revoke_token_endpoint\"],\"path\":\"src/api.py\",\"purpose\":\"Defines RESTful API endpoints for user authentication, token refresh, and token revocation.\"},{\"dependencies\":[\"src.persistence\",\"jwt\",\"datetime\",\"hashlib\",\"hmac\"],\"exports\":[\"authenticate_user\",\"issue_access_token\",\"issue_refresh_token\",\"verify_refresh_token\",\"revoke_refresh_token\",\"is_token_blacklisted\"],\"path\":\"src/auth.py\",\"purpose\":\"Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting checks.\"},{\"dependencies\":[\"sqlite3\",\"dataclasses\",\"typing\"],\"exports\":[\"get_user_by_username\",\"store_refresh_token\",\"revoke_refresh_token\",\"add_blacklisted_token\",\"is_token_blacklisted\",\"initialize_database\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handles database interactions for users, access tokens, refresh tokens, and blacklisted tokens using SQLite with synchronous or asynchronous support.\"},{\"dependencies\":[\"dataclasses\",\"datetime\"],\"exports\":[\"User\",\"AccessToken\",\"RefreshToken\",\"BlacklistedToken\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data models and schemas for User, AccessToken, RefreshToken, and BlacklistedToken entities.\"},{\"dependencies\":[],\"exports\":[\"JWT_SECRET\",\"ACCESS_TOKEN_EXPIRY_SECONDS\",\"REFRESH_TOKEN_EXPIRY_SECONDS\",\"DATABASE_PATH\"],\"path\":\"src/config.py\",\"purpose\":\"Holds configuration constants such as JWT secret keys, token expiration durations, and database connection strings.\"}],\"notes\":[\"The layered architecture separates API, authentication logic, and persistence for maintainability and testability.\",\"JWT tokens are stateless and signed using a secret key defined in config.py.\",\"Refresh tokens are stored and rotated securely in the database to maintain session continuity.\",\"Blacklisted tokens are checked on each authentication attempt to prevent usage of revoked tokens.\",\"SQLite is used as the relational database for simplicity and local deployment on Windows.\",\"All modules use synchronous APIs for simplicity but can be extended to async if needed.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/api.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.auth\",\"src.persistence\",\"fastapi\",\"pydantic\"],\"exports\":[\"login_endpoint\",\"refresh_token_endpoint\",\"revoke_token_endpoint\"],\"path\":\"src/api.py\",\"purpose\":\"Defines RESTful API endpoints for user authentication, token refresh, and token revocation.\"},{\"dependencies\":[\"src.persistence\",\"jwt\",\"datetime\",\"hashlib\",\"hmac\"],\"exports\":[\"authenticate_user\",\"issue_access_token\",\"issue_refresh_token\",\"verify_refresh_token\",\"revoke_refresh_token\",\"is_token_blacklisted\"],\"path\":\"src/auth.py\",\"purpose\":\"Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting checks.\"},{\"dependencies\":[\"sqlite3\",\"dataclasses\",\"typing\"],\"exports\":[\"get_user_by_username\",\"store_refresh_token\",\"revoke_refresh_token\",\"add_blacklisted_token\",\"is_token_blacklisted\",\"initialize_database\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handles database interactions for users, access tokens, refresh tokens, and blacklisted tokens using SQLite with synchronous or asynchronous support.\"},{\"dependencies\":[\"dataclasses\",\"datetime\"],\"exports\":[\"User\",\"AccessToken\",\"RefreshToken\",\"BlacklistedToken\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data models and schemas for User, AccessToken, RefreshToken, and BlacklistedToken entities.\"},{\"dependencies\":[],\"exports\":[\"JWT_SECRET\",\"ACCESS_TOKEN_EXPIRY_SECONDS\",\"REFRESH_TOKEN_EXPIRY_SECONDS\",\"DATABASE_PATH\"],\"path\":\"src/config.py\",\"purpose\":\"Holds configuration constants such as JWT secret keys, token expiration durations, and database connection strings.\"}],\"notes\":[\"The layered architecture separates API, authentication logic, and persistence for maintainability and testability.\",\"JWT tokens are stateless and signed using a secret key defined in config.py.\",\"Refresh tokens are stored and rotated securely in the database to maintain session continuity.\",\"Blacklisted tokens are checked on each authentication attempt to prevent usage of revoked tokens.\",\"SQLite is used as the relational database for simplicity and local deployment on Windows.\",\"All modules use synchronous APIs for simplicity but can be extended to async if needed.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":\"src/api.py\",\"affected_line\":1,\"attempt\":2,\"error_class\":\"import_error\",\"error_summary\":\"ModuleNotFoundError: No module named 'fastapi'\",\"recommendation\":\"Add missing import or dependency to requirements.txt.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/api.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.auth\",\"src.persistence\",\"fastapi\",\"pydantic\"],\"exports\":[\"login_endpoint\",\"refresh_token_endpoint\",\"revoke_token_endpoint\"],\"path\":\"src/api.py\",\"purpose\":\"Defines RESTful API endpoints for user authentication, token refresh, and token revocation.\"},{\"dependencies\":[\"src.persistence\",\"jwt\",\"datetime\",\"hashlib\",\"hmac\"],\"exports\":[\"authenticate_user\",\"issue_access_token\",\"issue_refresh_token\",\"verify_refresh_token\",\"revoke_refresh_token\",\"is_token_blacklisted\"],\"path\":\"src/auth.py\",\"purpose\":\"Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting checks.\"},{\"dependencies\":[\"sqlite3\",\"dataclasses\",\"typing\"],\"exports\":[\"get_user_by_username\",\"store_refresh_token\",\"revoke_refresh_token\",\"add_blacklisted_token\",\"is_token_blacklisted\",\"initialize_database\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handles database interactions for users, access tokens, refresh tokens, and blacklisted tokens using SQLite with synchronous or asynchronous support.\"},{\"dependencies\":[\"dataclasses\",\"datetime\"],\"exports\":[\"User\",\"AccessToken\",\"RefreshToken\",\"BlacklistedToken\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data models and schemas for User, AccessToken, RefreshToken, and BlacklistedToken entities.\"},{\"dependencies\":[],\"exports\":[\"JWT_SECRET\",\"ACCESS_TOKEN_EXPIRY_SECONDS\",\"REFRESH_TOKEN_EXPIRY_SECONDS\",\"DATABASE_PATH\"],\"path\":\"src/config.py\",\"purpose\":\"Holds configuration constants such as JWT secret keys, token expiration durations, and database connection strings.\"}],\"notes\":[\"The layered architecture separates API, authentication logic, and persistence for maintainability and testability.\",\"JWT tokens are stateless and signed using a secret key defined in config.py.\",\"Refresh tokens are stored and rotated securely in the database to maintain session continuity.\",\"Blacklisted tokens are checked on each authentication attempt to prevent usage of revoked tokens.\",\"SQLite is used as the relational database for simplicity and local deployment on Windows.\",\"All modules use synchronous APIs for simplicity but can be extended to async if needed.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"src/api.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"src.auth\",\"src.persistence\",\"fastapi\",\"pydantic\"],\"exports\":[\"login_endpoint\",\"refresh_token_endpoint\",\"revoke_token_endpoint\"],\"path\":\"src/api.py\",\"purpose\":\"Defines RESTful API endpoints for user authentication, token refresh, and token revocation.\"},{\"dependencies\":[\"src.persistence\",\"jwt\",\"datetime\",\"hashlib\",\"hmac\"],\"exports\":[\"authenticate_user\",\"issue_access_token\",\"issue_refresh_token\",\"verify_refresh_token\",\"revoke_refresh_token\",\"is_token_blacklisted\"],\"path\":\"src/auth.py\",\"purpose\":\"Implements authentication logic including credential verification, JWT access token creation, refresh token rotation, and token blacklisting checks.\"},{\"dependencies\":[\"sqlite3\",\"dataclasses\",\"typing\"],\"exports\":[\"get_user_by_username\",\"store_refresh_token\",\"revoke_refresh_token\",\"add_blacklisted_token\",\"is_token_blacklisted\",\"initialize_database\"],\"path\":\"src/persistence.py\",\"purpose\":\"Handles database interactions for users, access tokens, refresh tokens, and blacklisted tokens using SQLite with synchronous or asynchronous support.\"},{\"dependencies\":[\"dataclasses\",\"datetime\"],\"exports\":[\"User\",\"AccessToken\",\"RefreshToken\",\"BlacklistedToken\"],\"path\":\"src/models.py\",\"purpose\":\"Defines data models and schemas for User, AccessToken, RefreshToken, and BlacklistedToken entities.\"},{\"dependencies\":[],\"exports\":[\"JWT_SECRET\",\"ACCESS_TOKEN_EXPIRY_SECONDS\",\"REFRESH_TOKEN_EXPIRY_SECONDS\",\"DATABASE_PATH\"],\"path\":\"src/config.py\",\"purpose\":\"Holds configuration constants such as JWT secret keys, token expiration durations, and database connection strings.\"}],\"notes\":[\"The layered architecture separates API, authentication logic, and persistence for maintainability and testability.\",\"JWT tokens are stateless and signed using a secret key defined in config.py.\",\"Refresh tokens are stored and rotated securely in the database to maintain session continuity.\",\"Blacklisted tokens are checked on each authentication attempt to prevent usage of revoked tokens.\",\"SQLite is used as the relational database for simplicity and local deployment on Windows.\",\"All modules use synchronous APIs for simplicity but can be extended to async if needed.\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null,\"recovery_context\":{\"affected_file\":\"src/api.py\",\"affected_line\":1,\"attempt\":2,\"error_class\":\"import_error\",\"error_summary\":\"ModuleNotFoundError: No module named 'fastapi'\",\"recommendation\":\"Add missing import or dependency to requirements.txt.\"}},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

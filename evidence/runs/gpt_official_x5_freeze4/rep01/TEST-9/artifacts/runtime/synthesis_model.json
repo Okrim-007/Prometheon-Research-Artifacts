@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that answers questions based on a set of local text documents by processing and querying the documents deterministically.",
+  "architecture": {
+    "style": "Modular layered architecture with clear separation of concerns",
+    "runtime": "Python 3.11 standard runtime environment",
+    "ui_surface": "Command-line interface or minimal GUI for user question input and answer display",
+    "persistence": "Local file system storage for text documents and SQLite for indexing and caching"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "title",
+        "content",
+        "filepath",
+        "last_modified"
+      ]
+    },
+    {
+      "name": "Question",
+      "fields": [
+        "id",
+        "text",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "Answer",
+      "fields": [
+        "id",
+        "question_id",
+        "document_id",
+        "content",
+        "confidence_score",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "id",
+        "document_id",
+        "index_data",
+        "created_at"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Question Answering Flow",
+      "steps": [
+        "User inputs a question via the UI surface",
+        "System parses and validates the question",
+        "System queries the local document index to find relevant documents",
+        "System processes relevant documents to extract or generate an answer",
+        "System returns the answer to the user with confidence score"
+      ]
+    },
+    {
+      "name": "Document Management Flow",
+      "steps": [
+        "System scans local file system for text documents",
+        "System loads and parses documents into Document entities",
+        "System updates or creates indexes for documents",
+        "System persists documents and indexes for efficient querying"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance must be preserved",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1140,
+    "completion_tokens": 501,
+    "total_tokens": 1641,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

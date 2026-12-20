@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "3ff1e6863f66",
+  "statement": "Create an application that fetches data from an online API and displays it.",
+  "builder_summary": "# Prometheon Builder Summary – API Data Display Application\n\n## Core Objective\nBuild a lightweight application that retrieves structured data from an external API endpoint and presents it to users with minimal latency and clear information hierarchy.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for reactive UI updates\n- **Backend**: Node.js/Express or Python/FastAPI for API proxy/caching layer\n- **Persistence**: Redis (optional, for response caching) or in-memory store\n- **Transport**: REST with JSON; consider GraphQL if data shape is complex\n- **Deployment**: Docker containerization for reproducibility\n\n## Primary Data Model\n- **Entity**: Generic API response wrapper with metadata (timestamp, source, status)\n- **Schema**: Flexible JSON structure with required fields: `id`, `title`, `description`, `timestamp`\n- **Caching**: Store last-fetched payload with TTL (5–60 min depending on API rate limits)\n\n## Required User Flows\n1. **Load & Display**: User opens app → fetch latest data → render list/grid view\n2. **Refresh**: Manual refresh button triggers new API call, updates UI\n3. **Detail View**: Click item → show expanded data in modal or detail page\n4. **Error Handling**: Display user-friendly messages for network failures, timeouts, invalid responses\n\n## Minimal Implementation Sequence\n1. **Week 1**: Set up project scaffold, API endpoint discovery, mock data schema\n2. **Week 1–2**: Build backend proxy with error handling and basic caching\n3. **Week 2**: Implement frontend list view with fetch logic and loading states\n4. **Week 2–3**: Add detail view, refresh mechanism, error UI\n5. **Week 3**: Integrate caching layer, optimize performance, containerize\n6. **Week 3–4**: E2E testing, deployment pipeline, documentation\n\n## Validation Criteria\n- API data fetches and renders within 2s on first load\n- Cached responses serve within 200ms\n- Graceful degradation on API unavailability (cached fallback or error message)\n- No unhandled promise rejections; all network errors caught and logged\n- Responsive UI across mobile/desktop; accessibility baseline (WCAG 2.1 AA)\n- Rate-limit compliance with upstream API",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+  "artifact_kind": "llm_action_result",
+  "result": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "model": "builder-model",
+    "provider": "builder-provider",
+    "response_text": "{\"schema_version\": 1, \"kind\": \"code_fragment\", \"source\": \"llm_reasoning\", \"files\": [{\"path\": \"src/server.py\", \"content\": \"import http.server\\nimport socketserver\\nimport os\\n\\nPORT = 8000\\n\\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\\n    def __init__(self, *args, **kwargs):\\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\\n\\n\\ndef run_server():\\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\\n        print(f'Serving at http://localhost:{PORT}')\\n        httpd.serve_forever()\\n\\n\\nif __name__ == '__main__':\\n    run_server()\\n\"}, {\"path\": \"src/static/app.js\", \"content\": \"window.addEventListener('DOMContentLoaded', () => {\\n    const inputField = document.getElementById('inputText');\\n    const displayArea = document.getElementById('displayText');\\n\\n    inputField.addEventListener('input', () => {\\n        displayArea.textContent = inputField.value;\\n    });\\n});\\n\"}, {\"path\": \"src/static/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta http-equiv=\\\"X-UA-Compatible\\\" content=\\\"IE=edge\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <title>Real-time Text Input SPA</title>\\n</head>\\n<body>\\n    <h1>Real-time Text Input</h1>\\n    <input type=\\\"text\\\" id=\\\"inputText\\\" placeholder=\\\"Type here...\\\" autocomplete=\\\"off\\\" />\\n    <h2>Display Area</h2>\\n    <div id=\\\"displayText\\\" style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px; min-height: 50px;\\\"></div>\\n\\n    <script src=\\\"app.js\\\"></script>\\n</body>\\n</html>\\n\"}], \"entrypoint\": \"src/server.py\", \"run_command\": \"python src/server.py\", \"notes\": [\"The server serves static files from src/static directory on localhost:8000.\", \"The SPA consists of a single HTML page with an input field and a display area.\", \"Client-side JavaScript updates the display area in real time as the user types, without server communication.\", \"No persistent storage is used; all state is transient in memory during runtime.\"], \"text\": \"# File: src/server.py\\nimport http.server\\nimport socketserver\\nimport os\\n\\nPORT = 8000\\n\\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\\n    def __init__(self, *args, **kwargs):\\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\\n\\n\\ndef run_server():\\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\\n        print(f'Serving at http://localhost:{PORT}')\\n        httpd.serve_forever()\\n\\n\\nif __name__ == '__main__':\\n    run_server()\\n\\n# File: src/static/app.js\\nwindow.addEventListener('DOMContentLoaded', () => {\\n    const inputField = document.getElementById('inputText');\\n    const displayArea = document.getElementById('displayText');\\n\\n    inputField.addEventListener('input', () => {\\n        displayArea.textContent = inputField.value;\\n    });\\n});\\n\\n# File: src/static/index.html\\n<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta http-equiv=\\\"X-UA-Compatible\\\" content=\\\"IE=edge\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <title>Real-time Text Input SPA</title>\\n</head>\\n<body>\\n    <h1>Real-time Text Input</h1>\\n    <input type=\\\"text\\\" id=\\\"inputText\\\" placeholder=\\\"Type here...\\\" autocomplete=\\\"off\\\" />\\n    <h2>Display Area</h2>\\n    <div id=\\\"displayText\\\" style=\\\"white-space: pre-wrap; border: 1px solid #ccc; padding: 10px; min-height: 50px;\\\"></div>\\n\\n    <script src=\\\"app.js\\\"></script>\\n</body>\\n</html>\", \"usage\": {\"prompt_tokens\": 941, \"completion_tokens\": 612, \"total_tokens\": 1553, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}}",
+    "status": "success",
+    "timestamp": null,
+    "usage": {
+      "completion_tokens": 612,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens": 941,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1553
+    }
+  },
+  "schema_version": 1
+}

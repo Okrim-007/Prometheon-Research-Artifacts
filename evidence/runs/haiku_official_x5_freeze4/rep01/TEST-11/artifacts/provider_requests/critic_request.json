@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# AES-256 File Encryption/Decryption Builder Summary\n\n## Core Objective\nProvide a standalone utility that encrypts/decrypts files using AES-256-GCM with secure key derivation, supporting batch operations and password-based or key-file modes.\n\n## Minimal Stack\n- **Language**: Python 3.10+\n- **Crypto**: cryptography library (Fernet/AES primitives)\n- **CLI**: argparse or Click\n- **Storage**: File I/O with binary mode\n- **Key derivation**: PBKDF2 (password) or direct key import (file-based)\n\n## Primary Data Model\n```\nEncryptionJob:\n  - source_path: str\n  - dest_path: str\n  - mode: \"encrypt\" | \"decrypt\"\n  - key_source: \"password\" | \"keyfile\"\n  - password: str (optional)\n  - keyfile_path: str (optional)\n  - chunk_size: int (default 8MB for streaming)\n\nEncryptedFile:\n  - header: version + salt + nonce (binary)\n  - ciphertext: encrypted payload\n  - tag: GCM authentication tag\n```\n\n## Required User Flows\n1. **Encrypt file**: password/keyfile → derive key → read file in chunks → AES-256-GCM encrypt → write header+ciphertext+tag\n2. **Decrypt file**: password/keyfile → derive key → read header → extract salt/nonce → verify tag → decrypt → write plaintext\n3. **Key generation**: generate random 32-byte key → save to file with restricted permissions\n4. **Batch mode**: process directory recursively with pattern matching\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Core crypto module (key derivation, encrypt/decrypt primitives)\n2. **Phase 2**: File I/O handler (streaming read/write, header serialization)\n3. **Phase 3**: CLI interface (argument parsing, error handling)\n4. **Phase 4**: Batch operations and progress reporting\n5. **Phase 5**: Integration tests and security validation\n\n## Validation Criteria\n- Encrypted file cannot be decrypted with wrong password/key\n- GCM tag verification prevents tampering detection\n- Large files (>1GB) process without memory overflow\n- Decrypted output matches original byte-for-byte\n- Key file permissions enforced (0600 on Unix)\n- CLI handles missing files, invalid paths gracefully\n- Performance: encrypt/decrypt at ≥50MB/s on standard hardware",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

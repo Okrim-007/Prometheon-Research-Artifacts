@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/server.py",
+      "content": "import http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n    def do_GET(self):\n        # Serve index.html for root or unknown paths to support SPA routing\n        if self.path == '/' or not self.path.startswith('/static/'):\n            self.path = '/index.html'\n        return super().do_GET()\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f\"Serving at http://localhost:{PORT}\")\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print(\"Server stopped by user\")\n            httpd.server_close()\n\nif __name__ == '__main__':\n    run_server()\n"
+    },
+    {
+      "path": "src/static/app.js",
+      "content": "window.addEventListener('DOMContentLoaded', () => {\n    const inputField = document.getElementById('textInput');\n    const displayArea = document.getElementById('displayText');\n\n    inputField.addEventListener('input', () => {\n        displayArea.textContent = inputField.value;\n    });\n});\n"
+    },
+    {
+      "path": "src/static/index.html",
+      "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display SPA</title>\n</head>\n<body>\n    <h1>Real-time Text Display</h1>\n    <input type=\"text\" id=\"textInput\" placeholder=\"Type something...\" autocomplete=\"off\" />\n    <p>Entered text:</p>\n    <div id=\"displayText\" style=\"white-space: pre-wrap; border: 1px solid #ccc; padding: 8px; min-height: 1.5em;\"></div>\n\n    <script src=\"app.js\"></script>\n</body>\n</html>\n"
+    }
+  ],
+  "entrypoint": "src/server.py",
+  "run_command": "python src/server.py",
+  "notes": [
+    "The server serves static files from src/static directory, serving index.html for SPA root and unknown paths.",
+    "The client-side app.js captures input events and updates the display text in real time without server round-trips.",
+    "No persistent storage is used; all state is transient and managed client-side.",
+    "Design complies with WI-METHOD-0041 governance and constraints."
+  ],
+  "text": "# File: src/server.py\nimport http.server\nimport socketserver\nimport os\n\nPORT = 8000\n\nclass SPARequestHandler(http.server.SimpleHTTPRequestHandler):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, directory=os.path.join(os.path.dirname(__file__), 'static'), **kwargs)\n\n    def do_GET(self):\n        # Serve index.html for root or unknown paths to support SPA routing\n        if self.path == '/' or not self.path.startswith('/static/'):\n            self.path = '/index.html'\n        return super().do_GET()\n\ndef run_server():\n    with socketserver.TCPServer(('', PORT), SPARequestHandler) as httpd:\n        print(f\"Serving at http://localhost:{PORT}\")\n        try:\n            httpd.serve_forever()\n        except KeyboardInterrupt:\n            print(\"Server stopped by user\")\n            httpd.server_close()\n\nif __name__ == '__main__':\n    run_server()\n\n# File: src/static/app.js\nwindow.addEventListener('DOMContentLoaded', () => {\n    const inputField = document.getElementById('textInput');\n    const displayArea = document.getElementById('displayText');\n\n    inputField.addEventListener('input', () => {\n        displayArea.textContent = inputField.value;\n    });\n});\n\n# File: src/static/index.html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Real-time Text Display SPA</title>\n</head>\n<body>\n    <h1>Real-time Text Display</h1>\n    <input type=\"text\" id=\"textInput\" placeholder=\"Type something...\" autocomplete=\"off\" />\n    <p>Entered text:</p>\n    <div id=\"displayText\" style=\"white-space: pre-wrap; border: 1px solid #ccc; padding: 8px; min-height: 1.5em;\"></div>\n\n    <script src=\"app.js\"></script>\n</body>\n</html>",
+  "usage": {
+    "prompt_tokens": 945,
+    "completion_tokens": 698,
+    "total_tokens": 1643,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

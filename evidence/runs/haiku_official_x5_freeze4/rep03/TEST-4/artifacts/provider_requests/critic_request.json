@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Prometheon Builder Summary – Request 8131daba3aa9\n\n## Core Objective\nEnable users to input arbitrary text via form and render it persistently on a web page with real-time or near-real-time display.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/Flask (stateless REST API)\n- **Frontend**: HTML5 + vanilla JS or lightweight framework (React/Vue optional)\n- **Persistence**: SQLite (local) or PostgreSQL (scalable); file-based JSON acceptable for MVP\n- **Deployment**: Single container (Docker) or serverless function + static hosting\n\n## Primary Data Model\n```\nTextEntry {\n  id: UUID\n  content: string (max 10KB initial)\n  createdAt: timestamp\n  updatedAt: timestamp\n  userId: string (optional, for multi-user)\n}\n```\nSingle table; no complex relations required.\n\n## Required User Flows\n1. **Input Flow**: User types text → clicks Submit → API POST → persists → returns confirmation\n2. **Display Flow**: Page load or poll → API GET → renders all/latest entries → updates DOM\n3. **Optional Clear/Delete**: User removes entry → API DELETE → updates view\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Static HTML form + vanilla JS fetch to mock API endpoint\n2. **Phase 2**: Backend API (POST /entries, GET /entries) with in-memory storage\n3. **Phase 3**: Swap in-memory for SQLite persistence\n4. **Phase 4**: Add basic styling and error handling\n5. **Phase 5**: Deploy and test end-to-end\n\n## Validation Criteria\n- Text input accepted and stored without loss\n- Submitted text appears on page within 2 seconds\n- Page refresh preserves all entries\n- Input sanitization prevents XSS (escape HTML)\n- API returns 400 on empty/oversized input\n- No unhandled runtime errors in browser console or server logs",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

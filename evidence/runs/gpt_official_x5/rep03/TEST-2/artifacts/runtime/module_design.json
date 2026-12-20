@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Define the Task entity data structure and related domain logic.",
+      "exports": [
+        "Task"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/storage.py",
+      "purpose": "Handle persistence of tasks using SQLite database, including initialization, insertion, and querying.",
+      "exports": [
+        "init_db",
+        "add_task",
+        "list_tasks"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provide the command-line interface for user interaction to add and list tasks.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/storage.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a layered architecture with separation of concerns between domain model, persistence, and user interface.",
+    "Persistence uses a local SQLite database file for storing tasks with id, description, and created_at timestamp.",
+    "The CLI module handles user input validation and output formatting.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance and WI-METHOD-0041 constraints."
+  ],
+  "usage": {
+    "prompt_tokens": 900,
+    "completion_tokens": 294,
+    "total_tokens": 1194,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

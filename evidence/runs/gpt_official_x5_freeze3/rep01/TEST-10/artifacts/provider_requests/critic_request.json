@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "Core Objective:\nDevelop a local text file indexing and question-answering tool that uses embeddings to semantically search and retrieve information from a folder of text documents.\n\nLikely Minimal Stack:\n- Language: Python (for rich NLP and embedding libraries)\n- Embedding model: Open-source transformer-based model (e.g., SentenceTransformers)\n- Vector store: FAISS or similar lightweight local vector database\n- Text processing: Standard Python libraries for file I/O and text cleaning\n- UI: Command-line interface (CLI) or minimal web UI (Flask/FastAPI) for queries\n\nPrimary Data Model:\n- Document: filename, raw text content, metadata (e.g., file path, last modified)\n- Embedding: fixed-size vector representing document or document chunks\n- Index: vector store mapping embeddings to document references and text spans\n\nRequired User Flows:\n1. Indexing flow: User specifies folder path → system reads text files → preprocesses and chunks text → generates embeddings → stores embeddings in vector index.\n2. Query flow: User inputs natural language question → system embeds query → searches vector index for nearest neighbors → retrieves relevant text snippets → generates or extracts answer → displays answer to user.\n\nMinimal Implementation Sequence:\n1. Setup environment and dependencies.\n2. Implement folder traversal and text file reading.\n3. Develop text preprocessing and chunking logic.\n4. Integrate embedding model to generate embeddings for chunks.\n5. Build vector index using FAISS and store embeddings with references.\n6. Implement query embedding and similarity search.\n7. Create simple CLI to accept queries and display results.\n8. (Optional) Add basic answer extraction or summarization from retrieved chunks.\n9. Test end-to-end indexing and querying on sample folder.\n\nLikely Validation Criteria:\n- Correctness: Queries return relevant document snippets matching user intent.\n- Completeness: All text files in folder are indexed without omission.\n- Performance: Indexing and query response times are reasonable for folder size.\n- Usability: User can easily index a folder and ask questions via CLI or minimal UI.\n- Robustness: Handles various text file formats and gracefully manages errors.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

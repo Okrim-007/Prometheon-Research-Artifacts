@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities.py",
+      "purpose": "Define data entity classes representing core domain objects: TransactionRecord, ComplianceReport, and AuditTrailEntry.",
+      "exports": [
+        "TransactionRecord",
+        "ComplianceReport",
+        "AuditTrailEntry"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load and parse CSV files into TransactionRecord instances.",
+      "exports": [
+        "load_transactions_from_csv"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "csv",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/validator.py",
+      "purpose": "Validate TransactionRecord instances and record validation errors.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Manage audit trail entries including creation and optional persistence to SQLite.",
+      "exports": [
+        "AuditTrailManager"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/report.py",
+      "purpose": "Aggregate validation results and generate ComplianceReport instances; output reports to file.",
+      "exports": [
+        "generate_compliance_report",
+        "write_report_to_file"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "json",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/processor.py",
+      "purpose": "Coordinate the batch processing flow: loading CSV, validating records, timestamping, auditing, reporting.",
+      "exports": [
+        "process_csv_file"
+      ],
+      "dependencies": [
+        "src/csv_loader.py",
+        "src/validator.py",
+        "src/audit.py",
+        "src/report.py",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to trigger CSV processing and report generation.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/processor.py",
+        "argparse",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design respects deterministic processing and governance constraints.",
+    "AuditTrailManager optionally persists audit entries to SQLite but can operate in-memory.",
+    "All timestamps use UTC and ISO 8601 format for consistency.",
+    "The CLI module is the single entrypoint for batch execution on Windows.",
+    "No legacy or external mutable state is modified."
+  ],
+  "usage": {
+    "prompt_tokens": 1046,
+    "completion_tokens": 539,
+    "total_tokens": 1585,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

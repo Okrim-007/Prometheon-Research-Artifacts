@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that answers questions based on a set of local text documents.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import os\\nimport sys\\nimport sqlite3\\nimport argparse\\nimport re\\n\\nDB_PATH = \\\"documents.db\\\"\\n\\nCREATE_TABLE_SQL = \\\"\\\"\\\"\\nCREATE TABLE IF NOT EXISTS documents (\\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\\n    filename TEXT UNIQUE NOT NULL,\\n    content TEXT NOT NULL\\n);\\n\\\"\\\"\\\"\\n\\nINSERT_DOCUMENT_SQL = \\\"INSERT OR REPLACE INTO documents (filename, content) VALUES (?, ?);\\\"\\nSELECT_ALL_DOCS_SQL = \\\"SELECT content FROM documents;\\\"\\n\\n\\ndef init_db(conn: sqlite3.Connection) -> None:\\n    conn.execute(CREATE_TABLE_SQL)\\n    conn.commit()\\n\\n\\ndef add_document(conn: sqlite3.Connection, filepath: str) -> None:\\n    with open(filepath, \\\"r\\\", encoding=\\\"utf-8\\\") as f:\\n        content = f.read()\\n    filename = os.path.basename(filepath)\\n    conn.execute(INSERT_DOCUMENT_SQL, (filename, content))\\n    conn.commit()\\n\\n\\ndef load_documents(conn: sqlite3.Connection) -> list[str]:\\n    cursor = conn.execute(SELECT_ALL_DOCS_SQL)\\n    return [row[0] for row in cursor.fetchall()]\\n\\n\\ndef preprocess_text(text: str) -> list[str]:\\n    # Simple tokenization: split on non-word characters, lowercase\\n    tokens = re.findall(r\\\"\\\\b\\\\w+\\\\b\\\", text.lower())\\n    return tokens\\n\\n\\ndef answer_question(documents: list[str], question: str) -> str:\\n    # Simple keyword matching: find documents with most keyword overlap\\n    question_tokens = set(preprocess_text(question))\\n    if not question_tokens:\\n        return \\\"Please ask a non-empty question.\\\"\\n\\n    best_doc = None\\n    best_score = 0\\n\\n    for doc in documents:\\n        doc_tokens = set(preprocess_text(doc))\\n        score = len(question_tokens.intersection(doc_tokens))\\n        if score > best_score:\\n            best_score = score\\n            best_doc = doc\\n\\n    if best_doc is None or best_score == 0:\\n        return \\\"No relevant information found in the documents.\\\"\\n\\n    # Return a snippet from the best matching document\\n    snippet = best_doc[:500].replace('\\\\n', ' ').strip()\\n    return f\\\"Best matching document snippet:\\\\n{snippet}\\\"\\n\\n\\ndef main() -> None:\\n    parser = argparse.ArgumentParser(description=\\\"Local Document Question Answering\\\")\\n    parser.add_argument(\\\"--add\\\", metavar=\\\"FILE\\\", help=\\\"Add a text document to the local database\\\")\\n    parser.add_argument(\\\"--question\\\", metavar=\\\"QUESTION\\\", help=\\\"Ask a question based on the local documents\\\")\\n    args = parser.parse_args()\\n\\n    if not args.add and not args.question:\\n        print(\\\"Usage:\\\\n  --add FILE to add a document\\\\n  --question QUESTION to ask a question\\\")\\n        sys.exit(1)\\n\\n    conn = sqlite3.connect(DB_PATH)\\n    init_db(conn)\\n\\n    if args.add:\\n        if not os.path.isfile(args.add):\\n            print(f\\\"File not found: {args.add}\\\")\\n            sys.exit(1)\\n        add_document(conn, args.add)\\n        print(f\\\"Document '{args.add}' added to the database.\\\")\\n\\n    if args.question:\\n        documents = load_documents(conn)\\n        answer = answer_question(documents, args.question)\\n        print(answer)\\n\\n    conn.close()\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py --question \\\"Your question here\\\"\",\n  \"notes\": [\n    \"This application stores text documents in a local SQLite database.\",\n    \"Use --add FILE to add documents to the database.\",\n    \"Use --question QUESTION to query the documents.\",\n    \"The answer is a snippet from the document with the most keyword overlap.\",\n    \"Designed for local single-user use on Windows with Python 3.11.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 938,
+    "total_tokens": 1214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

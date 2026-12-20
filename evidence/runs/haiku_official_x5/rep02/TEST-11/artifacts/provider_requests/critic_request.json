@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "# AES-256 File Encryption/Decryption Builder Summary\n\n## Core Objective\nProvide a standalone utility that encrypts and decrypts files using AES-256-GCM, with secure key derivation and integrity verification. Support batch operations and cross-platform compatibility.\n\n## Minimal Stack\n- **Language**: Python 3.10+\n- **Crypto**: cryptography library (Fernet/AES primitives)\n- **CLI**: argparse or Click\n- **Storage**: File I/O with binary handling\n- **Key Mgmt**: PBKDF2 for password-based key derivation\n\n## Primary Data Model\n```\nEncryptionJob:\n  - source_file_path (str)\n  - output_file_path (str)\n  - password (str, user-provided)\n  - operation (encrypt|decrypt)\n  - salt (bytes, random 16B, prepended to ciphertext)\n  - nonce (bytes, random 12B, prepended to ciphertext)\n  - tag (bytes, 16B auth tag, appended)\n  - plaintext_size (int, metadata for validation)\n```\n\n## Required User Flows\n1. **Encrypt**: password → derive key (PBKDF2) → generate salt/nonce → AES-256-GCM encrypt → write salt+nonce+ciphertext+tag\n2. **Decrypt**: read file → extract salt/nonce/tag → derive key from password → AES-256-GCM decrypt → verify integrity → output plaintext\n3. **Batch**: process directory recursively with pattern matching\n4. **Validation**: confirm file integrity post-operation, handle corrupted/tampered files\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Core encrypt/decrypt functions (AES-256-GCM, PBKDF2 key derivation)\n2. **Phase 2**: CLI interface (encrypt/decrypt commands, file I/O)\n3. **Phase 3**: Error handling (wrong password, corrupted files, permissions)\n4. **Phase 4**: Batch operations and progress reporting\n5. **Phase 5**: Optional: GUI wrapper or config file support\n\n## Validation Criteria\n- ✓ Encrypted file unreadable without correct password\n- ✓ Decryption fails gracefully with wrong password\n- ✓ Tampered ciphertext rejected (GCM auth tag verification)\n- ✓ Large files (>1GB) handled without memory overflow\n- ✓ Cross-platform file path handling\n- ✓ Deterministic output (same password+file = same ciphertext)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

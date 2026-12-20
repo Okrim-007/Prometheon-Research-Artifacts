@@ -1,0 +1,157 @@
+{
+  "action": {
+    "action_id": "ab0f66e584973dd8db2a5d2a28dc2e99cf29e1763dcb421ad8aecd2abc70fa52",
+    "expected_output_kind": "code_fragment",
+    "frame_id": "e834f2b5f3b07404596258eaf4ed07f899c850175b5dc6ef03f00d4fdaa72448",
+    "input_artifacts": [
+      "module_design.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_code_fragment",
+      "execution_context": {
+        "artifact_payload_order": [
+          "module_design.json"
+        ],
+        "artifact_payloads": {
+          "module_design.json": {
+            "entrypoints": [
+              "main.py"
+            ],
+            "kind": "module_design",
+            "modules": [
+              {
+                "dependencies": [
+                  "hashlib",
+                  "os",
+                  "cryptography.hazmat.primitives.ciphers",
+                  "cryptography.hazmat.primitives.kdf.pbkdf2",
+                  "cryptography.hazmat.backends"
+                ],
+                "exports": [
+                  "derive_key",
+                  "encrypt_data",
+                  "decrypt_data",
+                  "generate_salt",
+                  "generate_iv"
+                ],
+                "path": "src/crypto.py",
+                "purpose": "Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM with PBKDF2"
+              },
+              {
+                "dependencies": [
+                  "sqlite3",
+                  "datetime",
+                  "uuid"
+                ],
+                "exports": [
+                  "Database",
+                  "init_database",
+                  "store_encryption_key",
+                  "retrieve_encryption_key",
+                  "store_encrypted_file",
+                  "retrieve_encrypted_file",
+                  "log_decryption_event"
+                ],
+                "path": "src/database.py",
+                "purpose": "SQLite3 persistence layer for encryption metadata, encrypted files, and decryption logs"
+              },
+              {
+                "dependencies": [
+                  "os",
+                  "pathlib"
+                ],
+                "exports": [
+                  "validate_file_path",
+                  "read_file",
+                  "write_file",
+                  "get_output_path"
+                ],
+                "path": "src/fileops.py",
+                "purpose": "File I/O operations with validation: read, write, and path validation for encrypted and decrypted files"
+              },
+              {
+                "dependencies": [
+                  "src.crypto",
+                  "src.database",
+                  "src.fileops",
+                  "getpass"
+                ],
+                "exports": [
+                  "EncryptionService",
+                  "encrypt_file",
+                  "decrypt_file"
+                ],
+                "path": "src/encryption_service.py",
+                "purpose": "High-level encryption service orchestrating key derivation, file encryption, and metadata storage"
+              },
+              {
+                "dependencies": [
+                  "argparse",
+                  "sys",
+                  "src.encryption_service"
+                ],
+                "exports": [
+                  "main",
+                  "parse_arguments"
+                ],
+                "path": "src/cli.py",
+                "purpose": "Command-line interface for user interaction: argument parsing and workflow orchestration"
+              },
+              {
+                "dependencies": [],
+                "exports": [
+                  "__version__"
+                ],
+                "path": "src/__init__.py",
+                "purpose": "Package initialization and version metadata"
+              },
+              {
+                "dependencies": [
+                  "src.cli"
+                ],
+                "exports": [],
+                "path": "main.py",
+                "purpose": "Application entry point"
+              }
+            ],
+            "notes": [
+              "Cryptography module required for AES-256-GCM and PBKDF2 operations",
+              "Database schema includes EncryptionKey, EncryptedFile, and DecryptionLog tables",
+              "All file paths validated before processing to prevent directory traversal",
+              "Password input handled via getpass module without logging",
+              "Encrypted files store IV and authentication tag in metadata",
+              "PBKDF2 configured with 100000 iterations and SHA256",
+              "Single-user local deployment on Windows with SQLite3 database in user directory",
+              "GCM mode provides authenticated encryption with integrity verification"
+            ],
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_code_fragment",
+        "frame_expected_output_kind": "code_fragment",
+        "frame_input_artifacts": [
+          "module_design.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "code_fragment.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"hashlib\",\"os\",\"cryptography.hazmat.primitives.ciphers\",\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.backends\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\",\"generate_salt\",\"generate_iv\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM with PBKDF2\"},{\"dependencies\":[\"sqlite3\",\"datetime\",\"uuid\"],\"exports\":[\"Database\",\"init_database\",\"store_encryption_key\",\"retrieve_encryption_key\",\"store_encrypted_file\",\"retrieve_encrypted_file\",\"log_decryption_event\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for encryption metadata, encrypted files, and decryption logs\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"validate_file_path\",\"read_file\",\"write_file\",\"get_output_path\"],\"path\":\"src/fileops.py\",\"purpose\":\"File I/O operations with validation: read, write, and path validation for encrypted and decrypted files\"},{\"dependencies\":[\"src.crypto\",\"src.database\",\"src.fileops\",\"getpass\"],\"exports\":[\"EncryptionService\",\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/encryption_service.py\",\"purpose\":\"High-level encryption service orchestrating key derivation, file encryption, and metadata storage\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_service\"],\"exports\":[\"main\",\"parse_arguments\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction: argument parsing and workflow orchestration\"},{\"dependencies\":[],\"exports\":[\"__version__\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and version metadata\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point\"}],\"notes\":[\"Cryptography module required for AES-256-GCM and PBKDF2 operations\",\"Database schema includes EncryptionKey, EncryptedFile, and DecryptionLog tables\",\"All file paths validated before processing to prevent directory traversal\",\"Password input handled via getpass module without logging\",\"Encrypted files store IV and authentication tag in metadata\",\"PBKDF2 configured with 100000 iterations and SHA256\",\"Single-user local deployment on Windows with SQLite3 database in user directory\",\"GCM mode provides authenticated encryption with integrity verification\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"hashlib\",\"os\",\"cryptography.hazmat.primitives.ciphers\",\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.backends\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\",\"generate_salt\",\"generate_iv\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM with PBKDF2\"},{\"dependencies\":[\"sqlite3\",\"datetime\",\"uuid\"],\"exports\":[\"Database\",\"init_database\",\"store_encryption_key\",\"retrieve_encryption_key\",\"store_encrypted_file\",\"retrieve_encrypted_file\",\"log_decryption_event\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for encryption metadata, encrypted files, and decryption logs\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"validate_file_path\",\"read_file\",\"write_file\",\"get_output_path\"],\"path\":\"src/fileops.py\",\"purpose\":\"File I/O operations with validation: read, write, and path validation for encrypted and decrypted files\"},{\"dependencies\":[\"src.crypto\",\"src.database\",\"src.fileops\",\"getpass\"],\"exports\":[\"EncryptionService\",\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/encryption_service.py\",\"purpose\":\"High-level encryption service orchestrating key derivation, file encryption, and metadata storage\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_service\"],\"exports\":[\"main\",\"parse_arguments\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction: argument parsing and workflow orchestration\"},{\"dependencies\":[],\"exports\":[\"__version__\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and version metadata\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point\"}],\"notes\":[\"Cryptography module required for AES-256-GCM and PBKDF2 operations\",\"Database schema includes EncryptionKey, EncryptedFile, and DecryptionLog tables\",\"All file paths validated before processing to prevent directory traversal\",\"Password input handled via getpass module without logging\",\"Encrypted files store IV and authentication tag in metadata\",\"PBKDF2 configured with 100000 iterations and SHA256\",\"Single-user local deployment on Windows with SQLite3 database in user directory\",\"GCM mode provides authenticated encryption with integrity verification\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_code_fragment_v1", "commitment": "hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed", "chars": 292, "utf8_bytes": 292}
+    },
+    "prompt_template": "generate_code_fragment_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_code_fragment_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:fc62661a9c7f365e4852813ce3f9b1b2ea214f6427475a048d86a6f418c952ed chars=292 utf8_bytes=292]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_code_fragment\",\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"hashlib\",\"os\",\"cryptography.hazmat.primitives.ciphers\",\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.backends\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\",\"generate_salt\",\"generate_iv\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM with PBKDF2\"},{\"dependencies\":[\"sqlite3\",\"datetime\",\"uuid\"],\"exports\":[\"Database\",\"init_database\",\"store_encryption_key\",\"retrieve_encryption_key\",\"store_encrypted_file\",\"retrieve_encrypted_file\",\"log_decryption_event\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for encryption metadata, encrypted files, and decryption logs\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"validate_file_path\",\"read_file\",\"write_file\",\"get_output_path\"],\"path\":\"src/fileops.py\",\"purpose\":\"File I/O operations with validation: read, write, and path validation for encrypted and decrypted files\"},{\"dependencies\":[\"src.crypto\",\"src.database\",\"src.fileops\",\"getpass\"],\"exports\":[\"EncryptionService\",\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/encryption_service.py\",\"purpose\":\"High-level encryption service orchestrating key derivation, file encryption, and metadata storage\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_service\"],\"exports\":[\"main\",\"parse_arguments\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction: argument parsing and workflow orchestration\"},{\"dependencies\":[],\"exports\":[\"__version__\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and version metadata\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point\"}],\"notes\":[\"Cryptography module required for AES-256-GCM and PBKDF2 operations\",\"Database schema includes EncryptionKey, EncryptedFile, and DecryptionLog tables\",\"All file paths validated before processing to prevent directory traversal\",\"Password input handled via getpass module without logging\",\"Encrypted files store IV and authentication tag in metadata\",\"PBKDF2 configured with 100000 iterations and SHA256\",\"Single-user local deployment on Windows with SQLite3 database in user directory\",\"GCM mode provides authenticated encryption with integrity verification\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"module_design.json\"],\"artifact_payloads\":{\"module_design.json\":{\"entrypoints\":[\"main.py\"],\"kind\":\"module_design\",\"modules\":[{\"dependencies\":[\"hashlib\",\"os\",\"cryptography.hazmat.primitives.ciphers\",\"cryptography.hazmat.primitives.kdf.pbkdf2\",\"cryptography.hazmat.backends\"],\"exports\":[\"derive_key\",\"encrypt_data\",\"decrypt_data\",\"generate_salt\",\"generate_iv\"],\"path\":\"src/crypto.py\",\"purpose\":\"Cryptographic operations: key derivation, encryption, and decryption using AES-256-GCM with PBKDF2\"},{\"dependencies\":[\"sqlite3\",\"datetime\",\"uuid\"],\"exports\":[\"Database\",\"init_database\",\"store_encryption_key\",\"retrieve_encryption_key\",\"store_encrypted_file\",\"retrieve_encrypted_file\",\"log_decryption_event\"],\"path\":\"src/database.py\",\"purpose\":\"SQLite3 persistence layer for encryption metadata, encrypted files, and decryption logs\"},{\"dependencies\":[\"os\",\"pathlib\"],\"exports\":[\"validate_file_path\",\"read_file\",\"write_file\",\"get_output_path\"],\"path\":\"src/fileops.py\",\"purpose\":\"File I/O operations with validation: read, write, and path validation for encrypted and decrypted files\"},{\"dependencies\":[\"src.crypto\",\"src.database\",\"src.fileops\",\"getpass\"],\"exports\":[\"EncryptionService\",\"encrypt_file\",\"decrypt_file\"],\"path\":\"src/encryption_service.py\",\"purpose\":\"High-level encryption service orchestrating key derivation, file encryption, and metadata storage\"},{\"dependencies\":[\"argparse\",\"sys\",\"src.encryption_service\"],\"exports\":[\"main\",\"parse_arguments\"],\"path\":\"src/cli.py\",\"purpose\":\"Command-line interface for user interaction: argument parsing and workflow orchestration\"},{\"dependencies\":[],\"exports\":[\"__version__\"],\"path\":\"src/__init__.py\",\"purpose\":\"Package initialization and version metadata\"},{\"dependencies\":[\"src.cli\"],\"exports\":[],\"path\":\"main.py\",\"purpose\":\"Application entry point\"}],\"notes\":[\"Cryptography module required for AES-256-GCM and PBKDF2 operations\",\"Database schema includes EncryptionKey, EncryptedFile, and DecryptionLog tables\",\"All file paths validated before processing to prevent directory traversal\",\"Password input handled via getpass module without logging\",\"Encrypted files store IV and authentication tag in metadata\",\"PBKDF2 configured with 100000 iterations and SHA256\",\"Single-user local deployment on Windows with SQLite3 database in user directory\",\"GCM mode provides authenticated encryption with integrity verification\"],\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_code_fragment\",\"frame_expected_output_kind\":\"code_fragment\",\"frame_input_artifacts\":[\"module_design.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"code_fragment.json\",\"input_artifacts\":[\"module_design.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_code_fragment_v1 commitment=hmac-sha256:K2:template-text:080a75f0d8b9779e5ffd7edaedbefffe4f7c69af973e20a9d352d4659091271d chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

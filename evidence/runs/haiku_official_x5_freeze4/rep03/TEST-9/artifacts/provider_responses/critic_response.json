@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "critic",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "The builder direction is acceptable and aligns well with the core objective of an offline local document Q&A system with source attribution. The chosen stack and data model are appropriate for the scope.\n\nTop risks include: \n1) Chunking strategy—512-token windows with overlap may cause context fragmentation or excessive redundancy, impacting retrieval quality and latency.\n2) Indexing approach—SQLite FTS5 may struggle with semantic search compared to vector embeddings, potentially reducing answer relevance.\n3) LLM integration—local models (Ollama/LLaMA.cpp) may have limited capacity or require significant resources, risking latency and answer quality.\n4) Source attribution accuracy depends on precise chunk-to-document mapping, which can be complex with overlapping chunks.\n\nMissing constraints/assumptions:\n- No explicit document size limits or max corpus size beyond 50 docs/10MB.\n- No mention of PDF parsing robustness or OCR for scanned PDFs.\n- Assumes local LLM availability and hardware capacity.\n- No fallback or error handling strategy if local LLM fails.\n\nMinimum corrections before execution:\n- Clarify document size limits and PDF parsing capabilities.\n- Define fallback mechanisms for LLM and indexing methods.\n- Validate chunking parameters to balance context and performance.\n- Specify hardware assumptions to ensure offline local model feasibility.",
+  "metadata": {
+    "role": "critic",
+    "model": "gpt-4.1-mini",
+    "usage": {
+      "prompt_tokens": 538,
+      "completion_tokens": 255,
+      "total_tokens": 793,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "critic",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+        "timeout_sec": 60
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+    "timeout_sec": 60
+  }
+}

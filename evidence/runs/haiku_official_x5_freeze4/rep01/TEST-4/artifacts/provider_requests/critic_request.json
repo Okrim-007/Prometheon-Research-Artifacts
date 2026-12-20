@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Prometheon Builder Summary – Request 8131daba3aa9\n\n## Core Objective\nEnable users to input arbitrary text via form and render it immediately on a web page with persistent storage capability.\n\n## Minimal Stack\n- **Frontend**: HTML5 + vanilla JavaScript (no framework overhead)\n- **Backend**: Node.js + Express (or static HTML + localStorage for MVP)\n- **Persistence**: localStorage (client-side MVP) or PostgreSQL + simple REST API (production)\n- **Deployment**: Static hosting or lightweight Node server\n\n## Primary Data Model\n```\nTextEntry {\n  id: UUID\n  content: string (max 10,000 chars)\n  createdAt: timestamp\n  updatedAt: timestamp\n}\n```\n\n## Required User Flows\n1. **Input Flow**: User types text → clicks submit → text persists\n2. **Display Flow**: Rendered text appears below input with timestamp\n3. **Clear Flow**: Optional reset/delete button per entry\n4. **Retrieve Flow**: Page loads and displays previously saved entries\n\n## Minimal Implementation Sequence\n1. Static HTML page with textarea + submit button\n2. JavaScript event listener capturing input\n3. localStorage write on submit\n4. DOM rendering of stored entries on page load\n5. Delete functionality per entry\n6. (Optional) Backend API layer if multi-device sync required\n\n## Validation Criteria\n- Text input accepts and displays without loss\n- Data persists across page refresh\n- UI remains responsive with 5,000+ character input\n- Timestamps display correctly\n- Delete removes only target entry\n- No console errors on standard workflows\n\n**Estimated MVP: 2–4 hours (static + localStorage)**",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "3ff1e6863f66",
+  "statement": "Create an application that fetches data from an online API and displays it.",
+  "builder_summary": "# Prometheon Builder Summary – API Data Display Application\n\n## Core Objective\nBuild a lightweight application that retrieves structured data from an external API and presents it to users with minimal latency and clear information hierarchy.\n\n## Minimal Stack\n- **Frontend**: React or Vue (SPA) for reactive UI updates\n- **Backend**: Node.js/Express or Python/FastAPI for API proxying and caching\n- **Persistence**: Redis (cache layer) + optional SQLite for historical snapshots\n- **Deployment**: Docker containerization, single-instance or serverless\n\n## Primary Data Model\n- **API Response Schema**: Parse and normalize external API payload into consistent internal structure\n- **Cache Entity**: {api_endpoint, response_data, timestamp, ttl}\n- **Display Model**: Flattened/paginated view of API records with metadata (fetch_time, source, status)\n\n## Required User Flows\n1. **Initial Load**: Fetch data on app startup, display loading state\n2. **Manual Refresh**: User-triggered re-fetch with visual feedback\n3. **Error Handling**: Display API failures, network timeouts, malformed responses\n4. **Data Inspection**: View raw/formatted toggle, search/filter capability\n5. **Pagination**: Handle large datasets with lazy-load or offset-based navigation\n\n## Minimal Implementation Sequence\n1. **Phase 1**: Backend API wrapper with error handling and basic caching\n2. **Phase 2**: Frontend skeleton with loading/error states and data display table\n3. **Phase 3**: Refresh mechanism and cache invalidation logic\n4. **Phase 4**: Search/filter and pagination UI\n5. **Phase 5**: Deployment pipeline and monitoring\n\n## Validation Criteria\n- API response fetched and displayed within 3 seconds (cold start)\n- Cached responses served <500ms\n- Graceful degradation on API unavailability\n- No unhandled exceptions in console\n- Mobile-responsive layout\n- Cache TTL configurable per endpoint",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

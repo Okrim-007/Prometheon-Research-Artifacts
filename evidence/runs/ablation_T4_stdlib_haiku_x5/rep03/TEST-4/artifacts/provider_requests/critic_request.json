@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "16de9d7c9b73",
+  "statement": "Create a minimal web application using only the Python standard library that serves a simple HTML page and handles basic GET requests.",
+  "builder_summary": "# Prometheon Builder Summary: Minimal Web App (stdlib only)\n\n## Core Objective\nDeliver a single-file Python web server using only stdlib that serves static HTML and processes basic GET requests without external dependencies.\n\n## Minimal Stack\n- `http.server.HTTPServer` + `http.server.BaseHTTPRequestHandler` for HTTP layer\n- `urllib.parse` for query string parsing\n- `html` module for escaping\n- Single `.py` entry point; optional separate `.html` template file\n\n## Primary Data Model\nNone required for MVP. Optional: in-memory dict for session/state if needed. No persistence layer—stateless request/response only.\n\n## Required User Flows\n1. **GET /**: Serve index.html (static or embedded)\n2. **GET /?param=value**: Parse query params, echo or process, return HTML response\n3. **GET /404**: Return 404 for undefined routes\n4. **Graceful shutdown**: Ctrl+C handler\n\n## Minimal Implementation Sequence\n1. Create `HTTPRequestHandler` subclass; override `do_GET()`\n2. Parse request path and query string using `urllib.parse.urlparse()` and `parse_qs()`\n3. Route logic: if path == '/', serve HTML; else 404\n4. Embed HTML template as string or load from file\n5. Set response headers (`Content-Type: text/html`), write body, send\n6. Instantiate `HTTPServer(('localhost', 8000), Handler)` and `serve_forever()`\n7. Add signal handler for clean shutdown\n\n## Likely Validation Criteria\n- Server starts and listens on port 8000\n- GET / returns valid HTML (200 status)\n- GET /?key=value correctly parses and reflects parameters\n- GET /undefined returns 404\n- No external imports beyond stdlib\n- Single-file or minimal file count\n- Runs on Python 3.8+\n\n**Estimated LOC**: 50–80 lines core logic.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

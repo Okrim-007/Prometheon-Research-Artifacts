@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "code_fragment",
+  "source": "llm_reasoning",
+  "files": [
+    {
+      "path": "src/file_io.py",
+      "content": "def read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n"
+    },
+    {
+      "path": "src/encryption_key.py",
+      "content": "import os\n\nclass EncryptionKey:\n    def __init__(self, key_bytes: bytes):\n        if len(key_bytes) != 32:\n            raise ValueError('Key must be 32 bytes for AES-256')\n        self.key = key_bytes\n\n\ndef generate_key() -> EncryptionKey:\n    key_bytes = os.urandom(32)\n    return EncryptionKey(key_bytes)\n\n\ndef load_key(path: str) -> EncryptionKey:\n    with open(path, 'rb') as f:\n        key_bytes = f.read()\n    if len(key_bytes) != 32:\n        raise ValueError('Key file does not contain 32 bytes')\n    return EncryptionKey(key_bytes)\n\n\ndef save_key(path: str, key: EncryptionKey) -> None:\n    with open(path, 'wb') as f:\n        f.write(key.key)\n"
+    },
+    {
+      "path": "src/aes256_cipher.py",
+      "content": "from encryption_key import EncryptionKey\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\n\nclass AES256Cipher:\n    def __init__(self, key: EncryptionKey):\n        self.key = key.key\n\n    def encrypt(self, data: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC)\n        ct_bytes = cipher.encrypt(pad(data, AES.block_size))\n        return cipher.iv + ct_bytes\n\n    def decrypt(self, data: bytes) -> bytes:\n        iv = data[:AES.block_size]\n        ct = data[AES.block_size:]\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        pt = unpad(cipher.decrypt(ct), AES.block_size)\n        return pt\n"
+    },
+    {
+      "path": "src/crypto_operations.py",
+      "content": "from file_io import read_file, write_file\nfrom encryption_key import EncryptionKey, load_key\nfrom aes256_cipher import AES256Cipher\n\n\ndef encrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    cipher = AES256Cipher(key)\n    plaintext = read_file(input_path)\n    ciphertext = cipher.encrypt(plaintext)\n    write_file(output_path, ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    cipher = AES256Cipher(key)\n    ciphertext = read_file(input_path)\n    plaintext = cipher.decrypt(ciphertext)\n    write_file(output_path, plaintext)\n"
+    },
+    {
+      "path": "src/cli.py",
+      "content": "import argparse\nfrom crypto_operations import encrypt_file, decrypt_file\nfrom encryption_key import generate_key, save_key\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='File encryption and decryption tool using AES-256 CBC.')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    genkey_parser = subparsers.add_parser('genkey', help='Generate a new AES-256 key')\n    genkey_parser.add_argument('keyfile', help='Path to save the generated key')\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('keyfile', help='Key file path')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('keyfile', help='Key file path')\n\n    args = parser.parse_args()\n\n    if args.command == 'genkey':\n        key = generate_key()\n        save_key(args.keyfile, key)\n        print(f'Key generated and saved to {args.keyfile}')\n    elif args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.keyfile)\n        print(f'File encrypted and saved to {args.output}')\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.keyfile)\n        print(f'File decrypted and saved to {args.output}')\n\n\nif __name__ == '__main__':\n    main()\n"
+    }
+  ],
+  "entrypoint": "src/cli.py",
+  "run_command": "python src/cli.py",
+  "notes": [
+    "The code uses PyCryptodome for AES-256 CBC encryption and decryption.",
+    "Key management ensures 32-byte keys for AES-256.",
+    "File IO is handled in a separate module for modularity.",
+    "CLI supports key generation, encryption, and decryption commands.",
+    "The design follows the modular layered architecture as specified."
+  ],
+  "text": "# File: src/file_io.py\ndef read_file(path: str) -> bytes:\n    with open(path, 'rb') as f:\n        return f.read()\n\n\ndef write_file(path: str, data: bytes) -> None:\n    with open(path, 'wb') as f:\n        f.write(data)\n\n# File: src/encryption_key.py\nimport os\n\nclass EncryptionKey:\n    def __init__(self, key_bytes: bytes):\n        if len(key_bytes) != 32:\n            raise ValueError('Key must be 32 bytes for AES-256')\n        self.key = key_bytes\n\n\ndef generate_key() -> EncryptionKey:\n    key_bytes = os.urandom(32)\n    return EncryptionKey(key_bytes)\n\n\ndef load_key(path: str) -> EncryptionKey:\n    with open(path, 'rb') as f:\n        key_bytes = f.read()\n    if len(key_bytes) != 32:\n        raise ValueError('Key file does not contain 32 bytes')\n    return EncryptionKey(key_bytes)\n\n\ndef save_key(path: str, key: EncryptionKey) -> None:\n    with open(path, 'wb') as f:\n        f.write(key.key)\n\n# File: src/aes256_cipher.py\nfrom encryption_key import EncryptionKey\nfrom Crypto.Cipher import AES\nfrom Crypto.Util.Padding import pad, unpad\n\nclass AES256Cipher:\n    def __init__(self, key: EncryptionKey):\n        self.key = key.key\n\n    def encrypt(self, data: bytes) -> bytes:\n        cipher = AES.new(self.key, AES.MODE_CBC)\n        ct_bytes = cipher.encrypt(pad(data, AES.block_size))\n        return cipher.iv + ct_bytes\n\n    def decrypt(self, data: bytes) -> bytes:\n        iv = data[:AES.block_size]\n        ct = data[AES.block_size:]\n        cipher = AES.new(self.key, AES.MODE_CBC, iv)\n        pt = unpad(cipher.decrypt(ct), AES.block_size)\n        return pt\n\n# File: src/crypto_operations.py\nfrom file_io import read_file, write_file\nfrom encryption_key import EncryptionKey, load_key\nfrom aes256_cipher import AES256Cipher\n\n\ndef encrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    cipher = AES256Cipher(key)\n    plaintext = read_file(input_path)\n    ciphertext = cipher.encrypt(plaintext)\n    write_file(output_path, ciphertext)\n\n\ndef decrypt_file(input_path: str, output_path: str, key_path: str) -> None:\n    key = load_key(key_path)\n    cipher = AES256Cipher(key)\n    ciphertext = read_file(input_path)\n    plaintext = cipher.decrypt(ciphertext)\n    write_file(output_path, plaintext)\n\n# File: src/cli.py\nimport argparse\nfrom crypto_operations import encrypt_file, decrypt_file\nfrom encryption_key import generate_key, save_key\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description='File encryption and decryption tool using AES-256 CBC.')\n    subparsers = parser.add_subparsers(dest='command', required=True)\n\n    genkey_parser = subparsers.add_parser('genkey', help='Generate a new AES-256 key')\n    genkey_parser.add_argument('keyfile', help='Path to save the generated key')\n\n    encrypt_parser = subparsers.add_parser('encrypt', help='Encrypt a file')\n    encrypt_parser.add_argument('input', help='Input file path')\n    encrypt_parser.add_argument('output', help='Output file path')\n    encrypt_parser.add_argument('keyfile', help='Key file path')\n\n    decrypt_parser = subparsers.add_parser('decrypt', help='Decrypt a file')\n    decrypt_parser.add_argument('input', help='Input file path')\n    decrypt_parser.add_argument('output', help='Output file path')\n    decrypt_parser.add_argument('keyfile', help='Key file path')\n\n    args = parser.parse_args()\n\n    if args.command == 'genkey':\n        key = generate_key()\n        save_key(args.keyfile, key)\n        print(f'Key generated and saved to {args.keyfile}')\n    elif args.command == 'encrypt':\n        encrypt_file(args.input, args.output, args.keyfile)\n        print(f'File encrypted and saved to {args.output}')\n    elif args.command == 'decrypt':\n        decrypt_file(args.input, args.output, args.keyfile)\n        print(f'File decrypted and saved to {args.output}')\n\n\nif __name__ == '__main__':\n    main()",
+  "usage": {
+    "prompt_tokens": 1205,
+    "completion_tokens": 1251,
+    "total_tokens": 2456,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

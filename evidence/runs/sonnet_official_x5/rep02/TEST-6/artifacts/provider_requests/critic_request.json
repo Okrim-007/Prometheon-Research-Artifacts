@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "ce0669b2c7c1",
+  "statement": "Create an application that allows tracking expenses and shows simple summaries.",
+  "builder_summary": "# Builder Summary: Expense Tracker Application\n\n## Core Objective\nBuild a functional expense tracking system enabling users to record transactions, categorize spending, and view aggregated summaries by category and time period.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (REST API)\n- **Database**: SQLite (zero-config, file-based persistence)\n- **Frontend**: React + Vite (fast dev experience)\n- **Styling**: Tailwind CSS (utility-first, minimal custom CSS)\n- **State**: React hooks (useState, useEffect - no external state library needed)\n\n## Primary Data Model\n**Expenses Table**:\n- id (primary key)\n- amount (decimal)\n- category (string: food, transport, utilities, entertainment, other)\n- description (text)\n- date (ISO timestamp)\n- created_at (timestamp)\n\n## Required User Flows\n1. **Add Expense**: Form with amount, category dropdown, description, date picker\n2. **View Expenses**: Paginated list with sort/filter by date and category\n3. **View Summary**: Dashboard showing total spent, breakdown by category (pie/bar chart), monthly trends\n\n## Minimal Implementation Sequence\n1. Initialize SQLite database with expenses schema\n2. Build REST endpoints: POST /expenses, GET /expenses, GET /expenses/summary\n3. Create React components: ExpenseForm, ExpenseList, SummaryDashboard\n4. Implement basic chart visualization (Chart.js or Recharts)\n5. Add date range filtering and category filtering\n6. Connect frontend to backend API\n7. Add input validation and error handling\n\n## Validation Criteria\n- Successfully create expense entries with all fields\n- Retrieve and display expenses in chronological order\n- Calculate accurate category totals\n- Filter expenses by date range (last 7/30/90 days)\n- Summary updates immediately after adding expense\n- Handle invalid inputs (negative amounts, future dates)\n- Responsive layout works on mobile and desktop",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

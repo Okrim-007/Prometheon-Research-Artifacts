@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nPersistent task storage system with add/list operations. Minimal CRUD focused on creation and retrieval.\n\n## Likely Minimal Stack\n- **Backend**: Node.js + Express (lightweight REST API)\n- **Storage**: SQLite (zero-config, file-based persistence)\n- **Frontend**: Vanilla HTML/CSS/JS (no framework overhead)\n- **Alternative**: Python + Flask + SQLite if Node unavailable\n\n## Primary Data Model\n**Task Entity:**\n- `id` (integer, primary key, auto-increment)\n- `description` (text, required, max 500 chars)\n- `created_at` (timestamp, auto-generated)\n- `status` (enum: pending/complete, default: pending)\n\nSingle table schema. No user auth, no relationships initially.\n\n## Required User Flows\n1. **Add Task**: Form input → POST /tasks → persist → confirmation\n2. **List Tasks**: GET /tasks → retrieve all → render chronologically\n3. **Error Handling**: Validation feedback for empty/oversized descriptions\n\n## Minimal Implementation Sequence\n**Phase 1** (30 min): Database setup\n- Initialize SQLite, create tasks table, write insert/select queries\n\n**Phase 2** (45 min): API layer\n- Express server, POST /tasks endpoint, GET /tasks endpoint, basic validation\n\n**Phase 3** (45 min): UI layer\n- Single HTML page, task input form, task list display area, fetch API integration\n\n**Phase 4** (30 min): Integration\n- Connect frontend to backend, test end-to-end flows, handle edge cases\n\n## Validation Criteria\n- Add task with description → appears in list immediately\n- Empty submission → rejected with error message\n- Server restart → tasks persist\n- List displays tasks in creation order\n- Response time < 200ms for both operations\n\n**Total estimate: 2.5 hours for MVP**",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

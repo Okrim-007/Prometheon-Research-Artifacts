@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that demonstrates state-space search using an external reasoning engine (LLM or constraint solver). User provides initial state; system computes valid move sequences to reach goal state (all items safely across river).\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) for state management and API\n- **Reasoning Layer**: OpenAI API or local LLM (Claude/Llama) for move generation and validation\n- **Frontend**: React SPA or vanilla HTML/JS for visualization\n- **Persistence**: SQLite for game sessions (optional; can be stateless)\n- **Deployment**: Docker container\n\n## Primary Data Model\n```\nState: {boat_position, left_bank, right_bank, move_history}\nMove: {from_bank, to_bank, cargo, timestamp}\nSession: {id, initial_state, current_state, moves, status}\n```\n\n## Required User Flows\n1. **Initialize**: Select puzzle variant (classic or custom constraints)\n2. **Visualize**: Display current state (banks, boat, items)\n3. **Request Solution**: Trigger external reasoner to compute next move or full path\n4. **Manual Play**: Allow user to propose moves; validate against rules\n5. **Review**: Show move history and optimality metrics\n\n## Minimal Implementation Sequence\n1. Define state representation and validation rules (constraints: boat capacity, predation rules)\n2. Build API endpoints: `/state`, `/validate-move`, `/solve`\n3. Integrate reasoning system (prompt engineering for move generation)\n4. Create frontend with state visualization and move controls\n5. Add session persistence and replay functionality\n6. Implement solution quality metrics (move count, reasoning steps)\n\n## Validation Criteria\n- All moves respect constraints (boat capacity, predation prevention)\n- Solution reaches goal state without invalid intermediate states\n- Reasoning engine provides explainable move justification\n- UI accurately reflects state after each move\n- System handles edge cases (impossible puzzles, custom variants)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/csv_loader.py",
+      "purpose": "Load and parse CSV files containing financial transactions into TransactionRecord entities.",
+      "exports": [
+        "load_transactions"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/validation.py",
+      "purpose": "Validate TransactionRecord entities and record validation errors.",
+      "exports": [
+        "validate_transaction"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/audit.py",
+      "purpose": "Manage audit trail entries for processing steps including creation and logging.",
+      "exports": [
+        "AuditTrailEntry",
+        "log_audit_entry"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/report.py",
+      "purpose": "Aggregate processing results and generate ComplianceReport entities including summaries and audit trails.",
+      "exports": [
+        "generate_compliance_report"
+      ],
+      "dependencies": [
+        "src.audit",
+        "src.validation"
+      ]
+    },
+    {
+      "path": "src/timestamp.py",
+      "purpose": "Provide utilities to add processing timestamps to TransactionRecord entities.",
+      "exports": [
+        "add_processing_timestamp"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Command line interface entrypoint to orchestrate CSV processing, validation, audit logging, report generation, and output.",
+      "exports": [],
+      "dependencies": [
+        "src.csv_loader",
+        "src.validation",
+        "src.audit",
+        "src.report",
+        "src.timestamp"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "All modules are designed for deterministic batch processing on local file system.",
+    "Compliance report includes audit trail, validation errors, and processing timestamps as required.",
+    "No mutation of legacy work items or Track A components is performed.",
+    "Preserves Methodology v1 governance as per WI-METHOD-0041."
+  ],
+  "usage": {
+    "prompt_tokens": 1058,
+    "completion_tokens": 435,
+    "total_tokens": 1493,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

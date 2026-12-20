@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Wolf-Goat-Cabbage Puzzle Solver – Builder Summary\n\n## Core Objective\nImplement an interactive puzzle solver that uses an external reasoning system (LLM or constraint solver) to find valid state transitions for the classic river-crossing puzzle, where a farmer must transport wolf, goat, and cabbage across a river without leaving incompatible pairs unattended.\n\n## Minimal Stack\n- **Backend**: Python (FastAPI or Flask) + external reasoning API (OpenAI/Claude or local constraint solver like Z3)\n- **Frontend**: React or vanilla JS + Canvas/SVG for state visualization\n- **Persistence**: SQLite for game sessions, move history\n- **Reasoning Layer**: LLM API calls or deterministic constraint solver\n\n## Primary Data Model\n```\nState: {boat_side: 'left'|'right', left: Set[Entity], right: Set[Entity]}\nMove: {from_side, to_side, cargo: Entity[]}\nSession: {id, initial_state, moves[], current_state, solved: bool, timestamp}\nConstraint: {incompatible_pairs: [(wolf,goat), (goat,cabbage)], boat_capacity: 2}\n```\n\n## Required User Flows\n1. **Initialize**: Display puzzle rules, current state (visual representation)\n2. **Request Hint**: Send current state to reasoning system, receive next valid move\n3. **Execute Move**: Validate move against constraints, update state, check win condition\n4. **Undo/Replay**: Navigate move history\n5. **Auto-Solve**: Request full solution sequence from reasoning system\n\n## Minimal Implementation Sequence\n1. Define state model and constraint validation logic\n2. Build reasoning API wrapper (prompt engineering or constraint DSL)\n3. Implement state transition engine with conflict detection\n4. Create REST endpoints: `/state`, `/hint`, `/move`, `/solve`\n5. Build minimal UI: state display + move buttons + hint/solve triggers\n6. Add session persistence and move history replay\n\n## Validation Criteria\n- All moves respect incompatibility constraints (wolf+goat, goat+cabbage never alone)\n- Boat capacity enforced (max 2 entities including farmer)\n- Reasoning system produces valid move sequences\n- Win state detected (all entities on right side)\n- Session recovery from database\n- Hint/solve responses complete within 2s",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 539,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

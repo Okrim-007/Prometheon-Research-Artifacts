@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nBuild a minimal task management application supporting persistent storage, task creation, and task retrieval with a simple user interface.\n\n## Likely Minimal Stack\n- **Backend**: Node.js with Express (lightweight REST API)\n- **Frontend**: Vanilla JavaScript with minimal HTML/CSS (no framework overhead)\n- **Persistence**: SQLite (file-based, zero-config) or JSON file storage\n- **Runtime**: Single-process architecture, local-first deployment\n\n## Primary Data Model\n**Task Entity:**\n- `id`: unique identifier (UUID or auto-increment)\n- `title`: string (required, max 200 chars)\n- `created_at`: timestamp (ISO 8601)\n- `completed`: boolean (default false)\n\nStorage: Single table/collection, indexed by id, ordered by created_at descending.\n\n## Required User Flows\n1. **Add Task**: Input field + submit button → POST /tasks → refresh list view\n2. **List Tasks**: GET /tasks on page load → render chronological list\n3. **Persistence Verification**: Tasks survive application restart\n\n## Minimal Implementation Sequence\n1. Initialize project structure (package.json, directories)\n2. Implement data layer (SQLite schema OR JSON file handler with atomic writes)\n3. Build REST endpoints (POST /tasks, GET /tasks)\n4. Create static HTML page with form and list container\n5. Add client-side JavaScript for API calls and DOM updates\n6. Implement basic error handling (duplicate prevention, validation)\n7. Add startup script and basic documentation\n\n## Validation Criteria\n- Add 5 tasks → all persist after restart\n- Tasks display in correct chronological order\n- Empty title submission rejected\n- Concurrent adds don't corrupt data file\n- Application starts with single command\n- Response time <100ms for list retrieval\n\n**Deployment**: Single executable command, no external dependencies beyond Node.js runtime.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Builder Summary: Task List Application\n\n## Core Objective\nBuild a minimal task management application enabling users to create and view tasks with persistent storage.\n\n## Likely Minimal Stack\n- **Backend**: Node.js with Express (lightweight REST API)\n- **Frontend**: Vanilla JavaScript with HTML/CSS (no framework overhead)\n- **Persistence**: SQLite (file-based, zero-config) or JSON file storage\n- **Deployment**: Single-process application, filesystem-based\n\n## Primary Data Model\n**Task Entity:**\n- `id`: unique identifier (UUID or auto-increment)\n- `title`: string (required, max 200 chars)\n- `created_at`: timestamp (ISO 8601)\n- `completed`: boolean (default false)\n\nStorage: Single table/collection with indexed ID lookups.\n\n## Required User Flows\n1. **Add Task**: Input field + submit button → validate → persist → refresh list\n2. **List Tasks**: Page load → fetch all tasks → render chronologically (newest first)\n3. **Error Handling**: Display validation failures and storage errors inline\n\n## Minimal Implementation Sequence\n1. **Data Layer** (30 min): Initialize SQLite schema OR JSON file handler with CRUD operations\n2. **API Endpoints** (45 min): \n   - POST `/tasks` (create)\n   - GET `/tasks` (list all)\n3. **Frontend Shell** (30 min): Single HTML page with form and task container\n4. **Integration** (30 min): Wire form submission and list rendering to API\n5. **Validation** (15 min): Client and server-side input checks\n6. **Polish** (15 min): Basic CSS, loading states\n\n## Validation Criteria\n- Add task with 1-200 char title succeeds\n- Empty/oversized titles rejected with clear message\n- Tasks persist across application restarts\n- List displays all tasks in correct order\n- No crashes on concurrent additions\n- Response time <100ms for operations\n\n**Total estimated effort: 2.5 hours**",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/models.py",
+      "purpose": "Defines the Task entity with its fields and data structure.",
+      "exports": [
+        "Task"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Handles storage and retrieval of Task entities using local file-based storage or in-memory list.",
+      "exports": [
+        "TaskRepository"
+      ],
+      "dependencies": [
+        "src/models.py"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implements core application logic for adding and listing tasks, interacting with the persistence layer.",
+      "exports": [
+        "TaskManager"
+      ],
+      "dependencies": [
+        "src/models.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user interaction to add tasks and list tasks.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/business_logic.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "The design follows a layered architecture separating UI, business logic, and persistence.",
+    "Persistence supports local file storage or in-memory list for flexibility.",
+    "The CLI module is the application entrypoint and depends on business logic only.",
+    "All modules are designed to be deterministic and comply with Methodology v1 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 938,
+    "completion_tokens": 323,
+    "total_tokens": 1261,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

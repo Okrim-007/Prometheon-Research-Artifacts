@@ -1,0 +1,132 @@
+{
+  "action": {
+    "action_id": "6d38ac33ef6c53d24f79add1213090e37f925a46861ca24d704e247091e0097d",
+    "expected_output_kind": "module_design",
+    "frame_id": "b978aa95aa7b480eed289583021b92041143737108b70f37fa9abfd3828a5114",
+    "input_artifacts": [
+      "synthesis_model.json"
+    ],
+    "max_tokens": 4096,
+    "metadata": {
+      "development_action_type": "generate_module_design",
+      "execution_context": {
+        "artifact_payload_order": [
+          "synthesis_model.json"
+        ],
+        "artifact_payloads": {
+          "synthesis_model.json": {
+            "application_overview": "Expense tracking application that allows users to record expenses and view simple summaries. The application provides core functionality for expense entry, storage, and basic reporting.",
+            "architecture": {
+              "persistence": "SQLite3 local database",
+              "runtime": "Python 3.11 standard library",
+              "style": "single-user desktop application with local persistence",
+              "ui_surface": "command-line interface with menu-driven interaction"
+            },
+            "constraints": [
+              "Methodology v1 governance preserved per WI-METHOD-0041",
+              "No Track A modification allowed",
+              "No legacy WI mutation",
+              "Deterministic artifacts required",
+              "Single-user local application design",
+              "Windows-compatible implementation",
+              "Minimal dependencies: Python 3.11 standard library only",
+              "SQLite3 for all persistence",
+              "All user interactions through CLI menu interface",
+              "Currency amounts stored as real numbers with 2 decimal precision"
+            ],
+            "entities": [
+              {
+                "fields": [
+                  "id: integer primary key",
+                  "date: text (YYYY-MM-DD format)",
+                  "category: text",
+                  "description: text",
+                  "amount: real (decimal currency value)",
+                  "created_at: text (ISO 8601 timestamp)"
+                ],
+                "name": "Expense"
+              },
+              {
+                "fields": [
+                  "id: integer primary key",
+                  "name: text unique",
+                  "created_at: text (ISO 8601 timestamp)"
+                ],
+                "name": "Category"
+              }
+            ],
+            "flows": [
+              {
+                "name": "Add Expense",
+                "steps": [
+                  "Display menu prompt to user",
+                  "Collect date input (YYYY-MM-DD)",
+                  "Collect category selection or creation",
+                  "Collect description text",
+                  "Collect amount value",
+                  "Validate inputs",
+                  "Insert expense record into database",
+                  "Confirm success to user"
+                ]
+              },
+              {
+                "name": "View Summary",
+                "steps": [
+                  "Query all expenses from database",
+                  "Group expenses by category",
+                  "Calculate total per category",
+                  "Calculate grand total",
+                  "Format and display summary table",
+                  "Return to main menu"
+                ]
+              },
+              {
+                "name": "List Expenses",
+                "steps": [
+                  "Query all expenses ordered by date descending",
+                  "Format as table with columns: date, category, description, amount",
+                  "Display paginated results if needed",
+                  "Return to main menu"
+                ]
+              },
+              {
+                "name": "Application Startup",
+                "steps": [
+                  "Initialize SQLite database connection",
+                  "Create tables if not exist (Expense, Category)",
+                  "Display main menu",
+                  "Enter command loop"
+                ]
+              }
+            ],
+            "kind": "synthesis_model",
+            "schema_version": 1,
+            "source": "llm_reasoning"
+          }
+        },
+        "frame_action_type": "generate_module_design",
+        "frame_expected_output_kind": "module_design",
+        "frame_input_artifacts": [
+          "synthesis_model.json"
+        ],
+        "parent_frame_id": null
+      },
+      "expected_output_artifact": "module_design.json",
+      "scheduler_provider_name": "builder-provider",
+      "scheduler_reasoning_scope": "Structured application construction.",
+      "scheduler_role_id": "builder"
+    },
+    "model": "builder-model",
+    "prompt_specification": {
+      "artifact_context": "{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application that allows users to record expenses and view simple summaries. The application provides core functionality for expense entry, storage, and basic reporting.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with menu-driven interaction\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local application design\",\"Windows-compatible implementation\",\"Minimal dependencies: Python 3.11 standard library only\",\"SQLite3 for all persistence\",\"All user interactions through CLI menu interface\",\"Currency amounts stored as real numbers with 2 decimal precision\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: text (YYYY-MM-DD format)\",\"category: text\",\"description: text\",\"amount: real (decimal currency value)\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: text unique\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Category\"}],\"flows\":[{\"name\":\"Add Expense\",\"steps\":[\"Display menu prompt to user\",\"Collect date input (YYYY-MM-DD)\",\"Collect category selection or creation\",\"Collect description text\",\"Collect amount value\",\"Validate inputs\",\"Insert expense record into database\",\"Confirm success to user\"]},{\"name\":\"View Summary\",\"steps\":[\"Query all expenses from database\",\"Group expenses by category\",\"Calculate total per category\",\"Calculate grand total\",\"Format and display summary table\",\"Return to main menu\"]},{\"name\":\"List Expenses\",\"steps\":[\"Query all expenses ordered by date descending\",\"Format as table with columns: date, category, description, amount\",\"Display paginated results if needed\",\"Return to main menu\"]},{\"name\":\"Application Startup\",\"steps\":[\"Initialize SQLite database connection\",\"Create tables if not exist (Expense, Category)\",\"Display main menu\",\"Enter command loop\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application that allows users to record expenses and view simple summaries. The application provides core functionality for expense entry, storage, and basic reporting.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with menu-driven interaction\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local application design\",\"Windows-compatible implementation\",\"Minimal dependencies: Python 3.11 standard library only\",\"SQLite3 for all persistence\",\"All user interactions through CLI menu interface\",\"Currency amounts stored as real numbers with 2 decimal precision\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: text (YYYY-MM-DD format)\",\"category: text\",\"description: text\",\"amount: real (decimal currency value)\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: text unique\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Category\"}],\"flows\":[{\"name\":\"Add Expense\",\"steps\":[\"Display menu prompt to user\",\"Collect date input (YYYY-MM-DD)\",\"Collect category selection or creation\",\"Collect description text\",\"Collect amount value\",\"Validate inputs\",\"Insert expense record into database\",\"Confirm success to user\"]},{\"name\":\"View Summary\",\"steps\":[\"Query all expenses from database\",\"Group expenses by category\",\"Calculate total per category\",\"Calculate grand total\",\"Format and display summary table\",\"Return to main menu\"]},{\"name\":\"List Expenses\",\"steps\":[\"Query all expenses ordered by date descending\",\"Format as table with columns: date, category, description, amount\",\"Display paginated results if needed\",\"Return to main menu\"]},{\"name\":\"Application Startup\",\"steps\":[\"Initialize SQLite database connection\",\"Create tables if not exist (Expense, Category)\",\"Display main menu\",\"Enter command loop\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}",
+      "output_specification": {"redacted": true, "field": "output_specification", "template_id": "T-OUT-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04", "chars": 145, "utf8_bytes": 145},
+      "system_instruction": {"redacted": true, "field": "system_instruction", "template_id": "T-SYS-1", "commitment": "hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1", "chars": 277, "utf8_bytes": 277},
+      "task_description": {"redacted": true, "field": "task_description", "template_id": "T-TASK-generate_module_design_v1", "commitment": "hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7", "chars": 151, "utf8_bytes": 151}
+    },
+    "prompt_template": "generate_module_design_v1",
+    "temperature": 0.0
+  },
+  "artifact_kind": "llm_action_request",
+  "rendered_prompt": "PROMPT TEMPLATE: generate_module_design_v1\n\nSYSTEM INSTRUCTION\n[REDACTED field=system_instruction template_id=T-SYS-1 commitment=hmac-sha256:K2:template-text:3d8221fac7bb54f9e9218b06482830160095092fe2ace6a03dfc2d59d23b69a1 chars=277 utf8_bytes=277]\n\nTASK DESCRIPTION\n[REDACTED field=task_description template_id=T-TASK-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:dfda8881fb0ba0b34d561ceca8179e65bc9b2d4945bf59b0659a2e436f9aaff7 chars=151 utf8_bytes=151]\n\nARTIFACT CONTEXT\n{\"action_type\":\"generate_module_design\",\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application that allows users to record expenses and view simple summaries. The application provides core functionality for expense entry, storage, and basic reporting.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with menu-driven interaction\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local application design\",\"Windows-compatible implementation\",\"Minimal dependencies: Python 3.11 standard library only\",\"SQLite3 for all persistence\",\"All user interactions through CLI menu interface\",\"Currency amounts stored as real numbers with 2 decimal precision\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: text (YYYY-MM-DD format)\",\"category: text\",\"description: text\",\"amount: real (decimal currency value)\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: text unique\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Category\"}],\"flows\":[{\"name\":\"Add Expense\",\"steps\":[\"Display menu prompt to user\",\"Collect date input (YYYY-MM-DD)\",\"Collect category selection or creation\",\"Collect description text\",\"Collect amount value\",\"Validate inputs\",\"Insert expense record into database\",\"Confirm success to user\"]},{\"name\":\"View Summary\",\"steps\":[\"Query all expenses from database\",\"Group expenses by category\",\"Calculate total per category\",\"Calculate grand total\",\"Format and display summary table\",\"Return to main menu\"]},{\"name\":\"List Expenses\",\"steps\":[\"Query all expenses ordered by date descending\",\"Format as table with columns: date, category, description, amount\",\"Display paginated results if needed\",\"Return to main menu\"]},{\"name\":\"Application Startup\",\"steps\":[\"Initialize SQLite database connection\",\"Create tables if not exist (Expense, Category)\",\"Display main menu\",\"Enter command loop\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"execution_context\":{\"artifact_payload_order\":[\"synthesis_model.json\"],\"artifact_payloads\":{\"synthesis_model.json\":{\"application_overview\":\"Expense tracking application that allows users to record expenses and view simple summaries. The application provides core functionality for expense entry, storage, and basic reporting.\",\"architecture\":{\"persistence\":\"SQLite3 local database\",\"runtime\":\"Python 3.11 standard library\",\"style\":\"single-user desktop application with local persistence\",\"ui_surface\":\"command-line interface with menu-driven interaction\"},\"constraints\":[\"Methodology v1 governance preserved per WI-METHOD-0041\",\"No Track A modification allowed\",\"No legacy WI mutation\",\"Deterministic artifacts required\",\"Single-user local application design\",\"Windows-compatible implementation\",\"Minimal dependencies: Python 3.11 standard library only\",\"SQLite3 for all persistence\",\"All user interactions through CLI menu interface\",\"Currency amounts stored as real numbers with 2 decimal precision\"],\"entities\":[{\"fields\":[\"id: integer primary key\",\"date: text (YYYY-MM-DD format)\",\"category: text\",\"description: text\",\"amount: real (decimal currency value)\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Expense\"},{\"fields\":[\"id: integer primary key\",\"name: text unique\",\"created_at: text (ISO 8601 timestamp)\"],\"name\":\"Category\"}],\"flows\":[{\"name\":\"Add Expense\",\"steps\":[\"Display menu prompt to user\",\"Collect date input (YYYY-MM-DD)\",\"Collect category selection or creation\",\"Collect description text\",\"Collect amount value\",\"Validate inputs\",\"Insert expense record into database\",\"Confirm success to user\"]},{\"name\":\"View Summary\",\"steps\":[\"Query all expenses from database\",\"Group expenses by category\",\"Calculate total per category\",\"Calculate grand total\",\"Format and display summary table\",\"Return to main menu\"]},{\"name\":\"List Expenses\",\"steps\":[\"Query all expenses ordered by date descending\",\"Format as table with columns: date, category, description, amount\",\"Display paginated results if needed\",\"Return to main menu\"]},{\"name\":\"Application Startup\",\"steps\":[\"Initialize SQLite database connection\",\"Create tables if not exist (Expense, Category)\",\"Display main menu\",\"Enter command loop\"]}],\"kind\":\"synthesis_model\",\"schema_version\":1,\"source\":\"llm_reasoning\"}},\"frame_action_type\":\"generate_module_design\",\"frame_expected_output_kind\":\"module_design\",\"frame_input_artifacts\":[\"synthesis_model.json\"],\"parent_frame_id\":null},\"expected_output_artifact\":\"module_design.json\",\"input_artifacts\":[\"synthesis_model.json\"]}\n\nOUTPUT SPECIFICATION\n[REDACTED field=output_specification template_id=T-OUT-generate_module_design_v1 commitment=hmac-sha256:K2:template-text:8f36e07c49b9eb290836bc8f5e282cf135766d6f56f91dac0123ab49d78a7c04 chars=145 utf8_bytes=145]",
+  "schema_version": 1
+}

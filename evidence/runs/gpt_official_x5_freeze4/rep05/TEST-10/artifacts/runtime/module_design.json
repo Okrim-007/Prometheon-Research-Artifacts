@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_indexer.py",
+      "purpose": "Scan a folder for text files, read and chunk their contents for indexing.",
+      "exports": [
+        "scan_folder",
+        "read_and_chunk_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/embedding_generator.py",
+      "purpose": "Generate embeddings for text chunks and queries.",
+      "exports": [
+        "generate_embedding"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/sqlite_index.py",
+      "purpose": "Manage SQLite database for storing and querying embeddings and metadata.",
+      "exports": [
+        "store_embedding",
+        "search_embeddings",
+        "initialize_database"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Process user queries by generating embeddings, searching the index, and generating answers with source references.",
+      "exports": [
+        "process_query"
+      ],
+      "dependencies": [
+        "embedding_generator.py",
+        "sqlite_index.py"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to index folders and answer queries.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "file_indexer.py",
+        "embedding_generator.py",
+        "sqlite_index.py",
+        "query_processor.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The design follows a modular layered architecture with clear separation of concerns.",
+    "Persistence uses local file system for text files and SQLite for embeddings index.",
+    "All modules are designed for deterministic behavior and local runtime on Python 3.11.",
+    "The CLI module serves as the single entrypoint for user interaction."
+  ],
+  "usage": {
+    "prompt_tokens": 1012,
+    "completion_tokens": 393,
+    "total_tokens": 1405,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

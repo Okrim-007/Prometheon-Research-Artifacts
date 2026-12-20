@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "SQLite3 database initialization, schema management, and connection pooling for User, RefreshToken, and TokenBlacklist entities",
+      "exports": [
+        "init_db",
+        "get_db",
+        "close_db"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "purpose": "Data models and ORM-like abstractions for User, RefreshToken, and TokenBlacklist with CRUD operations",
+      "exports": [
+        "User",
+        "RefreshToken",
+        "TokenBlacklist"
+      ],
+      "dependencies": [
+        "src.database",
+        "datetime",
+        "bcrypt"
+      ]
+    },
+    {
+      "path": "src/jwt_handler.py",
+      "purpose": "JWT token generation, validation, and claims extraction with configurable expiry times",
+      "exports": [
+        "generate_access_token",
+        "generate_refresh_token",
+        "validate_token",
+        "extract_claims"
+      ],
+      "dependencies": [
+        "jwt",
+        "datetime",
+        "secrets"
+      ]
+    },
+    {
+      "path": "src/auth_service.py",
+      "purpose": "Core authentication business logic: registration, login, token refresh, logout, and token blacklist management",
+      "exports": [
+        "register_user",
+        "login_user",
+        "refresh_access_token",
+        "logout_user",
+        "is_token_blacklisted",
+        "cleanup_expired_blacklist"
+      ],
+      "dependencies": [
+        "src.models",
+        "src.jwt_handler",
+        "src.database",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/middleware.py",
+      "purpose": "Flask middleware for token validation, blacklist checking, and protected resource access control",
+      "exports": [
+        "require_auth",
+        "extract_bearer_token"
+      ],
+      "dependencies": [
+        "src.auth_service",
+        "src.jwt_handler",
+        "functools"
+      ]
+    },
+    {
+      "path": "src/routes.py",
+      "purpose": "REST API endpoint definitions for registration, login, token refresh, logout, and protected resources",
+      "exports": [
+        "register_bp",
+        "login_bp",
+        "refresh_bp",
+        "logout_bp",
+        "protected_bp"
+      ],
+      "dependencies": [
+        "flask",
+        "src.auth_service",
+        "src.middleware",
+        "json"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Flask application factory, configuration, and initialization with all blueprints and middleware",
+      "exports": [
+        "create_app"
+      ],
+      "dependencies": [
+        "flask",
+        "src.database",
+        "src.routes"
+      ]
+    },
+    {
+      "path": "main.py",
+      "purpose": "Application entry point for local Windows single-user deployment",
+      "exports": [],
+      "dependencies": [
+        "src.app",
+        "src.database"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "main.py"
+  ],
+  "notes": [
+    "Database schema includes User, RefreshToken, and TokenBlacklist tables with indexed lookups on token_hash and user_id",
+    "JWT tokens use HS256 algorithm with shared secret key stored locally",
+    "Access tokens expire in 15 minutes, refresh tokens expire in 7 days per constraints",
+    "Refresh token rotation creates new token and blacklists old token on each refresh operation",
+    "Token blacklist checked on every protected request before granting access",
+    "Password hashing uses bcrypt with minimum 12 salt rounds",
+    "Cleanup of expired blacklist entries performed asynchronously or on scheduled intervals",
+    "Single-user local SQLite3 database on Windows with no external authentication providers",
+    "All modules follow deterministic, reproducible design per WI-METHOD-0041 governance"
+  ],
+  "usage": {
+    "input_tokens": 1835,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1089,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

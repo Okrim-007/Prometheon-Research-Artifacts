@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "An application that solves the wolf goat cabbage puzzle by leveraging an external reasoning system to determine valid moves and ensure puzzle constraints are met.",
+  "architecture": {
+    "style": "Modular layered architecture with separation of concerns between UI, reasoning engine integration, and persistence",
+    "runtime": "Python 3.11 runtime environment",
+    "ui_surface": "Command-line interface or minimal GUI for user interaction",
+    "persistence": "In-memory state management with optional local file-based logging"
+  },
+  "entities": [
+    {
+      "name": "PuzzleState",
+      "fields": [
+        "left_bank_items: list of strings",
+        "right_bank_items: list of strings",
+        "boat_position: string (either 'left' or 'right')"
+      ]
+    },
+    {
+      "name": "Move",
+      "fields": [
+        "item: string (the item to move or 'none' for empty boat)",
+        "from_bank: string",
+        "to_bank: string"
+      ]
+    },
+    {
+      "name": "ReasoningRequest",
+      "fields": [
+        "current_state: PuzzleState"
+      ]
+    },
+    {
+      "name": "ReasoningResponse",
+      "fields": [
+        "valid_moves: list of Move",
+        "next_state: PuzzleState"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Puzzle Solving Flow",
+      "steps": [
+        "User inputs or initializes the puzzle state",
+        "Application sends current PuzzleState to external reasoning system via ReasoningRequest",
+        "External reasoning system returns ReasoningResponse with valid moves and next state",
+        "Application updates PuzzleState based on selected valid move",
+        "Repeat until puzzle solved or no valid moves remain"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve Methodology v1 governance as per WI-METHOD-0041",
+    "No modification of Track A components",
+    "No mutation of legacy work items",
+    "All artifacts and outputs must be deterministic",
+    "Governing work item is WI-METHOD-0041"
+  ],
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 477,
+    "total_tokens": 1623,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

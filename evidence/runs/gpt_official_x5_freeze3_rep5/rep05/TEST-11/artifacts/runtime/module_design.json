@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/file_io.py",
+      "purpose": "Handle file input and output operations including reading and writing file contents in binary mode.",
+      "exports": [
+        "read_file",
+        "write_file"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/encryption_key.py",
+      "purpose": "Manage AES-256 encryption key generation, storage, and retrieval in a deterministic manner.",
+      "exports": [
+        "EncryptionKey",
+        "generate_key",
+        "load_key",
+        "save_key"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/aes_cipher.py",
+      "purpose": "Provide AES-256 encryption and decryption functionality using a key and initialization vector (IV).",
+      "exports": [
+        "AES256Cipher",
+        "encrypt",
+        "decrypt",
+        "generate_iv"
+      ],
+      "dependencies": [
+        "encryption_key"
+      ]
+    },
+    {
+      "path": "src/crypto_service.py",
+      "purpose": "Coordinate the encryption and decryption flows by integrating file I/O, key management, and AES cipher operations.",
+      "exports": [
+        "encrypt_file",
+        "decrypt_file"
+      ],
+      "dependencies": [
+        "file_io",
+        "encryption_key",
+        "aes_cipher"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to encrypt or decrypt files with appropriate arguments and options.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "crypto_service"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "All modules are designed to comply with WI-METHOD-0041 governance and ensure deterministic outputs.",
+    "No modification of Track A components or legacy work items is performed.",
+    "The design uses a modular layered architecture with clear separation of concerns.",
+    "Persistence is handled via local file system for input and output files.",
+    "Runtime environment is Python 3.11 standard runtime on Windows.",
+    "The CLI module serves as the single entrypoint for the application."
+  ],
+  "usage": {
+    "prompt_tokens": 1048,
+    "completion_tokens": 451,
+    "total_tokens": 1499,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

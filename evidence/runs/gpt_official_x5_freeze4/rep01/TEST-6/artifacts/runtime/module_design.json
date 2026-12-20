@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/data_access.py",
+      "purpose": "Handles all interactions with the SQLite database, including creating tables, inserting expense records, and querying expenses.",
+      "exports": [
+        "init_db",
+        "add_expense",
+        "get_all_expenses"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implements core business rules such as validating expense data and computing summary reports from expense records.",
+      "exports": [
+        "validate_expense_data",
+        "calculate_summary"
+      ],
+      "dependencies": [
+        "src.data_access"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user interaction, including input prompts for adding expenses and commands to view summaries.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.business_logic"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The layered architecture separates UI (cli.py), business logic (business_logic.py), and data persistence (data_access.py).",
+    "SQLite is used as a local database for persistence.",
+    "The CLI is the sole user interface.",
+    "All modules are designed for deterministic behavior in compliance with WI-METHOD-0041 governance."
+  ],
+  "usage": {
+    "prompt_tokens": 938,
+    "completion_tokens": 306,
+    "total_tokens": 1244,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

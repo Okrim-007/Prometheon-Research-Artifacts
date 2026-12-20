@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "52d1f4fca775",
+  "statement": "Create a program that processes CSV files containing financial transactions and generates a compliance report. The report must include audit trail, data validation errors, and processing timestamps for each record.",
+  "builder_summary": "# Financial Transaction Compliance Processor - Builder Summary\n\n## Core Objective\nBuild a CLI tool that ingests CSV transaction files, validates data integrity, maintains audit trails, and outputs structured compliance reports with timestamps and error tracking.\n\n## Minimal Stack\n- **Runtime**: Python 3.9+ (csv, datetime, dataclasses stdlib)\n- **Validation**: pydantic for schema enforcement\n- **Storage**: SQLite for audit persistence\n- **Output**: JSON/CSV report generation\n- **Optional**: pandas for complex transformations\n\n## Primary Data Model\n**Transaction**: id, date, amount, account_from, account_to, type, description, status\n**AuditLog**: transaction_id, timestamp, event_type, validation_status, error_messages\n**ValidationError**: row_number, field_name, error_type, value, message\n\n## Required User Flows\n1. **Ingest**: `process --input transactions.csv --output report.json`\n2. **Validate**: Check required fields, data types, business rules (amount>0, valid dates, account formats)\n3. **Audit**: Log every record with processing timestamp, validation outcome\n4. **Report**: Generate compliance summary with pass/fail counts, error details, full audit trail\n\n## Minimal Implementation Sequence\n1. CSV parser with row-by-row streaming (handle large files)\n2. Transaction validator with configurable rules engine\n3. SQLite audit logger with transaction context\n4. Error collector aggregating validation failures\n5. Report generator (summary stats + detailed error list + audit entries)\n6. CLI interface with basic options\n\n## Validation Criteria\n- Parse 10K+ row CSV in <5 seconds\n- Detect missing required fields, type mismatches, range violations\n- Maintain complete audit trail with microsecond timestamps\n- Generate report containing: total records, valid count, error breakdown by type, per-record status\n- Handle malformed CSV gracefully with clear error messages\n- Idempotent processing with unique run identifiers",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

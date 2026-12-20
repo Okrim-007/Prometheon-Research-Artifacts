@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "8131daba3aa9",
+  "statement": "Create an application that allows a user to input text and see it displayed on a web page.",
+  "builder_summary": "# Builder Summary: Text Display Web Application\n\n## Core Objective\nEnable users to input arbitrary text via form and render it persistently on a web page with immediate visual feedback.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (stateless HTTP server)\n- **Frontend**: HTML5 + vanilla JavaScript (no framework overhead)\n- **Persistence**: SQLite (single-file, zero-config database)\n- **Deployment**: Single process, file-based storage\n\n## Primary Data Model\n```\ntexts table:\n  id (integer, primary key)\n  content (text, required, max 10000 chars)\n  created_at (timestamp)\n  updated_at (timestamp)\n```\n\n## Required User Flows\n1. **Input Flow**: User types text → submits form → server validates → stores → returns confirmation\n2. **Display Flow**: Page loads → fetch all stored texts → render chronologically (newest first)\n3. **Clear/Delete** (optional): User removes individual entries\n\n## Minimal Implementation Sequence\n1. Initialize Express server with SQLite connection\n2. Create POST `/api/texts` endpoint (validate, insert, return JSON)\n3. Create GET `/api/texts` endpoint (retrieve all, return JSON array)\n4. Build single-page HTML with form input and display container\n5. Add JavaScript event listeners (form submit, fetch, DOM render)\n6. Add basic CSS for readability\n7. Test end-to-end flow locally\n8. Deploy to hosting (Heroku, Railway, or similar)\n\n## Validation Criteria\n- Text input required (non-empty, trimmed)\n- Maximum length enforced (10,000 characters)\n- XSS prevention (HTML escape on render)\n- Duplicate submission prevention (client-side debounce)\n- Server responds with 400 on invalid input\n- All stored texts display on page load within 2 seconds\n- Form clears after successful submission\n\n**Estimated scope**: 4–6 hours for full working prototype.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

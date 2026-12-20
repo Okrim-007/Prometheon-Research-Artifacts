@@ -1,0 +1,136 @@
+// ============================================================
+// Seeded-violation tests for the governance rules
+// (WI-METHOD-0096; table form and meta-level checks WI-METHOD-0100)
+// File: governance_rules_test.ergo
+//
+// A small fixture with known violations. The expected answers are a table of
+// reified goals, expect(Name, ${Goal}, Expected), checked by one generic
+// rule. A rule that is missing or never fires makes its check print FAIL.
+// The meta-level module then checks the rule base itself: every derived
+// predicate in use is defined, and every rule is tested both ways.
+// Run: runergo --noprompt --quietload -e "load{governance_rules_test}."
+// ============================================================
+
+:- symbol_context{args/1, fmt_write/2}.
+
+WorkItem[].
+MethodologyWI :: WorkItem.
+
+// root: governance, complete, no dependency, no product -> orphan
+t_root : MethodologyWI[ role -> governance, status -> done, has_verify -> \true ].
+
+// a: depends on the root, which has no product -> chain gap (t_a, t_root)
+t_a : MethodologyWI[ role -> execution_model, status -> done, has_verify -> \true ].
+t_a : MethodologyWI[ depends_on -> t_root ].
+t_a : MethodologyWI[ produces -> art_a ].
+
+// b: done but without verify pointer -> not complete
+t_b : MethodologyWI[ role -> verification, status -> done, has_verify -> \false ].
+t_b : MethodologyWI[ depends_on -> t_a ].
+t_b : MethodologyWI[ produces -> art_b ].
+
+// c: not done -> not complete; depends on b
+t_c : MethodologyWI[ role -> integration, status -> todo, has_verify -> \true ].
+t_c : MethodologyWI[ depends_on -> t_b ].
+t_c : MethodologyWI[ produces -> art_c ].
+
+// e: a second orphan, NOT declared exempt (WI-METHOD-0105) -> violates linked_to_corpus
+t_e : MethodologyWI[ role -> governance, status -> done, has_verify -> \true ].
+
+// d1..d11: a chain on top of a; d9 has 10 ancestors, d11 has 12
+t_d1  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_a,   produces -> art_d1 ].
+t_d2  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d1,  produces -> art_d2 ].
+t_d3  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d2,  produces -> art_d3 ].
+t_d4  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d3,  produces -> art_d4 ].
+t_d5  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d4,  produces -> art_d5 ].
+t_d6  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d5,  produces -> art_d6 ].
+t_d7  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d6,  produces -> art_d7 ].
+t_d8  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d7,  produces -> art_d8 ].
+t_d9  : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d8,  produces -> art_d9 ].
+t_d10 : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d9,  produces -> art_d10 ].
+t_d11 : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d10, produces -> art_d11 ].
+
+// d12: a diamond (WI-METHOD-0102): it depends on d11 and directly on a, which d11
+// also reaches; a is reached by two paths but is one ancestor: 13 distinct ancestors
+t_d12 : MethodologyWI[ role -> evaluation, status -> done, has_verify -> \true, depends_on -> t_d11, produces -> art_d12 ].
+t_d12 : MethodologyWI[ depends_on -> t_a ].
+
+// the root is a declared, legitimate exception to the linkage invariant; e is not
+exempt(linked_to_corpus, t_root).
+
+#include prometheon_governance_rules.ergo.
+#include prometheon_meta.ergo.
+
+// ---- counts, as named goals
+n(complete, ?N)   :- ?N = countdistinct{?W | wi_complete(?W)}.
+n(gap_target, ?N) :- ?N = countdistinct{?D | gap_target(?D)}.
+n(role, ?N)       :- ?N = countdistinct{?R | role_present(?R)}.
+n(orphan, ?N)     :- ?N = countdistinct{?W | orphan_wi(?W)}.
+n(violation, ?N)  :- ?N = countdistinct{?V | violates(?I, ?X), ?V = v(?I, ?X)}.
+
+// ---- expected answers
+// Rule 1: wi_complete -- 15 complete (root, e, a, d1..d12); b and c are not
+expect(wi_complete_count,                ${n(complete, 15)},                          \true).
+expect(wi_complete_accepts_evidence,     ${wi_complete(t_a)},                         \true).
+expect(wi_complete_rejects_missing_verify, ${wi_complete(t_b)},                       \false).
+expect(wi_complete_rejects_not_done,     ${wi_complete(t_c)},                         \false).
+// Rule 2: chain_gap -- exactly the pair (t_a, t_root)
+expect(chain_gap_target_count,           ${n(gap_target, 1)},                         \true).
+expect(chain_gap_detects_seeded_gap,     ${chain_gap(t_a, t_root)},                   \true).
+expect(chain_gap_ignores_declared_product, ${chain_gap(t_b, t_a)},                    \false).
+expect(gap_target_seeded,                ${gap_target(t_root)},                       \true).
+expect(gap_target_productive,            ${gap_target(t_a)},                          \false).
+// Rule 3: transitive_dep
+expect(transitive_dep_closure,           ${transitive_dep(t_c, t_root)},              \true).
+expect(transitive_dep_root_has_none,     ${transitive_dep(t_root, ?_)},               \false).
+// Rule 4: role_present
+expect(role_present_count,               ${n(role, 5)},                               \true).
+expect(role_present_governance,          ${role_present(governance)},                 \true).
+expect(role_present_absent_role,         ${role_present(documentation)},              \false).
+// Rule 5: deep_chain -- d9 (10), d10 (11), d11 (12); d8 (9) is not deep
+expect(deep_chain_threshold,             ${deep_chain(t_d9, 10)},                     \true).
+expect(deep_chain_depth,                 ${deep_chain(t_d11, 12)},                    \true).
+expect(deep_chain_below_threshold,       ${deep_chain(t_d8, ?_)},                     \false).
+expect(deep_chain_counts_ancestors_once, ${deep_chain(t_d12, 13)},                    \true).
+// Rule 6: role_count
+expect(role_count_evaluation,            ${role_count(evaluation, 12)},               \true).
+expect(role_count_execution_model,       ${role_count(execution_model, 1)},           \true).
+expect(role_count_wrong_count,           ${role_count(evaluation, 3)},                \false).
+// Rule 7: wi_with_role (HiLog view)
+expect(view_governance,                  ${wi_with_role(governance)(t_root)},         \true).
+expect(view_integration,                 ${wi_with_role(integration)(t_c)},           \true).
+expect(view_verification,                ${wi_with_role(verification)(t_b)},          \true).
+expect(view_other_role,                  ${wi_with_role(governance)(t_a)},            \false).
+// Rule 8: orphan_wi -- the root and e
+expect(orphan_count,                     ${n(orphan, 2)},                             \true).
+expect(orphan_root,                      ${orphan_wi(t_root)},                        \true).
+expect(orphan_undeclared,                ${orphan_wi(t_e)},                           \true).
+expect(orphan_linked_wi,                 ${orphan_wi(t_a)},                           \false).
+// Rules 9-10: invariant predicates
+expect(deps_productive,                  ${deps_declare_products(t_b)},               \true).
+expect(deps_unproductive,                ${deps_declare_products(t_a)},               \false).
+expect(linked_wi,                        ${linked(t_a)},                              \true).
+expect(linked_orphan,                    ${linked(t_root)},                           \false).
+// Rule 11: violates -- b and c incomplete, a depends on an unproductive WI, e is an
+// undeclared orphan; the root is exempt
+expect(violation_count,                  ${n(violation, 4)},                          \true).
+expect(violates_incomplete,              ${violates(complete_with_evidence, t_b)},    \true).
+expect(violates_dependency,              ${violates(dependencies_productive, t_a)},   \true).
+expect(violates_none_for_complete,       ${violates(complete_with_evidence, t_a)},    \false).
+expect(violates_exempt_root,             ${violates(linked_to_corpus, t_root)},       \false).
+expect(violates_undeclared_orphan,       ${violates(linked_to_corpus, t_e)},          \true).
+// meta level (prometheon_meta.ergo)
+expect(meta_all_predicates_defined,      ${undefined_in_use(?_, ?_)},                 \false).
+expect(meta_every_rule_tested_both_ways, ${untested(?_, ?_, ?_)},                     \false).
+
+// ---- one generic check for every expectation
+passes(?Name) :- expect(?Name, ?G, \true),  ?G.
+passes(?Name) :- expect(?Name, ?G, \false), \naf ?G.
+
+?- expect(?Name, ?_, ?E), ?E != none,
+   (\if passes(?Name) \then fmt_write('PASS %S\n', args(?Name))@\io
+                      \else fmt_write('FAIL %S\n', args(?Name))@\io),
+   \false.
+?- undefined_in_use(?P, ?N), fmt_write('UNDEFINED %S\n', args(?P/?N))@\io, \false.
+?- untested(?P, ?N, ?Pol), fmt_write('UNTESTED %S %S\n', args(?P/?N, ?Pol))@\io, \false.
+?- write('END_OF_RULE_TESTS')@\io, nl@\io.

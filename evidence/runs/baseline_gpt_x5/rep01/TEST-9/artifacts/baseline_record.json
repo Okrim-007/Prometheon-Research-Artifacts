@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that answers questions based on a set of local text documents.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import os\\nimport sys\\nimport sqlite3\\nimport argparse\\nimport re\\n\\nDB_PATH = \\\"documents.db\\\"\\n\\nCREATE_TABLE_SQL = \\\"\\\"\\\"\\nCREATE TABLE IF NOT EXISTS documents (\\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\\n    filename TEXT UNIQUE NOT NULL,\\n    content TEXT NOT NULL\\n);\\n\\\"\\\"\\\"\\n\\nclass DocumentQA:\\n    def __init__(self, db_path=DB_PATH):\\n        self.db_path = db_path\\n        self.conn = sqlite3.connect(self.db_path)\\n        self._init_db()\\n\\n    def _init_db(self):\\n        with self.conn:\\n            self.conn.execute(CREATE_TABLE_SQL)\\n\\n    def add_document(self, filepath: str):\\n        if not os.path.isfile(filepath):\\n            raise FileNotFoundError(f\\\"File not found: {filepath}\\\")\\n        with open(filepath, \\\"r\\\", encoding=\\\"utf-8\\\") as f:\\n            content = f.read()\\n        with self.conn:\\n            self.conn.execute(\\n                \\\"INSERT OR REPLACE INTO documents (filename, content) VALUES (?, ?)\\\",\\n                (os.path.basename(filepath), content),\\n            )\\n\\n    def list_documents(self):\\n        cur = self.conn.execute(\\\"SELECT filename FROM documents ORDER BY filename\\\")\\n        return [row[0] for row in cur.fetchall()]\\n\\n    def search(self, query: str, max_results=5):\\n        # Simple case-insensitive substring search in content\\n        # Return list of tuples (filename, snippet)\\n        query_lower = query.lower()\\n        cur = self.conn.execute(\\\"SELECT filename, content FROM documents\\\")\\n        results = []\\n        for filename, content in cur:\\n            content_lower = content.lower()\\n            idx = content_lower.find(query_lower)\\n            if idx != -1:\\n                # Extract snippet around the match\\n                start = max(0, idx - 30)\\n                end = min(len(content), idx + len(query) + 30)\\n                snippet = content[start:end].replace('\\\\n', ' ').strip()\\n                # Highlight query in snippet\\n                snippet = re.sub(re.escape(query), lambda m: f'[{m.group(0)}]', snippet, flags=re.IGNORECASE)\\n                results.append((filename, snippet))\\n                if len(results) >= max_results:\\n                    break\\n        return results\\n\\n\\ndef main():\\n    parser = argparse.ArgumentParser(description=\\\"Local Document Question Answering\\\")\\n    parser.add_argument(\\\"--add\\\", metavar=\\\"FILE\\\", help=\\\"Add a text document to the local database\\\")\\n    parser.add_argument(\\\"--list\\\", action=\\\"store_true\\\", help=\\\"List all documents in the database\\\")\\n    parser.add_argument(\\\"--query\\\", metavar=\\\"QUESTION\\\", help=\\\"Ask a question to search in documents\\\")\\n\\n    args = parser.parse_args()\\n\\n    qa = DocumentQA()\\n\\n    if args.add:\\n        try:\\n            qa.add_document(args.add)\\n            print(f\\\"Document '{args.add}' added successfully.\\\")\\n        except Exception as e:\\n            print(f\\\"Error adding document: {e}\\\")\\n        return\\n\\n    if args.list:\\n        docs = qa.list_documents()\\n        if docs:\\n            print(\\\"Documents in database:\\\")\\n            for d in docs:\\n                print(f\\\"- {d}\\\")\\n        else:\\n            print(\\\"No documents found in the database.\\\")\\n        return\\n\\n    if args.query:\\n        results = qa.search(args.query)\\n        if results:\\n            print(f\\\"Search results for query: '{args.query}'\\\")\\n            for filename, snippet in results:\\n                print(f\\\"[{filename}] ... {snippet} ...\\\")\\n        else:\\n            print(f\\\"No results found for query: '{args.query}'\\\")\\n        return\\n\\n    parser.print_help()\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py --help\",\n  \"notes\": [\n    \"This application stores local text documents in a SQLite database and allows searching for questions as substring matches.\",\n    \"Use --add <file> to add documents, --list to list stored documents, and --query <question> to search.\",\n    \"Search results show snippets with the query highlighted in brackets.\",\n    \"Designed for local single-user use on Windows with Python 3.11 standard library only.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 1037,
+    "total_tokens": 1313,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

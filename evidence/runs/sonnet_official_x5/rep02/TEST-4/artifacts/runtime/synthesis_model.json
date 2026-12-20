@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A web application that allows a user to input text into a form field and displays the submitted text on the same page. The application uses a minimal Python web server with HTML templating to provide a simple, single-user interface for text input and display.",
+  "architecture": {
+    "style": "server_rendered_web_application",
+    "runtime": "python_3.11_http_server",
+    "ui_surface": "html_form_with_display",
+    "persistence": "sqlite3_local_storage"
+  },
+  "entities": [
+    {
+      "name": "TextEntry",
+      "fields": [
+        "id",
+        "content",
+        "timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "submit_text",
+      "steps": [
+        "user_enters_text_in_form",
+        "user_submits_form",
+        "server_receives_post_request",
+        "server_stores_text_in_database",
+        "server_redirects_to_display_page"
+      ]
+    },
+    {
+      "name": "display_text",
+      "steps": [
+        "user_navigates_to_display_page",
+        "server_retrieves_text_entries_from_database",
+        "server_renders_html_with_text_entries",
+        "browser_displays_rendered_page"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No Track A modification",
+    "No legacy WI mutation",
+    "Deterministic artifacts required",
+    "Governing WI = WI-METHOD-0041",
+    "Python 3.11 standard library only",
+    "SQLite3 for local persistence",
+    "Single-user Windows design",
+    "Minimal but functional implementation",
+    "No external dependencies beyond standard library"
+  ],
+  "usage": {
+    "input_tokens": 1348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 497,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

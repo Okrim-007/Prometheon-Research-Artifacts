@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local text file indexing and question-answering system that uses embeddings to semantically search and answer queries about indexed document content without external API dependencies.",
+  "architecture": {
+    "style": "modular_pipeline",
+    "runtime": "Python 3.11 standard library with local embedding model",
+    "ui_surface": "command_line_interface with interactive query loop",
+    "persistence": "sqlite3 database for indexed documents and embeddings"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filename",
+        "filepath",
+        "content",
+        "indexed_at"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "fields": [
+        "id",
+        "document_id",
+        "chunk_text",
+        "embedding_vector",
+        "chunk_index"
+      ]
+    },
+    {
+      "name": "Index",
+      "fields": [
+        "id",
+        "folder_path",
+        "document_count",
+        "created_at",
+        "last_updated"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "query_text",
+        "query_embedding",
+        "results",
+        "timestamp"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "index_folder",
+      "steps": [
+        "scan_folder_for_text_files",
+        "read_file_content",
+        "chunk_text_into_segments",
+        "generate_embeddings_for_chunks",
+        "store_documents_in_database",
+        "store_embeddings_in_database",
+        "update_index_metadata"
+      ]
+    },
+    {
+      "name": "answer_question",
+      "steps": [
+        "receive_user_query",
+        "generate_query_embedding",
+        "search_embeddings_by_similarity",
+        "retrieve_top_k_matching_chunks",
+        "rank_results_by_relevance",
+        "format_and_return_results"
+      ]
+    },
+    {
+      "name": "interactive_session",
+      "steps": [
+        "initialize_database_connection",
+        "prompt_for_folder_path",
+        "execute_index_folder_flow",
+        "enter_query_loop",
+        "accept_user_query",
+        "execute_answer_question_flow",
+        "display_results",
+        "repeat_or_exit"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved",
+    "No external API calls for embeddings; use local model only",
+    "Single-user local execution on Windows",
+    "Deterministic artifact generation required",
+    "Governing WI = WI-METHOD-0041",
+    "Text files only; support .txt, .md, .log formats",
+    "Embeddings stored in sqlite3 with vector serialization",
+    "Query results ranked by cosine similarity",
+    "Minimal dependencies; prefer Python standard library"
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 757,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

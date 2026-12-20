@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_execution_trace",
+  "request_id": "416d5f7775f1",
+  "steps": [
+    {
+      "step_name": "request_submit",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:53:59Z",
+      "finished_at": "2026-10-09T13:53:59Z",
+      "notes": null
+    },
+    {
+      "step_name": "builder",
+      "role": "builder",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:53:59Z",
+      "finished_at": "2026-10-09T13:54:06Z",
+      "notes": "# Prometheon Builder Summary: Multi-User JWT Auth System\n\n## Core Objective\nImplement a stateless JWT authentication layer with refresh token rotation and revocation capability, supporting concurrent multi-user sessions with secure token lifecycle management.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI (stateless token generation)\n- **Auth**: JWT (HS256/RS256), bcrypt for password hashing\n- **Persistence**: PostgreSQL (users, refresh tokens, blacklist) + Redis (token blacklist cache for sub-second revocation)\n- **Frontend**: React/Vue SPA with token storage (httpOnly cookies preferred)\n- **Security**: HTTPS, CORS, rate limiting on auth endpoints\n\n## Primary Data Model\n- **users**: id, email, password_hash, created_at, updated_at\n- **refresh_tokens**: id, user_id, token_hash, expires_at, revoked_at, issued_at\n- **token_blacklist**: token_jti, expires_at, blacklisted_at (Redis TTL-based)\n\n## Required User Flows\n1. **Register**: Email/password → hash → store user → return auth tokens\n2. **Login**: Credentials → validate → issue access + refresh tokens\n3. **Access**: Bearer token → verify signature + expiry + blacklist check\n4. **Refresh**: Valid refresh token → rotate (revoke old, issue new pair)\n5. **Logout**: Blacklist access + refresh tokens immediately\n6. **Token Expiry**: Access (15min), Refresh (7d), auto-cleanup of expired records\n\n## Minimal Implementation Sequence\n1. User model + bcrypt password hashing\n2. JWT generation/verification utilities (access + refresh)\n3. Login/register endpoints with token issuance\n4. Middleware for access token validation + blacklist check\n5. Refresh endpoint with token rotation logic\n6. Logout endpoint with blacklist insertion\n7. Cleanup job for expired refresh tokens + blacklist entries\n8. Frontend token persistence + auto-refresh interceptor\n\n## Validation Criteria\n- Access tokens rejected after expiry or blacklist entry\n- Refresh tokens rotate on use; old token immediately revoked\n- Concurrent sessions per user supported (multiple refresh tokens)\n- Logout invalidates all tokens within 100ms\n- No token reuse after rotation\n- Blacklist queries <50ms (Redis)\n- Password reset invalidates all sessions\n- Rate limiting: 5 failed logins → 15min lockout"
+    },
+    {
+      "step_name": "researcher",
+      "role": "researcher",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:54:06Z",
+      "finished_at": "2026-10-09T13:54:06Z",
+      "notes": "2 knowledge sources retrieved"
+    },
+    {
+      "step_name": "critic",
+      "role": "critic",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:54:06Z",
+      "finished_at": "2026-10-09T13:54:10Z",
+      "notes": "The builder direction is generally acceptable, covering key aspects of a secure multi-user JWT auth system with refresh token rotation and blacklisting. However, top risks include: (1) potential race conditions during refresh token rotation leading to token reuse vulnerabilities, (2) incomplete handling of token revocation propagation between PostgreSQL and Redis caches, risking stale blacklist entries, (3) insufficient detail on secure storage and transmission of tokens on frontend, especially refresh tokens, (4) lack of explicit handling for token jti uniqueness and replay detection, and (5) unclear logout scope—whether it invalidates all user sessions or just the current one.\n\nMissing constraints/assumptions: explicit token jti generation and uniqueness, refresh token reuse detection logic, frontend secure cookie flags (SameSite, Secure), and detailed rate limiting strategy beyond failed login attempts. Also, no mention of key rotation for JWT signing keys or refresh token binding to client/device.\n\nMinimum corrections before execution: clarify token jti management and reuse prevention, define logout scope precisely, specify frontend token storage security measures, and ensure synchronization strategy between Redis and DB blacklists to prevent stale token acceptance. Adding these will mitigate critical security and consistency risks."
+    },
+    {
+      "step_name": "autonomy_plan",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": "_artifacts/autonomy/416d5f7775f1",
+      "started_at": "2026-10-09T13:54:10Z",
+      "finished_at": "2026-10-09T13:55:20Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "failed",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": "_artifacts/autonomy/416d5f7775f1",
+      "started_at": "2026-10-09T13:55:20Z",
+      "finished_at": "2026-10-09T13:55:20Z",
+      "notes": "Execution proof failed: exit_code=1"
+    },
+    {
+      "step_name": "recovery_dispatch",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": "_artifacts/autonomy/416d5f7775f1",
+      "started_at": "2026-10-09T13:55:20Z",
+      "finished_at": "2026-10-09T13:56:03Z",
+      "notes": "autonomy planning completed; interrupt runtime executed"
+    },
+    {
+      "step_name": "execute_work_plan",
+      "role": "system",
+      "status": "skipped",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": "_artifacts/autonomy/416d5f7775f1",
+      "started_at": "2026-10-09T13:56:03Z",
+      "finished_at": "2026-10-09T13:56:03Z",
+      "notes": "code_fragment detected — skipping execute_work_plan"
+    },
+    {
+      "step_name": "decision_policy",
+      "role": "system",
+      "status": "succeeded",
+      "request_id": "416d5f7775f1",
+      "artifact_dir": null,
+      "started_at": "2026-10-09T13:56:03Z",
+      "finished_at": "2026-10-09T13:56:03Z",
+      "notes": "continue"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/entities.py",
+      "purpose": "Define core data entities representing the puzzle state, moves, and reasoning requests and responses.",
+      "exports": [
+        "PuzzleState",
+        "Move",
+        "ReasoningRequest",
+        "ReasoningResponse"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Manage in-memory state of the puzzle and optionally log moves history to a local file.",
+      "exports": [
+        "PuzzleStateManager",
+        "MoveLogger"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/reasoning_client.py",
+      "purpose": "Interface with the external reasoning system to send current puzzle state and receive valid moves or solution steps.",
+      "exports": [
+        "ReasoningClient"
+      ],
+      "dependencies": [
+        "src/entities.py"
+      ]
+    },
+    {
+      "path": "src/ui.py",
+      "purpose": "Command-line interface for user interaction, displaying puzzle state, presenting moves, and capturing user input.",
+      "exports": [
+        "PuzzleCLI"
+      ],
+      "dependencies": [
+        "src/entities.py",
+        "src/persistence.py"
+      ]
+    },
+    {
+      "path": "src/app.py",
+      "purpose": "Application controller coordinating the puzzle solving flow, integrating UI, reasoning client, and persistence modules.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/ui.py",
+        "src/reasoning_client.py",
+        "src/persistence.py",
+        "src/entities.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/app.py:main"
+  ],
+  "notes": [
+    "The design enforces separation of concerns: entities define data structures, persistence manages state, reasoning_client handles external logic, ui manages user interaction, and app orchestrates the flow.",
+    "All modules use only Python 3.11 standard library and local file I/O for deterministic behavior on Windows.",
+    "The PuzzleStateManager maintains the current puzzle state in memory, ensuring fast access and updates.",
+    "MoveLogger optionally records moves history to a local file for audit or replay purposes.",
+    "ReasoningClient abstracts communication with the external reasoning system, allowing easy replacement or mocking.",
+    "PuzzleCLI provides a simple text-based interface for visualization and user commands.",
+    "The main function in app.py implements the User Interaction and Puzzle Solving Flow as specified."
+  ],
+  "usage": {
+    "prompt_tokens": 1266,
+    "completion_tokens": 516,
+    "total_tokens": 1782,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

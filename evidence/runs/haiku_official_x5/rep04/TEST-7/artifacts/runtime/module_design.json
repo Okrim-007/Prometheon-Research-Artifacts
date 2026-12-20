@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/database.py",
+      "purpose": "Database initialization, schema management, and persistence layer for APISource, FetchedData, and DisplayCache entities",
+      "exports": [
+        "init_database",
+        "get_api_sources",
+        "insert_api_source",
+        "insert_fetched_data",
+        "insert_display_cache",
+        "get_latest_display_cache",
+        "update_api_source_last_fetched"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "src/http_client.py",
+      "purpose": "HTTP request handling with timeout and error handling for API data retrieval",
+      "exports": [
+        "fetch_api_data",
+        "validate_url"
+      ],
+      "dependencies": [
+        "urllib.request",
+        "urllib.error",
+        "json",
+        "time"
+      ]
+    },
+    {
+      "path": "src/formatter.py",
+      "purpose": "Response parsing and formatting for human-readable CLI display output",
+      "exports": [
+        "format_response",
+        "validate_response"
+      ],
+      "dependencies": [
+        "json",
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/display.py",
+      "purpose": "CLI rendering and output management for cached and fresh data display",
+      "exports": [
+        "render_output",
+        "print_header",
+        "print_data",
+        "print_error"
+      ],
+      "dependencies": [
+        "sys"
+      ]
+    },
+    {
+      "path": "src/orchestrator.py",
+      "purpose": "Main application orchestration coordinating fetch, cache, and display workflows",
+      "exports": [
+        "fetch_and_display",
+        "configure_api_source",
+        "retrieve_and_display_cached"
+      ],
+      "dependencies": [
+        "src.database",
+        "src.http_client",
+        "src.formatter",
+        "src.display",
+        "time"
+      ]
+    },
+    {
+      "path": "src/main.py",
+      "purpose": "Application entry point and CLI command routing",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src.orchestrator",
+        "src.database",
+        "sys",
+        "argparse"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/main.py"
+  ],
+  "notes": [
+    "Database schema is idempotent and initialized on first run",
+    "All HTTP requests enforce 10-second timeout with exception handling",
+    "API responses validated as JSON before persistence",
+    "Display cache TTL managed by fetch_interval_seconds from APISource",
+    "Single-user local execution on Windows with sqlite3 database in user home directory",
+    "No external dependencies beyond Python 3.11 standard library",
+    "Deterministic and reproducible execution across runs"
+  ],
+  "usage": {
+    "input_tokens": 1495,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 801,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "# Prometheon Builder Summary – Task Manager (66ea8526fc95)\n\n## Core Objective\nMinimal task persistence and retrieval system. Users create, store, and view tasks without complexity. Single-user, local-first scope.\n\n## Minimal Stack\n- **Backend**: Node.js + Express (or Python Flask) for REST endpoints\n- **Persistence**: SQLite (file-based, zero setup) or JSON file store\n- **Frontend**: HTML/CSS/vanilla JS or lightweight framework (React/Vue optional)\n- **Deployment**: Single process, local or basic cloud (Render, Railway)\n\n## Primary Data Model\n```\nTask {\n  id: UUID/auto-increment\n  title: string (required, max 255 chars)\n  description: string (optional)\n  completed: boolean (default false)\n  createdAt: timestamp\n  updatedAt: timestamp\n}\n```\nSingle table. No user auth required for MVP.\n\n## Required User Flows\n1. **Add Task**: Form input → POST /tasks → persist → return ID\n2. **List Tasks**: GET /tasks → return all tasks (optionally filtered by status)\n3. **Mark Complete**: PATCH /tasks/:id → toggle completed flag\n4. **Delete Task** (optional MVP+): DELETE /tasks/:id\n\n## Minimal Implementation Sequence\n1. Define schema + database initialization\n2. Build POST /tasks endpoint (create + validate)\n3. Build GET /tasks endpoint (retrieve all)\n4. Build PATCH /tasks/:id endpoint (update completion)\n5. Create UI: form for input, list rendering, completion toggle\n6. Wire frontend to API\n7. Test end-to-end flow\n8. Package for deployment\n\n## Validation Criteria\n- ✓ Task title required, non-empty\n- ✓ Duplicate prevention (optional: warn on similar titles)\n- ✓ Persistence survives restart\n- ✓ List displays all tasks with creation order or date sort\n- ✓ Completion state toggles without page reload (AJAX/fetch)\n- ✓ No orphaned records on delete\n- ✓ Response times <200ms for <1000 tasks\n\n**Estimated scope**: 4–6 hours solo development. No auth, no multi-user sync, no real-time features.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

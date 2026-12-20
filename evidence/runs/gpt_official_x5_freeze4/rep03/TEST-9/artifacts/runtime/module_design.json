@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/document_manager.py",
+      "purpose": "Manage ingestion, storage, and metadata handling of local text documents.",
+      "exports": [
+        "DocumentManager"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "src/indexer.py",
+      "purpose": "Extract terms from documents and maintain the indexing in SQLite database.",
+      "exports": [
+        "Indexer"
+      ],
+      "dependencies": [
+        "src/document_manager.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/query_processor.py",
+      "purpose": "Process user queries, search the index, retrieve and rank relevant documents, and generate answers.",
+      "exports": [
+        "QueryProcessor"
+      ],
+      "dependencies": [
+        "src/indexer.py",
+        "src/document_manager.py",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/persistence.py",
+      "purpose": "Provide SQLite database connection and schema management for Document, Index, and Query entities.",
+      "exports": [
+        "Database"
+      ],
+      "dependencies": [
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Command-line interface for user interaction to ingest documents and ask questions.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "src/document_manager.py",
+        "src/query_processor.py"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py"
+  ],
+  "notes": [
+    "All modules use deterministic processing and local file system or SQLite for persistence.",
+    "No modification of Track A components or legacy work items as per constraints.",
+    "The design supports a modular layered architecture with clear separation of concerns.",
+    "The CLI module serves as the user interface surface, supporting command-line interaction."
+  ],
+  "usage": {
+    "prompt_tokens": 1098,
+    "completion_tokens": 384,
+    "total_tokens": 1482,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

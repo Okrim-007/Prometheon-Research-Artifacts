@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "a8ac16870569",
+  "statement": "Create an application that solves Sudoku puzzles.",
+  "builder_summary": "# Sudoku Solver - Builder Summary\n\n## Core Objective\nBuild an application that accepts incomplete 9x9 Sudoku grids and computes valid solutions using constraint propagation and backtracking algorithms.\n\n## Minimal Stack\n- **Backend**: Python 3.x (NumPy for grid operations)\n- **Frontend**: HTML/CSS/JavaScript (vanilla or React for interactive grid)\n- **Optional API**: Flask/FastAPI if web service needed\n- **Storage**: JSON files for puzzle persistence (optional SQLite for puzzle library)\n\n## Primary Data Model\n- **Grid**: 9x9 integer array (0 or None = empty cell, 1-9 = filled)\n- **Cell**: Position (row, col), value, isFixed flag\n- **Puzzle**: Grid state, difficulty level, solution grid, metadata (timestamp, solve time)\n- **Constraints**: Row/column/box membership mappings for O(1) validation\n\n## Required User Flows\n1. **Input**: Manual grid entry via UI or paste 81-character string\n2. **Solve**: Trigger solver, display solution with step visualization option\n3. **Validate**: Check if current state is valid (no conflicts)\n4. **Reset**: Clear grid or restore to initial state\n5. **Generate** (optional): Create new puzzles with difficulty selection\n\n## Minimal Implementation Sequence\n1. Core solver algorithm (backtracking with constraint propagation)\n2. Grid validation logic (check rows/columns/3x3 boxes for duplicates)\n3. CLI interface accepting string input, outputting solution\n4. Basic web UI with 9x9 input grid and solve button\n5. Solution display with highlighting of filled cells\n6. Input validation and error handling for malformed puzzles\n\n## Validation Criteria\n- Solves easy/medium/hard puzzles in <1 second\n- Correctly identifies unsolvable puzzles\n- Validates no duplicate digits in rows/columns/boxes\n- Handles edge cases (empty grid, pre-filled grid, multiple solutions)\n- UI prevents invalid manual entries (1-9 only)",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

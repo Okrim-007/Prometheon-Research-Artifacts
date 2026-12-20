@@ -1,0 +1,32 @@
+{
+  "model": "gpt-4.1-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a deterministic runtime execution component inside Prometheon. You are handling one bounded action only. Return exactly one JSON object matching the requested artifact schema. No markdown fences. No commentary. No explanations. When generating code, generate minimal but functional code that can actually run. Prefer Python 3.11, the standard library, sqlite3, and a local single-user design on Windows unless the task explicitly requires something else."
+    },
+    {
+      "role": "user",
+      "content": "Requested output kind: code_fragment\nAction type: generate_code_fragment\n\nArtifact schema instruction:\nReturn exactly one JSON object with this shape:\n{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\"path\": \"src/main.py\", \"content\": \"full source code as string\"}\n  ],\n  \"entrypoint\": \"string\",\n  \"run_command\": \"string\",\n  \"notes\": [\"string\"]\n}\nGenerate actual working source code, not summaries.\nPrefer Python 3.11 with standard library and sqlite3 for a local single-user app on Windows.\nAvoid placeholders, TODOs, fake adapters, and non-existent files.\nNo markdown. No prose outside JSON.\n\nApplication statement:\nCreate an application that stores notes and keeps them saved between runs.\n\nReturn only the JSON artifact."
+    }
+  ],
+  "response_text": "{\n  \"schema_version\": 1,\n  \"kind\": \"code_fragment\",\n  \"source\": \"llm_reasoning\",\n  \"files\": [\n    {\n      \"path\": \"src/main.py\",\n      \"content\": \"import sqlite3\\nimport sys\\n\\nDB_PATH = 'notes.db'\\n\\nCREATE_TABLE_SQL = '''\\nCREATE TABLE IF NOT EXISTS notes (\\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\\n    content TEXT NOT NULL\\n);\\n'''\\n\\nINSERT_NOTE_SQL = 'INSERT INTO notes (content) VALUES (?);'\\nSELECT_ALL_SQL = 'SELECT id, content FROM notes ORDER BY id;'\\nDELETE_NOTE_SQL = 'DELETE FROM notes WHERE id = ?;'\\n\\n\\ndef init_db(conn):\\n    with conn:\\n        conn.execute(CREATE_TABLE_SQL)\\n\\n\\ndef add_note(conn, content: str):\\n    with conn:\\n        conn.execute(INSERT_NOTE_SQL, (content,))\\n\\n\\ndef list_notes(conn):\\n    cur = conn.execute(SELECT_ALL_SQL)\\n    return cur.fetchall()\\n\\n\\ndef delete_note(conn, note_id: int):\\n    with conn:\\n        conn.execute(DELETE_NOTE_SQL, (note_id,))\\n\\n\\ndef print_notes(notes):\\n    if not notes:\\n        print('No notes found.')\\n        return\\n    for note_id, content in notes:\\n        print(f'{note_id}: {content}')\\n\\n\\ndef main():\\n    conn = sqlite3.connect(DB_PATH)\\n    init_db(conn)\\n\\n    print('Simple Notes Application')\\n    print('Commands: add <note>, list, delete <id>, exit')\\n\\n    while True:\\n        try:\\n            command = input('> ').strip()\\n        except EOFError:\\n            print()\\n            break\\n\\n        if not command:\\n            continue\\n\\n        parts = command.split(maxsplit=1)\\n        cmd = parts[0].lower()\\n\\n        if cmd == 'add':\\n            if len(parts) < 2 or not parts[1].strip():\\n                print('Usage: add <note>')\\n                continue\\n            add_note(conn, parts[1].strip())\\n            print('Note added.')\\n\\n        elif cmd == 'list':\\n            notes = list_notes(conn)\\n            print_notes(notes)\\n\\n        elif cmd == 'delete':\\n            if len(parts) < 2 or not parts[1].isdigit():\\n                print('Usage: delete <id>')\\n                continue\\n            note_id = int(parts[1])\\n            delete_note(conn, note_id)\\n            print(f'Note {note_id} deleted if it existed.')\\n\\n        elif cmd == 'exit':\\n            break\\n\\n        else:\\n            print('Unknown command. Available commands: add, list, delete, exit')\\n\\n    conn.close()\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\"\n    }\n  ],\n  \"entrypoint\": \"src/main.py\",\n  \"run_command\": \"python src/main.py\",\n  \"notes\": [\n    \"A simple command-line notes app using sqlite3 for persistence.\",\n    \"Supports adding, listing, and deleting notes.\",\n    \"Notes are saved in 'notes.db' in the current directory.\",\n    \"Runs on Python 3.11 with standard library only.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 274,
+    "completion_tokens": 746,
+    "total_tokens": 1020,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "files": [
+    "src/main.py"
+  ]
+}

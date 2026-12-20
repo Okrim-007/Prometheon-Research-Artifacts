@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "synthesis_model",
+  "source": "llm_reasoning",
+  "application_overview": "A local document question-answering application that ingests text documents, indexes them, and answers user queries based on document content. Single-user desktop application with persistent document storage and query history.",
+  "architecture": {
+    "style": "layered_monolithic",
+    "runtime": "Python 3.11 standard library with sqlite3",
+    "ui_surface": "command_line_interface",
+    "persistence": "sqlite3 local database with document file storage"
+  },
+  "entities": [
+    {
+      "name": "Document",
+      "fields": [
+        "id",
+        "filename",
+        "content",
+        "file_path",
+        "indexed_at",
+        "word_count"
+      ]
+    },
+    {
+      "name": "Query",
+      "fields": [
+        "id",
+        "question_text",
+        "answer_text",
+        "relevant_document_ids",
+        "created_at",
+        "confidence_score"
+      ]
+    },
+    {
+      "name": "DocumentIndex",
+      "fields": [
+        "id",
+        "document_id",
+        "word",
+        "position",
+        "frequency"
+      ]
+    },
+    {
+      "name": "QueryHistory",
+      "fields": [
+        "id",
+        "query_id",
+        "timestamp",
+        "execution_time_ms"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "document_ingestion",
+      "steps": [
+        "user_selects_document_file",
+        "read_file_content",
+        "validate_text_format",
+        "store_document_in_database",
+        "generate_word_index",
+        "persist_index_entries",
+        "confirm_ingestion_complete"
+      ]
+    },
+    {
+      "name": "question_answering",
+      "steps": [
+        "user_enters_question",
+        "tokenize_question",
+        "search_document_index",
+        "retrieve_relevant_documents",
+        "extract_answer_passages",
+        "rank_passages_by_relevance",
+        "format_answer_response",
+        "store_query_in_history",
+        "display_answer_to_user"
+      ]
+    },
+    {
+      "name": "document_management",
+      "steps": [
+        "list_indexed_documents",
+        "display_document_metadata",
+        "allow_document_deletion",
+        "update_document_index",
+        "persist_changes"
+      ]
+    }
+  ],
+  "constraints": [
+    "Methodology v1 governance preserved per WI-METHOD-0041",
+    "No Track A modification allowed",
+    "No legacy WI mutation",
+    "Deterministic artifacts required for all outputs",
+    "Single-user local execution only",
+    "Windows-compatible implementation",
+    "Minimal external dependencies",
+    "SQLite3 for all persistence",
+    "Python 3.11 standard library preferred",
+    "Document content stored locally only",
+    "Query history retained for session duration",
+    "No network communication required"
+  ],
+  "usage": {
+    "input_tokens": 1324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 812,
+    "service_tier": "standard",
+    "inference_geo": "not_available"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "module_design",
+  "source": "llm_reasoning",
+  "modules": [
+    {
+      "path": "src/data_access.py",
+      "purpose": "Handles all interactions with the SQLite database, including creating tables, inserting expense records, and querying expenses for summaries.",
+      "exports": [
+        "init_db",
+        "add_expense",
+        "get_expenses"
+      ],
+      "dependencies": [
+        "sqlite3",
+        "datetime",
+        "src/missing_component.py"
+      ]
+    },
+    {
+      "path": "src/business_logic.py",
+      "purpose": "Implements core business rules such as validating expense data and aggregating expenses for summary reports.",
+      "exports": [
+        "validate_expense_data",
+        "aggregate_expenses_by_category",
+        "aggregate_expenses_by_date"
+      ],
+      "dependencies": [
+        "datetime"
+      ]
+    },
+    {
+      "path": "src/cli.py",
+      "purpose": "Provides the command-line interface for user interaction, including input prompts for adding expenses and commands to view summaries.",
+      "exports": [
+        "main"
+      ],
+      "dependencies": [
+        "business_logic",
+        "data_access",
+        "sys"
+      ]
+    }
+  ],
+  "entrypoints": [
+    "src/cli.py:main"
+  ],
+  "notes": [
+    "The layered architecture separates UI (cli.py), business logic (business_logic.py), and data persistence (data_access.py).",
+    "SQLite is used for local storage with a simple schema for the Expense entity.",
+    "All modules are designed to be deterministic and comply with WI-METHOD-0041 governance.",
+    "No modifications to Track A components or legacy work items are included."
+  ]
+}

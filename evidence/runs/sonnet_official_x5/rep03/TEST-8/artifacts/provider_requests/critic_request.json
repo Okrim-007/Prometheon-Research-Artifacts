@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "b95f40fb6285",
+  "statement": "Create an application that solves the wolf goat cabbage puzzle using an external reasoning system.",
+  "builder_summary": "# Builder Summary: Wolf-Goat-Cabbage Puzzle Solver\n\n## Core Objective\nBuild a web application that solves the classic river-crossing puzzle (farmer must transport wolf, goat, and cabbage across river without leaving incompatible pairs alone) by delegating reasoning to an external LLM API.\n\n## Minimal Stack\n- Frontend: Static HTML/CSS/JS (vanilla or React)\n- Backend: Node.js/Express or Python/Flask\n- External: OpenAI API or Anthropic Claude API for reasoning\n- Deployment: Vercel/Netlify (frontend) + serverless function OR single containerized service\n\n## Primary Data Model\n```\nState: {\n  left_bank: Set<'wolf'|'goat'|'cabbage'|'farmer'>\n  right_bank: Set<'wolf'|'goat'|'cabbage'|'farmer'>\n  boat_position: 'left'|'right'\n}\n\nMove: {\n  passenger: 'wolf'|'goat'|'cabbage'|null\n  from: 'left'|'right'\n}\n\nSolution: Move[]\n```\n\n## Required User Flows\n1. Landing page displays puzzle description\n2. User clicks \"Solve\" button\n3. System queries LLM with structured prompt requesting step-by-step solution\n4. Display solution as animated sequence or step list\n5. Optional: Allow user to manually attempt puzzle with validation\n\n## Implementation Sequence\n1. Create static UI with puzzle visualization (30min)\n2. Implement state representation and validation logic (1hr)\n3. Build LLM integration with prompt engineering for reliable structured output (2hrs)\n4. Parse LLM response into move sequence (1hr)\n5. Add solution visualization/animation (1.5hrs)\n6. Deploy and test edge cases (30min)\n\n## Validation Criteria\n- LLM returns valid 7-move solution\n- No invalid states generated (wolf+goat or goat+cabbage alone)\n- Solution renders clearly\n- Handles API failures gracefully\n- Response time <5 seconds\n\nTotal effort: ~6-8 hours",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

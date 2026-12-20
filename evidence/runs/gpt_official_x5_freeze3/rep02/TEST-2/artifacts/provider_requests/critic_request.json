@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "66ea8526fc95",
+  "statement": "Create a small application that stores a list of tasks and allows adding and listing tasks.",
+  "builder_summary": "Core Objective:\nDevelop a lightweight task management application enabling users to add new tasks and view the existing task list efficiently.\n\nLikely Minimal Stack:\n- Frontend: React or Vue.js for a responsive UI\n- Backend: Node.js with Express for API endpoints (optional if fully client-side)\n- Persistence: LocalStorage for simplicity or lightweight JSON file/db (e.g., lowdb) if backend included\n- Build tools: Vite or Create React App for rapid setup\n\nPrimary Data Model:\nTask {\n  id: string (UUID or timestamp-based unique identifier)\n  title: string (non-empty task description)\n  createdAt: timestamp (for ordering)\n  completed: boolean (optional for future extension)\n}\n\nRequired User Flows:\n1. Add Task: User inputs a task title and submits to append to the task list.\n2. List Tasks: Display all stored tasks in chronological order.\n3. (Optional) Validation: Prevent empty or whitespace-only task entries.\n\nMinimal Implementation Sequence:\n1. Setup project scaffold with chosen frontend framework.\n2. Implement UI for task input and task list display.\n3. Define Task data model and in-memory state management.\n4. Add functionality to append new tasks to state and persist to LocalStorage.\n5. Load persisted tasks on app initialization.\n6. Implement basic input validation to reject empty tasks.\n7. Test adding and listing tasks for correctness and persistence.\n\nLikely Validation Criteria:\n- Tasks can be added with non-empty titles.\n- Task list updates immediately upon adding a new task.\n- Tasks persist across page reloads.\n- UI remains responsive and clear with multiple tasks.\n- No crashes or errors on invalid input submissions.",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

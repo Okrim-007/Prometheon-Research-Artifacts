@@ -1,0 +1,6 @@
+// positive control 2: undefinedness under the argumentation theory used by the verdict KB
+:- use_argumentation_theory.
+fact(r1). fact(r2). fact(r3).
+@{a} good(?R) :- fact(?R), \naf loop(?R).
+@{b} \neg good(?R) :- fact(?R), ?R == r3.
+loop(r1) :- \naf loop(r1).

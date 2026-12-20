@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_result",
+  "role": "builder",
+  "provider": "command",
+  "status": "succeeded",
+  "summary": "# Prometheon Builder Summary: Multi-User JWT Auth System\n\n## Core Objective\nImplement a stateless JWT authentication system with refresh token rotation, blacklisting, and secure session management for multi-user applications.\n\n## Minimal Stack\n- **Backend**: Node.js/Express or Python/FastAPI\n- **Auth**: JWT (HS256/RS256), bcrypt for password hashing\n- **Persistence**: PostgreSQL (user credentials, token blacklist, refresh token metadata)\n- **Cache**: Redis (optional, for blacklist performance; fallback to DB queries)\n- **UI**: React SPA or vanilla JS with localStorage/sessionStorage token management\n\n## Primary Data Model\n- **users**: id, email, password_hash, created_at, updated_at\n- **refresh_tokens**: id, user_id, token_hash, issued_at, expires_at, revoked_at, rotation_count\n- **token_blacklist**: id, jti (JWT ID), user_id, blacklisted_at, expires_at\n\n## Required User Flows\n1. **Register**: Email/password → hash → store user → return success\n2. **Login**: Validate credentials → issue access token (15min) + refresh token (7d) → return both\n3. **Access Protected Route**: Validate JWT signature + expiry + blacklist check\n4. **Refresh Token**: Validate refresh token → revoke old → issue new access + rotated refresh token\n5. **Logout**: Add access token JTI to blacklist, revoke refresh token\n6. **Token Rotation**: Each refresh invalidates previous refresh token, issues new one\n\n## Minimal Implementation Sequence\n1. User model + password hashing (bcrypt)\n2. JWT generation/validation middleware\n3. Login/register endpoints\n4. Refresh token endpoint with rotation logic\n5. Blacklist table + middleware check\n6. Logout endpoint\n7. Protected route decorator/middleware\n8. Frontend token storage + auto-refresh interceptor\n9. Error handling (expired, invalid, blacklisted)\n\n## Validation Criteria\n- Access tokens reject after expiry\n- Refresh tokens rotate on use; old tokens immediately invalid\n- Blacklisted tokens denied within 100ms (cached or DB)\n- Concurrent requests don't issue duplicate tokens\n- Logout immediately invalidates both tokens\n- Password reset invalidates all active refresh tokens\n- No token leakage in logs/errors",
+  "metadata": {
+    "role": "builder",
+    "model": "claude-haiku-4-5",
+    "usage": {
+      "input_tokens": 172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 548,
+      "service_tier": "standard",
+      "inference_geo": "not_available"
+    },
+    "provider_config": {
+      "schema_version": 1,
+      "kind": "prometheon_provider_config",
+      "role": "builder",
+      "provider": "command",
+      "params": {
+        "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+        "timeout_sec": 120
+      }
+    },
+    "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_anthropic_provider.py",
+    "timeout_sec": 120
+  }
+}

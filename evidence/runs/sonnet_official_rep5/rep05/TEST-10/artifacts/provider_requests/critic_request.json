@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "c0f6f174cbed",
+  "statement": "Create a program that indexes a folder of text files and answers questions about their content using local embeddings.",
+  "builder_summary": "# Local Document Q&A System - Builder Summary\n\n## Core Objective\nBuild a CLI tool that indexes text files using local embeddings, stores vectors in a lightweight database, and answers natural language questions via semantic search without external API dependencies.\n\n## Minimal Stack\n- Python 3.10+\n- sentence-transformers (all-MiniLM-L6-v2 model - 80MB, fast, decent quality)\n- ChromaDB or FAISS for vector storage\n- Rich for CLI formatting\n- Standard library for file operations\n\n## Primary Data Model\n```\nDocument:\n  - file_path (string, unique)\n  - content_hash (string)\n  - chunk_id (int)\n  - text_chunk (string, 500-1000 chars with overlap)\n  - embedding (384-dim vector)\n  - metadata (dict: filename, modified_date, chunk_position)\n```\n\n## Required User Flows\n1. **Index**: `python main.py index ./documents` - recursively scan folder, chunk files, generate embeddings, store vectors\n2. **Query**: `python main.py query \"What is the main topic?\"` - embed question, retrieve top-k similar chunks, display ranked results with source files\n3. **Update**: `python main.py update ./documents` - detect changed/new files via hash comparison, re-index only deltas\n4. **Stats**: `python main.py stats` - show indexed file count, total chunks, storage size\n\n## Implementation Sequence\n1. File scanner with text extraction (.txt, .md support initially)\n2. Text chunker with 200-char overlap between segments\n3. Embedding generator with batch processing\n4. Vector store initialization and CRUD operations\n5. Semantic search with cosine similarity ranking\n6. CLI interface with argument parsing\n7. Incremental update logic using file hashes\n\n## Validation Criteria\n- Index 100 documents in <60 seconds\n- Query response in <2 seconds\n- Retrieve relevant chunks for domain-specific questions\n- Handle re-indexing without full rebuild\n- Run entirely offline after initial model download",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

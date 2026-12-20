@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "d065d0dbba56",
+  "statement": "Create a program that encrypts and decrypts files using AES-256 encryption.",
+  "builder_summary": "Core Objective:\nDevelop a secure, user-friendly application to encrypt and decrypt files using AES-256, ensuring data confidentiality and integrity with minimal user friction.\n\nLikely Minimal Stack:\n- Language: Python or Go for cross-platform CLI or lightweight GUI\n- Crypto Library: PyCryptodome (Python) or Go’s crypto/aes package\n- UI: CLI with argument parsing (argparse/flag) or minimal GUI (Tkinter/Electron)\n- Persistence: File system for input/output files; no database needed\n\nPrimary Data Model:\n- File object: path, content bytes\n- Encryption parameters: AES-256 key (256-bit), initialization vector (IV)\n- User input: password/passphrase for key derivation (PBKDF2 or scrypt)\n- Metadata: file size, encryption mode (CBC/GCM), salt for KDF\n\nRequired User Flows:\n1. Encrypt File:\n   - User provides input file path and password\n   - Derive key from password + salt\n   - Generate IV\n   - Encrypt file content with AES-256\n   - Save encrypted file with metadata (salt, IV)\n2. Decrypt File:\n   - User provides encrypted file path and password\n   - Extract salt, IV from file metadata\n   - Derive key from password + salt\n   - Decrypt content\n   - Save decrypted file\n3. Error Handling:\n   - Invalid password or corrupted file detection\n   - Informative error messages\n\nMinimal Implementation Sequence:\n1. Setup project environment and dependencies\n2. Implement key derivation function (PBKDF2/scrypt) with salt generation\n3. Implement AES-256 encryption and decryption functions with IV handling\n4. Build CLI interface for file input, password prompt, and mode selection\n5. Implement file read/write with metadata embedding (salt, IV)\n6. Add error handling and validation for incorrect passwords or corrupted data\n7. Test encryption-decryption cycle with sample files\n8. Optional: Add minimal GUI wrapper for usability\n\nLikely Validation Criteria:\n- Successful encryption and decryption of diverse file types without data loss\n- Correct key derivation and secure random salt/IV generation\n- Robust handling of incorrect passwords with clear error feedback\n- No plaintext leakage in encrypted files\n- Performance acceptable for typical file sizes (up to hundreds of MB)\n- Cross-platform compatibility if applicable",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}

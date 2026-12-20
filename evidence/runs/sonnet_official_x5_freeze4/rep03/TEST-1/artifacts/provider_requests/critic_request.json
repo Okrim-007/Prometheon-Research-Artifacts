@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "prometheon_provider_request",
+  "role": "critic",
+  "request_id": "fc997e04080a",
+  "statement": "Create a program that prints the first 10 prime numbers.",
+  "builder_summary": "# Builder Summary: Prime Number Generator\n\n## Core Objective\nCommand-line utility that computes and displays the first 10 prime numbers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29) with correct mathematical validation.\n\n## Minimal Stack\n- **Language**: Python 3.8+ (stdlib only, zero dependencies)\n- **Execution**: Direct script invocation via `python primes.py`\n- **Output**: stdout text stream\n\n## Primary Data Model\n- **State**: Integer counter tracking candidates tested\n- **Storage**: List accumulator for discovered primes\n- **Algorithm**: Trial division with optimization (test divisibility up to √n)\n- **Termination**: Stop when list length reaches 10\n\n## Required User Flows\n1. **Execution**: User runs script → immediate output\n2. **Display**: Sequential print of each prime on newline OR single-line comma-separated\n3. **Exit**: Clean termination with status 0\n\n## Minimal Implementation Sequence\n\n**Phase 1 - Core Logic** (15 min)\n- Implement `is_prime(n)` function using trial division\n- Optimize: skip even numbers after 2, test divisors up to √n\n\n**Phase 2 - Collection Loop** (10 min)\n- Initialize empty list and counter at 2\n- While loop: test candidates, append primes, increment counter\n- Break at 10 primes found\n\n**Phase 3 - Output** (5 min)\n- Format and print results (newline-separated or comma-delimited)\n- Add minimal header if desired (\"First 10 primes:\")\n\n**Phase 4 - Validation** (10 min)\n- Verify output matches expected sequence\n- Test edge cases (ensure 1 excluded, 2 included)\n\n## Validation Criteria\n- Exact output: `2, 3, 5, 7, 11, 13, 17, 19, 23, 29`\n- Execution time: <100ms\n- No external dependencies\n- Clean exit code\n- Mathematically correct primality test (no false positives/negatives in range)\n\n**Total effort: ~40 minutes**",
+  "researcher_summary": "2 knowledge sources retrieved",
+  "provider_config": {
+    "schema_version": 1,
+    "kind": "prometheon_provider_config",
+    "role": "critic",
+    "provider": "command",
+    "params": {
+      "command": "PRIVATE_REPO_ROOT\\.venv\\Scripts\\python.exe PRIVATE_REPO_ROOT\\tooling\\prometheon_openai_provider.py",
+      "timeout_sec": 60
+    }
+  }
+}
