@@ -4,7 +4,7 @@ Research artifacts, knowledge bases, evaluation tools, and reproducibility mater
 article:
 
 > M. Čubrilo, *Prometheon: LLM-Driven Application Generation under Logic-Based Methodological Governance with Verifiable
-> Artifact Chains*, 2026.
+> Artifact Chains*, 2026. [arXiv:2612.35537](https://arxiv.org/abs/2612.35537)
 
 This repository lets you inspect the archived runs behind the paper and recompute the results that rest on published files.
 The bootstrap re-validation and the regression runs are not among them: their originals are private, and only derived records are here.
@@ -72,6 +72,12 @@ disposable virtual machine as well (see `standalone/README.md`). Nothing above n
 
 Digests depend on exact bytes: `.gitattributes` switches off line-ending conversion. Some paths are long; on Windows use
 `git config core.longpaths true`.
+
+## Versions
+
+- 1.0.1: documentation only. `evidence/README.md` states what the audit manifests cover and that the deliberation is a record;
+  link to the paper added. Data, instruments and results are those of 1.0.0.
+- 1.0.0: first public release.
 
 ## Licences and citation
 

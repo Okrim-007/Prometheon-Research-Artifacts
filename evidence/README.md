@@ -6,8 +6,11 @@
 |---|---|
 | `result.json` | status, exit codes, tokens, cost, recorded execution |
 | `artifacts/runtime/` | frames: requests, results, typed artifacts (analysis, synthesis, design, critique, code), stack snapshots, execution proof |
-| `artifacts/`, `autonomy/` | audit record and planning record with their SHA-256 manifests |
+| `artifacts/`, `autonomy/` | deliberation, trace, audit record and planning record. `audit_manifest.json` covers the deliberation, the provider requests and responses, the trace and the critique, and is written only when a run completes (345 of the 465 pipeline and ablation runs). The digests of all published files are in `../MANIFEST.sha256` |
 | `generated_app/` | the delivered program |
+
+`deliberation.json` is a record. Its text is not passed to the frames: `work_plan.json` is built from the statement
+without a model call.
 
 Baseline runs make one model call and have no frames. Runs that stopped early have fewer files. `functional.json` and
 `security_functional.json` hold the oracle outcomes of a series; files ending in `_before_A34-36.json` hold the outcomes of
